@@ -8,23 +8,28 @@ use think\facade\Cache;
  */
 class Redis
 {
-    /**
-     * 得到一个redis锁
-     * @param $name string 锁名称
-     * @param $ttl int 锁存在的时间，单位秒，默认60秒
+       /**
+     * @desc 得到一个redis锁
+     * @param string $name  锁名称
+     * @param int $ttl 锁存在的时间，单位秒，默认60秒
+     * @param int $try_times 尝试次数
      * @return bool
      */
-    public static function getLock($name, $ttl=60)
+    public static function getLock( $name,  $ttl=60,  $try_times =100)
     {
         set_time_limit(0);
+        $result =false;
         $redis = Cache::store('redis')->handler();
-        while(true){
+        while($try_times > 0){
+            usleep(1000);
             if($redis->setnx($name, 1)){
                 $redis->expire($name, $ttl);
+                $result = true;
                 break;
             }
+            $try_times --;
         }
-        return true;
+       return $result;
     }
 
     /**
