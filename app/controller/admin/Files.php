@@ -2,14 +2,17 @@
 
 namespace app\controller\admin;
 
-use laytp\controller\Backend;
 use app\service\admin\UserServiceFacade;
+use laytp\controller\Backend;
 use laytp\library\CommonFun;
 use laytp\library\UploadDomain;
+use plugin\qiniu_kodo\service\Kodo;
+use think\facade\Db;
 
 /**
  * 附件管理
  */
+
 class Files extends Backend
 {
     /**
@@ -17,30 +20,35 @@ class Files extends Backend
      * @var \app\model\Files
      */
     protected $model;
-	public $hasSoftDel=1;//是否拥有软删除功能
+
+    //是否拥有软删除功能
+    public $hasSoftDel = 1;
 
     public function initialize()
     {
         parent::initialize();
         $this->model = new \app\model\Files();
     }
-    
+
     //查看
-    public function index(){
+
+    public function index()
+    {
         $where = $this->buildSearchParams();
         $order = $this->buildOrder();
         $allData = $this->request->param('all_data');
-        $data = $this->model->where($where)->order($order)->with(['category','createAdminUser','updateAdminUser']);
-        if($allData){
+        $data = $this->model->where($where)->order($order)->with(['category', 'createAdminUser', 'updateAdminUser']);
+        if ($allData) {
             $data = $data->select()->toArray();
-        }else{
+        } else {
             $limit = $this->request->param('limit', 10);
             $data = $data->paginate($limit)->toArray();
         }
         return $this->success('数据获取成功', $data);
     }
-    
+
     //添加
+
     public function add()
     {
         return $this->error('当前版本暂时不支持在附件管理中添加附件');
@@ -56,7 +64,9 @@ class Files extends Backend
     }
 
     //不经过服务器方式上传成功后，回调的ajax请求地址，将上传成功的文件信息存入表中
-    public function unViaSave(){
+
+    public function unViaSave()
+    {
         $post = $this->request->post();
         $post['create_admin_user_id'] = UserServiceFacade::getUser()->id;
         $post['update_admin_user_id'] = UserServiceFacade::getUser()->id;
@@ -69,9 +79,11 @@ class Files extends Backend
             return $this->error('操作失败');
         }
     }
-    
+
     //编辑
-    public function edit(){
+
+    public function edit()
+    {
         return $this->error('当前版本暂时不支持在附件管理中编辑附件');
         $id = $this->request->param('id');
         $info = $this->model->find($id);
@@ -95,36 +107,46 @@ class Files extends Backend
         }
     }
 
-    //删除
-    public function del(){
-        $id = $this->request->param('id');
-        $info = $this->model->find($id);
-        $post = CommonFun::filterPostData($this->request->post());
-        $post['update_admin_user_id'] = UserServiceFacade::getUser()->id;
-        $post['path'] = UploadDomain::singleDelUploadDomain($post['path']);
-        foreach ($post as $k => $v) {
-            $info->$k = $v;
-        }
+    //真实删除
+
+    public function trueDel()
+    {
+        Db::startTrans();
         try {
-            $updateRes = $info->save();
-            if(!$updateRes){
-                return $this->error('操作失败');
-            }else{
-                return $this->success('编辑成功');
+            $ids = $this->request->post('ids');
+            $res = $this->model->onlyTrashed()->where('id', 'in', $ids)->select();
+            foreach ($res as $key => $item) {
+                if ($item->upload_type == 'local') {
+                    $path = root_path() . 'public' . $item->localpath;
+                    @unlink($path);
+                } else if ($item->upload_type == 'qiniu-kodo') {
+                    $Kodo = new Kodo();
+                    $Kodo->del($item->path);
+                };
+                $delRes = $item->force()->delete();
+                if (!$delRes) {
+                    throw new \Exception('删除失败');
+                }
+
             }
+            Db::commit();
+            return $this->success('数据已经彻底删除');
         } catch (\Exception $e) {
-            return $this->exceptionError($e);
+            Db::rollback();
+            return $this->error('数据库异常，操作失败');
         }
     }
-    
+
     //回收站
-    public function recycle(){
+
+    public function recycle()
+    {
         $where = $this->buildSearchParams();
         $order = $this->buildOrder();
         $limit = $this->request->param('limit', 10);
-        $data  = $this->model->onlyTrashed()
-                 ->with(['category','createAdminUser','updateAdminUser'])
-                 ->order($order)->where($where)->paginate($limit)->toArray();
+        $data = $this->model->onlyTrashed()
+            ->with(['category', 'createAdminUser', 'updateAdminUser'])
+            ->order($order)->where($where)->paginate($limit)->toArray();
         return $this->success('回收站数据获取成功', $data);
     }
 }
