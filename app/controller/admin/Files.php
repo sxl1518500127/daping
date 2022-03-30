@@ -117,6 +117,35 @@ class Files extends Backend
         }
     }
     
+    //真实删除
+    public function trueDel()
+    {
+        Db::startTrans();
+        try {
+            $ids = $this->request->post('ids');
+            $res = $this->model->onlyTrashed()->where('id', 'in', $ids)->select();
+            foreach ($res as $key => $item) {
+                if ($item->upload_type == 'local') {
+                    $path = root_path() . 'public' . $item->localpath;
+                    @unlink($path);
+                } else if ($item->upload_type == 'qiniu-kodo') {
+                    $Kodo = new Kodo();
+                    $Kodo->del($item->path);
+                };
+                $delRes = $item->force()->delete();
+                if (!$delRes) {
+                    throw new \Exception('删除失败');
+                }
+
+            }
+            Db::commit();
+            return $this->success('数据已经彻底删除');
+        } catch (\Exception $e) {
+            Db::rollback();
+            return $this->error('数据库异常，操作失败');
+        }
+    }
+        
     //回收站
     public function recycle(){
         $where = $this->buildSearchParams();

@@ -26,6 +26,7 @@ class Files extends Migrator
 			->addColumn('via_server', 'string', ['limit' => 255, 'default' => 'via','comment' => '上传是否经过服务器。via=经过，unVia=不经过，默认via'])
 			->addColumn('ext', 'string', ['limit' => 255, 'default' => '','comment' => '文件后缀'])
 			->addColumn('size', 'string', ['limit' => 255, 'default' => '','comment' => '文件大小，字节数，单位B'])
+			->addColumn('md5', 'string', ['limit' => 255, 'default' => '','comment' => '文件唯一md5值'])
 			->addColumn('create_admin_user_id', 'integer', ['limit' => 11, 'default' => '0','comment' => '创建者'])
 			->addColumn('update_admin_user_id', 'integer', ['limit' => 11, 'default' => '0','comment' => '最后更新者'])
 			->addColumn('create_time', 'datetime', ['null' => 1, 'comment' => '创建时间'])
