@@ -6,13 +6,10 @@ use app\service\admin\UserServiceFacade;
 use laytp\controller\Backend;
 use laytp\library\CommonFun;
 use laytp\library\UploadDomain;
-use plugin\qiniu_kodo\service\Kodo;
-use think\facade\Db;
 
 /**
  * 附件管理
  */
-
 class Files extends Backend
 {
     /**
@@ -20,9 +17,7 @@ class Files extends Backend
      * @var \app\model\Files
      */
     protected $model;
-
-    //是否拥有软删除功能
-    public $hasSoftDel = 1;
+    public $hasSoftDel = 1; //是否拥有软删除功能
 
     public function initialize()
     {
@@ -31,7 +26,6 @@ class Files extends Backend
     }
 
     //查看
-
     public function index()
     {
         $where = $this->buildSearchParams();
@@ -48,7 +42,6 @@ class Files extends Backend
     }
 
     //添加
-
     public function add()
     {
         return $this->error('当前版本暂时不支持在附件管理中添加附件');
@@ -64,7 +57,6 @@ class Files extends Backend
     }
 
     //不经过服务器方式上传成功后，回调的ajax请求地址，将上传成功的文件信息存入表中
-
     public function unViaSave()
     {
         $post = $this->request->post();
@@ -81,7 +73,6 @@ class Files extends Backend
     }
 
     //编辑
-
     public function edit()
     {
         return $this->error('当前版本暂时不支持在附件管理中编辑附件');
@@ -107,6 +98,29 @@ class Files extends Backend
         }
     }
 
+    //删除
+    public function del()
+    {
+        $id = $this->request->param('id');
+        $info = $this->model->find($id);
+        $post = CommonFun::filterPostData($this->request->post());
+        $post['update_admin_user_id'] = UserServiceFacade::getUser()->id;
+        $post['path'] = UploadDomain::singleDelUploadDomain($post['path']);
+        foreach ($post as $k => $v) {
+            $info->$k = $v;
+        }
+        try {
+            $updateRes = $info->save();
+            if (!$updateRes) {
+                return $this->error('操作失败');
+            } else {
+                return $this->success('编辑成功');
+            }
+        } catch (\Exception $e) {
+            return $this->exceptionError($e);
+        }
+    }
+    
     //真实删除
 
     public function trueDel()
@@ -127,6 +141,7 @@ class Files extends Backend
                 if (!$delRes) {
                     throw new \Exception('删除失败');
                 }
+
             }
             Db::commit();
             return $this->success('数据已经彻底删除');
@@ -137,7 +152,6 @@ class Files extends Backend
     }
 
     //回收站
-
     public function recycle()
     {
         $where = $this->buildSearchParams();
