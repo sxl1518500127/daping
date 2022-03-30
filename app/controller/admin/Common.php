@@ -4,10 +4,10 @@ namespace app\controller\admin;
 
 use app\service\admin\UserServiceFacade;
 use app\service\ConfServiceFacade;
+use laytp\controller\Backend;
 use laytp\library\UploadDomain;
 use plugin\ali_oss\service\Oss;
 use plugin\qiniu_kodo\service\Kodo;
-use laytp\controller\Backend;
 use think\facade\Env;
 use think\facade\Filesystem;
 use think\File;
@@ -32,7 +32,10 @@ class Common extends Backend
         try {
             $defaultType = ConfServiceFacade::get('system.upload.defaultType', 'local');
             $uploadType = $this->request->param('upload_type', 'default');
-            if($uploadType == 'default') $uploadType = $defaultType;
+            if ($uploadType == 'default') {
+                $uploadType = $defaultType;
+            }
+
             if (!in_array($uploadType, ['local', 'ali-oss', 'qiniu-kodo'])) {
                 return $this->error($uploadType . '上传方式未定义');
             }
@@ -40,6 +43,19 @@ class Common extends Backend
             if (!$file) {
                 return $this->error('上传失败，请选择需要上传的文件');
             }
+            //获取文件唯一md5值，防止重复上传
+            $md5 = $file->hash('md5');
+            $filesModel = new \app\model\Files();
+
+            $filesInfo = $filesModel->where('md5', $md5)->find();
+            if ($filesInfo) {
+                return $this->success('上传成功', [
+                    'id' => $filesInfo['id'],
+                    'path' => $filesInfo['path'],
+                    'name' => $filesInfo['name'],
+                ]);
+            }
+
             $fileExt = strtolower($file->getOriginalExtension());
             $uploadDomain = new UploadDomain();
             if (!$uploadDomain->check($file->getOriginalName(), $file->getSize(), $fileExt, $file->getMime())) {
@@ -51,7 +67,7 @@ class Common extends Backend
              *  - 因为OSS存储时，不允许以/开头
              */
             $uploadDir = $this->request->param('dir');
-            $object = $uploadDir ? $uploadDir . '/' . $saveName : $saveName;//设置了上传目录的上传文件名
+            $object = $uploadDir ? $uploadDir . '/' . $saveName : $saveName; //设置了上传目录的上传文件名
             $filePath = $object; //保存到lt_files中的path
 
             //如果上传的是图片，验证图片的宽和高
@@ -70,11 +86,11 @@ class Common extends Backend
             $inputValue = "";
             //上传至七牛云
             if ($uploadType == 'qiniu-kodo') {
-                if(ConfServiceFacade::get('qiniuKodo.conf.switch') != 1){
+                if (ConfServiceFacade::get('qiniuKodo.conf.switch') != 1) {
                     return $this->error('未开启七牛云KODO存储，请到七牛云KODO配置中开启');
                 }
                 $kodoConf = [
-                    'accessKey' => ConfServiceFacade::get('qiniuKodo.conf.accessKey'),
+                    'accessKey' => ConfServiceFacade::get('qiniuKodo.conf.accessKeyID'),
                     'secretKey' => ConfServiceFacade::get('qiniuKodo.conf.secretKey'),
                     'bucket' => ConfServiceFacade::get('qiniuKodo.conf.bucket'),
                     'domain' => ConfServiceFacade::get('qiniuKodo.conf.domain'),
@@ -90,7 +106,7 @@ class Common extends Backend
 
             //上传至阿里云
             if ($uploadType == 'ali-oss') {
-                if(ConfServiceFacade::get('system.aliOss.switch') != 1){
+                if (ConfServiceFacade::get('system.aliOss.switch') != 1) {
                     return $this->error('未开启阿里云OSS存储，请到阿里云OSS配置中开启');
                 }
                 $ossConf = [
@@ -132,6 +148,7 @@ class Common extends Backend
                 'upload_type' => $uploadType,
                 'size' => $file->getSize(),
                 'ext' => $file->getExtension(),
+                'md5' => $md5,
                 'create_admin_user_id' => UserServiceFacade::getUser()->id,
                 'update_admin_user_id' => UserServiceFacade::getUser()->id,
                 'create_time' => date('Y-m-d H:i:s'),
@@ -151,7 +168,7 @@ class Common extends Backend
     // 获取阿里云sts的临时凭证，目前仅用于客户端直接上传到oss前获取到临时凭证进行上传
     public function aliSts()
     {
-        if(ConfServiceFacade::get('aliOss.sts.switch') != 1){
+        if (ConfServiceFacade::get('aliOss.sts.switch') != 1) {
             return $this->error('阿里云OSS存储的STS方式，请到阿里云STS配置中开启');
         }
         $uploadDomain = new UploadDomain();
@@ -187,21 +204,21 @@ class Common extends Backend
     // 获取kodo上传凭证token
     public function kodoToken()
     {
-        if(ConfServiceFacade::get('qiniuKodo.conf.switch') != 1){
+        if (ConfServiceFacade::get('qiniuKodo.conf.switch') != 1) {
             return $this->error('未开启七牛云KODO存储，请到七牛云KODO配置中开启');
         }
         $uploadDomain = new UploadDomain();
         $fileName = $this->request->param('name');
         $fileSize = $this->request->param('size');
-        $fileExt  = $this->request->param('ext');
+        $fileExt = $this->request->param('ext');
         if (!$uploadDomain->check($fileName, $fileSize, $fileExt, '')) {
             return $this->error($uploadDomain->getError());
         }
         $kodoConf = [
             'accessKey' => ConfServiceFacade::get('qiniuKodo.conf.accessKey'),
             'secretKey' => ConfServiceFacade::get('qiniuKodo.conf.secretKey'),
-            'domain'    => ConfServiceFacade::get('qiniuKodo.conf.domain'),
-            'bucket'    => ConfServiceFacade::get('qiniuKodo.conf.bucket'),
+            'domain' => ConfServiceFacade::get('qiniuKodo.conf.domain'),
+            'bucket' => ConfServiceFacade::get('qiniuKodo.conf.bucket'),
         ];
         $kodo = Kodo::instance();
         $token = $kodo->token($kodoConf);
@@ -212,7 +229,7 @@ class Common extends Backend
                 'token' => $token,
                 'domain' => ConfServiceFacade::get('qiniuKodo.conf.domain'),
                 'bucket' => ConfServiceFacade::get('qiniuKodo.conf.bucket'),
-                'path'  => str_replace('\\', '/', $file->hashName()) . $fileExt,
+                'path' => str_replace('\\', '/', $file->hashName()) . $fileExt,
                 'index' => $this->request->param('index'),
             ]);
         } else {
@@ -221,7 +238,7 @@ class Common extends Backend
     }
 
     //解锁屏幕
-    function unLockScreen()
+    public function unLockScreen()
     {
         $password = $this->request->post('password');
         $userId = UserServiceFacade::getUser()->id;
