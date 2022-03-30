@@ -127,7 +127,6 @@ class Files extends Backend
                 if (!$delRes) {
                     throw new \Exception('删除失败');
                 }
-
             }
             Db::commit();
             return $this->success('数据已经彻底删除');
