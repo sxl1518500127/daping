@@ -44,6 +44,7 @@ class Common extends Backend
                 return $this->error('上传失败，请选择需要上传的文件');
             }
             //获取文件唯一md5值，防止重复上传
+            
             $md5 = $file->hash('md5');
             $filesModel = new \app\model\Files();
             $filesInfo = $filesModel->where('md5', $md5)->find();
