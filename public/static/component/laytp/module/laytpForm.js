@@ -96,7 +96,7 @@ layui.define([
          *      data-params='{"is_tree":1,"all_data":1}'//请求后台接口地址时，需要传递的参数，json字符串，这个在自动生成时，不会用到
          *      data-sourceTree="true"//非必设，是否展示成树形结构，与data-source连用，当为true时，需要展示data-source的值是树形结构的数据
          *      data-strict="false"//树形结构是否严格父子级，无需设置，值都是false
-         *      data-treeType="tree"//非必设，树形结构展示方式，默认tree，可选项tree和cascader，cascader为级联模式
+         *      data-treeType="tree"//非必设，树形结构展示方式，默认tree，可选项tree、tree-group和cascader，cascader为级联模式
          *      data-textField="name"//非必设，默认为name，当数据源的数据结构是一个数组时，显示的文本字段名称，当数据源数据结构是一个对象时，此设置无意义
          *      data-subTextField="value"//非必设，附属的文本字段名称，仅在下拉框列表中展示，如果返回的数据结果中有对象，比如后台是使用with关联得到的数据，支持使用.号取对象的数据
          *      data-valueField="value"//非必设，默认为value，当数据源的数据结构是一个数组时，提交表单的值，当数据源数据结构是一个对象时，此设置无意义
@@ -146,7 +146,7 @@ layui.define([
                 let textField = $(item).data("textfield");
                 let subTextField = $(item).data("subtextfield");
                 let radio = $(item).data("radio") === true;
-                let strict = !radio;
+                let strict = (typeof $(item).data("strict") !== "undefined") ? $(item).data("strict") : !radio;
                 //这里是第一次渲染
                 let options = {
                     el: item
@@ -177,18 +177,16 @@ layui.define([
                     , layVerType: $(item).data("layvertype") ? $(item).data("layvertype") : ""
                     , clickClose: $(item).data("radio") === true
                     , tips: $(item).data("placeholder") ? $(item).data("placeholder") : "请选择"
-                    , toolbar: {show: !($(item).data("radio") === true)}
+                    , toolbar: {
+                        show: !($(item).data("radio") === true),
+                        list: ['ALL', 'REVERSE', 'CLEAR']
+                    }
                     , theme: {
                         color: localStorage.getItem("theme-color-context")
                     }
                 };
                 let max = $(item).data("max");
                 if (max) options.max = max;
-                let selected = $(item).data("selected");
-                if (selected && selected !== "undefined") {
-                    selected = selected.toString();
-                    options.initValue = selected.split(',');
-                }
                 options.direction = $(item).data("direction") ? $(item).data("direction") : "auto";
                 options.textField = $(item).data("textfield") ? $(item).data("textfield") : "name";
                 options.subTextField = $(item).data("subtextfield") ? $(item).data("subtextfield") : "";
@@ -254,7 +252,26 @@ layui.define([
                             //默认展开节点的数组, 为 true 时, 展开所有节点
                             expandedKeys: true,
                             //是否严格遵守父子模式
-                            strict: false,
+                            strict: strict,
+                            //是否开启极简模式
+                            simple: true,
+                            clickExpand: false,
+                            clickCheck: true,
+                        };
+                    }else if(options.treeType === 'tree-group'){
+                        options.tree = {
+                            //是否显示树状结构
+                            show: false,
+                            //是否展示三角图标
+                            showFolderIcon: true,
+                            //是否显示虚线
+                            showLine: true,
+                            //间距
+                            indent: 20,
+                            //默认展开节点的数组, 为 true 时, 展开所有节点
+                            expandedKeys: true,
+                            //是否严格遵守父子模式
+                            strict: strict,
                             //是否开启极简模式
                             simple: true,
                             clickExpand: false,
@@ -265,7 +282,7 @@ layui.define([
                             show: true,
                             indent: 200,
                             //是否严格遵守父子模式
-                            strict: false,
+                            strict: strict,
                         };
                     }
                 }
@@ -299,6 +316,11 @@ layui.define([
                         }
                         options.data = res.data;
                         window.xmSelectObj[options.name] = xmSelect.render(options);
+                        let selected = $(item).data("selected");
+                        if (selected && selected !== "undefined") {
+                            selected = selected.toString();
+                            window.xmSelectObj[options.name].setValue(selected.split(','));
+                        }
                     });
 
                     // let params = $(item).data("params");
@@ -369,6 +391,11 @@ layui.define([
                 } else if (sourceType === "data") {
                     options.data = eval(source);
                     window.xmSelectObj[options.name] = xmSelect.render(options);
+                    let selected = $(item).data("selected");
+                    if (selected && selected !== "undefined") {
+                        selected = selected.toString();
+                        window.xmSelectObj[options.name].setValue(selected.split(','));
+                    }
                 }
             });
         },
@@ -598,7 +625,8 @@ layui.define([
          * 上传组件
          * <div class="laytpUpload"//class="laytpUpload"是上传组件渲染的标识
          *      data-name="name"//必设，提交表单时的name
-         *      data-type="local"//非必设，上传方式，目前允许使用的上传方式有
+         *      data-type="default"//非必设，上传方式，默认的值为default，目前允许使用的上传方式有
+         *          - default=默认上传方式，系统会获取由系统配置，上传配置，默认上传方式配置项进行配置的上传方式;
          *          - local=本地上传;
          *          - ali-oss=阿里云OSS上传;
          *          - qiniu-kodo=七牛云KODO上传
@@ -616,7 +644,7 @@ layui.define([
          *      data-multi="true"//非必设，多文件模式，true=开启多文件模式，false=关闭多文件模式，默认false
          *      data-max="2"//非必设，多文件模式下有效的参数，设置允许最多上传的文件个数，默认不限制个数
          *      data-dir=""//非必设，上传的目录，允许不传，不传就传到storage目录下，如果不为空，则在storage目录下创建对应的目录，允许使用/指明多级目录
-         // *      data-url=""//非必设，文件上传请求的后台地址，默认为facade.url("/admin.common/upload")，自定义的url返回数据格式要和/admin.common/upload保持一致
+         *      data-route=""//非必设，文件上传请求的后台地址，默认为facade.url("/admin.common/upload")，自定义的url返回数据格式要和/admin.common/upload保持一致
          *      data-uploaded=""//非必设，已经上传的文件路径，多个以英文半角的逗号+空格进行分割，用于编辑页面展示已经上传的文件
          *      data-uploadedId=""//非必设，已经上传的文件列表的ID值，多个以英文半角的逗号进行分割，用于编辑页面展示已经上传的文件Id
          *      data-uploadedFilename=""//非必设，已经上传的文件列表的数据库存储的文件名，多个以英文半角逗号+空格进行分割，用于编辑页面展示已经上传的文件名，目前仅上传文件时需要展示
@@ -1124,7 +1152,13 @@ layui.define([
          */
         laytpSearchFormReset: function () {
             $(document).off("click", ".laytp-search-form-reset").on("click", ".laytp-search-form-reset", function () {
-                $(".layui-form").trigger("reset");
+                var thisObj = $(this);
+                var formObj = thisObj.closest("form");
+                // 设置这个表单下所有xmSelect的值为空
+                $(".xmSelect", formObj).each(function(index, item){
+                    xmSelectObj[$(item).data('name')].setValue([]);
+                });
+                formObj.trigger("reset");
                 funController.tableRender();
             });
         },
@@ -1134,7 +1168,13 @@ layui.define([
          */
         laytpRecycleSearchFormReset: function () {
             $(document).off("click", ".laytp-recycle-search-form-reset").on("click", ".laytp-recycle-search-form-reset", function () {
-                $(".layui-form").trigger("reset");
+                var thisObj = $(this);
+                var formObj = thisObj.closest("form");
+                // 设置这个表单下所有xmSelect的值为空
+                $(".xmSelect", formObj).each(function(index, item){
+                    xmSelectObj[$(item).data('name')].setValue([]);
+                });
+                formObj.trigger("reset");
                 funRecycleController.tableRender();
             });
         },

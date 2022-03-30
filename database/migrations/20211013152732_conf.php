@@ -27,11 +27,17 @@ class Conf extends Migrator
         $data = [
             '1'  => [
                 'group'     => 'system.upload',
+                'key'       => 'defaultType',
+                'value'     => 'local',
+                'form_type' => 'xmSelect',
+            ],
+            '2'  => [
+                'group'     => 'system.upload',
                 'key'       => 'size',
                 'value'     => '200MB',
                 'form_type' => 'input',
             ],
-            '2'  => [
+            '3'  => [
                 'group'     => 'system.upload',
                 'key'       => 'mime',
                 'value'     => 'png,jpg,gif,jpeg,doc,xls,pdf',
