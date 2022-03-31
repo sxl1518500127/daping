@@ -40,6 +40,20 @@ class Common extends Backend
             if (!$file) {
                 return $this->error('上传失败，请选择需要上传的文件');
             }
+
+            //获取文件唯一md5值，防止重复上传
+            $md5 = $file->hash('md5');
+            $filesModel = new \app\model\Files();
+        
+            $filesInfo = $filesModel->where('md5', $md5)->find();
+            if ($filesInfo) {
+                return $this->success('上传成功', [
+                    'id' => $filesInfo['id'],
+                    'path' => $filesInfo['path'],
+                    'name' => $filesInfo['name'],
+                ]);
+            }
+                        
             $fileExt = strtolower($file->getOriginalExtension());
             $uploadDomain = new UploadDomain();
             if (!$uploadDomain->check($file->getOriginalName(), $file->getSize(), $fileExt, $file->getMime())) {
@@ -123,7 +137,6 @@ class Common extends Backend
             }
 
             //将inputValue存入lt_files表中
-            $filesModel = new \app\model\Files();
             $fileId = $filesModel->insertGetId([
                 'category_id' => 0,
                 'name' => $file->getOriginalName(),
@@ -132,6 +145,7 @@ class Common extends Backend
                 'upload_type' => $uploadType,
                 'size' => $file->getSize(),
                 'ext' => $file->getExtension(),
+                'md5' => $md5,
                 'create_admin_user_id' => UserServiceFacade::getUser()->id,
                 'update_admin_user_id' => UserServiceFacade::getUser()->id,
                 'create_time' => date('Y-m-d H:i:s'),
