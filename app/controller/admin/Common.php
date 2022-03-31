@@ -88,7 +88,7 @@ class Common extends Backend
                     return $this->error('未开启七牛云KODO存储，请到七牛云KODO配置中开启');
                 }
                 $kodoConf = [
-                    'accessKey' => ConfServiceFacade::get('qiniuKodo.conf.accessKey'),
+                    'accessKey' => ConfServiceFacade::get('qiniuKodo.conf.accessKeyID'),//一个小bug
                     'secretKey' => ConfServiceFacade::get('qiniuKodo.conf.secretKey'),
                     'bucket' => ConfServiceFacade::get('qiniuKodo.conf.bucket'),
                     'domain' => ConfServiceFacade::get('qiniuKodo.conf.domain'),
