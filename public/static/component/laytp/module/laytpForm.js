@@ -143,7 +143,7 @@ layui.define([
                     return false;
                 }
                 source = source.toString();
-                let textField = $(item).data("textfield");
+                let textField = $(item).data("textfield") ? $(item).data("textfield") : 'name';
                 let subTextField = $(item).data("subtextfield");
                 let radio = $(item).data("radio") === true;
                 let strict = (typeof $(item).data("strict") !== "undefined") ? $(item).data("strict") : !radio;
@@ -157,7 +157,7 @@ layui.define([
                     , filterMethod: function (val, item, index, prop) {
                         if (val) {
                             //主标题中包含的大小写都搜索出来
-                            if (item[textField].toLowerCase().indexOf(val.toLowerCase()) !== -1) {
+                            if (textField && item[textField].toLowerCase().indexOf(val.toLowerCase()) !== -1) {
                                 return true;
                                 //副标题中包含的大小写都搜索出来
                             } else if (subTextField && item[subTextField].toLowerCase().indexOf(val.toLowerCase()) !== -1) {
