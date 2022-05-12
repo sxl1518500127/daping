@@ -28,6 +28,7 @@ class Redis
 
     /**
      * 得到一个redis锁，仅尝试获取一次
+     *
      * @param $name string 锁名称
      * @param $ttl int 锁存在的时间，单位秒，默认60秒
      * @return bool
