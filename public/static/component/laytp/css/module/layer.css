@@ -40,6 +40,14 @@ body .laytp .layui-layer-setwin .layui-layer-close:after
 	color: #fff;
 }
 
+.layui-layer-tips.laytpLayerImgTips .layui-layer-content{
+	padding: 0;
+}
+
+.layui-layer-tips.laytpLayerImgTips i.layui-layer-TipsG {
+	border-width: 0;
+}
+
 /*layui-icon-screen-restore*/
 /*layui-icon-screen-full*/
 /*layui-icon layui-icon-close*/
