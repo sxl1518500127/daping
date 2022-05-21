@@ -65,7 +65,7 @@ layui.define([
             if (value) {
                 let valueArr = value.split(", "), key;
                 for (key in valueArr) {
-                    html += "<a target='_blank' href='" + valueArr[key] + "'><img src='" + valueArr[key] + "' style='width:30px;height:30px;' /></a> ";
+                    html += "<a target='_blank' href='" + valueArr[key] + "'><img src='" + valueArr[key] + "' class='layerImgTips' style='width:30px;height:30px;' /></a> ";
                 }
             }
             return html;
@@ -451,6 +451,32 @@ layui.define([
 
             // 鼠标离开层就关闭Tips
             $(document).off('mouseout', '.layerTips').on('mouseout', '.layerTips', function () {
+                layui.layer.close(tipsIndex);
+            });
+        },
+
+        /**
+         * 监听拥有layerImgTips样式的节点，渲染layerImgTips组件
+         * data-time 弹窗展示时间，单位秒
+         * data-text 弹窗内文本
+         */
+        layerImgTips: function () {
+            var tipsIndex;
+            // 鼠标进入层就展示Tips
+            $(document).off('mouseover', '.layerImgTips').on('mouseover', '.layerImgTips', function () {
+                let obj = $(this);
+                let time = (typeof obj.data('time') != 'undefined') ? obj.data('time') : 5000;
+                var img = "<img src='"+$(this).attr('src')+"' style='width:300px;' />";
+                tipsIndex = layui.layer.tips(img, this, {
+                    tips: [2]
+                    , time: time
+                    , area: ['300px']
+                    , skin: "laytpLayerImgTips"
+                });
+            });
+
+            // 鼠标离开层就关闭Tips
+            $(document).off('mouseout', '.layerImgTips').on('mouseout', '.layerImgTips', function () {
                 layui.layer.close(tipsIndex);
             });
         },
