@@ -14,7 +14,7 @@
 		<script src="https://cdn.staticfile.org/respond.js/1.4.2/respond.min.js"></script>
 		<![endif]-->
 		<script>
-			localStorage.setItem("version","2.0.1.Release");//静态资源版本号
+			localStorage.setItem("version","2.0.9.Release");//静态资源版本号
 			// localStorage.setItem("adminDomainModel","true");// /public/admin目录是否独立绑定域名模式
 			// localStorage.setItem("adminApiDomain","http://localadminapi.laytp.com");// 请求后台接口的域名
 			// localStorage.setItem("staticDomain","http://localstatic.laytp.com");// 请求静态资源的域名
@@ -262,11 +262,14 @@
 						};
 						// 重写消息回调 [消息列表点击事件]
 						// admin.message(function(id, title, context, form) {});
+					}else{
+						$('.layui-layout-admin').html('');
+						$('body').show();
 					}
+				}).fail(function(){
+					$('.layui-layout-admin').html('');
+					$('body').show();
 				});
-			}).fail(function(){
-				$('.layui-layout-admin').html('');
-				$('body').show();
 			});
 		</script>
 		<script type="text/html" id="default-toolbar">

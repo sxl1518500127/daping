@@ -198,4 +198,161 @@ class Date
         }
         return $time;
     }
+
+    /**
+     * 获取某个日期属于一年中的第几周
+     * @param $date
+     * @return false|int|string
+     */
+    public static function getWeekNum($date='')
+    {
+        $date = $date ? $date : date('Y-m-d');
+
+        $year = date('Y', strtotime($date));
+
+        $yearBegin = strtotime($year.'-1-1');
+
+        $month = intval(date('m', strtotime($date)));
+
+        if( date('W', $yearBegin) == 1 ){
+            return date('W', strtotime($date));
+        }else if($month == 1 && date('W', $yearBegin) > 50){
+            return 1;
+        }else{
+            return date('W', strtotime($date)) + 1;
+        }
+    }
+
+    /**
+     * 根据日期，获取周信息
+     * @param $now string 日期，举例: 2021-01-01
+     * @return array
+     */
+    public static function getWeekInfo($now)
+    {
+        $str = [];
+        //$first =1 表示每周星期一为开始日期 0表示每周日为开始日期
+        $str['year'] = date('Y', strtotime($now));
+        $first       = 1;
+        //当日在整年中的第几周
+        $str['week'] = date('W', strtotime($now));
+        //获取当前周的第几天 周日是 0 周一到周六是 1 - 6
+        $w = date('w', strtotime($now));
+        //获取本周开始日期，如果$w是0，则表示周日，减去 6 天
+        $weekStart        = date('Y-m-d', strtotime("$now -" . ($w ? $w - $first : 6) . ' days'));
+        $str['week_start'] = $weekStart;
+        //本周结束日期
+        $weekEnd        = date('Y-m-d', strtotime("$weekStart +6 days"));
+        $str['week_end'] = $weekEnd;
+        return $str;
+    }
+
+    /**
+     * 某去某年第几周的周信息
+     * @param $year
+     * @param int $week
+     * @return mixed
+     */
+    public static function weekDay($year, $week=1){
+        $yearStart = mktime(0,0,0,1,1, $year);
+        $yearEnd = mktime(0,0,0,12,31, $year);
+
+        $start = $yearStart;//把第一天做为第一周的开始
+        $end   = strtotime('+1 sunday', $yearStart);//把第一个周日作为第一周的结束
+
+        $lastStart = strtotime('-1 monday', $yearStart);//把最后一个周一作为最后一周的开始
+        $lastEnd   = $yearEnd;//把最后一天作为最后一周的结束
+
+        $totalWeekNum = intval(date('W', $yearStart));
+
+        if($week == 1){
+            $weekday['begin'] = $start;//把第一天做为第一周的开始
+            $weekday['begin_date'] = date('Y-m-d', $start);//把第一天做为第一周的开始
+            $weekday['end']   = $end;//把第一个周日作为第一周的结束
+            $weekday['end_date']   = date('Y-m-d', $end);//把第一个周日作为第一周的结束
+        }else if($week == $totalWeekNum){
+            $weekday['begin'] = $lastStart;//把最后一个周一作为最后一周的开始
+            $weekday['begin_date'] = date('Y-m-d', $lastStart);//把第一天做为第一周的开始
+            $weekday['end']   = $lastEnd;//把第一个周日作为第一周的结束
+            $weekday['end_date']   = date('Y-m-d', $lastEnd);//把第一个周日作为第一周的结束
+        }else if($week > 1 && $week < $totalWeekNum){
+            $weekday['begin'] = strtotime('+' . ($week-1) . ' monday', $end);
+            $weekday['begin_date'] = date('Y-m-d', $weekday['begin']);
+            $weekday['end']   = strtotime('+' . ($week-1) . ' sunday', $end + 24 * 60 * 60);
+            $weekday['end_date']   = date('Y-m-d', $weekday['end']);
+        }else{
+            return false;
+        }
+
+        $weekday['week'] = $week;
+        $weekday['totalWeekNum'] = $totalWeekNum;
+
+        return $weekday;
+    }
+
+    /**
+     * 友好的时间显示
+     *
+     * @param int    $sTime 待显示的时间
+     * @param string $type  类型. normal | mohu | full | ymd | other
+     * @param string $alt   已失效
+     * @return string
+     */
+    public static function friendlyDate($sTime,$type = 'default',$alt = 'false') {
+        //sTime=源时间，cTime=当前时间，dTime=时间差
+        $cTime		=	time();
+        $dTime		=	$cTime - $sTime;
+        $dDay		=	intval(date("z",$cTime)) - intval(date("z",$sTime));
+        //$dDay		=	intval($dTime/3600/24);
+        $dYear		=	intval(date("Y",$cTime)) - intval(date("Y",$sTime));
+        //normal：n秒前，n分钟前，n小时前，日期
+        if($type=='normal'){
+            if($dTime == 0){
+                return '现在';
+            }elseif( $dTime < 60 ){
+                return $dTime."秒前";
+            }elseif( $dTime < 3600 ){
+                return intval($dTime/60)."分钟前";
+                //今天的数据.年份相同.日期相同.
+            }elseif( $dYear==0 && $dDay == 0  ){
+                //return intval($dTime/3600)."小时前";
+                return '今天'.date('H:i',$sTime);
+            }elseif($dYear==0){
+                return date("m月d日 H:i",$sTime);
+            }else{
+                return date("Y-m-d H:i",$sTime);
+            }
+        }elseif($type=='mohu'){
+            if( $dTime < 60 ){
+                return $dTime."秒前";
+            }elseif( $dTime < 3600 ){
+                return intval($dTime/60)."分钟前";
+            }elseif( $dTime >= 3600 && $dDay == 0  ){
+                return intval($dTime/3600)."小时前";
+            }elseif( $dDay > 0 && $dDay<=7 ){
+                return intval($dDay)."天前";
+            }elseif( $dDay > 7 &&  $dDay <= 30 ){
+                return intval($dDay/7) . '周前';
+            }elseif( $dDay > 30 ){
+                return intval($dDay/30) . '个月前';
+            }
+            //full: Y-m-d , H:i:s
+        }elseif($type=='full'){
+            return date("Y-m-d , H:i:s",$sTime);
+        }elseif($type=='ymd'){
+            return date("Y-m-d",$sTime);
+        }else{
+            if( $dTime < 60 ){
+                return $dTime."秒前";
+            }elseif( $dTime < 3600 ){
+                return intval($dTime/60)."分钟前";
+            }elseif( $dTime >= 3600 && $dDay == 0  ){
+                return intval($dTime/3600)."小时前";
+            }elseif($dYear==0){
+                return date("Y-m-d H:i:s",$sTime);
+            }else{
+                return date("Y-m-d H:i:s",$sTime);
+            }
+        }
+    }
 }

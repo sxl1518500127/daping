@@ -166,6 +166,10 @@ class Plugins
             $this->migrate($plugin);
 
             // 复制静态文件
+            if(!function_exists('exec')){
+                $this->setError('php函数exec不允许执行');
+                return false;
+            }
             $this->copyPublicFile($plugin);
 
             // 生成菜单，同时将新增的菜单id写入info.ini配置文件中，便于卸载时同时删除菜单
