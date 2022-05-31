@@ -719,6 +719,15 @@ class AdminMenu extends Migrator
                 'create_time' => date('Y-m-d H:i:s'),
                 'update_time' => date('Y-m-d H:i:s'),
             ],
+            '76'  => [
+                'name'        => '设置排序',
+                'rule'        => '/admin.menu/setSort',
+                'is_menu'     => 2,
+                'pid'         => 24,
+                'des'         => '设置排序',
+                'create_time' => date('Y-m-d H:i:s'),
+                'update_time' => date('Y-m-d H:i:s'),
+            ],
         ];
 
         $table->setData($data)->create();
