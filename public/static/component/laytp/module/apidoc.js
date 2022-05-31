@@ -268,10 +268,12 @@ layui.define([
             var left = layui.$(".layui-icon-spread-left")
             var right = layui.$(".layui-icon-shrink-right")
             if (admin.is(".laytp-mini")) {
+                $(".search").show();
                 left.addClass("layui-icon-shrink-right")
                 left.removeClass("layui-icon-spread-left")
                 admin.removeClass("laytp-mini");
             } else {
+                $(".search").hide();
                 right.addClass("layui-icon-spread-left")
                 right.removeClass("layui-icon-shrink-right")
                 admin.addClass("laytp-mini");
