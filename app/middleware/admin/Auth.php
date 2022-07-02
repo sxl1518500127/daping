@@ -18,7 +18,10 @@ class Auth extends BaseMiddleware
     public function handle(Request $request, \Closure $next)
     {
         if (AuthServiceFacade::needLogin()) {
-            $initUser = UserServiceFacade::init($request->header('laytp-admin-token', $request->cookie('laytpAdminToken')));
+            // 为了兼容windows和linux获取header中驼峰命名的参数修改
+            // windows中，使用原样获取，比如laytpAdminToken
+            // linux中，驼峰需要转换成短横杆获取，比如laytpAdminToken要使用laytp-admin-token来获取
+            $initUser = UserServiceFacade::init($request->header('laytp-admin-token', $request->header('laytpAdminToken', $request->cookie('laytpAdminToken'))));
             if (!$initUser) return $this->error(UserServiceFacade::getError(), 10401);
             if (!UserServiceFacade::isLogin()) {
                 if ($request->isAjax()) {
