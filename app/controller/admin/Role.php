@@ -108,7 +108,7 @@ class Role extends Backend
      */
     public function trueDel()
     {
-        $ids = (string)$this->request->param('ids');
+        $ids = $this->request->param('ids');
         Db::startTrans();
         try {
             $idsArr = explode(',', $ids);
