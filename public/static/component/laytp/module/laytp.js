@@ -397,6 +397,7 @@ layui.define([
                 let clickObj = $(this);
                 var itemHtml = clickObj.parent().parent().prev().prop("outerHTML");
                 clickObj.parent().parent().before(itemHtml);
+                layui.form.render();
             });
         },
 
