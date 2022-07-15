@@ -128,3 +128,23 @@ table{
 .layui-table-body::-webkit-scrollbar-corner {
 	background: #f6f6f6;
 }
+
+.laytp-table-textarea{
+	line-height : 20px;
+	padding : 6px 10px;
+	resize : vertical;
+	display : block;
+	width : 100%;
+	border-width: 1px;
+	border-style: solid;
+	background-color: #fff;
+	color: rgba(0,0,0,.85);
+	border-radius: 2px;
+	position: relative;
+	border-color: #eee;
+	outline: 0;
+	-webkit-appearance: none;
+	transition: all .3s;
+	-webkit-transition: all .3s;
+	box-sizing: border-box;
+}
