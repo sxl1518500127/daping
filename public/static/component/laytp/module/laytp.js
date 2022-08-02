@@ -398,6 +398,7 @@ layui.define([
                 var itemHtml = clickObj.parent().parent().prev().prop("outerHTML");
                 clickObj.parent().parent().before(itemHtml);
                 layui.form.render();
+                layui.laytp.init.tableDnd();
             });
         },
 
