@@ -93,7 +93,7 @@ trait JsonReturn
 
     /**
      * 捕获异常后返回数据
-     * @param $e
+     * @param $e \Exception
      * @return \think\response\Json
      */
     public function exceptionError($e){
@@ -103,6 +103,7 @@ trait JsonReturn
                 'message' => $e->getMessage(),
                 'file' => $e->getFile(),
                 'line' => $e->getLine(),
+                'trace' => $e->getTrace()
             ];
         }
         return $this->error($e->getMessage(), 1, $data);
