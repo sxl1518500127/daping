@@ -223,6 +223,7 @@ layui.define([
          * @param callback  点击确定后的匿名回调函数
          */
         error: function (text, title, callback) {
+            console.error(text);
             layui.notice.error(text);
             // if (title === undefined) {
             //     title = "错误提示信息"
