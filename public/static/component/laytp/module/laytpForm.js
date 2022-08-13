@@ -2,11 +2,11 @@
  * 表单元素渲染插件
  *  表单元素    附加选项
  *  下拉框     单选 - 无限极分类
- * @version: 1.0
+ * @version: 1.0.1
  * @Author:  JunStar
  * @Date:    2020-08-17 18:13:50
  * @Last Modified by:   JunStar
- * @Last Modified time: 2020-08-28 18:16:07
+ * @Last Modified time: 2022年8月13日17:59:10
  */
 layui.define([
     'xmSelect',
@@ -227,10 +227,10 @@ layui.define([
                     if(options.subTextField.indexOf('.') !== -1){
                         var subTextFieldArr = options.subTextField.split('.');
                         if(item.item[subTextFieldArr[0]]){
-                            template = template + '<span style="position: absolute; right: 10px; color: #8799a3">' + item.item[subTextFieldArr[0]][subTextFieldArr[1]] + '</span>';
+                            template = template + '<span style="position: absolute; right: 0;">' + item.item[subTextFieldArr[0]][subTextFieldArr[1]] + '</span>';
                         }
                     }else{
-                        template = options.subTextField ? template + '<span style="position: absolute; right: 10px; color: #8799a3">' + item.item[options.subTextField] + '</span>' : template;
+                        template = options.subTextField ? template + '<span style="position: absolute; right: 0;">' + item.item[options.subTextField] + '</span>' : template;
                     }
                     return template;
                 };

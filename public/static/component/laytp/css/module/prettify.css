@@ -89,3 +89,14 @@
 .layui-table-view .layui-table{
     width: 100%!important;
 }
+
+/**
+ * 美化xm-select，当设置了副标题时，文字显示颜色和选中时文字显示颜色
+ */
+xm-select > .xm-body .xm-option.selected .xm-option-content span{
+    color: #FFF !important;
+}
+
+xm-select > .xm-body .xm-option .xm-option-content span{
+    color: #8799a3 !important;
+}
