@@ -1,4 +1,4 @@
-layui.use(["laytp"], function () {
+layui.use(["laytp", "operationDropdown"], function () {
     const funController = {};
     //静态页面地址前缀
     window.htmlPrefix = facade.compatibleHtmlPath("/admin/plugins/");
@@ -29,8 +29,35 @@ layui.use(["laytp"], function () {
             , parseData: function (res) { //res 即为原始返回的数据
                 return facade.parseTableData(res, true);
             }
-            , done: function(){
+            , done: function(obj){
                 layui.laytpTable.done();
+
+                var data = obj.data;
+                var dropdownList = [];
+                var dk,key = 0;
+                for(dk in data){
+                    var versions = data[dk].versions
+                    dropdownList = [];
+                    for(key in versions){
+                        dropdownList[key] = {
+                            id: 'version_list_' + data[dk].id,
+                            title: data[dk].alias + " - " + versions[key].version_num,//文字标题
+                            alias: data[dk].alias,
+                            version_num: versions[key].version_num,
+                            lt_version: versions[key].lt_version,
+                        }
+                    }
+                    layui.operationDropdown.render({
+                        elem: '.version_list_' + data[dk].id,
+                        options: dropdownList,
+                        click: function(option){
+                            if(option.lt_version > parent.window.ltVersion){
+                                facade.error('请更新laytp核心版本后安装插件此版本。插件此版本依赖laytp核心版本为：' + option.lt_version + '。 laytp当前核心版本为' + parent.window.ltVersion);
+                            }
+                            funController.installPlugin(option.alias, option.version_num);
+                        }
+                    });
+                }
             }
             , cols: [[
                 {field: "name", title: "插件名称", align: "center", width: 140}
@@ -50,7 +77,7 @@ layui.use(["laytp"], function () {
                 , {field: "version", title: "当前版本", align: "center", templet:function(d){
                     return d.version ? d.version : "-";
                 }}
-                , {field: "version", title: "最新版本", align: "center", templet:function(d){
+                , {field: "newest_version", title: "最新版本", align: "center", templet:function(d){
                     if(d.lastVersion){
                         if(d.version){
                             if(d.lastVersion.version_num > d.version){
@@ -65,7 +92,7 @@ layui.use(["laytp"], function () {
                         return "-";
                     }
                 }}
-                , {field: "operation", title: "操作", align: "center", fixed: 'right', toolbar: "#default-bar", width: 140}
+                , {field: "operation", title: "操作", align: "center", fixed: 'right', toolbar: "#default-bar", width: 240}
             ]]
         });
 
@@ -108,42 +135,12 @@ layui.use(["laytp"], function () {
                             parent.parent.renderMenu();//重新渲染菜单
                         });
                         break;
-                    // 安装
-                    case "install":
-                        var laytpGwToken = layui.context.get("laytpGwToken");
-                        if(!laytpGwToken){
-                            facade.popupDiv({
-                                title: "会员信息",
-                                path: "/admin/plugins/login.html"
-                            });
-                            return false;
+                    // 安装最新版本
+                    case "installNewest":
+                        if(obj.data.lastVersion.lt_version > parent.window.ltVersion){
+                            facade.error('请更新laytp核心版本后安装插件此版本。插件此版本依赖laytp核心版本为：' + obj.data.lastVersion.lt_version + '。 laytp当前核心版本为' + parent.window.ltVersion);
                         }
-                        var btnAnim = layui.button.load({elem:$(this)});
-                        facade.ajax({
-                            route:"/admin.plugins/install",
-                            data:{"plugin":obj.data.alias, "laytpGwToken":layui.context.get("laytpGwToken").token}
-                        }).done(function(res){
-                            if(res.code === 0){
-                                layui.table.reload("laytp-table");
-                                parent.parent.renderMenu();//重新渲染菜单
-                            }else if(res.code === 1){
-                                facade.popupDiv({
-                                    title: "会员信息",
-                                    path: "/admin/plugins/login.html"
-                                });
-                            }else if(res.code === 2){
-                                facade.popupDiv({
-                                    title: "购买插件",
-                                    path: "/admin/plugins/buy.html?name="+obj.data.name+"&alias="+obj.data.alias+"&price="+obj.data.price
-                                });
-                            }else if(res.code === 3){
-                                facade.error(res["msg"]);
-                            }
-                            btnAnim.stop();
-                        }).fail(function(){
-                            btnAnim.stop();
-                        });
-
+                        funController.installPlugin(obj.data.alias, obj.data.lastVersion.version_num);
                         break;
                 }
             }
@@ -164,6 +161,49 @@ layui.use(["laytp"], function () {
     };
 
     funController.tableRender();
+
+    // 安装插件函数封装
+    funController.installPlugin = function(alias, version_num){
+        var laytpGwToken = layui.context.get("laytpGwToken");
+        if(!laytpGwToken){
+            facade.popupDiv({
+                title: "会员信息",
+                path: "/admin/plugins/login.html"
+            });
+            return false;
+        }
+        var btnAnim = layui.button.load({elem:$(this)});
+        facade.success('插件正在安装中...');
+        layui.facade.ajax({
+            route:"/admin.plugins/install",
+            data:{
+                "plugin":alias,
+                "laytpGwToken":layui.context.get("laytpGwToken").token,
+                "versionNum":version_num,
+                "ltVersion":parent.window.ltVersion,
+            }
+        }).done(function(res){
+            if(res.code === 0){
+                layui.table.reload("laytp-table");
+                parent.parent.renderMenu();//重新渲染菜单
+            }else if(res.code === 1){
+                facade.popupDiv({
+                    title: "会员信息",
+                    path: "/admin/plugins/login.html"
+                });
+            }else if(res.code === 2){
+                facade.popupDiv({
+                    title: "购买插件",
+                    path: "/admin/plugins/buy.html?name="+obj.data.name+"&alias="+obj.data.alias+"&price="+obj.data.price
+                });
+            }else if(res.code === 3){
+                facade.error(res["msg"]);
+            }
+            btnAnim.stop();
+        }).fail(function(){
+            btnAnim.stop();
+        });
+    }
 
     // 离线安装按钮渲染上传组件
     var offLineBtnAnim = '';

@@ -114,12 +114,14 @@
 		</script>
 		<!-- 框 架 初 始 化 -->
 		<script>
+			window.ltVersion = '2.0.0';
 			layui.use(['laytp','admin','popup','context'], function() {
 				var context = layui.context;
 				// ajax请求，更新缓存
 				facade.ajax({route: '/admin.user/loginInfo',successAlert:false}).done(function(res){
 					if (res['code'] === 0) {
 						sessionStorage.clear();
+						ltVersion = res.data.ltVersion;
 						context.put("user", res.data.user);
 						context.put("authList", res.data.authList);
 						context.put("pluginConf", res.data.pluginConf);

@@ -121,6 +121,7 @@ layui.define(['jquery'], function(exports) {
                 '<div ' +
                 'class="' + CLS_OPTION +' operationDropdown"' +
                 'data-option=\''+JSON.stringify(option)+'\'' +
+                'title=\''+option.title+'\'' +
                 '>' +
                 '<p class="' + CLS_TITLE +' layui-elip">' +
                 '<span class="layui-icon ' + option.icon + '"></span>' + option.title +
