@@ -95,6 +95,7 @@ class User extends Backend
             'user' => $loginUserInfo,
             'authList' => $authList,
             'pluginConf' => ['editor' => ['ueditor', 'meditor']],
+            'ltVersion' => LT_VERSION,
         ]);
     }
 

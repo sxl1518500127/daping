@@ -63,7 +63,10 @@
 
 <script type="text/html" id="default-bar">
     {{# if(d.installed == 2){ }}
-    <button class="laytp-btn laytp-btn-primary laytp-btn-xs" lay-event="install"><i class="layui-icon layui-icon-triangle-d"></i> 安装</button>
+    <div class="layui-btn-group">
+        <button class="laytp-btn laytp-btn-primary laytp-btn-xs version_list_{{ d.id }}" title="查看版本列表" layer-tips="查看版本列表"><i class="layui-icon layui-icon-triangle-d"></i> </button>
+        <button class="laytp-btn laytp-btn-primary laytp-btn-xs" lay-event="installNewest">安装最新版本</button>
+    </div>
     {{# }else{ }}
     <button class="laytp-btn laytp-btn-xs" lay-event="uninstall"><i class="layui-icon layui-icon-delete"></i> 卸载</button>
     {{# } }}
