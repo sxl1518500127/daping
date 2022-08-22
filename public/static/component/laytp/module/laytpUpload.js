@@ -82,7 +82,7 @@ layui.define(["jquery", "element"], function (exports) {
                 "       </div>" +
                 "   </div>" +
                 "   {{# } }}" +
-                "   {{d.previewHtml}}" +
+                "   {{- d.previewHtml}}" +
                 "</div>";
             return layui.laytpl(html).render(options);
         },
