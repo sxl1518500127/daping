@@ -41,20 +41,34 @@ layui.use(["laytp", "operationDropdown"], function () {
                     for(key in versions){
                         dropdownList[key] = {
                             id: 'version_list_' + data[dk].id,
-                            title: data[dk].alias + " - " + versions[key].version_num,//文字标题
+                            title: versions[key].version_num + '，依赖LT：' + versions[key].lt_version,//文字标题
                             alias: data[dk].alias,
                             version_num: versions[key].version_num,
                             lt_version: versions[key].lt_version,
+                            data:data[dk]
                         }
                     }
                     layui.operationDropdown.render({
                         elem: '.version_list_' + data[dk].id,
+                        width: 190,
                         options: dropdownList,
                         click: function(option){
-                            if(option.lt_version > parent.window.ltVersion){
-                                facade.error('请更新laytp核心版本后安装插件此版本。插件此版本依赖laytp核心版本为：' + option.lt_version + '。 laytp当前核心版本为' + parent.window.ltVersion);
+                            var ltVersionArr = option.lt_version.split(' - ');
+                            var ltVersionBoolean = true;
+                            if(ltVersionArr.length == 2){
+                                if(parent.window.ltVersion < option.lt_version[0] || parent.window.ltVersion > option.lt_version[1]){
+                                    ltVersionBoolean = false;
+                                }
+                            }else{
+                                if(option.lt_version > parent.window.ltVersion){
+                                    ltVersionBoolean = false;
+                                }
                             }
-                            funController.installPlugin(option.alias, option.version_num);
+                            if(ltVersionBoolean){
+                                funController.installPlugin(option.data, $(this));
+                            }else{
+                                facade.error('插件此版本依赖laytp版本为：' + option.lt_version + '。 当前laytp版本为' + parent.window.ltVersion);
+                            }
                         }
                     });
                 }
@@ -62,36 +76,36 @@ layui.use(["laytp", "operationDropdown"], function () {
             , cols: [[
                 {field: "name", title: "插件名称", align: "center", width: 140}
                 , {field: "category", title: "所属分类", align: "center", width: 100, templet:function(d){
-                    return d.category ? d.category.name : '-';
-                }}
+                        return d.category ? d.category.name : '-';
+                    }}
                 , {field: "desc", title: "简介", align: "center", width: 400}
                 , {field: "alias", title: "别名", align: "center"}
                 , {field: "img", title: "插件图片", align: "center", templet:function(d){
-                    return d.imgFile ? laytp.tableFormatter.images(d.imgFile.path) : '-';
-                }}
+                        return d.imgFile ? laytp.tableFormatter.images(d.imgFile.path) : '-';
+                    }}
                 , {field: "author", title: "作者", align: "center"}
                 , {field: "price", title: "价格", align: "center", templet:function(d){
-                    return d.price > 0 ? "￥" + d.price/100 : "免费";
-                }}
+                        return d.price > 0 ? "￥" + d.price/100 : "免费";
+                    }}
                 , {field: "download_num", title: "下载次数", align: "center"}
                 , {field: "version", title: "当前版本", align: "center", templet:function(d){
-                    return d.version ? d.version : "-";
-                }}
+                        return d.version ? d.version : "-";
+                    }}
                 , {field: "newest_version", title: "最新版本", align: "center", templet:function(d){
-                    if(d.lastVersion){
-                        if(d.version){
-                            if(d.lastVersion.version_num > d.version){
-                                return "<span class=\"layui-badge-dot\"></span> " + d.lastVersion.version_num;
+                        if(d.lastVersion){
+                            if(d.version){
+                                if(d.lastVersion.version_num > d.version){
+                                    return "<span class=\"layui-badge-dot\"></span> " + d.lastVersion.version_num;
+                                }else{
+                                    return d.lastVersion.version_num;
+                                }
                             }else{
                                 return d.lastVersion.version_num;
                             }
                         }else{
-                            return d.lastVersion.version_num;
+                            return "-";
                         }
-                    }else{
-                        return "-";
-                    }
-                }}
+                    }}
                 , {field: "operation", title: "操作", align: "center", fixed: 'right', toolbar: "#default-bar", width: 240}
             ]]
         });
@@ -137,10 +151,11 @@ layui.use(["laytp", "operationDropdown"], function () {
                         break;
                     // 安装最新版本
                     case "installNewest":
+                        var btnObj = $(this);
                         if(obj.data.lastVersion.lt_version > parent.window.ltVersion){
                             facade.error('请更新laytp核心版本后安装插件此版本。插件此版本依赖laytp核心版本为：' + obj.data.lastVersion.lt_version + '。 laytp当前核心版本为' + parent.window.ltVersion);
                         }
-                        funController.installPlugin(obj.data.alias, obj.data.lastVersion.version_num);
+                        funController.installPlugin(obj.data, btnObj);
                         break;
                 }
             }
@@ -163,7 +178,7 @@ layui.use(["laytp", "operationDropdown"], function () {
     funController.tableRender();
 
     // 安装插件函数封装
-    funController.installPlugin = function(alias, version_num){
+    funController.installPlugin = function(data, btnObj){
         var laytpGwToken = layui.context.get("laytpGwToken");
         if(!laytpGwToken){
             facade.popupDiv({
@@ -172,14 +187,14 @@ layui.use(["laytp", "operationDropdown"], function () {
             });
             return false;
         }
-        var btnAnim = layui.button.load({elem:$(this)});
+        var btnAnim = layui.button.load({elem:btnObj});
         facade.success('插件正在安装中...');
         layui.facade.ajax({
             route:"/admin.plugins/install",
             data:{
-                "plugin":alias,
+                "plugin":data.alias,
                 "laytpGwToken":layui.context.get("laytpGwToken").token,
-                "versionNum":version_num,
+                "versionNum":data.version_num,
                 "ltVersion":parent.window.ltVersion,
             }
         }).done(function(res){
@@ -194,7 +209,7 @@ layui.use(["laytp", "operationDropdown"], function () {
             }else if(res.code === 2){
                 facade.popupDiv({
                     title: "购买插件",
-                    path: "/admin/plugins/buy.html?name="+obj.data.name+"&alias="+obj.data.alias+"&price="+obj.data.price
+                    path: "/admin/plugins/buy.html?name="+data.name+"&alias="+data.alias+"&price="+data.price
                 });
             }else if(res.code === 3){
                 facade.error(res["msg"]);
