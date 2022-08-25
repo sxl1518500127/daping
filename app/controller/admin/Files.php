@@ -6,7 +6,7 @@ use laytp\controller\Backend;
 use app\service\admin\UserServiceFacade;
 use laytp\library\CommonFun;
 use laytp\library\UploadDomain;
-
+use think\facade\Db;
 /**
  * 附件管理
  */
@@ -95,28 +95,35 @@ class Files extends Backend
         }
     }
 
-    //删除
-    public function del(){
-        $id = $this->request->param('id');
-        $info = $this->model->find($id);
-        $post = CommonFun::filterPostData($this->request->post());
-        $post['update_admin_user_id'] = UserServiceFacade::getUser()->id;
-        $post['path'] = UploadDomain::singleDelUploadDomain($post['path']);
-        foreach ($post as $k => $v) {
-            $info->$k = $v;
-        }
+    //真实删除
+    public function trueDel()
+    {
+        Db::startTrans();
         try {
-            $updateRes = $info->save();
-            if(!$updateRes){
-                return $this->error('操作失败');
-            }else{
-                return $this->success('编辑成功');
+            $ids = $this->request->post('ids');
+            $res = $this->model->onlyTrashed()->where('id', 'in', $ids)->select();
+            foreach ($res as $key => $item) {
+                if ($item->upload_type == 'local') {
+                    $path = root_path() . 'public' . $item->localpath;
+                    @unlink($path);
+                } else if ($item->upload_type == 'qiniu-kodo') {
+                    $Kodo = new \plugin\qiniu_kodo\service\Kodo();
+                    $Kodo->del($item->path);
+                };
+                $delRes = $item->force()->delete();
+                if (!$delRes) {
+                    throw new \Exception('删除失败');
+                }
+
             }
+            Db::commit();
+            return $this->success('数据已经彻底删除');
         } catch (\Exception $e) {
-            return $this->exceptionError($e);
+            Db::rollback();
+            return $this->error('数据库异常，操作失败');
         }
     }
-    
+
     //回收站
     public function recycle(){
         $where = $this->buildSearchParams();

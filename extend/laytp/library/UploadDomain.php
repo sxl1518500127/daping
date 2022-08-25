@@ -171,7 +171,7 @@ class UploadDomain
         if ($uploadType === 'local') {
             $uploadDomain = Env::get('domain.static', request()->domain() . '/static');
         } else if ($uploadType === 'qiniu-kodo') {
-            $uploadDomain = Env::get('KODO.domain');
+            $uploadDomain = ConfServiceFacade::get('qiniuKodo.conf.domain');//直接获取插件设置里的cdn域名
         } else if ($uploadType === 'ali-oss') {
             if ($viaServer === 'via') {
                 $uploadDomain = Env::get('OSS.domain');

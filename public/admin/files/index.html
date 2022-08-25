@@ -137,9 +137,18 @@
 
 <script type="text/html" id="default-toolbar">
     <button class="laytp-btn laytp-btn-warming laytp-btn-md" lay-event="search">
-        <i class="layui-icon layui-icon-search"></i>
-        搜索
-    </button>
+    <i class="layui-icon layui-icon-search"></i>
+    搜索
+</button> {{# if(facade.hasAuth("/admin.files/recycle")){ }}
+    <button class="laytp-btn laytp-btn-success laytp-btn-md" lay-event="recycle">
+    <i class="layui-icon layui-icon-delete"></i>
+    回收站
+</button> {{# } }}
+</script>
+
+<script type="text/html" id="default-bar">
+    {{# if(facade.hasAuth("/admin.files/del")){ }}
+    <button class="laytp-btn laytp-btn-danger laytp-btn-xs" lay-event="del"><i class="layui-icon layui-icon-delete"></i>删除</button> {{# } }}
 </script>
 
 <script>
