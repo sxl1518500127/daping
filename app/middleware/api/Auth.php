@@ -3,7 +3,7 @@
 namespace app\middleware\api;
 
 use app\service\api\AuthServiceFacade;
-use app\service\api\UserServiceFacade;
+use app\service\api\MemberServiceFacade;
 use laytp\BaseMiddleware;
 use think\Request;
 
@@ -18,14 +18,14 @@ class Auth extends BaseMiddleware
     public function handle(Request $request, \Closure $next)
     {
         if (AuthServiceFacade::needLogin()) {
-            $initUser = UserServiceFacade::init($request->header('token'));
-            if (!$initUser) return $this->error(UserServiceFacade::getError(), 10401);
-            if (!UserServiceFacade::isLogin()) {
+            $initUser = MemberServiceFacade::init($request->header('token'));
+            if (!$initUser) return $this->error(MemberServiceFacade::getError(), 10401);
+            if (!MemberServiceFacade::isLogin()) {
                 return $this->error('登录信息已过期', 10401);
             }
         } else {
             //不需要登录的接口，也可能需要获取登录用户的信息
-            UserServiceFacade::init($request->header('token'));
+            MemberServiceFacade::init($request->header('token'));
         }
         return $next($request);
     }

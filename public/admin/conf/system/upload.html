@@ -42,7 +42,8 @@
                 <div class="xmSelect"
                      data-name="defaultType"
                      data-sourceType="data"
-                     data-source="[{name:'本地上传',value:'local'},{name:'阿里云OSS',value:'ali-oss'},{name:'七牛云KODO',value:'qiniu-kodo'}]"
+                     data-source='[{"name":"本地上传","value":"local"},{"name":"阿里云OSS","value":"ali-oss"},{"name":"七牛云KODO","value":"qiniu-kodo"}]'
+                     data-valueField="value"
                      data-radio="true"
                      data-layVerify="required"
                      data-selected="{{# if(!d.defaultType){ d.defaultType = 'local'; } }}{{d.defaultType}}"

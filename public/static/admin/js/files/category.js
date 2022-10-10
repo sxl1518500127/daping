@@ -10,7 +10,7 @@ layui.use(["laytp"], function () {
         //treeTable必须赋值，批量操作需要使用这个值获取复选框选中的数据
         laytpTreeTable = layui.treeTable.render({
             elem: "#laytp-tree-table"
-            , url: facade.url("/admin.files.category/index")
+            , url: facade.url("/admin.files.category/index",{paging:1})
             , where: where
             , method: "GET"
             , toolbar: "#default-toolbar"

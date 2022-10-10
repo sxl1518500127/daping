@@ -17,10 +17,10 @@ use think\Facade;
  * @method static mixed getToken() 获取token
  * @method static mixed getAllowFields() 允许输出的字段
  */
-class UserServiceFacade extends Facade
+class MemberServiceFacade extends Facade
 {
     protected static function getFacadeClass()
     {
-        return User::class;
+        return Member::class;
     }
 }

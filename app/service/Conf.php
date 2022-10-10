@@ -16,14 +16,16 @@ class Conf
 {
     use Error;
 
-    protected $redis = null;
+    // 是否使用redis，如果不想使用redis，修改此处为false即可
+    protected $useRedis = true;
 
+    // 数据库连接句柄
     protected $db = null;
 
     //判断是否配置了redis
     protected function hasRedis(){
         $redisConf = Config::get('cache');
-        if(isset($redisConf['stores']['redis']['type'])){
+        if(isset($redisConf['stores']['redis']['type']) && $this->useRedis){
             return true;
         }
         return false;

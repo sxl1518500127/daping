@@ -1418,7 +1418,11 @@
                             value: function(e) {
                                 var t = this,
                                     n = e.target.value;
-                                n !== this.__value && (this.searchCid && clearTimeout(this.searchCid), this.inputOver && (this.__value = n, this.searchCid = setTimeout((function() {
+                                // edit by JunStar 2022年8月30日15:46:36
+                                // 远程搜索有一个BUG，先输入搜索值，然后隐藏xmSelect，然后再展开，之前输入的搜索关键字不存在，但是列表是搜索后的结果
+                                // laytpForm.js中封装的xmSelect增加了show回调，把之前的搜索值重新赋值了，但是直接删除，因为下面这句不会进行ajax请求，所以先注释掉
+                                // n !== this.__value &&
+                                (this.searchCid && clearTimeout(this.searchCid), this.inputOver && (this.__value = n, this.searchCid = setTimeout((function() {
                                     t.callback = !0,
                                         t.setState({
                                             filterValue: t.__value,
