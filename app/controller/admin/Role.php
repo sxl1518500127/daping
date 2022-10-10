@@ -4,6 +4,7 @@ namespace app\controller\admin;
 
 use laytp\controller\Backend;
 use laytp\library\CommonFun;
+use think\facade\Config;
 use think\facade\Db;
 use think\facade\Request;
 
@@ -22,6 +23,27 @@ class Role extends Backend
     }
 
     /**
+     * 列表
+     *  all_data参数的值为true时，表示查询表中所有数据集，否则进行分页查询
+     * @return mixed
+     */
+    public function index()
+    {
+        $where  = $this->buildSearchParams();
+        $order  = $this->buildOrder();
+        $data   = $this->model->where($where)->order($order);
+        $paging = $this->request->param('paging', false);
+        if ($paging) {
+            $limit        = $this->request->param('limit', Config::get('paginate.limit'));
+            $data         = $data->paginate($limit)->toArray();
+            $data['data'] = $this->getSelectedData($data['data']);
+        } else {
+            $data = $data->select()->toArray();
+        }
+        return $this->success('数据获取成功', $data);
+    }
+
+    /**
      * 添加，同时添加lt_plugin_core_role和lt_plugin_core_role_menu两个表的数据
      * @return \think\response\Json
      */
@@ -35,7 +57,7 @@ class Role extends Backend
 
             $menuIds = explode(',', $post['menu_ids']);
             unset($post['menu_ids']);
-            $saveMenu    = $this->model->save($post);
+            $saveMenu = $this->model->save($post);
             if (!$saveMenu) throw new \Exception('保存角色基本信息失败');
 
             $saveAllData = [];
@@ -45,7 +67,7 @@ class Role extends Backend
                     'admin_menu_id' => $menu_id,
                 ];
             }
-            $menu     = new \app\model\admin\menu\Role();
+            $menu        = new \app\model\admin\menu\Role();
             $saveAllMenu = $menu->saveAll($saveAllData);
             if (!$saveAllMenu) throw new \Exception('保存角色权限失败');
 
@@ -78,10 +100,10 @@ class Role extends Backend
             $menuIds = explode(',', $post['menu_ids']);
             unset($post['menu_ids']);
             $updateRes = $this->model->where('id', '=', $id)->update($post);
-            if(!is_numeric($updateRes)) throw new \Exception('保存角色基本信息失败');
+            if (!is_numeric($updateRes)) throw new \Exception('保存角色基本信息失败');
 
-            $delRes    = \app\model\admin\menu\Role::where('admin_role_id', '=', $id)->delete();
-            if(!is_numeric($delRes)) throw new \Exception('删除角色权限失败');
+            $delRes = \app\model\admin\menu\Role::where('admin_role_id', '=', $id)->delete();
+            if (!is_numeric($delRes)) throw new \Exception('删除角色权限失败');
 
             $saveAllData = [];
             foreach ($menuIds as $menu_id) {
@@ -90,8 +112,8 @@ class Role extends Backend
                     'admin_menu_id' => $menu_id,
                 ];
             }
-            $menu     = new \app\model\admin\menu\Role();
-            $result[] = $menu->saveAll($saveAllData);
+            $menu = new \app\model\admin\menu\Role();
+            $menu->saveAll($saveAllData);
 
             Db::commit();
             return $this->success('操作成功');
@@ -111,23 +133,22 @@ class Role extends Backend
         $ids = $this->request->param('ids');
         Db::startTrans();
         try {
-            $idsArr = explode(',', $ids);
-            $roles  = $this->model->onlyTrashed()->where('id', 'in', $ids)->select();
+            $roles = $this->model->onlyTrashed()->where('id', 'in', $ids)->select();
             foreach ($roles as $key => $item) {
                 $delRes = $item->force()->delete();
-                if(!$delRes) throw new \Exception('角色删除失败');
+                if (!$delRes) throw new \Exception('角色删除失败');
             }
-            $delRes = \app\model\admin\menu\Role::where('admin_role_id', 'in', $idsArr)->delete();
-            if(!is_numeric($delRes)) throw new \Exception('角色权限删除失败');
+            $delRes = \app\model\admin\menu\Role::where('admin_role_id', 'in', $ids)->delete();
+            if (!is_numeric($delRes)) throw new \Exception('角色权限删除失败');
 
-            $delRes = \app\model\admin\role\User::where('admin_role_id', 'in', $idsArr)->delete();
-            if(!is_numeric($delRes)) throw new \Exception('角色用户删除失败');
+            $delRes = \app\model\admin\role\User::where('admin_role_id', 'in', $ids)->delete();
+            if (!is_numeric($delRes)) throw new \Exception('角色用户删除失败');
 
             Db::commit();
             return $this->success('操作成功');
         } catch (\Exception $e) {
             Db::rollback();
-            return $this->error('数据库异常，操作失败');
+            return $this->exceptionError($e);
         }
     }
 

@@ -10,7 +10,7 @@ layui.use(["laytp"], function () {
         layui.table.render({
             elem: "#laytp-table"
             , id: "laytp-table"
-            , url: facade.url("/admin.login.log/index")
+            , url: facade.url("/admin.login.log/index",{paging:1})
             , toolbar: "#default-toolbar"
             , defaultToolbar: [{
                 title: '刷新',

@@ -3,26 +3,27 @@
 namespace laytp\traits;
 
 use laytp\library\CommonFun;
+use think\facade\Config;
 use think\facade\Db;
 
 trait Backend
 {
     /**
      * 列表
-     *  all_data参数的值为true时，表示查询表中所有数据集，否则进行分页查询
      * @return mixed
      */
     public function index()
     {
-        $where   = $this->buildSearchParams();
-        $order   = $this->buildOrder();
-        $allData = $this->request->param('all_data');
-        $data    = $this->model->where($where)->order($order);
-        if ($allData) {
-            $data = $data->select()->toArray();
+        $where  = $this->buildSearchParams();
+        $order  = $this->buildOrder();
+        $data   = $this->model->where($where)->order($order);
+        $paging = $this->request->param('paging', false);
+        if ($paging) {
+            $limit        = $this->request->param('limit', Config::get('paginate.limit'));
+            $data         = $data->paginate($limit)->toArray();
+            $data['data'] = $this->getSelectedData($data['data']);
         } else {
-            $limit = $this->request->param('limit', 10);
-            $data  = $data->paginate($limit)->toArray();
+            $data = $data->select()->toArray();
         }
         return $this->success('数据获取成功', $data);
     }
@@ -39,7 +40,7 @@ trait Backend
     public function add()
     {
         $post = CommonFun::filterPostData($this->request->post());
-        try{
+        try {
             if ($this->model->create($post)) {
                 return $this->success('添加成功', $post);
             } else {
@@ -81,13 +82,13 @@ trait Backend
         if (!$ids) {
             return $this->error('参数ids不能为空');
         }
-        try{
+        try {
             if ($this->model->destroy($ids)) {
                 return $this->success('数据删除成功');
             } else {
                 return $this->error('数据删除失败');
             }
-        }catch (\Exception $e){
+        } catch (\Exception $e) {
             return $this->exceptionError($e);
         }
     }
@@ -95,16 +96,12 @@ trait Backend
     //回收站
     public function recycle()
     {
-        $where   = $this->buildSearchParams();
-        $order   = $this->buildOrder();
-        $allData = $this->request->param('all_data');
-        $data    = $this->model->onlyTrashed()->order($order)->where($where);
-        if ($allData) {
-            $data = $data->select()->toArray();
-        } else {
-            $limit = $this->request->param('limit', 10);
-            $data  = $data->paginate($limit)->toArray();
-        }
+        $where        = $this->buildSearchParams();
+        $order        = $this->buildOrder();
+        $data         = $this->model->onlyTrashed()->where($where)->order($order);
+        $limit        = $this->request->param('limit', Config::get('paginate.limit'));
+        $data         = $data->paginate($limit)->toArray();
+        $data['data'] = $this->getSelectedData($data['data']);
         return $this->success('回收站数据获取成功', $data);
     }
 
@@ -124,11 +121,11 @@ trait Backend
     {
         Db::startTrans();
         try {
-            $ids    = $this->request->post('ids');
-            $res    = $this->model->onlyTrashed()->where('id', 'in', $ids)->select();
+            $ids = $this->request->post('ids');
+            $res = $this->model->onlyTrashed()->where('id', 'in', $ids)->select();
             foreach ($res as $key => $item) {
                 $delRes = $item->force()->delete();
-                if(!$delRes) throw new \Exception('删除失败');
+                if (!$delRes) throw new \Exception('删除失败');
             }
 
             Db::commit();

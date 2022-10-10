@@ -171,12 +171,12 @@ class UploadDomain
         if ($uploadType === 'local') {
             $uploadDomain = Env::get('domain.static', request()->domain() . '/static');
         } else if ($uploadType === 'qiniu-kodo') {
-            $uploadDomain = Env::get('KODO.domain');
+            $uploadDomain = ConfServiceFacade::get('plugin.qiniu_kodo.domain');
         } else if ($uploadType === 'ali-oss') {
             if ($viaServer === 'via') {
-                $uploadDomain = Env::get('OSS.domain');
+                $uploadDomain = ConfServiceFacade::get('plugin.ali_oss.domain');
             } else {
-                $uploadDomain = Env::get('STS.domain');
+                $uploadDomain = ConfServiceFacade::get('plugin.ali_oss_sts.domain');
             }
         }
         return $uploadDomain;
@@ -255,7 +255,7 @@ class UploadDomain
     public static function getDefaultAvatar()
     {
         $path = '/admin/images/avatar.jpg';
-        $uploadDomain = Env::get('domain.static', '/static');
+        $uploadDomain = Env::get('domain.static', request()->domain() . '/static');
         return $uploadDomain . $path;
     }
 }

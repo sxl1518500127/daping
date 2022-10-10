@@ -38,8 +38,8 @@ class Conf extends Backend
      */
     public function saveGroupConf()
     {
-        $post  = $this->request->post();
-        if(isset($post['laytpUploadFile'])){
+        $post = $this->request->post();
+        if (isset($post['laytpUploadFile'])) {
             unset($post['laytpUploadFile']);
         }
         $group = $post['group'];
@@ -51,7 +51,7 @@ class Conf extends Backend
             if (is_array($value)) {
                 $temp = [];
                 foreach ($value['key'] as $arrK => $arrV) {
-                    if($arrV){
+                    if ($arrV) {
                         $temp[$arrV] = $value['value'][$arrK];
                     }
                 }
@@ -61,7 +61,7 @@ class Conf extends Backend
             $conf['key']       = $key;
             $conf['value']     = $value;
             $conf['form_type'] = $formType[$key];
-            $allConf[] = $conf;
+            $allConf[]         = $conf;
         }
         ConfServiceFacade::groupSet($allConf);
         return $this->success('保存成功', $allConf);
@@ -74,7 +74,7 @@ class Conf extends Backend
     public function del()
     {
         $group = $this->request->param('group');
-        $key = $this->request->param('key');
+        $key   = $this->request->param('key');
         ConfServiceFacade::del($group, $key);
         return $this->success('删除成功');
     }

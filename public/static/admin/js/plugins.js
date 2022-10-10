@@ -1,4 +1,4 @@
-layui.use(["laytp", "operationDropdown"], function () {
+layui.use(["laytp", "operationDropdown", "context"], function () {
     const funController = {};
     //静态页面地址前缀
     window.htmlPrefix = facade.compatibleHtmlPath("/admin/plugins/");
@@ -10,7 +10,7 @@ layui.use(["laytp", "operationDropdown"], function () {
         layui.table.render({
             elem: "#laytp-table"
             , id: "laytp-table"
-            , url: facade.url('/plugins/index')
+            , url: facade.url('/plugins/index',{paging:1})
             , toolbar: "#default-toolbar"
             , defaultToolbar: [{
                 title: '刷新',
@@ -42,10 +42,12 @@ layui.use(["laytp", "operationDropdown"], function () {
                         dropdownList[key] = {
                             id: 'version_list_' + data[dk].id,
                             title: versions[key].version_num + '，依赖LT：' + versions[key].lt_version,//文字标题
-                            alias: data[dk].alias,
-                            version_num: versions[key].version_num,
-                            lt_version: versions[key].lt_version,
-                            data:data[dk]
+                            data: {
+                                id: data[dk].id,
+                                alias: data[dk].alias,
+                                version_num: versions[key].version_num,
+                                lt_version: versions[key].lt_version,
+                            }
                         }
                     }
                     layui.operationDropdown.render({
@@ -53,10 +55,10 @@ layui.use(["laytp", "operationDropdown"], function () {
                         width: 190,
                         options: dropdownList,
                         click: function(option){
-                            var ltVersionArr = option.lt_version.split(' - ');
+                            var ltVersionArr = option.data.lt_version.split(' - ');
                             var ltVersionBoolean = true;
                             if(ltVersionArr.length == 2){
-                                if(parent.window.ltVersion < option.lt_version[0] || parent.window.ltVersion > option.lt_version[1]){
+                                if(parent.window.ltVersion < ltVersionArr[0] || parent.window.ltVersion > ltVersionArr[1]){
                                     ltVersionBoolean = false;
                                 }
                             }else{
@@ -144,7 +146,8 @@ layui.use(["laytp", "operationDropdown"], function () {
                             text: "真的卸载吗？卸载前请确保已经备份数据库，卸载插件的同时会将插件相关数据库表一并卸载删除",
                             route: window.apiPrefix + "uninstall",
                             data: {plugin: obj.data.alias}
-                        }, function(){
+                        }, function(res){
+                            layui.context.put("pluginConf", res.data.pluginConf);//修改插件配置信息
                             layui.table.reload("laytp-table");
                             parent.parent.renderMenu();//重新渲染菜单
                         });
@@ -154,6 +157,7 @@ layui.use(["laytp", "operationDropdown"], function () {
                         var btnObj = $(this);
                         if(obj.data.lastVersion.lt_version > parent.window.ltVersion){
                             facade.error('请更新laytp核心版本后安装插件此版本。插件此版本依赖laytp核心版本为：' + obj.data.lastVersion.lt_version + '。 laytp当前核心版本为' + parent.window.ltVersion);
+                            return false;
                         }
                         funController.installPlugin(obj.data, btnObj);
                         break;
@@ -188,17 +192,18 @@ layui.use(["laytp", "operationDropdown"], function () {
             return false;
         }
         var btnAnim = layui.button.load({elem:btnObj});
-        facade.success('插件正在安装中...');
+        facade.success(data.alias + '插件正在安装中...');
         layui.facade.ajax({
             route:"/admin.plugins/install",
             data:{
                 "plugin":data.alias,
                 "laytpGwToken":layui.context.get("laytpGwToken").token,
-                "versionNum":data.version_num,
+                "pluginVersion":data.version_num.toString(),
                 "ltVersion":parent.window.ltVersion,
             }
         }).done(function(res){
             if(res.code === 0){
+                layui.context.put("pluginConf", res.data.pluginConf);//修改插件配置信息
                 layui.table.reload("laytp-table");
                 parent.parent.renderMenu();//重新渲染菜单
             }else if(res.code === 1){

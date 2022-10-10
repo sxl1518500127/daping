@@ -20,7 +20,7 @@ layui.define(["jquery", "element"], function (exports) {
 
     var laytpUpload = {
         pathSplitStr: ", ",
-        idSplitStr: ",",
+        idSplitStr: ", ",
         uploadType: {
             "image": "图片",
             "video": "视频",
@@ -831,6 +831,7 @@ layui.define(["jquery", "element"], function (exports) {
 
         // 弹窗选择文件，选择完后，关闭弹窗执行此函数进行界面预览
         choiceAfter: function(name, multi, accept, checkedItems){
+            console.log(name, multi, accept, checkedItems);
             $("#id_" + name, window.parent.document).val('');
             $("#input_" + name, window.parent.document).val('');
             $("li", $("#preview_" + name, window.parent.document)).remove();

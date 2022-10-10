@@ -88,14 +88,14 @@ class Common extends Api
             $inputValue = "";
             //上传至七牛云
             if ($uploadType == 'qiniu-kodo') {
-                if(ConfServiceFacade::get('qiniuKodo.conf.switch') != 1){
+                if(ConfServiceFacade::get('plugin.qiniu_kodo.switch') != 1){
                     return $this->error('未开启七牛云KODO存储，请到七牛云KODO配置中开启');
                 }
                 $kodoConf = [
-                    'accessKey' => ConfServiceFacade::get('qiniuKodo.conf.accessKey'),
-                    'secretKey' => ConfServiceFacade::get('qiniuKodo.conf.secretKey'),
-                    'bucket' => ConfServiceFacade::get('qiniuKodo.conf.bucket'),
-                    'domain' => ConfServiceFacade::get('qiniuKodo.conf.domain'),
+                    'accessKey' => ConfServiceFacade::get('plugin.qiniu_kodo.accessKey'),
+                    'secretKey' => ConfServiceFacade::get('plugin.qiniu_kodo.secretKey'),
+                    'bucket' => ConfServiceFacade::get('plugin.qiniu_kodo.bucket'),
+                    'domain' => ConfServiceFacade::get('plugin.qiniu_kodo.domain'),
                 ];
                 $kodo = Kodo::instance();
                 $kodoRes = $kodo->upload($file->getPathname(), $object, $kodoConf);
@@ -108,15 +108,15 @@ class Common extends Api
 
             //上传至阿里云
             if ($uploadType == 'ali-oss') {
-                if(ConfServiceFacade::get('system.aliOss.switch') != 1){
+                if(ConfServiceFacade::get('plugin.ali_oss.switch') != 1){
                     return $this->error('未开启阿里云OSS存储，请到阿里云OSS配置中开启');
                 }
                 $ossConf = [
-                    'accessKeyID' => ConfServiceFacade::get('aliOss.conf.accessKeyID'),
-                    'accessKeySecret' => ConfServiceFacade::get('aliOss.conf.accessKeySecret'),
-                    'bucket' => ConfServiceFacade::get('aliOss.conf.bucket'),
-                    'endpoint' => ConfServiceFacade::get('aliOss.conf.endpoint'),
-                    'domain' => ConfServiceFacade::get('aliOss.conf.domain'),
+                    'accessKeyID' => ConfServiceFacade::get('plugin.ali_oss.accessKeyID'),
+                    'accessKeySecret' => ConfServiceFacade::get('plugin.ali_oss.accessKeySecret'),
+                    'bucket' => ConfServiceFacade::get('plugin.ali_oss.bucket'),
+                    'endpoint' => ConfServiceFacade::get('plugin.ali_oss.endpoint'),
+                    'domain' => ConfServiceFacade::get('plugin.ali_oss.domain'),
                 ];
                 $oss = Oss::instance();
                 $ossUploadRes = $oss->upload($file->getPathname(), $object, $ossConf);
@@ -188,7 +188,7 @@ class Common extends Api
      */
     /*@formatter:on*/
     public function sendEmailCode(){
-        $emailStatus = ConfServiceFacade::get('system.email.status');
+        $emailStatus = ConfServiceFacade::get('plugin.email.status');
         if($emailStatus !== 'open'){
             return $this->error('邮件功能未开启，请先到插件市场安装邮件插件，并在[邮件配置]中开启');
         }
@@ -229,7 +229,7 @@ class Common extends Api
      */
     /*@formatter:on*/
     public function checkEmailCode(){
-        $emailStatus = ConfServiceFacade::get('system.email.status');
+        $emailStatus = ConfServiceFacade::get('plugin.email.status');
         if($emailStatus !== 'open'){
             return $this->error('邮件功能未开启，请先到插件市场安装邮件插件，并在[邮件配置]中开启');
         }
@@ -268,7 +268,7 @@ class Common extends Api
      */
     /*@formatter:on*/
     public function sendMobileCode(){
-        $aliSmsStatus = ConfServiceFacade::groupGet('aliSms.conf');
+        $aliSmsStatus = ConfServiceFacade::groupGet('plugin.ali_sms');
         if(!$aliSmsStatus){
             return $this->error('请先到插件市场安装阿里云手机短信插件，并进行相关配置');
         }

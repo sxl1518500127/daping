@@ -2,7 +2,7 @@
 
 namespace app\controller\api;
 
-use app\service\api\UserServiceFacade;
+use app\service\api\MemberServiceFacade;
 use app\validate\api\user\EmailLogin;
 use app\validate\api\user\EmailReg;
 use laytp\controller\Api;
@@ -11,7 +11,7 @@ use laytp\controller\Api;
  * 会员相关
  * @ApiWeigh (90)
  */
-class User extends Api
+class Member extends Api
 {
     public $noNeedLogin = [
         'emailReg',
@@ -53,7 +53,7 @@ class User extends Api
     /*@formatter:on*/
     public function info()
     {
-        return $this->success('获取成功', UserServiceFacade::getUserInfo());
+        return $this->success('获取成功', MemberServiceFacade::getUserInfo());
     }
 
     /*@formatter:off*/
@@ -61,7 +61,7 @@ class User extends Api
      * @ApiTitle    (邮箱注册)
      * @ApiSummary  (邮箱注册)
      * @ApiMethod   (POST)
-     * @ApiRoute    (/api.user/emailReg)
+     * @ApiRoute    (/api.member/emailReg)
      * @ApiParams   (name="email", type="string", required="true", description="邮箱")
      * @ApiParams   (name="password", type="string", required="true", description="密码")
      * @ApiParams   (name="repassword", type="string", required="true", description="重复密码")
@@ -88,10 +88,10 @@ class User extends Api
 
         $validate = new EmailReg();
         if ($validate->check($param)) {
-            if (UserServiceFacade::emailRegLogin($param)) {
-                return $this->success('注册成功', ['token' => UserServiceFacade::getToken()]);
+            if (MemberServiceFacade::emailRegLogin($param)) {
+                return $this->success('注册成功', ['token' => MemberServiceFacade::getToken()]);
             } else {
-                return $this->error('注册失败,' . UserServiceFacade::getError());
+                return $this->error('注册失败,' . MemberServiceFacade::getError());
             }
         } else {
             return $this->error('注册失败,' . $validate->getError());
@@ -103,7 +103,7 @@ class User extends Api
      * @ApiTitle    (邮箱密码登录)
      * @ApiSummary  (邮箱密码登录)
      * @ApiMethod   (POST)
-     * @ApiRoute    (/api.user/emailLogin)
+     * @ApiRoute    (/api.member/emailLogin)
      * @ApiParams   (name="email", type="string", required="true", description="邮箱")
      * @ApiParams   (name="password", type="string", required="true", description="密码")
      * @ApiReturnParams   (name="code", type="integer", description="接口返回码.0=常规正确码，表示常规操作成功；1=常规错误码，客户端仅需提示msg；其他返回码与具体业务相关。框架实现了的唯一其他返回码：10401，前端需要跳转至登录界面。在一个复杂的交互过程中，你可能需要自行定义其他返回码")
@@ -128,10 +128,10 @@ class User extends Api
 
         $validate = new EmailLogin();
         if ($validate->check($param)) {
-            if (UserServiceFacade::emailRegLogin($param)) {
-                return $this->success('登录成功', ['token' => UserServiceFacade::getToken()]);
+            if (MemberServiceFacade::emailRegLogin($param)) {
+                return $this->success('登录成功', ['token' => MemberServiceFacade::getToken()]);
             } else {
-                return $this->error('登录失败,' . UserServiceFacade::getError());
+                return $this->error('登录失败,' . MemberServiceFacade::getError());
             }
         } else {
             return $this->error('登录失败,' . $validate->getError());
@@ -143,7 +143,7 @@ class User extends Api
      * @ApiTitle    (注销登录)
      * @ApiSummary  (注销登录信息)
      * @ApiMethod   (GET)
-     * @ApiRoute    (/api.user/logout)
+     * @ApiRoute    (/api.member/logout)
      * @ApiHeaders  (name="token", type="string", required="true", description="用户登录后得到的Token")
      * @ApiReturnParams   (name="code", type="integer", description="接口返回码.0=常规正确码，表示常规操作成功；1=常规错误码，客户端仅需提示msg；其他返回码与具体业务相关。框架实现了的唯一其他返回码：10401，前端需要跳转至登录界面。在一个复杂的交互过程中，你可能需要自行定义其他返回码")
      * @ApiReturnParams   (name="msg", type="string", description="返回描述")
@@ -160,10 +160,10 @@ class User extends Api
     /*@formatter:on*/
     public function logout()
     {
-        if (UserServiceFacade::logout()) {
+        if (MemberServiceFacade::logout()) {
             return $this->success('注销成功');
         } else {
-            return $this->error(UserServiceFacade::getError());
+            return $this->error(MemberServiceFacade::getError());
         }
     }
 }

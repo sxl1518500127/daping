@@ -16,9 +16,9 @@ class Backend extends BaseController
     use \laytp\traits\Backend;
 
     protected $noNeedLogin = [];//无需登录，也无需鉴权的方法名列表，支持*通配符定义所有方法
-    protected $noNeedAuth = [];//需要登录，但是无需鉴权的方法名列表，支持*通配符定义所有方法
-    protected $hasSoftDel = 0;//当前访问的模型是否有软删除功能
-    protected $orderRule = ['id' => 'desc'];//默认排序规则
+    protected $noNeedAuth  = [];//需要登录，但是无需鉴权的方法名列表，支持*通配符定义所有方法
+    protected $hasSoftDel  = 0;//当前访问的模型是否有软删除功能
+    protected $orderRule   = ['id' => 'desc'];//默认排序规则
 
     /**
      * 中间件
@@ -60,8 +60,8 @@ class Backend extends BaseController
      */
     public function buildSearchParams()
     {
-        $where       = [];
-        $whereOr     = [];
+        $where   = [];
+        $whereOr = [];
         //传递了search_param就说明是进行搜索查询
         $searchParam = $this->request->param('search_param');
         if ($searchParam) {
@@ -73,31 +73,31 @@ class Backend extends BaseController
                             $where[] = [$field, '=', $valueCondition['value']];
                             break;
                         case 'FIND_IN_SET':
-                            $values      = explode(',', $valueCondition['value']);
+                            $values = explode(',', $valueCondition['value']);
                             foreach ($values as $val) {
                                 $whereOr[] = [$field, 'find in set', $val];
                             }
-                            if($whereOr){
-                                $where[] = function($query) use($whereOr){
+                            if ($whereOr) {
+                                $where[] = function ($query) use ($whereOr) {
                                     $query->whereOr($whereOr);
                                 };
                             }
                             break;
                         case 'LIKE':
-                            $where[] = [$field, 'like', '%'.$valueCondition['value'].'%'];
+                            $where[] = [$field, 'like', '%' . $valueCondition['value'] . '%'];
                             break;
                         case 'IN':
                             $where[] = [$field, 'in', $valueCondition['value']];
                             break;
                         case 'BETWEEN':
                             $arrBetween = explode(' - ', $valueCondition['value']);
-                            $where[]    = [$field, 'between', $arrBetween[0].','.$arrBetween[1]];
+                            $where[]    = [$field, 'between', $arrBetween[0] . ',' . $arrBetween[1]];
                             break;
                         case 'BETWEEN_STRTOTIME':
                             $arrBetween = explode(' - ', $valueCondition['value']);
                             $begin_time = strtotime($arrBetween[0]);
                             $end_time   = strtotime($arrBetween[1]);
-                            $where[]    = [$field, 'between', $begin_time.','.$end_time];
+                            $where[]    = [$field, 'between', $begin_time . ',' . $end_time];
                             break;
                         case '>':
                             $where[] = [$field, '>', $valueCondition['value']];
@@ -130,13 +130,33 @@ class Backend extends BaseController
         $order = $this->orderRule;
         //传递了order_param字段，就说明是进行排序搜索
         $orderParam = $this->request->param('order_param');
-        if ($orderParam && $orderParam['field'] && in_array(strtolower($orderParam['type']), ['asc','desc'])) {
-            if(isset($order[$orderParam['field']])){
+        if ($orderParam && $orderParam['field'] && in_array(strtolower($orderParam['type']), ['asc', 'desc'])) {
+            if (isset($order[$orderParam['field']])) {
                 $order[$orderParam['field']] = $orderParam['type'];
-            }else{
+            } else {
                 $order = array_merge([$orderParam['field'] => $orderParam['type']], $order);
             }
         }
         return $order;
+    }
+
+    /**
+     * 获取已选中项
+     */
+    public function getSelectedData($data)
+    {
+        if (!$data) return [];
+
+        $selectedVal = $this->request->param('selected');
+        if (is_array($selectedVal) && $selectedVal) {
+            $selectedField = $this->request->param('selectedField', 'id');
+            $columns       = array_column($data, $selectedField);
+            $selectedVal   = array_filter(array_unique(array_diff($selectedVal, $columns)));
+            if ($selectedVal) {
+                $selectedData = $this->model->where($selectedField, 'in', $selectedVal)->select()->toArray();
+                $selectedData && $data = array_merge($data, $selectedData);
+            }
+        }
+        return $data;
     }
 }

@@ -49,6 +49,7 @@
 .laytp-tree-horizontal .layui-tree-pack.layui-tree-lineExtend .layui-tree-set.layui-tree-spread {
     display: inline-block !important;
     width: auto;
+    min-width: 20%;
 }
 
 .laytp-tree-horizontal .layui-table-body::-webkit-scrollbar{

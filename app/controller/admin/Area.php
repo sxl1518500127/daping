@@ -5,6 +5,7 @@ namespace app\controller\admin;
 use laytp\controller\Backend;
 use laytp\library\CommonFun;
 use laytp\library\Tree;
+use think\facade\Config;
 
 /**
  * 地区管理
@@ -17,34 +18,37 @@ class Area extends Backend
      * @var \app\model\Area
      */
     protected $model;
-	public $hasSoftDel=1;//是否拥有软删除功能
-	public $orderRule=['sort' => 'DESC','id'=>'ASC'];
+    public    $hasSoftDel = 1;//是否拥有软删除功能
+    public    $orderRule  = ['sort' => 'DESC', 'id' => 'ASC'];
 
     public function _initialize()
     {
         $this->model = new \app\model\Area();
     }
 
-    
     //查看
-    public function index(){
-        $where = $this->buildSearchParams();
-        $order = $this->buildOrder();
-        $sourceData = $this->model->where($where)->order($order)->with(['parent'])->select()->toArray();
-        $isTree = $this->request->param('is_tree');
-        if($isTree){
+    public function index()
+    {
+        $where      = $this->buildSearchParams();
+        $order      = $this->buildOrder();
+        $sourceData = $this->model->where($where)->order($order)->with(['parent']);
+        $isTree     = $this->request->param('is_tree');
+        if ($isTree) {
             $menuTreeObj = Tree::instance();
-            $menuTreeObj->init($sourceData);
+            $menuTreeObj->init($sourceData->select()->toArray());
             $data = $menuTreeObj->getRootTrees();
-        }else{
-            $data = $sourceData;
+        } else {
+            $paging = $this->request->param('paging', false);
+            if ($paging) {
+                $limit        = $this->request->param('limit', Config::get('paginate.limit'));
+                $data         = $sourceData->paginate($limit)->toArray();
+                $data['data'] = $this->getSelectedData($data['data']);
+            } else {
+                $data = $sourceData->select()->toArray();
+            }
         }
         return $this->success('数据获取成功', $data);
     }
-
-    
-
-    
 
     //删除
     public function del()
@@ -55,7 +59,7 @@ class Area extends Backend
         }
 
         $sourceData = $this->model->select()->toArray();
-        $treeLib = Tree::instance();
+        $treeLib    = Tree::instance();
         $treeLib->init($sourceData);
         $childIds = $treeLib->getChildIds($ids);
 
@@ -66,28 +70,27 @@ class Area extends Backend
         }
     }
 
-    
     //回收站
-    public function recycle(){
+    public function recycle()
+    {
         $where = $this->buildSearchParams();
         $order = $this->buildOrder();
-        $limit = $this->request->param('limit', 10);
+        $limit = $this->request->param('limit', Config::get('paginate.limit'));
         $data  = $this->model->onlyTrashed()
-                 ->with(['parent'])
-                 ->order($order)->where($where)->paginate($limit)->toArray();
+            ->with(['parent'])
+            ->order($order)->where($where)->paginate($limit)->toArray();
         return $this->success('回收站数据获取成功', $data);
     }
 
-    
     //设置排序
     public function setSort()
     {
-        $id       = $this->request->post('id');
-        $fieldVal = $this->request->post('field_val');
-        $isRecycle = $this->request->post('is_recycle');
+        $id             = $this->request->post('id');
+        $fieldVal       = $this->request->post('field_val');
+        $isRecycle      = $this->request->post('is_recycle');
         $update['sort'] = $fieldVal;
         try {
-            if($isRecycle) {
+            if ($isRecycle) {
                 $updateRes = $this->model->onlyTrashed()->where('id', '=', $id)->update($update);
             } else {
                 $updateRes = $this->model->where('id', '=', $id)->update($update);

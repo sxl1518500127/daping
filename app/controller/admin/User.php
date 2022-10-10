@@ -26,7 +26,7 @@ class User extends Backend
     protected $model;
     //当前模型对象
     protected $noNeedLogin = ['login', 'logout'];
-    protected $noNeedAuth = ['loginInfo', 'singleEdit'];
+    protected $noNeedAuth  = ['loginInfo', 'singleEdit'];
 
     protected function _initialize()
     {
@@ -46,42 +46,42 @@ class User extends Backend
             $param['password'] = '******';
             //登录失败也不记录用户密码
             Log::create([
-                'login_status' => 2,
-                'admin_id' => 0,
-                'request_body' => json_encode($param),
+                'login_status'   => 2,
+                'admin_id'       => 0,
+                'request_body'   => json_encode($param),
                 'request_header' => json_encode($this->request->header()),
-                'ip' => $this->request->ip(),
-                'create_time' => date('Y-m-d H:i:s'),
+                'ip'             => $this->request->ip(),
+                'create_time'    => date('Y-m-d H:i:s'),
             ]);
-            Cache::set('laytp-admin-login-num-' .$param['username'], $fail + 1, 180);
+            Cache::set('laytp-admin-login-num-' . $param['username'], $fail + 1, 180);
             return $this->error($validate->getError());
         }
         //设置登录信息
-        $loginUserInfo = \app\model\admin\User::where('username', '=', $param['username'])
+        $loginUserInfo             = \app\model\admin\User::where('username', '=', $param['username'])
             ->with(['avatar_file'])->field(UserServiceFacade::getAllowFields())->findOrEmpty();
         $loginUserInfo->login_time = date('Y-m-d H:i:s');
-        $loginUserInfo->login_ip = $this->request->ip();
+        $loginUserInfo->login_ip   = $this->request->ip();
         $loginUserInfo->save();
-        $userId = $loginUserInfo['id'];
-        $token = Random::uuid();
+        $userId                 = $loginUserInfo['id'];
+        $token                  = Random::uuid();
         $loginUserInfo['token'] = $token;
         Token::set($token, $userId, 24 * 60 * 60 * 3);
 
         $param['password'] = '******';
         //登录成功不记录用户密码
         Log::create([
-            'login_status' => 1,
-            'admin_id' => $userId,
-            'request_body' => json_encode($param),
+            'login_status'   => 1,
+            'admin_id'       => $userId,
+            'request_body'   => json_encode($param),
             'request_header' => json_encode($this->request->header()),
-            'ip' => $this->request->ip(),
-            'create_time' => date('Y-m-d H:i:s'),
+            'ip'             => $this->request->ip(),
+            'create_time'    => date('Y-m-d H:i:s'),
         ]);
 
         $authList = AuthServiceFacade::getAuthList($userId);
         return $this->success('登录成功', [
-            'user' => $loginUserInfo,
-            'authList' => $authList,
+            'user'       => $loginUserInfo,
+            'authList'   => $authList,
             'pluginConf' => Config::get('plugin'),
         ]);
     }
@@ -89,18 +89,17 @@ class User extends Backend
     public function loginInfo()
     {
         $loginUserInfo = UserServiceFacade::getUserInfo();
-        $authList = AuthServiceFacade::getAuthList($loginUserInfo['id']);
+        $authList      = AuthServiceFacade::getAuthList($loginUserInfo['id']);
 
         return $this->success('获取成功', [
-            'user' => $loginUserInfo,
-            'authList' => $authList,
-            'pluginConf' => ['editor' => ['ueditor', 'meditor']],
-            'ltVersion' => LT_VERSION,
+            'user'       => $loginUserInfo,
+            'authList'   => $authList,
+            'pluginConf' => Config::get('plugin'),
+            'ltVersion'  => LT_VERSION,
         ]);
     }
 
     //退出登录
-
     public function logout()
     {
         $token = $this->request->header('laytp-admin-token', $this->request->cookie('laytpAdminToken'));
@@ -109,44 +108,42 @@ class User extends Backend
     }
 
     //查看
-
     public function index()
     {
-        $where = $this->buildSearchParams();
-        $order = $this->buildOrder();
-        $data = $this->model->where($where)->with(['avatar_file'])->order($order);
-        $allData = $this->request->param('all_data');
-        if ($allData) {
-            $data = $data->select();
+        $where  = $this->buildSearchParams();
+        $order  = $this->buildOrder();
+        $data   = $this->model->where($where)->order($order)->with(['avatar_file']);
+        $paging = $this->request->param('paging', false);
+        if ($paging) {
+            $limit        = $this->request->param('limit', Config::get('paginate.limit'));
+            $data         = $data->paginate($limit)->toArray();
+            $data['data'] = $this->getSelectedData($data['data']);
         } else {
-            $limit = $this->request->param('limit', 10);
-            $data = $data->paginate($limit)->toArray();
+            $data = $data->select()->toArray();
         }
-
         return $this->success('数据获取成功', $data);
     }
 
     //添加
-
     public function add()
     {
         Db::startTrans();
         try {
-            $post = CommonFun::filterPostData($this->request->post());
+            $post     = CommonFun::filterPostData($this->request->post());
             $validate = new Add();
             if (!$validate->check($post)) throw new \Exception($validate->getError());
 
             $post['password'] = Str::createPassword($post['password']);
-            $saveRes = $this->model->save($post);
+            $saveRes          = $this->model->save($post);
             if (!$saveRes) throw new \Exception('保存基础信息失败');
 
             if ($post['role_ids']) {
                 $roleIds = explode(',', $post['role_ids']);
-                $data = [];
+                $data    = [];
                 foreach ($roleIds as $k => $v) {
                     $data[] = ['admin_role_id' => $v, 'admin_user_id' => $this->model->id];
                 }
-                $roleUser = new \app\model\admin\role\User();
+                $roleUser   = new \app\model\admin\role\User();
                 $saveAllRes = $roleUser->saveAll($data);
                 if (!$saveAllRes) throw new \Exception('保存角色信息失败');
             }
@@ -160,17 +157,15 @@ class User extends Backend
     }
 
     //查看详情
-
     public function info()
     {
-        $id = $this->request->param('id');
+        $id   = $this->request->param('id');
         $info = $this->model->with(['role_ids', 'avatar_file'])->findOrEmpty($id)->toArray();
         $data = \app\resource\admin\User::info($info);
         return $this->success('获取成功', $data);
     }
 
     //编辑
-
     public function edit()
     {
         Db::startTrans();
@@ -190,13 +185,13 @@ class User extends Backend
             $updateRes = $user->update($post);
             if (!$updateRes) throw new \Exception('保存基本信息失败');
 
-            $userRole = new \app\model\admin\role\User();
+            $userRole  = new \app\model\admin\role\User();
             $deleteRes = $userRole->where('admin_user_id', '=', $post['id'])->delete();
             if (!is_numeric($deleteRes)) throw new \Exception('删除用户角色失败');
 
             if ($post['role_ids']) {
                 $roleIds = explode(',', $post['role_ids']);
-                $data = [];
+                $data    = [];
                 foreach ($roleIds as $k => $v) {
                     $data[] = ['admin_role_id' => $v, 'admin_user_id' => $user->id];
                 }
@@ -214,10 +209,9 @@ class User extends Backend
     }
 
     //修改个人资料
-
     public function singleEdit()
     {
-        $post = CommonFun::filterPostData($this->request->post());
+        $post     = CommonFun::filterPostData($this->request->post());
         $validate = new singleEdit();
         if (!$validate->check($post)) {
             return $this->error($validate->getError());
@@ -240,7 +234,6 @@ class User extends Backend
     }
 
     //删除
-
     public function del()
     {
         $ids = array_filter($this->request->param('ids'));
@@ -262,12 +255,11 @@ class User extends Backend
     }
 
     //设置状态
-
     public function setStatus()
     {
-        $id = $this->request->post('id');
-        $fieldVal = $this->request->post('field_val');
-        $isRecycle = $this->request->post('is_recycle');
+        $id               = $this->request->post('id');
+        $fieldVal         = $this->request->post('field_val');
+        $isRecycle        = $this->request->post('is_recycle');
         $update['status'] = $fieldVal;
         try {
             if ($isRecycle) {
@@ -288,12 +280,11 @@ class User extends Backend
     }
 
     //设置是否为超管
-
     public function setIsSuperManager()
     {
-        $id = $this->request->post('id');
-        $fieldVal = $this->request->post('field_val');
-        $isRecycle = $this->request->post('is_recycle');
+        $id                         = $this->request->post('id');
+        $fieldVal                   = $this->request->post('field_val');
+        $isRecycle                  = $this->request->post('is_recycle');
         $update['is_super_manager'] = $fieldVal;
         try {
             if ($isRecycle) {

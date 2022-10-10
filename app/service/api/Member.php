@@ -11,7 +11,7 @@ use laytp\library\Random;
  * Api用户服务实现者
  * @package app\api\service
  */
-class User
+class Member
 {
     use Error;
     protected $_user = null;//实例化的用户对象
@@ -44,7 +44,7 @@ class User
 
         $userId = intval($data['user_id']);
         if ($userId > 0) {
-            $user = \app\model\User::find($userId);
+            $user = \app\model\Member::find($userId);
             if (!$user) {
                 $this->setError('账号不存在，请重新登录');
                 return false;
@@ -72,7 +72,7 @@ class User
     public function emailRegLogin($params)
     {
         try {
-            $user = \app\model\User::where('email', '=', $params['email'])->find();
+            $user = \app\model\Member::where('email', '=', $params['email'])->find();
             if (!$user) {
                 $data = [
                     'email'      => $params['email'],
@@ -82,8 +82,8 @@ class User
                     'login_ip'   => request()->ip(),
                 ];
 
-                $user        = \app\model\User::create($data);
-                $this->_user = \app\model\User::find($user->id);
+                $user        = \app\model\Member::create($data);
+                $this->_user = \app\model\Member::find($user->id);
             } else {
                 $this->_user = $user;
             }
@@ -148,7 +148,7 @@ class User
 
     /**
      * 获取User模型
-     * @return User
+     * @return Member
      */
     public function getUser()
     {

@@ -175,7 +175,7 @@
             layui.table.render({
                 elem: "#laytp-table"
                 , id: "laytp-table"
-                , url: facade.url("/admin.files/index")
+                , url: facade.url("/admin.files/index",{paging:1})
                 , toolbar: "#default-toolbar"
                 , defaultToolbar: [{
                     title: '刷新',
@@ -195,10 +195,12 @@
                 }
                 , done: function(res){
                     layui.laytpTable.done();
+                    var checkedIdsArr = checkedIds.split(", ");
                     // 已经选中的数据，设置选中复选框或者单选框
                     for(let k in res.data){
-                        for(let id in checkedItems){
-                            if(res.data[k].id === parseInt(id)){
+                        for(let id in checkedIdsArr){
+                            if(res.data[k].id === parseInt(checkedIdsArr[id])){
+                                checkedItems[id] = res.data[k];
                                 //这句才是真正选中，通过设置关键字LAY_CHECKED为true选中
                                 res.data[k]["LAY_CHECKED"]='true';
                                 //下面三句是通过更改css来实现选中的效果
@@ -335,15 +337,17 @@
 
         var checkedIds = facade.getUrlParam('checked_ids') ? decodeURI(facade.getUrlParam('checked_ids')) : "";
 
-        if(checkedIds){
-            var checkedIdsArr = checkedIds.split(", ");
-            for(let k in checkedIdsArr){
-                checkedItems[checkedIdsArr[k]] = checkedIdsArr[k];
-            }
-            funController.tableRender();
-        }else{
-            funController.tableRender();
-        }
+        funController.tableRender();
+        // if(checkedIds){
+        //     console.log(checkedIds);
+        //     var checkedIdsArr = checkedIds.split(", ");
+        //     for(let k in checkedIdsArr){
+        //         checkedItems[checkedIdsArr[k]] = checkedIdsArr[k];
+        //     }
+        //     funController.tableRender();
+        // }else{
+        //     funController.tableRender();
+        // }
     });
 </script>
 </body>

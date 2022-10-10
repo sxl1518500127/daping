@@ -106,7 +106,7 @@ class Plugins
         // 删除插件目录
         DirFile::rmDirs($pluginDir);
         // 修改系统插件配置文件config/plugin.php
-        $this->unInstallPluginConf($plugin);
+        $this->unInstallPluginConf($plugin, $info);
         return true;
     }
 
@@ -121,17 +121,20 @@ class Plugins
     // 下载zip文件到本地
     public function download($plugin, $laytpGwToken)
     {
-        $res = Http::post(Config::get('plugin.apiUrl') . "/plugins/install", ['plugin'=>$plugin], array(
+        $ltVersion = request()->param('ltVersion');
+        $pluginVersion = request()->param('pluginVersion');
+        $res = Http::post(Config::get('plugin.apiUrl') . "/plugins/install", [
+            'plugin'=>$plugin,
+            'ltVersion'=>$ltVersion,
+            'pluginVersion'=>$pluginVersion,
+        ], array(
             CURLOPT_HTTPHEADER => array(
                 "token: ".$laytpGwToken
             ),
         ));
         $resArr = json_decode($res, true);
-        if($resArr['code'] === 1){
-            $this->setError(1);
-            return false;
-        }else if($resArr['code'] === 2){
-            $this->setError(2);
+        if($resArr['code'] > 0 ){
+            $this->setError(['msg'=>$resArr['msg'],'code'=>$resArr['code']]);
             return false;
         }
         $url = $resArr['data']['url'];
@@ -362,13 +365,21 @@ class Plugins
         $pluginConf['installed'][] = $plugin;
         $pluginConf['installed'] = array_unique($pluginConf['installed']);
         sort($pluginConf['installed']);
+
+        $info = $this->getPluginInfo($plugin);
+        if(isset($info['is_editor']) && $info['is_editor']){
+            $pluginConf['installedEditor'][] = $plugin;
+            $pluginConf['installedEditor'] = array_unique($pluginConf['installedEditor']);
+            sort($pluginConf['installedEditor']);
+        }
+
         $fileName = root_path() .  DS . 'config' . DS . 'plugin.php';
         file_put_contents($fileName,"<?php\nreturn " . var_export($pluginConf,true) . ';');
         return true;
     }
 
     // 重新生成config/plugin.php文件
-    public function unInstallPluginConf($plugin)
+    public function unInstallPluginConf($plugin, $info)
     {
         $pluginConf = Config::get('plugin');
         foreach($pluginConf['installed'] as $k=>$installed){
@@ -376,6 +387,15 @@ class Plugins
         }
         $pluginConf['installed'] = array_unique($pluginConf['installed']);
         sort($pluginConf['installed']);
+
+        if(isset($info['is_editor']) && $info['is_editor']){
+            foreach($pluginConf['installedEditor'] as $k=>$installedEditor){
+                if($installedEditor === $plugin) unset($pluginConf['installedEditor'][$k]);
+            }
+            $pluginConf['installedEditor'] = array_unique($pluginConf['installedEditor']);
+            sort($pluginConf['installedEditor']);
+        }
+
         $fileName = root_path() .  DS . 'config' . DS . 'plugin.php';
         file_put_contents($fileName,"<?php\nreturn " . var_export($pluginConf,true) . ';');
         return true;

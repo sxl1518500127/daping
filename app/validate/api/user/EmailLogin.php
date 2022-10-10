@@ -3,7 +3,7 @@
 namespace app\validate\api\user;
 
 //邮箱密码登录验证器
-use app\model\User;
+use app\model\Member;
 use laytp\library\Str;
 use think\Validate;
 
@@ -27,8 +27,8 @@ class EmailLogin extends Validate
     protected function checkPassword($password, $rule, $data)
     {
         $email        = $data['email'];
-        $user         = new User();
+        $user         = new Member();
         $passwordHash = $user->getFieldByEmail($email, 'password');
-        return (!Str::checkPassword(md5($password), $passwordHash)) ? '账户信息错误' : true;
+        return (!Str::checkPassword($password, $passwordHash)) ? '账户信息错误' : true;
     }
 }

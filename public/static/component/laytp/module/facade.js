@@ -138,19 +138,27 @@ layui.define([
                 layui.each(obj, function (key, item) {
                     let id = $(item).data('id');
                     let type = $(item).data('type');
-                    try{
-                        data.field[id] = $(item)[0].contentWindow.getEditorContent();//这一句不能省略，否则第一次提交表单时会获取不到值
-                    }catch (e) {
-                        throw new Error('ueditor编辑器未初始化完成，请勿提交表单');
+                    let pluginConf = layui.context.get("pluginConf");
+                    console.log(pluginConf);
+                    if(pluginConf.installedEditor.length > 0){
+                        console.log(pluginConf.installedEditor.length);
+                        try{
+                            data.field[id] = $(item)[0].contentWindow.getEditorContent();//这一句不能省略，否则第一次提交表单时会获取不到值
+                        }catch (e) {
+                            throw new Error(type + '编辑器未初始化完成，请勿提交表单');
+                        }
                     }
+
                     // meditor编辑器有两个内容，
                     // 一个是Markdown语法的内容，一个是html标记的内容，
                     // Markdown语法的内容会存入字段，如果需要存储html的内容，自行在控制器中加入代码存储
-                    if(type === "meditor"){
-                        try{
-                            data.field[id+"_html"] = $(item)[0].contentWindow.getHtmlContent();//这一句不能省略，否则第一次提交表单时会获取不到值
-                        }catch (e) {
-                            throw new Error('meditor编辑器未初始化完成，请勿提交表单');
+                    if(facade.inArray("meditor", pluginConf.installedEditor)){
+                        if(type === "meditor"){
+                            try{
+                                data.field[id+"_html"] = $(item)[0].contentWindow.getHtmlContent();//这一句不能省略，否则第一次提交表单时会获取不到值
+                            }catch (e) {
+                                throw new Error('meditor编辑器未初始化完成，请勿提交表单');
+                            }
                         }
                     }
                 });
@@ -223,7 +231,7 @@ layui.define([
          * @param callback  点击确定后的匿名回调函数
          */
         error: function (text, title, callback) {
-            console.error(text);
+            console.info(text);
             layui.notice.error(text);
             // if (title === undefined) {
             //     title = "错误提示信息"

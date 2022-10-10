@@ -10,7 +10,7 @@ layui.use(['laytp'], function () {
         layui.table.render({
             elem: "#laytp-recycle-table"
             , id: "laytp-recycle-table"
-            , url: facade.url("/admin.role/recycle")
+            , url: facade.url("/admin.role/recycle",{paging:1})
             , toolbar: "#recycle-default-toolbar"
             , defaultToolbar: [{
                 title: '刷新',
