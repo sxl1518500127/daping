@@ -198,7 +198,7 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
             data:{
                 "plugin":data.alias,
                 "laytpGwToken":layui.context.get("laytpGwToken").token,
-                "pluginVersion":data.version_num.toString(),
+                "pluginVersion":data.version_num,
                 "ltVersion":parent.window.ltVersion,
             }
         }).done(function(res){
