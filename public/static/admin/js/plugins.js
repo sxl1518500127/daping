@@ -9,6 +9,7 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
     funController.tableRender = function (where, page) {
         layui.table.render({
             elem: "#laytp-table"
+            , limit: facade.getLimit('/admin/plugins/')
             , id: "laytp-table"
             , url: facade.url('/plugins/index',{paging:1})
             , toolbar: "#default-toolbar"
@@ -27,6 +28,7 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
                 curr: page
             }
             , parseData: function (res) { //res 即为原始返回的数据
+                layui.laytpTable.setLimit('/admin/plugins/', res.data.per_page);
                 return facade.parseTableData(res, true);
             }
             , done: function(obj){

@@ -803,6 +803,32 @@ layui.define([
             }else{
                 return '';
             }
+        },
+
+        getLimit: function(key){
+            var allLimit = layui.context.get('allLimit');
+            if(!allLimit){
+                allLimit = {};
+            }
+            if(!allLimit[key]){
+                allLimit[key] = 10;
+                layui.context.put('allLimit', allLimit);
+            }
+            return allLimit[key];
+        },
+
+        setLimit: function(key, limit){
+            var allLimit = layui.context.get('allLimit');
+            if(!allLimit){
+                allLimit = {};
+            }
+            if(!allLimit[key]){
+                allLimit[key] = 10;
+            }else{
+                allLimit[key] = limit;
+            }
+            layui.context.put('allLimit', allLimit);
+            return true;
         }
     };
 
