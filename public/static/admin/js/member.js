@@ -9,6 +9,7 @@ layui.use(["laytp"], function () {
     funController.tableRender = function (where, page) {
         layui.table.render({
             elem: "#laytp-table"
+            , limit: facade.getLimit('/admin/member/')
             , id: "laytp-table"
             , url: facade.url("/admin.member/index",{paging:1})
             , toolbar: "#default-toolbar"

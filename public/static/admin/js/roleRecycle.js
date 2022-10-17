@@ -9,6 +9,7 @@ layui.use(['laytp'], function () {
     funRecycleController.tableRender = function (where, page) {
         layui.table.render({
             elem: "#laytp-recycle-table"
+            , limit: facade.getLimit('/admin/role/recycle')
             , id: "laytp-recycle-table"
             , url: facade.url("/admin.role/recycle",{paging:1})
             , toolbar: "#recycle-default-toolbar"
@@ -26,7 +27,7 @@ layui.use(['laytp'], function () {
                 curr: page
             }
             , parseData: function (res) { //res 即为原始返回的数据
-                layui.laytpTable.setLimit('/admin/roleRecycle/', res.data.per_page);
+                layui.laytpTable.setLimit('/admin/role/recycle', res.data.per_page);
                 return facade.parseTableData(res, true);
             }
             , cols: [[ //表头

@@ -9,6 +9,7 @@ layui.use(['laytp'], function () {
     funRecycleController.tableRender = function (where, page) {
         layui.table.render({
             elem: "#laytp-recycle-table"
+            , limit: facade.getLimit('/admin/area/recycle')
             , id: "laytp-recycle-table"
             , url: facade.url("/admin.area/recycle",{paging:1})
             , toolbar: "#recycle-default-toolbar"
