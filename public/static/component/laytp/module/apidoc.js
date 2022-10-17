@@ -102,7 +102,7 @@ layui.define([
                     elem: 'sideMenu',
                     async: param.menu.async !== undefined ? param.menu.async : true,
                     theme: "dark-theme",
-                    height: '100%',
+                    // height: '100%',
                     method: param.menu.method,
                     control: param.menu.control ? 'control' : false, // control
                     defaultMenu: 0,
