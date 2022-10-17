@@ -62,14 +62,14 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
                                     ltVersionBoolean = false;
                                 }
                             }else{
-                                if(option.lt_version > parent.window.ltVersion){
+                                if(option.data.lt_version > parent.window.ltVersion){
                                     ltVersionBoolean = false;
                                 }
                             }
                             if(ltVersionBoolean){
                                 funController.installPlugin(option.data, $(this));
                             }else{
-                                facade.error('插件此版本依赖laytp版本为：' + option.lt_version + '。 当前laytp版本为' + parent.window.ltVersion);
+                                facade.error('插件此版本依赖laytp版本为：' + option.data.lt_version + '。 当前laytp版本为' + parent.window.ltVersion);
                             }
                         }
                     });
