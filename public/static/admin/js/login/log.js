@@ -1,7 +1,7 @@
 layui.use(["laytp"], function () {
     const funController = {};
     //静态页面地址前缀
-    window.htmlPrefix = facade.compatibleHtmlPath("/admin/admin/login/log/");
+    window.htmlPrefix = facade.compatibleHtmlPath("/admin/login/log/");
     //后端接口地址前缀
     window.apiPrefix  = facade.compatibleApiRoute("/admin.login.log/");
 
@@ -26,6 +26,7 @@ layui.use(["laytp"], function () {
                 curr: page
             }
             , parseData: function (res) { //res 即为原始返回的数据
+                layui.laytpTable.setLimit('/admin/login/log/', res.data.per_page);
                 return facade.parseTableData(res, true);
             }
             , done: function(){

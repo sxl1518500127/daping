@@ -31,6 +31,10 @@ layui.define([
             // 为了防止fixed="left" 固定层也出现滚动条，增加上.layui-table-main类的限制
             $(".layui-table-body.layui-table-main").css("max-height", maxHeight + 'px');
             $(".layui-table-body.layui-table-main").css("overflow-y", "auto");
+        },
+
+        setLimit: function(key, limit){
+            facade.setLimit(key, limit);
         }
     };
 

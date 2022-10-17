@@ -26,6 +26,7 @@ layui.use(["laytp"], function () {
                 curr: page
             }
             , parseData: function (res) { //res 即为原始返回的数据
+                layui.laytpTable.setLimit('/admin/member/', res.data.per_page);
                 return facade.parseTableData(res, true);
             }
             , done: function(){
