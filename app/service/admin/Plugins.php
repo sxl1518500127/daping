@@ -182,7 +182,7 @@ class Plugins
             $this->installPluginConf($plugin);
             return true;
         }catch (\Exception $e){
-            $this->setError($e->getMessage(). $e->getLine() . $e->getFile());
+            $this->setError(['msg'=>$e->getMessage(). $e->getLine() . $e->getFile(),'code'=>3]);
             return false;
         }
     }
