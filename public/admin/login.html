@@ -103,9 +103,6 @@
                 $('.codeImage').attr('src', '/captcha/login');
             }
 
-            // 背景图，验证码都是使用js动态加载的，因此需要先隐藏整个body层，然后执行加载背景图和验证码，然后显示body层，如果不这么做，页面加载时会闪烁
-            $('body').show();
-
             //获取是否需要验证码配置项
             facade.ajax({
                 route: "/admin.common/getLoginNeedCaptchaConf",
