@@ -171,7 +171,7 @@ class User extends Backend
         Db::startTrans();
         try {
             $post = CommonFun::filterPostData($this->request->post());
-            $user = $this->model->findOrEmpty($post['id']);
+            $user = $this->model->findOrEmpty($post['id']); 
             if (!$user) throw new \Exception('id参数错误');
 
             $validate = new Edit();
@@ -221,7 +221,7 @@ class User extends Backend
         } else {
             $post['password'] = Str::createPassword($post['password']);
         }
-        $user = $this->model->with(['avatar_file'])->find($post['id']);
+        $user = $this->model->with(['avatar_file'])->find($post['id']);//这里会导致我能修改其他人的信息
         if (!$user) {
             return $this->error('ID参数错误');
         }
