@@ -818,6 +818,24 @@ class AdminMenu extends Migrator
                 'create_time' => date('Y-m-d H:i:s'),
                 'update_time' => date('Y-m-d H:i:s'),
             ],
+            '87'  => [
+                'name'        => '复制菜单',
+                'rule'        => '/admin.menu/copy',
+                'is_menu'     => 2,
+                'pid'         => 24,
+                'des'         => '复制菜单',
+                'create_time' => date('Y-m-d H:i:s'),
+                'update_time' => date('Y-m-d H:i:s'),
+            ],
+            '88'  => [
+                'name'        => '移动菜单',
+                'rule'        => '/admin.menu/move',
+                'is_menu'     => 2,
+                'pid'         => 24,
+                'des'         => '复制菜单',
+                'create_time' => date('Y-m-d H:i:s'),
+                'update_time' => date('Y-m-d H:i:s'),
+            ],
         ];
 
         $table->setData($data)->create();
