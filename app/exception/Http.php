@@ -80,7 +80,7 @@ class Http extends Handle
     protected function changeToUtf8(array $data): array
     {
         foreach ($data as $key => $value) {
-            $data[$key] =  mb_convert_encoding($value, "UTF-8", "GBK, GBK2312");
+            $data[$key] =  is_array($value)?$this->changeToUtf8($value):mb_convert_encoding($value, "UTF-8", "GBK, GBK2312");
         }
 
         return $data;
