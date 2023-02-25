@@ -139,9 +139,7 @@ layui.define([
                     let id = $(item).data('id');
                     let type = $(item).data('type');
                     let pluginConf = layui.context.get("pluginConf");
-                    console.log(pluginConf);
                     if(pluginConf.installedEditor.length > 0){
-                        console.log(pluginConf.installedEditor.length);
                         try{
                             data.field[id] = $(item)[0].contentWindow.getEditorContent();//这一句不能省略，否则第一次提交表单时会获取不到值
                         }catch (e) {
