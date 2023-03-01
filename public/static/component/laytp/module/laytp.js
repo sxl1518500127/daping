@@ -466,11 +466,15 @@ layui.define([
             var tipsIndex;
             // 鼠标进入层就展示Tips
             $(document).off('mouseover', '.layerImgTips').on('mouseover', '.layerImgTips', function () {
+                let position = 2;
+                if(e.screenY > (window.screen.height) / 2){
+                    position = 1
+                }
                 let obj = $(this);
                 let time = (typeof obj.data('time') != 'undefined') ? obj.data('time') : 5000;
-                var img = "<img src='"+$(this).attr('src')+"' style='width:300px;' />";
+                var img = "<img src='"+$(this).attr('src')+"' style='width:300px; max-height:400px;' />";
                 tipsIndex = layui.layer.tips(img, this, {
-                    tips: [2]
+                    tips: [position]
                     , time: time
                     , area: ['300px']
                     , skin: "laytpLayerImgTips"
