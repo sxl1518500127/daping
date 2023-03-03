@@ -373,7 +373,7 @@ layui.define(['jquery', 'element'], function(exports) {
 		// 3.现在样式也放在js里面加载所以，document元素优先于css加载了，于是会造成页面跳动
 		// 	index.html的加载方式是在head部分加载了需要的css样式，所以index.html的css样式是优于document加载的
 		// 	而tab页面的css样式使用的是js统一加载的，所以需要延迟200毫秒，让js把样式都加载完毕之后再渲染展示document元素
-		time = 200;
+		// time = 200;
 		// 刷 新 指 定 的 选 项 卡
 		if (time != false && time != 0) {
 			var load = '<div id="laytp-tab-loading' + index + '" class="laytp-tab-loading">' +
