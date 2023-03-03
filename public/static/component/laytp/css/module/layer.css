@@ -5,7 +5,7 @@
 
 /*CSS*/
 body .laytp.layui-layer{box-shadow:0 0;}
-body .laytp .layui-layer-title{background:#36b368!important; color:#fff; border: none;}
+body .laytp .layui-layer-title{background:#36b368; color:#fff; border: none;}
 body .laytp .layui-layer-min cite{background-color:#fff;}
 
 body .laytp .layui-layer-setwin > a
