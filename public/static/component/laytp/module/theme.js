@@ -46,6 +46,7 @@ layui.define(["jquery","layer"], function (exports) {
 		style += '.layui-form-onswitch { border-color: ' + color + '!important;; background-color: '+color+'!important;;}'
 		style += '.layui-form-radio:hover *, .layui-form-radioed, .layui-form-radioed>i {color: ' + color + '!important;}'
 		style += '.layui-laypage .layui-laypage-curr .layui-laypage-em{background-color:'+ color +'!important}'
+		style += '.layui-laypage a:hover{color:'+ color +'!important}'
 		style += '.layui-tab-brief>.layui-tab-more li.layui-this:after, .layui-tab-brief>.layui-tab-title .layui-this:after{border-bottom: 3px solid '+color+'!important}'
 		style += '.layui-tab-brief>.layui-tab-title .layui-this{color:'+color+'!important}'
 		style += '.layui-progress-bar{background-color:'+color+'!important}';
