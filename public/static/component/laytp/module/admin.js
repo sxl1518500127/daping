@@ -195,8 +195,8 @@ layui.define([
 					refreshA.addClass("layui-anim-rotate");
 					refreshA.addClass("layui-anim-loop");
 					refreshA.addClass("layui-icon-loading");
-					if (param.tab.muiltTab) bodyTab.refresh(600);
-					else bodyFrame.refresh(600);
+					if (param.tab.muiltTab) bodyTab.refresh(800);
+					else bodyFrame.refresh(800);
 					setTimeout(function() {
 						refreshA.addClass("layui-icon-refresh-1");
 						refreshA.removeClass("layui-anim");
