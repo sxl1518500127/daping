@@ -235,7 +235,7 @@ layui.define([
 					});
 					bodyTab.click(function(id) {
 						if (!param.tab.keepState) {
-							bodyTab.refresh(false);
+							bodyTab.refresh(600);
 						}
 						bodyTab.positionTab();
 						sideMenu.selectItem(id);
