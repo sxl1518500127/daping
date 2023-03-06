@@ -465,7 +465,7 @@ layui.define([
         layerImgTips: function () {
             var tipsIndex;
             // 鼠标进入层就展示Tips
-            $(document).off('mouseover', '.layerImgTips').on('mouseover', '.layerImgTips', function () {
+            $(document).off('mouseover', '.layerImgTips').on('mouseover', '.layerImgTips', function (e) {
                 let position = 2;
                 if(e.screenY > (window.screen.height) / 2){
                     position = 1
