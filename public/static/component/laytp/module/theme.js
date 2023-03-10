@@ -72,8 +72,6 @@ layui.define(["jquery","layer"], function (exports) {
 		style += '.laytp-admin .user a:hover{color:'+color+'!important}'
 		style += '.laytp-admin .user .layui-this a:hover{color:white!important}'
 		style += '.laytp-notice .layui-this{color:'+color+'!important}'
-		style += '.layui-form-checked span{background-color:'+color+'!important}'
-		style += '.layui-form-checkbox[lay-skin=primary] span{background-color:#fff !important}'
 		style += '.layui-form-checked i{color:'+color+'!important}'
 		style += '.layui-form-checked[lay-skin=primary] i{border-color:'+color+'!important;background-color:'+color+'!important;color:#fff!important}'
 		style += '.layui-layer-title{background-color:'+color+'!important}'
