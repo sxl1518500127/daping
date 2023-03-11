@@ -72,6 +72,8 @@ layui.define(["jquery","layer"], function (exports) {
 		style += '.laytp-admin .user a:hover{color:'+color+'!important}'
 		style += '.laytp-admin .user .layui-this a:hover{color:white!important}'
 		style += '.laytp-notice .layui-this{color:'+color+'!important}'
+		style += '.layui-form-checked span, .layui-form-checked:hover span{background-color:'+color+'}'
+		style += '.layui-form-checkbox[lay-skin=primary] span{background:0 0}'
 		style += '.layui-form-checked i{color:'+color+'!important}'
 		style += '.layui-form-checked[lay-skin=primary] i{border-color:'+color+'!important;background-color:'+color+'!important;color:#fff!important}'
 		style += '.layui-layer-title{background-color:'+color+'!important}'
@@ -81,7 +83,7 @@ layui.define(["jquery","layer"], function (exports) {
 		if(colorPane.length>0){
 			colorPane.html(style);
 		}else{
-			$("head").append("<style id='laytp-admin-color'>"+style+"</style>")
+			$("html").append("<style id='laytp-admin-color'>"+style+"</style>")
 		}
 	}
 
