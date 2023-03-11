@@ -1,15 +1,15 @@
 layui.define([
-	'message',
-	'table',
-	'jquery',
-	'element',
-	'yaml',
-	'form',
-	'laytpTab',
-	'menu',
-	'frame',
-	'theme',
-	'convert'
+		'message',
+		'table',
+		'jquery',
+		'element',
+		'yaml',
+		'form',
+		'laytpTab',
+		'menu',
+		'frame',
+		'theme',
+		'convert'
 	],
 	function(exports) {
 		"use strict";
@@ -147,7 +147,7 @@ layui.define([
 							if(res.data){
 								if(res.code === 10401){
 									layui.popup.failure(res["msg"],function(){
-                                    	facade.redirect("/admin/login.html");
+										facade.redirect("/admin/login.html");
 									});
 								}else{
 									window.menuData = laytpAdmin.parseData(res.data);
@@ -298,6 +298,14 @@ layui.define([
 				this.menuSkin(menu);
 			}
 
+			this.collapse = function(param) {
+				if (param.menu.collapse) {
+					if ($(window).width() >= 768) {
+						collapse()
+					}
+				}
+			}
+
 			this.menuSkin = function(theme) {
 				var laytpAdmin = $(".laytp-admin");
 				laytpAdmin.removeClass("light-theme");
@@ -317,6 +325,90 @@ layui.define([
 				}
 			}
 
+			// 侧边切换
+			this.collapseSide = function() {
+				sideMenu.collaspe();
+				var admin = $(".laytp-admin");
+				var left = $(".layui-icon-spread-left")
+				var right = $(".layui-icon-shrink-right")
+				if (admin.is(".laytp-mini")) {
+					$(".search").show();
+					left.addClass("layui-icon-shrink-right")
+					left.removeClass("layui-icon-spread-left")
+					admin.removeClass("laytp-mini");
+				} else {
+					$(".search").hide();
+					right.addClass("layui-icon-spread-left")
+					right.removeClass("layui-icon-shrink-right")
+					admin.addClass("laytp-mini");
+				}
+			}
+
+			// 刷新当前
+			this.refreshThis = function() {
+				var refreshA = $(".refresh a");
+				refreshA.removeClass("layui-icon-refresh-1");
+				refreshA.addClass("layui-anim");
+				refreshA.addClass("layui-anim-rotate");
+				refreshA.addClass("layui-anim-loop");
+				refreshA.addClass("layui-icon-loading");
+				bodyTab.refresh(800);
+				setTimeout(function() {
+					refreshA.addClass("layui-icon-refresh-1");
+					refreshA.removeClass("layui-anim");
+					refreshA.removeClass("layui-anim-rotate");
+					refreshA.removeClass("layui-anim-loop");
+					refreshA.removeClass("layui-icon-loading");
+				}, 600);
+			}
+
+			// 刷新指定
+			this.refresh = function(id) {
+				$("iframe[id='"+ id +"']").attr('src', $("iframe[id='"+ id +"']").attr('src'));
+			}
+
+			// 新增卡片
+			this.addTab = function(id, title, url) {
+				if (this.isMuiltTab(config) === "true" || this.isMuiltTab(config) === true) {
+					bodyTab.addTabOnly({
+						id: id,
+						title: title,
+						url: url,
+						icon: null,
+						close: true
+					}, 400);
+				} else {
+					return;
+				}
+			}
+
+			// 关闭指定tab
+			this.closeTab = function(id) {
+				if (this.isMuiltTab(config) === "true" || this.isMuiltTab(config) === true) {
+					laytpTab.delTabByElem('content', id, function(currentId){
+						sideMenu.selectItem(currentId);
+					});
+				} else {
+					return;
+				}
+			}
+
+			// 关闭当前tab
+			this.closeCurrentTab = function() {
+				if (this.isMuiltTab(config) === "true" || this.isMuiltTab(config) === true) {
+					laytpTab.delCurrentTabByElem('content', function(id){
+						sideMenu.selectItem(id);
+					});
+				} else {
+					return;
+				}
+			}
+
+			// 修改标题
+			this.changeTabTitle = function(id, title) {
+				laytpTab.changeTabTitleById('content', id ,title);
+			}
+
 			this.jump = function(id, title, url) {
 				if (config.tab.muiltTab) {
 					bodyTab.addTabOnly({
@@ -330,6 +422,10 @@ layui.define([
 					sideMenu.selectItem(id);
 					bodyFrame.changePage(url, title, true);
 				}
+			}
+
+			this.isMuiltTab = function(option) {
+				return option.tab.muiltTab
 			}
 		};
 
@@ -461,7 +557,7 @@ layui.define([
 						$("[data-select-bgcolor='" + menu + "']").addClass("layui-this");
 					}
 					$(document).off("click", '#layui-layer-shade' + index).on("click", '#layui-layer-shade' + index, function () {
-					// $('#layui-layer-shade' + index).click(function() {
+						// $('#layui-layer-shade' + index).click(function() {
 						var $layero = $('#layui-layer' + index);
 						$layero.animate({
 							left: $layero.offset().left + $layero.width()
