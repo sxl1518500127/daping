@@ -42,6 +42,7 @@ layui.define(["jquery","layer"], function (exports) {
 		}
 		style += '.laytp-btn-primary {background-color:' + color + '!important}';
 		style += '.layui-input:focus,.layui-textarea:focus {border-color: '+ color +'!important;}'
+		style += '.layui-input:focus,.layui-textarea:focus {box-shadow: 0px 0px 2px 1px '+ color +'!important;}'
 		// style += '.layui-form-checked[lay-skin=primary] i {border-color: '+ color +'!important;background-color: ' + color + ';}'
 		style += '.layui-form-onswitch { border-color: ' + color + '!important;; background-color: '+color+'!important;;}'
 		style += '.layui-form-radio:hover *, .layui-form-radioed, .layui-form-radioed>i {color: ' + color + '!important;}'
@@ -79,6 +80,7 @@ layui.define(["jquery","layer"], function (exports) {
 		style += '.layui-layer-title{background-color:'+color+'!important}'
 		style += '.layui-form-checkbox[lay-skin=primary]:hover i{border-color:'+color+'!important;}'
 		style += '.layui-checkbox-disabled[lay-skin=primary]:hover i{border-color:#d2d2d2!important;}'
+		style += '.layui-form .layui-form-item .title{color:'+color+';}'
 		var colorPane = $("#laytp-admin-color");
 		if(colorPane.length>0){
 			colorPane.html(style);

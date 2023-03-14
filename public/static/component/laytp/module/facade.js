@@ -209,9 +209,17 @@ layui.define([
             }
         },
 
-        //清空所有缓存数据
+        // 清空所有缓存数据
+        // 不清空与主题样式有关的数据缓存
         clearCache: function(){
+            // var themeStorageKeys = ['theme-color','theme-menu','theme-color-context'];
+            var themeColor = localStorage.getItem('theme-color');
+            var themeMenu = localStorage.getItem('theme-menu');
+            var themeColorContext = localStorage.getItem('theme-color-context');
             localStorage.clear();
+            localStorage.setItem('theme-color', themeColor);
+            localStorage.setItem('theme-menu', themeMenu);
+            localStorage.setItem('theme-color-context', themeColorContext);
             sessionStorage.clear();
             var tokenKey = layui.context.get("tokenCookieKey") ? layui.context.get("tokenCookieKey") : "laytpAdminToken";
             facade.delCookie(tokenKey);
