@@ -404,9 +404,47 @@ layui.define([
 				}
 			}
 
+			// 关闭所有tab
+			this.closeAllTab = function() {
+				if (this.isMuiltTab(config) === "true" || this.isMuiltTab(config) === true) {
+					laytpTab.delAllTabByElem('content', function(id){
+						sideMenu.selectItem(id);
+					});
+				} else {
+					return;
+				}
+			}
+
+			// 关闭其他选项卡
+			this.closeOtherTab = function() {
+				if (this.isMuiltTab(config) === "true" || this.isMuiltTab(config) === true) {
+					laytpTab.delOtherTabByElem('content', function(id){
+						sideMenu.selectItem(id);
+					});
+				} else {
+					return;
+				}
+			}
+
 			// 修改标题
 			this.changeTabTitle = function(id, title) {
 				laytpTab.changeTabTitleById('content', id ,title);
+			}
+
+			// 切换页面
+			this.changeIframe = function(id, title, url) {
+				if (this.isMuiltTab(config) === "true" || this.isMuiltTab(config) === true) {
+					bodyTab.addTabOnly({
+						id: id,
+						title: title,
+						url: url,
+						icon: null,
+						close: true
+					}, 300);
+				} else {
+					sideMenu.selectItem(id);
+					bodyFrame.changePage(url, true);
+				}
 			}
 
 			this.jump = function(id, title, url) {
@@ -421,6 +459,18 @@ layui.define([
 				} else {
 					sideMenu.selectItem(id);
 					bodyFrame.changePage(url, title, true);
+				}
+			}
+
+			this.fullScreen = function() {
+				if ($(".fullScreen").hasClass("layui-icon-screen-restore")) {
+					screenFun(2).then(function() {
+						$(".fullScreen").eq(0).removeClass("layui-icon-screen-restore");
+					});
+				} else {
+					screenFun(1).then(function() {
+						$(".fullScreen").eq(0).addClass("layui-icon-screen-restore");
+					});
 				}
 			}
 

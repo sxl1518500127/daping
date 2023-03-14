@@ -149,7 +149,7 @@ layui.define(['jquery', 'element'], function(exports) {
 	laytpTab.prototype.addTab = function(opt) {
 		var title = '';
 		if (opt.close) {
-			title += '<span class="laytp-tab-active"></span><span class="able-close">' + opt.title +
+			title += '<span class="laytp-tab-active"></span><span class="able-close title">' + opt.title +
 				'</span><i class="layui-icon layui-unselect layui-tab-close">ဆ</i>';
 		} else {
 			title += '<span class="laytp-tab-active"></span><span class="disable-close">' + opt.title +
@@ -180,6 +180,18 @@ layui.define(['jquery', 'element'], function(exports) {
 		}
 	};
 
+	// 关闭所有选项卡
+	laytpTab.prototype.delAllTabByElem = function(elem, callback) {
+		var currentId = $(".layui-tab[lay-filter='" + elem + "'] .layui-tab-title .layui-this").attr(
+			"lay-id");
+		var tabtitle = $(".layui-tab[lay-filter='" + elem + "'] .layui-tab-title li");
+		$.each(tabtitle, function(i) {
+			if ($(this).find("span").is(".able-close")) {
+				tabDelete(elem, $(this).attr("lay-id"), callback);
+			}
+		})
+	}
+
 	// 根据过滤 filter 标识, 删除当前选项卡
 	laytpTab.prototype.delCurrentTabByElem = function(elem, callback) {
 		var currentTab = $(".layui-tab[lay-filter='" + elem + "'] .layui-tab-title .layui-this");
@@ -189,11 +201,32 @@ layui.define(['jquery', 'element'], function(exports) {
 		}
 	};
 
+	// 关闭其他选项卡
+	laytpTab.prototype.delOtherTabByElem = function(elem, callback) {
+		var currentId = $(".layui-tab[lay-filter='" + elem + "'] .layui-tab-title .layui-this").attr(
+			"lay-id");
+		var tabtitle = $(".layui-tab[lay-filter='" + elem + "'] .layui-tab-title li");
+		$.each(tabtitle, function(i) {
+			if ($(this).attr("lay-id") != currentId) {
+				if ($(this).find("span").is(".able-close")) {
+					tabDelete(elem, $(this).attr("lay-id"), callback);
+				}
+			}
+		})
+	}
+
+	// 修改标题
+	laytpTab.prototype.changeTabTitleById = function(elem, id, title) {
+		var currentTab = $(".layui-tab[lay-filter='" + elem + "'] .layui-tab-title [lay-id='" + id +
+			"'] .title");
+		currentTab.html(title);
+	}
+
 	// 通过过滤 filter 标识, 新增标签页
 	laytpTab.prototype.addTabOnlyByElem = function(elem, opt, time) {
 		var title = '';
 		if (opt.close) {
-			title += '<span class="laytp-tab-active"></span><span class="able-close">' + opt.title +
+			title += '<span class="laytp-tab-active"></span><span class="able-close title">' + opt.title +
 				'</span><i class="layui-icon layui-unselect layui-tab-close">ဆ</i>'
 		} else {
 			title += '<span class="laytp-tab-active"></span><span class="disable-close">' + opt.title +
@@ -277,7 +310,7 @@ layui.define(['jquery', 'element'], function(exports) {
 	laytpTab.prototype.addTabOnly = function(opt, time) {
 		var title = '';
 		if (opt.close) {
-			title += '<span class="laytp-tab-active"></span><span class="able-close">' + opt.title +
+			title += '<span class="laytp-tab-active"></span><span class="able-close title">' + opt.title +
 				'</span><i class="layui-icon layui-unselect layui-tab-close">ဆ</i>';
 		} else {
 			title += '<span class="laytp-tab-active"></span><span class="disable-close">' + opt.title +
@@ -483,7 +516,7 @@ layui.define(['jquery', 'element'], function(exports) {
 
 			if (item.close) {
 				// 当 前 选 项 卡 可 以 关 闭
-				TitleItem += '<span class="able-close">' + item.title + '</span>';
+				TitleItem += '<span class="able-close title">' + item.title + '</span>';
 			} else {
 				// 当 前 选 项 卡 不 允 许 关 闭
 				TitleItem += '<span class="disable-close">' + item.title + '</span>';
