@@ -74,6 +74,17 @@
 	background-color: #2d8cf0!important
 }
 
+.laytp-btn-normal[plain] {
+	color: #1E9FFF !important;
+	background: #c7e3f7 !important;
+	border-color: #c7e3f7 !important;
+}
+
+.laytp-btn-normal[plain]:hover {
+	color: white !important;
+	background-color: #63b3ed !important
+}
+
 .laytp-btn-success[plain] {
 	color: #67c23a !important;
 	background: #f0f9eb !important;
