@@ -40,7 +40,6 @@ class AdminMenu extends Migrator
         $table
             ->addColumn('name', 'string', ['length' => 100, 'default' => '', 'comment' => '名称'])
             ->addColumn('href', 'string', ['length' => 255, 'default' => '', 'comment' => '点击菜单，打开的url地址'])
-            ->addColumn('open_type', 'string', ['length' => 255, 'default' => '_iframe', 'comment' => '打开方式,_iframe=iframe的地址和_blank=新窗口打开'])
             ->addColumn('rule', 'string', ['length' => 100, 'default' => '', 'comment' => '路由规则'])
             ->addColumn('is_menu', 'boolean', ['default' => 1, 'comment' => '是否为menu.2=不是,1=是'])
             ->addColumn('sort', 'integer', ['default' => 0, 'comment' => '排序，从大到小，倒叙排序'])
@@ -64,7 +63,6 @@ class AdminMenu extends Migrator
             '2'  => [
                 'name'        => '控制面板',
                 'href'        => '/admin/console.html',
-                'open_type'   => '_iframe',
                 'pid'         => 1,
                 'icon'        => 'layui-icon layui-icon-console',
                 'des'         => '控制面板',
@@ -82,7 +80,6 @@ class AdminMenu extends Migrator
             '4'  => [
                 'name'        => '管理员管理',
                 'href'        => '/admin/user/index.html',
-                'open_type'   => '_iframe',
                 'pid'         => 3,
                 'des'         => '管理员管理',
                 'create_time' => date('Y-m-d H:i:s'),
@@ -181,7 +178,6 @@ class AdminMenu extends Migrator
             '15' => [
                 'name'        => '角色管理',
                 'href'        => '/admin/role/index.html',
-                'open_type'   => '_iframe',
                 'pid'         => 3,
                 'des'         => '角色管理',
                 'create_time' => date('Y-m-d H:i:s'),
@@ -262,7 +258,6 @@ class AdminMenu extends Migrator
             '24' => [
                 'name'        => '菜单管理',
                 'href'        => '/admin/menu/index.html',
-                'open_type'   => '_iframe',
                 'pid'         => 3,
                 'des'         => '菜单管理',
                 'create_time' => date('Y-m-d H:i:s'),
