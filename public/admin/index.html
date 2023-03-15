@@ -120,7 +120,6 @@
 				// ajax请求，更新缓存
 				facade.ajax({route: '/admin.user/loginInfo',successAlert:false}).done(function(res){
 					if (res['code'] === 0) {
-						sessionStorage.clear();
 						ltVersion = res.data.ltVersion;
 						context.put("user", res.data.user);
 						context.put("authList", res.data.authList);
