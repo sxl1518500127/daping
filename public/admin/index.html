@@ -256,6 +256,7 @@
 
 						// 重新渲染菜单
 						window.renderMenu = function(){
+							sessionStorage.removeItem('content-laytp-tab-data');
 							$(".search-menu").val('');
 							layui.admin.setConfigPath(laytpConfigYmlPath);
 							var config = layui.admin.readConfig();
