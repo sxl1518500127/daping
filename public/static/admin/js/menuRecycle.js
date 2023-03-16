@@ -89,7 +89,7 @@ layui.use(['laytp'], function () {
                     if (res.code === 0) {
                         parent.funController.tableRender();
                         funRecycleController.tableRender();
-                        parent.parent.renderMenu();//重新渲染菜单
+                        parent.layui.menu.renderMenu();//重新渲染菜单
                     }
                 });
             }else{
@@ -116,7 +116,7 @@ layui.use(['laytp'], function () {
                     if (res.code === 0) {
                         parent.funController.tableRender();
                         funRecycleController.tableRender();
-                        parent.parent.renderMenu();//重新渲染菜单
+                        parent.layui.menu.renderMenu();//重新渲染菜单
                     }
                 });
             } else {

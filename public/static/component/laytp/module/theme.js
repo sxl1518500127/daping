@@ -57,7 +57,7 @@ layui.define(["jquery","layer"], function (exports) {
 		style += '.laytp-text{color:' + color + '!important}';
 		style += '.laytp-collasped-pe{background-color:'+color+'!important}'
 		style += '.layui-form-select dl dd.layui-this{background-color:'+color+'}'
-		style += '.tag-item-normal{background:'+color+'!important}';
+		style += '.tag-item-primary{background:'+color+'!important}';
 		style += '.step-item-head.step-item-head-active{background-color:'+color+'}'
 		style += '.step-item-head{border: 3px solid '+color+'!important;}'
 		style += '.step-item-tail i{background-color:'+color+'!important}'

@@ -125,7 +125,7 @@
                 if(res.code === 0){
                     parent.layui.layer.close(parent.layui.layer.getFrameIndex(window.name));//关闭当前页
                     parent.funController.tableRender();
-                    parent.parent.renderMenu();//重新渲染菜单
+                    parent.layui.menu.renderMenu();//重新渲染菜单
                 }
                 btnAnim.stop();
             }).fail(function(){
