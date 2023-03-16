@@ -88,7 +88,7 @@ layui.use(["laytp"], function () {
                 }
                 facade.popupConfirm({text: "确定删除么?", route: window.apiPrefix + "del", data: {ids: ids}}, function(){
                     funController.tableRender();
-                    parent.parent.renderMenu();//重新渲染菜单
+                    parent.layui.menu.renderMenu();//重新渲染菜单
                 });
             }else{
                 //默认按钮点击事件，包括添加按钮和回收站按钮
@@ -133,7 +133,7 @@ layui.use(["laytp"], function () {
             if (obj.event === "del") {
                 facade.popupConfirm({text: "真的删除么?", route: window.apiPrefix + "del", data: {ids: [obj.data.id]}},function(){
                     obj.del();
-                    parent.parent.renderMenu();//重新渲染菜单
+                    parent.layui.menu.renderMenu();//重新渲染菜单
                 });
             }else{
                 var defaultTableTool = layui.context.get("defaultTableTool");

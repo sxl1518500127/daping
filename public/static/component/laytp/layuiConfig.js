@@ -52,7 +52,6 @@ layui.config({
         "/component/laytp/css/module/step.css",
         "/component/laytp/css/module/card.css",
         "/component/laytp/css/module/tab.css",
-        "/component/laytp/css/module/tag.css",
         "/component/laytp/css/module/verticalCard.css",
         "/component/laytp/css/module/prettify.css",
         "/component/laytp/css/module/operationDropdown.css",

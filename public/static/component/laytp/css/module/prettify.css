@@ -18,10 +18,6 @@
     padding-top: 0;
 }
 
-.layui-card-body {
-    background-color: #fdfdfd;
-}
-
 .layui-colorpicker.layui-colorpicker-xs{
     width:26px !important;
     height:26px !important;

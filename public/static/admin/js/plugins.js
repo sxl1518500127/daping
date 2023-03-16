@@ -151,7 +151,7 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
                         }, function(res){
                             layui.context.put("pluginConf", res.data.pluginConf);//修改插件配置信息
                             layui.table.reload("laytp-table");
-                            parent.parent.renderMenu();//重新渲染菜单
+                            parent.layui.menu.renderMenu();//重新渲染菜单
                         });
                         break;
                     // 安装最新版本
@@ -207,7 +207,7 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
             if(res.code === 0){
                 layui.context.put("pluginConf", res.data.pluginConf);//修改插件配置信息
                 layui.table.reload("laytp-table");
-                parent.parent.renderMenu();//重新渲染菜单
+                parent.layui.menu.renderMenu();//重新渲染菜单
             }else if(res.code === 1){
                 facade.popupDiv({
                     title: "会员信息",
