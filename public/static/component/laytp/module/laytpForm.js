@@ -176,13 +176,13 @@ layui.define([
          *      data-name="name"//非必设，提交表单时的name，id和name属性不能都为空
          *      data-sourceType="route"//非必设，默认为data，标注数据类型，data=直接解析数据；route=ajax请求后台api接口数据；
          *      //必设，data-source支持两种数据结构数组和对象，url类型也可以返回这两种数据结构
-         *      data-source='[{"name":"唱歌","id":"1"},{"name":"跳舞","id":"2"},{"name":"朗诵","id":"3"},{"name":"武术","id":"4"}]'//这种，对应的data-sourceType="data"，不需要指定data-textField和data-valueField，默认使用name的值作为展示的文本，value的值作为表单提交的值
+         *      data-source='[{"name":"唱歌","id":"1"},{"name":"跳舞","id":"2"},{"name":"朗诵","id":"3"},{"name":"武术","id":"4"}]'//这种，对应的data-sourceType="data"，不需要指定data-textField和data-valueField，默认使用name的值作为展示的文本，id的值作为表单提交的值
          *      data-source='[{"text":"唱歌","value":"1"},{"text":"跳舞","value":"2"},{"text":"朗诵","value":"3"},{"text":"武术","value":"4"}]'//这种，对应的data-sourceType="data"，需要指定data-textField="text"，data-valueField="value"
          *      data-source='{1:"唱歌",2:"跳舞",3:"朗诵",4:"武术"}'//这种，对应的data-sourceType="data"，key就是表单提交的值，value就是展示的文本
          *      data-source="plugin/core/auth.menu/getTreeList" //这种，对应的data-sourceType="route"，这里是一个Api接口地址，返回的数据结构是数组或者对象，具体请参考当data-sourceType="data"时，data-source的说明
          *      data-param='{"name":{"value":1,"condition":"LIKE"}}'//非必填，2.1.0修改，请求后台接口地址时，需要传递的参数，json字符串，会拼接到search_param参数中进行请求
          *      data-customParam='{"name":"name的值"}'//非必填，2.1.0新增，自定义参数，原样在ajax请求中作为参数进行请求
-         *      data-search="true"//非必设，2.1.0新增，是否开启自定义搜索，true=开启，false=不开启，默认false
+         *      data-search="true"//非必设，2.1.0新增，是否开启自定义搜索，true=开启，false=不开启，默认true
          *      data-searchParam=''//非必设，2.1.0新增，进行自定义搜索时，数据源查询条件，json数据格式，会拼接到search_param参数中进行请求
          *          数据范例：{"字段名1":{"condition":"搜索条件"},"字段名2":{"condition":"搜索条件"}...}
          *              数据示例：{"name":{"condition":"LIKE"}}
@@ -240,7 +240,7 @@ layui.define([
             }
 
             obj = $(el);
-            let id = obj.data("name");
+            let id = obj.data("id");
             let name = obj.data("name");
             if (!id && !name) {
                 facade.error("xmSelect组件data-id和data-name属性值均未定义");
@@ -264,7 +264,7 @@ layui.define([
                 sourceType: obj.data("sourcetype") ? obj.data("sourcetype") : "data",
                 source: source,
                 param: obj.data("param") ? obj.data("param") : {},
-                customParam: obj.data("param") ? obj.data("param") : {},
+                customParam: obj.data("customparam") ? obj.data("customparam") : {},
                 search: obj.data("search") ? obj.data("search") : false,
                 searchParam: obj.data("searchparam") ? obj.data("searchparam") : {},
                 searchCustomParam: obj.data("searchcustomparam") ? obj.data("searchcustomparam") : {},
@@ -299,7 +299,6 @@ layui.define([
 
             if (window.xmSelectData[id].sourceType == 'data') {
                 if (typeof window.xmSelectData[id].source != "object") {
-                    console.log(window.xmSelectData[id].source);
                     facade.error("data-id=" + id + "的xmSelect下拉框组件，data-source属性值需要是一个正确的json字符串");
                     return false;
                 }
@@ -768,6 +767,9 @@ layui.define([
                 radio: true,
                 clickClose: true,
                 tips: window.linkageXmSelectData[id].placeholder,
+                theme: {
+                    color: localStorage.getItem("theme-color-context")
+                },
                 filterMethod: function (val, item, index, prop) {
                     if (val) {
                         //主标题中包含的大小写都搜索出来
@@ -1442,6 +1444,370 @@ layui.define([
      */
     laytpForm.renderXmSelect = function (item) {
         layui.laytpForm.initDataOne['xmSelectOne'].call(this, item);
+    };
+
+    /**
+     * 动态更新某一个具体的xmSelect
+     * @param id xmSelect的id属性值
+     * @param options object，需要更新的值
+     */
+    laytpForm.updateXmSelect = function (id, options) {
+        window.xmSelectData[id] = {
+            id: options.hasOwnProperty('id') ? options.id : window.xmSelectData[id].id,
+            name: options.hasOwnProperty('name') ? options.name : window.xmSelectData[id].name,
+            sourceType: options.hasOwnProperty('sourceType') ? options.sourceType : window.xmSelectData[id].sourceType,
+            source: options.hasOwnProperty('source') ? options.source : window.xmSelectData[id].source,
+            param: options.hasOwnProperty('param') ? options.param : window.xmSelectData[id].param,
+            customParam: options.hasOwnProperty('customParam') ? options.customParam : window.xmSelectData[id].customParam,
+            search: options.hasOwnProperty('search') ? options.search : window.xmSelectData[id].search,
+            searchParam: options.hasOwnProperty('search') ? options.search : window.xmSelectData[id].search,
+            searchCustomParam: options.hasOwnProperty('searchCustomParam') ? options.searchCustomParam : window.xmSelectData[id].searchCustomParam,
+            textField: options.hasOwnProperty('textField') ? options.textField : window.xmSelectData[id].textField,
+            subTextField: options.hasOwnProperty('subTextField') ? options.subTextField : window.xmSelectData[id].subTextField,
+            valueField: options.hasOwnProperty('valueField') ? options.valueField : window.xmSelectData[id].valueField,
+            iconField: options.hasOwnProperty('iconField') ? options.iconField : window.xmSelectData[id].iconField,
+            sourceTree: options.hasOwnProperty('sourceTree') ? options.sourceTree : window.xmSelectData[id].sourceTree,
+            treeType: options.hasOwnProperty('treeType') ? options.treeType : window.xmSelectData[id].treeType,
+            onchange: options.hasOwnProperty('onchange') ? options.onchange : window.xmSelectData[id].onchange,
+            paging: options.hasOwnProperty('paging') ? options.paging : window.xmSelectData[id].paging,
+            pageSize: options.hasOwnProperty('pageSize') ? options.pageSize : window.xmSelectData[id].pageSize,
+            radio: options.hasOwnProperty('radio') ? options.radio : window.xmSelectData[id].radio,
+            strict: options.hasOwnProperty('strict') ? options.strict : (options.hasOwnProperty('radio') ? !(options.radio === true) : window.xmSelectData[id].strict),
+            selected: options.hasOwnProperty('selected') ? options.selected : window.xmSelectData[id].selected,
+            max: options.hasOwnProperty('max') ? options.max : window.xmSelectData[id].max,
+            direction: options.hasOwnProperty('direction') ? options.direction : window.xmSelectData[id].direction,
+            layVerify: options.hasOwnProperty('layVerify') ? options.layVerify : window.xmSelectData[id].layVerify,
+            layVerType: options.hasOwnProperty('layVerType') ? options.layVerType : window.xmSelectData[id].layVerType,
+            placeholder: options.hasOwnProperty('placeholder') ? options.placeholder : window.xmSelectData[id].placeholder,
+            searchKeyword: '',
+            onNum: 0,
+        }
+
+        if (window.xmSelectData[id].sourceType != 'data') {
+            var jsonTypeAttr = ['param', 'customParam', 'searchParam', 'searchCustomParam'];
+            for (key in jsonTypeAttr) {
+                if (typeof window.xmSelectData[id][jsonTypeAttr[key]] != "object") {
+                    console.log(window.xmSelectData[id][jsonTypeAttr[key]]);
+                    facade.error(id + "在调用updateXmSelect时， " + jsonTypeAttr[key] + "属性值需要是一个对象");
+                    return false;
+                }
+            }
+        }
+
+        if (window.xmSelectData[id].sourceType == 'data') {
+            if (typeof window.xmSelectData[id].source != "object") {
+                facade.error(id + '在调用updateXmSelect时，source属性值需要是一个对象');
+                return false;
+            }
+        }
+
+        // 定义树形结构渲染参数
+        let renderTreeOptions = {};
+        // 定义级联模式渲染参数
+        let renderCascaderOptions = {};
+        // 赋值树形结构渲染参数和级联模式渲染参数
+        if (window.xmSelectData[id].sourceTree) {
+            if (window.xmSelectData[id].treeType === 'tree') {
+                renderTreeOptions = {
+                    //是否显示树状结构
+                    show: true,
+                    //是否展示三角图标
+                    showFolderIcon: true,
+                    //是否显示虚线
+                    showLine: true,
+                    //间距
+                    indent: 20,
+                    //默认展开节点的数组, 为 true 时, 展开所有节点
+                    expandedKeys: true,
+                    //是否严格遵守父子模式
+                    strict: window.xmSelectData[id].strict,
+                    //是否开启极简模式
+                    simple: true,
+                    clickExpand: false,
+                    clickCheck: true,
+                };
+            } else if (window.xmSelectData[id].treeType === 'tree-group') {
+                renderTreeOptions = {
+                    //是否显示树状结构
+                    show: false,
+                    //是否展示三角图标
+                    showFolderIcon: true,
+                    //是否显示虚线
+                    showLine: true,
+                    //间距
+                    indent: 20,
+                    //默认展开节点的数组, 为 true 时, 展开所有节点
+                    expandedKeys: true,
+                    //是否严格遵守父子模式
+                    strict: window.xmSelectData[id].strict,
+                    //是否开启极简模式
+                    simple: true,
+                    clickExpand: false,
+                    clickCheck: true,
+                };
+            } else {
+                renderCascaderOptions.cascader = {
+                    show: true,
+                    indent: 200,
+                    //是否严格遵守父子模式
+                    strict: window.xmSelectData[id].strict,
+                };
+            }
+        }
+        // 定义渲染参数
+        let renderOptions = {
+            language: 'zn',
+            data: [],
+            filterable: true,
+            filterMethod: function (val, item, index, prop) {
+                if (val) {
+                    //主标题中包含的大小写都搜索出来
+                    if (window.xmSelectData[id].textField && item[window.xmSelectData[id].textField].toLowerCase().indexOf(val.toLowerCase()) !== -1) {
+                        return true;
+                        //副标题中包含的大小写都搜索出来
+                    } else if (window.xmSelectData[id].subTextField && item[window.xmSelectData[id].subTextField].toLowerCase().indexOf(val.toLowerCase()) !== -1) {
+                        return true;
+                    }
+                    return false;//其他的就不要了
+                } else {
+                    return true;
+                }
+            },
+            radio: window.xmSelectData[id].radio,
+            searchTips: "输入关键字进行搜索",
+            maxMethod: function (selectedData) {
+                facade.error("最多可选" + selectedData.length + "个数据");
+            },
+            layVerify: window.xmSelectData[id].layVerify,
+            layVerType: window.xmSelectData[id].layVerType,
+            clickClose: window.xmSelectData[id].radio,
+            tips: window.xmSelectData[id].placeholder,
+            toolbar: {
+                show: !(window.xmSelectData[id].radio === true),
+                list: ['ALL', 'REVERSE', 'CLEAR']
+            },
+            theme: {
+                color: localStorage.getItem("theme-color-context")
+            },
+            direction: window.xmSelectData[id].direction,
+            textField: window.xmSelectData[id].textField,
+            subTextField: window.xmSelectData[id].subTextField,
+            valueField: window.xmSelectData[id].valueField,
+            iconField: window.xmSelectData[id].iconField,
+            sourceTree: window.xmSelectData[id].sourceTree,
+            treeType: window.xmSelectData[id].treeType,
+            paging: window.xmSelectData[id].paging,
+            pageSize: window.xmSelectData[id].pageSize,
+            show: function () {
+                $('.xm-search-input', xmSelectObj[id].dom)
+                    .val(xmSelectData[id].searchKeyword)
+                    .focus();
+            },
+            on: function (params) {
+                window.xmSelectData[id].onNum++;
+                if (window.xmSelectData[id].onchange) {
+                    if (typeof window[window.xmSelectData[id].onchange] === "function") {
+                        if (!window.xmSelectData[id].selected) {
+                            window[window.xmSelectData[id].onchange].call(this, params);
+                        } else {
+                            if (window.xmSelectData[id].paging) {
+                                if (window.xmSelectData[id].onNum > 1) {
+                                    window[window.xmSelectData[id].onchange].call(this, params);
+                                }
+                            } else {
+                                window[window.xmSelectData[id].onchange].call(this, params);
+                            }
+                        }
+                    } else {
+                        facade.error(window.xmSelectData[id].onchange + "回调函数未定义");
+                    }
+                }
+            },
+            model: {
+                label: {
+                    block: {
+                        template: function (item) {
+                            let template = item[window.xmSelectData[id].textField];
+                            template = window.xmSelectData[id].iconField ? '<i class="' + item[window.xmSelectData[id].iconField] + ' margin-right5"></i>' + template : template;
+                            return template;
+                        },
+                        showIcon: !(window.xmSelectData[id].radio === true)
+                    },
+                },
+                icon: (window.xmSelectData[id].radio === true && !window.xmSelectData[id].sourceTree) ? "hidden" : "show",
+            },
+            template: function (item) {
+                let template = item.item[window.xmSelectData[id].textField];
+                template = window.xmSelectData[id].iconField ? '<i class="' + item.item[window.xmSelectData[id].iconField] + ' margin-right5"></i>' + template : template;
+                if (window.xmSelectData[id].subTextField.indexOf('.') !== -1) {
+                    var subTextFieldArr = window.xmSelectData[id].subTextField.split('.');
+                    if (item.item[subTextFieldArr[0]]) {
+                        template = template + '<span style="position: absolute; right: 0;">' + item.item[subTextFieldArr[0]][subTextFieldArr[1]] + '</span>';
+                    }
+                } else {
+                    template = window.xmSelectData[id].subTextField ? template + '<span style="position: absolute; right: 0;">' + item.item[window.xmSelectData[id].subTextField] + '</span>' : template;
+                }
+                return template;
+            },
+            prop: {
+                name: window.xmSelectData[id].textField
+                , value: window.xmSelectData[id].valueField
+            },
+            tree: renderTreeOptions,
+            cascader: renderCascaderOptions,
+            autoRow: true, // 如果选中的项目过多，会自动变动输入框的高度
+        };
+
+        // 根据数据来源的不同，进行不同方式的渲染xmSelect组件
+        if (window.xmSelectData[id].sourceType === "route") {
+            // 只要是route方式获取数据进行渲染组件，那么就需要先组合查询条件
+            let ajaxParams = {};
+            var param, customParam, searchParam, searchCustomParam = {};
+            var key;
+            ajaxParams['search_param'] = {};
+            if (window.xmSelectData[id].selected && window.xmSelectData[id].selected !== "undefined") {
+                ajaxParams.selected = window.xmSelectData[id].selected.split(',');
+                ajaxParams.selectedField = window.xmSelectData[id].valueField;
+            }
+            if (window.xmSelectData[id].param) {
+                param = window.xmSelectData[id].param;
+                for (key in param) {
+                    ajaxParams['search_param'][key] = param[key];
+                }
+            }
+            if (window.xmSelectData[id].customParam) {
+                customParam = window.xmSelectData[id].customParam;
+                for (key in customParam) {
+                    ajaxParams[key] = customParam[key];
+                }
+            }
+
+            // 如果是树形结构的数据，是先进行ajax请求，然后渲染组件
+            if (window.xmSelectData[id].sourceTree) {
+                ajaxParams.is_tree = 1;
+                // 如果开启了search且searchParam或者searchCustomParam有值，就需要开启远程搜索
+                if (window.xmSelectData[id].search && (window.xmSelectData[id].searchParam || window.xmSelectData[id].searchCustomParam)) {
+                    renderOptions.remoteSearch = true;
+                    renderOptions.remoteMethod = function (val, cb, show, pageIndex) {
+                        if (window.xmSelectData[id].searchParam) {
+                            searchParam = window.xmSelectData[id].searchParam;
+                            for (var searchParamKey in searchParam) {
+                                ajaxParams['search_param'][searchParamKey] = searchParam[searchParamKey];
+                                ajaxParams['search_param'][searchParamKey]['value'] = val;
+                            }
+                        }
+
+                        if (window.xmSelectData[id].searchCustomParam) {
+                            searchCustomParam = window.xmSelectData[id].searchCustomParam;
+                            for (var searchCustomParamKey in searchCustomParam) {
+                                ajaxParams[searchCustomParamKey] = searchCustomParam[searchCustomParamKey];
+                                ajaxParams[searchCustomParamKey]['value'] = val;
+                            }
+                        }
+
+                        if (val) {
+                            if ($.isEmptyObject(window.xmSelectData[id].searchParam)) {
+                                ajaxParams['search_param'][window.xmSelectData[id].textField] = {
+                                    "condition": "LIKE",
+                                    "value": val
+                                };
+                            }
+                        } else {
+                            // 1. 用户在页面上先输入搜索值，后删除搜索值，如果没有如下删除语句，ajaxParams对象不会有改变，还是会用有值时的val进行查询
+                            // 2. 如果不进行任何判断，仅执行重新定义ajaxParams，会传递like空的查询条件
+
+                            // 所以当没有搜索值时，最好是删除查询条件
+                            Reflect.deleteProperty(ajaxParams['search_param'], window.xmSelectData[id].textField);
+                        }
+                    }
+                }
+                facade.ajax({
+                    method: "GET",
+                    route: window.xmSelectData[id].source,
+                    data: ajaxParams,
+                    successAlert: false
+                }).done(function (res) {
+                    renderOptions.paging = 0; // 是否分页的标识使用0和1，否则是一个字符串传递到后台
+                    renderOptions.data = res.data;
+                    window.xmSelectObj[id].update(renderOptions);
+                    if (window.xmSelectData[id].selected && window.xmSelectData[id].selected !== "undefined") {
+                        window.xmSelectObj[id].setValue(window.xmSelectData[id].selected.split(','));
+                    }
+                });
+            } else {
+                // 非树形结构渲染组件，需要开启远程分页进行组件渲染
+                renderOptions.pageRemote = true;
+                renderOptions.remoteMethod = function (val, cb, show, pageIndex) {
+                    window.xmSelectData[id].searchKeyword = val;
+                    //val: 搜索框的内容, 不开启搜索默认为空, cb: 回调函数, show: 当前下拉框是否展开, pageIndex: 当前第几页
+                    ajaxParams.paging = window.xmSelectData[id].paging ? 1 : 0;
+                    ajaxParams.page = pageIndex;
+                    ajaxParams.limit = window.xmSelectData[id].pageSize;
+
+                    if (window.xmSelectData[id].searchParam) {
+                        searchParam = window.xmSelectData[id].searchParam;
+                        for (var searchParamKey in searchParam) {
+                            ajaxParams['search_param'][searchParamKey] = searchParam[searchParamKey];
+                            ajaxParams['search_param'][searchParamKey]['value'] = val;
+                        }
+                    }
+
+                    if (window.xmSelectData[id].searchCustomParam) {
+                        searchCustomParam = window.xmSelectData[id].searchCustomParam;
+                        for (var searchCustomParamKey in searchCustomParam) {
+                            ajaxParams[searchCustomParamKey] = searchCustomParam[searchCustomParamKey];
+                            ajaxParams[searchCustomParamKey]['value'] = val;
+                        }
+                    }
+
+                    if (val) {
+                        if ($.isEmptyObject(window.xmSelectData[id].searchParam)) {
+                            ajaxParams['search_param'][window.xmSelectData[id].textField] = {
+                                "condition": "LIKE",
+                                "value": val
+                            };
+                        }
+                    } else {
+                        // 1. 用户在页面上先输入搜索值，后删除搜索值，如果没有如下删除语句，ajaxParams对象不会有改变，还是会用有值时的val进行查询
+                        // 2. 如果不进行任何判断，仅执行重新定义ajaxParams，会传递like空的查询条件
+
+                        // 所以当没有搜索值时，最好是删除查询条件
+                        Reflect.deleteProperty(ajaxParams['search_param'], window.xmSelectData[id].textField);
+                    }
+
+                    facade.ajax({
+                        route: source,
+                        data: ajaxParams,
+                        successAlert: false,
+                    }).done(response => {
+                        //这里是success的处理
+                        var res = window.xmSelectData[id].paging ? response.data : response;
+                        if (window.xmSelectData[id].selected && window.xmSelectData[id].selected !== "undefined") {
+                            var selectedArr = window.xmSelectData[id].selected.split(',');
+                        }
+                        for (var key in res.data) {
+                            if (facade.inArray(res.data[key][window.xmSelectData[id].valueField], selectedArr)) {
+                                res.data[key]["selected"] = true;
+                            } else {
+                                res.data[key]["selected"] = false;
+                            }
+                        }
+                        //回调需要两个参数, 第一个: 数据数组, 第二个: 总页码
+                        window.xmSelectData[id].paging ? cb(res.data, res.last_page) : cb(res.data);
+                    }).fail(err => {
+                        //这里是error的处理
+                        cb([], 0);
+                    });
+                };
+                window.xmSelectObj[id].update(renderOptions);
+            }
+        } else if (window.xmSelectData[id].sourceType === "data") {
+            renderOptions.data = window.xmSelectData[id].source;
+            window.xmSelectObj[id].update(renderOptions);
+            if (window.xmSelectData[id].selected && window.xmSelectData[id].selected !== "undefined") {
+                window.xmSelectObj[id].setValue(window.xmSelectData[id].selected.split(','));
+            }
+        }
     };
 
     /**
