@@ -15,7 +15,7 @@ namespace think;
 require __DIR__ . '/../vendor/autoload.php';
 
 define('DS', DIRECTORY_SEPARATOR);
-define('LT_VERSION', '2.1.0');
+define('LT_VERSION', '2.1.3');
 
 // 执行HTTP应用并响应
 $http = (new App())->http;
