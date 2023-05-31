@@ -1187,7 +1187,7 @@ layui.define([
          *      data-multi="true"//非必设，多文件模式，true=开启多文件模式，false=关闭多文件模式，默认false
          *      data-max="2"//非必设，多文件模式下有效的参数，设置允许最多上传的文件个数，默认不限制个数
          *      data-dir=""//非必设，上传的目录，允许不传，不传就传到storage目录下，如果不为空，则在storage目录下创建对应的目录，允许使用/指明多级目录
-         *      data-route=""//非必设，文件上传请求的后台地址，默认为facade.url("/admin.common/upload")，自定义的url返回数据格式要和/admin.common/upload保持一致
+         *      data-route=""//非必设，文件上传请求的后台地址，默认为/admin.common/upload，自定义的url返回数据格式要和/admin.common/upload保持一致
          *      data-uploaded=""//非必设，已经上传的文件路径，多个以英文半角的逗号+空格进行分割，用于编辑页面展示已经上传的文件
          *      data-uploadedId=""//非必设，已经上传的文件列表的ID值，多个以英文半角的逗号进行分割，用于编辑页面展示已经上传的文件Id
          *      data-uploadedFilename=""//非必设，已经上传的文件列表的数据库存储的文件名，多个以英文半角逗号+空格进行分割，用于编辑页面展示已经上传的文件名，目前仅上传文件时需要展示
@@ -1286,7 +1286,12 @@ layui.define([
          * <input //必须为input元素
          *  type="text" //type必须等于text，单行输入框
          *  class="layui-input laydate" //class中有laydate表示这个单行输入框需要渲染成时间选择器
-         *  data-type="month" //data-type表示时间选择器的类型，默认为datetime，year=年选择器，只提供年列表选择，month=年月选择器，只提供年-月选择，date=日期选择器，可选择格式：年-月-日，time=时间选择器，可选择格式为时:分:秒，datetime=日期时间选择器，可选择格式为：年-月-日 时:分:秒
+         *  data-type="month" //data-type表示时间选择器的类型，默认为datetime，
+         *      - year=年选择器，只提供年列表选择，
+         *      - month=年月选择器，只提供年-月选择，
+         *      - date=日期选择器，可选择格式：年-月-日，
+         *      - time=时间选择器，可选择格式为时:分:秒，
+         *      - datetime=日期时间选择器，可选择格式为：年-月-日 时:分:秒
          *  date-isRange="false" // 表示是否为范围选择器，默认为false
          *  data-done="时间选择完毕之后的回调函数名" // 非必填
          - 比如定义的值为callbackFun，然后在全局定义如下函数即可执行回调
