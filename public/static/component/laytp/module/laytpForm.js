@@ -1284,6 +1284,7 @@ layui.define([
         /**
          * 时间选择器
          * <input //必须为input元素
+         *  readonly // 只读状态。加上这个属性，时间选择器输入框就不允许手动修改
          *  type="text" //type必须等于text，单行输入框
          *  class="layui-input laydate" //class中有laydate表示这个单行输入框需要渲染成时间选择器
          *  data-type="month" //data-type表示时间选择器的类型，默认为datetime，
