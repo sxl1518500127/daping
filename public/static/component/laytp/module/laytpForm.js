@@ -1493,7 +1493,6 @@ layui.define([
             var jsonTypeAttr = ['param', 'customParam', 'searchParam', 'searchCustomParam'];
             for (key in jsonTypeAttr) {
                 if (typeof window.xmSelectData[id][jsonTypeAttr[key]] != "object") {
-                    console.log(window.xmSelectData[id][jsonTypeAttr[key]]);
                     facade.error(id + "在调用updateXmSelect时， " + jsonTypeAttr[key] + "属性值需要是一个对象");
                     return false;
                 }
