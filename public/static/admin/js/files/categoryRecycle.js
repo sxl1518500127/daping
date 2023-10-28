@@ -42,7 +42,7 @@ layui.use(['laytp'], function () {
 				,{field:'sort',title:'排序',align:'center',templet:function(d){
                         return laytpForm.tableForm.recycleEditInput('sort',d,'/admin.files.category/setSort');
                     }}
-                ,{field:'operation',title:'操作',align:'center',toolbar:'#recycle-default-bar',width:140,fixed:'right'}
+                ,{field:'operation',title:'操作',align:'center',toolbar:'#recycle-default-bar',width:180,fixed:'right'}
             ]]
         });
 

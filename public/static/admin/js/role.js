@@ -43,7 +43,7 @@ layui.use(["laytp"], function () {
                     toolbar: "#default-bar",
                     fixed: "right",
                     align: "center",
-                    width: 140
+                    width: 180
                 }
             ]]
         });

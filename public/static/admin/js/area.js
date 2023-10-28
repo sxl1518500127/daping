@@ -46,7 +46,7 @@ layui.use(["laytp"], function () {
                         return laytpForm.tableForm.editInput('sort',d,'/admin.area/setSort');
                     }}
 				,{field:'create_time',title:'创建时间',align:'center'}
-                ,{field:'operation',title:'操作',align:'center',toolbar:'#default-bar',width:185,fixed:'right'}
+                ,{field:'operation',title:'操作',align:'center',toolbar:'#default-bar',width:180,fixed:'right'}
             ]]
         });
 
