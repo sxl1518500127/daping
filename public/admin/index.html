@@ -22,11 +22,11 @@
 			localStorage.setItem("adminApiDomain","");// 请求后台接口的域名
 			localStorage.setItem("staticDomain","");// 请求静态资源的域名
 			if(localStorage.getItem("staticDomain")){
-				document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/layui/css/layui.css?v="+localStorage.getItem("version")+"'>");
+				document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/laytp/css/laytp.css?v="+localStorage.getItem("version")+"'>");
 				document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/admin/css/load.css?v="+localStorage.getItem("version")+"'>");
 				document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/admin/css/admin.css?v="+localStorage.getItem("version")+"'>");
 			}else{
-				document.write("<link rel='stylesheet' href='/static/component/layui/css/layui.css?v="+localStorage.getItem("version")+"'>");
+				document.write("<link rel='stylesheet' href='/static/component/laytp/css/laytp.css?v="+localStorage.getItem("version")+"'>");
 				document.write("<link rel='stylesheet' href='/static/admin/css/load.css?v="+localStorage.getItem("version")+"'>");
 				document.write("<link rel='stylesheet' href='/static/admin/css/admin.css?v="+localStorage.getItem("version")+"'>");
 			}
@@ -37,14 +37,23 @@
 		<!-- 布 局 框 架 -->
 		<div class="layui-layout layui-layout-admin">
 			<div class="layui-header">
+				<!-- 菜 单 顶 部 -->
+				<div class="layui-logo">
+					<!-- 图 标 -->
+					<img class="logo">
+					<!-- 标 题 -->
+					<span class="title"></span>
+				</div>
 				<!-- 顶 部 左 侧 功 能 -->
 				<ul class="layui-nav layui-layout-left">
 					<li class="collaspe layui-nav-item"><a href="javascript:void(0);" class="layui-icon layui-icon-shrink-right"></a></li>
 					<li class="refresh layui-nav-item"><a href="javascript:void(0);" class="layui-icon layui-icon-refresh-1" loading=600></a></li>
 				</ul>
-				<!-- 顶 部 右 侧 菜 单 -->
+				<!-- 多 系 统 菜 单 -->
 				<div id="control" class="layui-layout-control"></div>
+				<!-- 顶 部 右 侧 菜 单 -->
 				<ul class="layui-nav layui-layout-right">
+					<li class="layui-nav-item layui-hide-xs"><a href="#" class="menuSearch layui-icon layui-icon-search"></a></li>
 					<li class="layui-nav-item layui-hide-xs"><a href="javascript:void(0);" class="fullScreen layui-icon layui-icon-screen-full"></a></li>
 					<li class="layui-nav-item layui-hide-xs"><a href="http://www.laytp.com" class="layui-icon layui-icon-website"></a></li>
 					<li class="layui-nav-item layui-hide-xs message"></li>
@@ -73,15 +82,6 @@
 					<span class="title"></span>
 				</div>
 				<!-- 菜 单 内 容 -->
-				<div>
-				<ul class="layui-nav arrow layui-nav-tree laytp-nav-tree" style="display: block;">
-					<li class="layui-nav-item">
-						<div class="search">
-							<input type="text" class="layui-input search-menu" placeholder="搜索菜单">
-						</div>
-					</li>
-				</ul>
-				</div>
 				<div class="layui-side-scroll">
 					<div id="sideMenu"></div>
 				</div>
@@ -129,19 +129,20 @@
 						var user = res.data.user;
 						if(user){
 							layui.admin.setAvatar(user.avatar_file.path,user.nickname);
+                            layui.admin.setConfigType("yml");
+                            var laytpConfigYmlPath= '';
+                            if(localStorage.getItem("staticDomain")){
+                                laytpConfigYmlPath = localStorage.getItem("staticDomain") + "/component/laytp/config/laytp.config.yml?v=" + localStorage.getItem("version");
+                            }else{
+                                laytpConfigYmlPath = "/static/component/laytp/config/laytp.config.yml?v=" + localStorage.getItem("version")
+                            }
+                            layui.admin.setConfigPath(laytpConfigYmlPath);
+                            layui.admin.render();
+                            $('body').show();
 						}else{
                             facade.redirect("/admin/login.html");
 							return false;
 						}
-						layui.admin.setConfigType("yml");
-						var laytpConfigYmlPath= '';
-						if(localStorage.getItem("staticDomain")){
-							laytpConfigYmlPath = localStorage.getItem("staticDomain") + "/component/laytp/config/laytp.config.yml?v=" + localStorage.getItem("version");
-						}else{
-							laytpConfigYmlPath = "/static/component/laytp/config/laytp.config.yml?v=" + localStorage.getItem("version")
-						}
-						layui.admin.setConfigPath(laytpConfigYmlPath);
-						layui.admin.render();
 						// 登出逻辑
 						layui.admin.logout(function(){
 							layui.popup.success("退出成功",function(){
@@ -154,114 +155,6 @@
 							// 退出逻辑 返回 true / false
 							return true;
 						});
-						// 初始化消息回调
-						// layui.admin.message();
-						if(user){
-							$('body').show();
-							// 搜索菜单功能添加在这里，不要添加到js组件里面，因为会在子页面进行调用，这里只会在父页面执行
-							// 这里触发搜索菜单要按下回车键
-							$(".search-menu").focus(
-								function(){
-									$(document).on("keydown",
-										function(event){
-											if( event.keyCode === 13 ){
-												window.searchMenuData = [];
-												var searchKey = $(".search-menu").val();
-												if(searchKey){
-													searchMenu(window.menuData, searchKey);
-													layui.admin.setConfigPath(laytpConfigYmlPath);
-													var param = layui.admin.readConfig();
-													param.menu.async = false;
-													param.menu.data = window.searchMenuData;
-													param.isSearch = true;
-													layui.admin.render(param);
-												}else{
-													$("#sideMenu").show();
-													$("#searchSideMenu").hide();
-													renderMenu();
-												}
-											}
-										}
-									);
-									$(".search-menu").unbind();
-								}
-							);
-
-							// $(document).off('input propertychange', ".search-menu").on('input propertychange', ".search-menu", function() {
-							// 	var searchKey = $(this).val();
-							// 	if(searchKey){
-							// 		window.searchMenuData = [];
-							// 		searchMenu(window.menuData, searchKey);
-							// 		layui.admin.setConfigType("yml");
-							// 		layui.admin.setConfigPath("/static/component/laytp/config/laytp.config.yml?v=" + localStorage.getItem("version"));
-							// 		var param = layui.admin.readConfig();
-							// 		param.menu.async = false;
-							// 		param.menu.data = window.searchMenuData;
-							// 		sideMenu = layui.menu.render({
-							// 			elem: 'sideMenu',
-							// 			async: param.menu.async !== undefined ? param.menu.async : true,
-							// 			theme: "dark-theme",
-							// 			height: '100%',
-							// 			method: param.menu.method,
-							// 			control: param.menu.control ? 'control' : false, // control
-							// 			defaultMenu: 0,
-							// 			accordion: param.menu.accordion,
-							// 			url: param.menu.data,
-							// 			data: param.menu.data, //async为false时，传入菜单数组
-							// 			parseData: function(res){
-							// 				var result = {
-							// 					"id" : 0,
-							// 					"is_menu" : 1,
-							// 					"is_show" : 1,
-							// 					"title" : "搜索结果",
-							// 					"type" : 0,
-							// 					"children" : res,
-							// 					"href" : "",
-							// 					"icon" : ""
-							// 				};
-							// 				var resArr = [];
-							// 				resArr.push(result);
-							// 				return resArr;
-							// 			},
-							// 			done: function() {
-							// 				sideMenu.selectItem(param.menu.select);
-							// 			}
-							// 		});
-							// 	}else{
-							// 		layui.admin.setConfigType("yml");
-							// 		layui.admin.setConfigPath("/static/component/laytp/config/laytp.config.yml?v=" + localStorage.getItem("version"));
-							// 		var config = layui.admin.readConfig();
-							// 		layui.admin.menuRender(config);
-							// 	}
-							// });
-						}
-
-						// 递归搜索菜单
-						window.searchMenu = function(menuData, searchKey){
-							searchKey = searchKey.toLowerCase();
-							$.each(menuData, function(i, item) {
-								var oldTitle = item.title;
-								item.title = item.title.toLowerCase();
-								if(item.title.indexOf(searchKey) > -1){
-									item.title = oldTitle;
-									window.searchMenuData.push(item);
-								}else{
-									item.title = oldTitle;
-									if(item.children && item.children.length > 0){
-										searchMenu(item.children, searchKey);
-									}
-								}
-							});
-						};
-
-						// 重新渲染菜单
-						window.renderMenu = function(){
-							sessionStorage.removeItem('content-laytp-tab-data');
-							$(".search-menu").val('');
-							layui.admin.setConfigPath(laytpConfigYmlPath);
-							var config = layui.admin.readConfig();
-							layui.admin.menuRender(config);
-						};
 						// 重写消息回调 [消息列表点击事件]
 						// admin.message(function(id, title, context, form) {});
 					}else{

@@ -44,13 +44,13 @@
 }
 /*Additional properties for button version
  iOS requires the button element instead of an anchor tag.
- If you want the anchor version, it requires `href="javascript:void(0);"`.*/
+ If you want the anchor version, it requires `href="#"`.*/
 button.toast-close-button {
   padding: 0;
   cursor: pointer;
   background: transparent;
   border: 0;
-  -webkit-appearance: none;
+  -webkit-aplaytpance: none;
 }
 .toast-top-center {
   top: 0;

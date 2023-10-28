@@ -23,13 +23,11 @@ layui.define(["jquery","layer"], function (exports) {
 	}
 
 	theme.colorSet = function(color, second) {
-		
 		var style = '';
 		style += '.light-theme .laytp-nav-tree .layui-this a:hover,.light-theme .laytp-nav-tree .layui-this,.light-theme .laytp-nav-tree .layui-this a,.laytp-nav-tree .layui-this a,.laytp-nav-tree .layui-this{background-color: ' +color + '!important;}';
 		style += '.laytp-admin .layui-logo .title{color:' + color + '!important;}';
 		style += '.laytp-frame-title .dot,.laytp-tab .layui-this .laytp-tab-active{background-color: ' + color +'!important;}';
 		style += '.bottom-nav li a:hover{background-color:' + color + '!important;}';
-		style += '.laytp-btn-primary {border: 1px solid ' + color + '!important;}';
 		style += '.laytp-admin .layui-header .layui-nav .layui-nav-bar{background-color: ' + color + '!important;}'
 		style += '.ball-loader>span,.signal-loader>span {background-color: ' + color + '!important;}';
 		style += '.layui-header .layui-nav-child .layui-this a{background-color:' + color +'!important;color:white!important;}';
@@ -89,7 +87,7 @@ layui.define(["jquery","layer"], function (exports) {
 			style += '.laytp-admin.banner-layout .layui-header{ box-shadow: 2px 0 6px rgb(0 21 41 / 35%) }'
 			style += '.laytp-admin .layui-header .layui-layout-control .layui-this *,.laytp-admin.banner-layout .layui-header .layui-layout-control .layui-this *{ background-color: rgba(0,0,0,.1)!important;}'
 		}
-    style += '.menu-search-list li:hover,.menu-search-list li.this{background-color:'+ color +'}'
+    	style += '.menu-search-list li:hover,.menu-search-list li.this{background-color:'+ color +'}';
 		var colorPane = $("#laytp-admin-color");
 		if(colorPane.length>0){
 			colorPane.html(style);
