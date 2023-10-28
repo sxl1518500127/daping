@@ -9,7 +9,6 @@
 layui.define([
 	"facade",           // 助手函数
     "laytpForm",        // 表单元素组件
-    "treeTable",        // 树形表格组件
     "laytpDropdown",    // 数据表格顶部批量操作下拉组件
     "laytpTable",       // 数据表格处理完成后需要执行的操作组件
     "button",           // 按钮点击过渡效果组件

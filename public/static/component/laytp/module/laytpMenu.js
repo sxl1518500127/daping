@@ -269,7 +269,7 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 			if (i === option.defaultOpen) {
 				content = '<li class="layui-nav-item layui-nav-itemed" >';
 			}
-			var href = "javascript:;";
+			var href = "javascript:void(0);";
 			var target = "";
 			var className = "site-demo-active";
 			if (item.openType === "_blank" && item.type === 1) {
@@ -303,7 +303,7 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
     // 创建多系统菜单, 包括渲染静态html和绑定顶部菜单点击事件
 	function createMenuAndControl(option) {
 		var control = '<div class="control"><ul class="layui-nav laytp-nav-control pc layui-hide-xs" style="width: fit-content;">';
-		control+= '<li class="layui-nav-item tabdrop layui-hide" style="float:right !important;"><a href="javascript:;"><i class="layui-icon layui-icon-more layui-font-20"></i></a><dl class="layui-nav-child"></dl></li>';
+		control+= '<li class="layui-nav-item tabdrop layui-hide" style="float:right !important;"><a href="javascript:void(0);"><i class="layui-icon layui-icon-more layui-font-20"></i></a><dl class="layui-nav-child"></dl></li>';
 		var controlPe = '<ul class="layui-nav laytp-nav-control layui-hide-sm">';
 		// 声 明 头 部
 		var menu = '<div class="layui-side-scroll ' + option.theme + '">'
@@ -317,18 +317,18 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
             if(index < config.menu['maxTopMenuNum']){
                 if (i === option.defaultMenu) {
                     controlItem = '<li laytp-href="' + item.href + '" laytp-title="' + item.title + '" laytp-id="' + item.id +
-                        '" class="layui-this layui-nav-item"><a href="#">' + item.title + '</a></li>';
+                        '" class="layui-this layui-nav-item"><a href="javascript:void(0);">' + item.title + '</a></li>';
                     menuItem = '<ul laytp-id="' + item.id + '" lay-filter="' + option.elem +
                         '" class="layui-nav arrow layui-nav-tree laytp-nav-tree">';
 
-                    controlPe += '<li class="layui-nav-item"><a class="pe-title" href="javascript:;" >' + item.title + '</a>';
+                    controlPe += '<li class="layui-nav-item"><a class="pe-title" href="javascript:void(0);" >' + item.title + '</a>';
 
                     controlItemPe += '<dd laytp-href="' + item.href + '" laytp-title="' + item.title + '" laytp-id="' + item.id +
                         '"><a href="javascript:void(0);">' + item.title + '</a></dd>';
                 } else {
 
                     controlItem = '<li laytp-href="' + item.href + '" laytp-title="' + item.title + '" laytp-id="' + item.id +
-                        '" class="layui-nav-item"><a href="#">' + item.title + '</a></li>';
+                        '" class="layui-nav-item"><a href="javascript:void(0);">' + item.title + '</a></li>';
 
                     menuItem = '<ul style="display:none" laytp-id="' + item.id + '" lay-filter="' + option.elem +
                         '" class="layui-nav arrow layui-nav-tree laytp-nav-tree">';
@@ -348,7 +348,7 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 			$.each(item.children, function (i, note) {
 				// 创 建 每 一 个 菜 单 项
 				var content = '<li class="layui-nav-item" >';
-				var href = "javascript:;";
+				var href = "javascript:void(0);";
 				var target = "";
 				var className = "site-demo-active";
 				if (note.openType == "_blank" && note.type == 1) {
@@ -435,7 +435,7 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 			$.each(obj.children, function (i, note) {
 				// 创 建 子 项 结 构
 				content += '<dd>';
-				var href = "javascript:;";
+				var href = "javascript:void(0);";
 				var target = "";
 				var className = "site-demo-active";
 				if (note.openType == "_blank" && note.type == 1) {

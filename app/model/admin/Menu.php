@@ -13,4 +13,11 @@ class Menu extends BaseModel
     use SoftDelete;
 
     protected $name = 'admin_menu';
+
+    protected $append = ['show_icon'];
+
+    public function getShowIconAttr($value, $data)
+    {
+        return '<i class="' . $data['icon'] . '"></i>';
+    }
 }

@@ -48,11 +48,11 @@
     min-width: 20%;
 }
 
-.laytp-tree-horizontal .layui-tree-set.layui-tree-spread.layui-tree-setLineShort .layui-tree-set.layui-tree-spread {
-    display: inline-block !important;
-    width: auto;
-    min-width: 20%;
-}
+/*.laytp-tree-horizontal .layui-tree-set.layui-tree-spread.layui-tree-setLineShort .layui-tree-set.layui-tree-spread {*/
+    /*display: inline-block !important;*/
+    /*width: auto;*/
+    /*min-width: 20%;*/
+/*}*/
 
 .laytp-tree-horizontal .layui-table-body::-webkit-scrollbar{
     width:10px;
