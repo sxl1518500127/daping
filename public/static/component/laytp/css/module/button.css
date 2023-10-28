@@ -1,4 +1,3 @@
-/** Buttom 默认*/
 .laytp-btn {
 	display: inline-block;
 	line-height: 38px;
@@ -13,9 +12,8 @@
 	height: 38px;
 	font-size: 14px;
 	background-color: white;
-	border: #dcdfe6;
-	border-radius: 4px;
-	box-shadow: 0 1px 3px 0 rgba(0, 0, 0, .1), 0 1px 2px 0 rgba(0, 0, 0, .06);
+	border: 1px solid #dcdfe6;
+	border-radius: 2px;
 }
 
 .laytp-btn i {
@@ -26,37 +24,33 @@
 	opacity: .8;
 	filter: alpha(opacity=80);
 	color: #409eff;
-	border-color: #c6e2ff;
 	background-color: #ECF5FF;
 }
 
 .laytp-btn-danger,
 .laytp-btn-warming,
 .laytp-btn-success,
-.laytp-btn-primary,
-.laytp-btn-normal {
+.laytp-btn-primary {
+	height: 37px;
+	line-height: 37px;
 	color: #fff !important
 }
+
 /** Button 主题 */
 .laytp-btn-primary {
 	background-color: #2D8CF0 !important;
-	border: #2D8CF0;
 }
 .laytp-btn-danger {
 	background-color: #f56c6c !important;
-	border: #f56c6c;
 }
 .laytp-btn-warming {
 	background-color: #f6ad55 !important;
-	border: #f6ad55;
 }
 .laytp-btn-success {
-	background-color: #5FB878 !important;
-	border: #5FB878;
+	background-color: #36b368 !important;
 }
 .laytp-btn-normal {
 	background-color: #1E9FFF !important;
-	border: #1E9FFF;
 }
 
 .laytp-btn[round] {
@@ -66,7 +60,6 @@
 .laytp-btn-primary[plain] {
 	color: #409eff !important;
 	background: #ecf5ff 10% !important;
-	border-color: #b3d8ff !important;
 }
 
 .laytp-btn-primary[plain]:hover {
@@ -77,7 +70,6 @@
 .laytp-btn-normal[plain] {
 	color: #1E9FFF !important;
 	background: #c7e3f7 !important;
-	border-color: #c7e3f7 !important;
 }
 
 .laytp-btn-normal[plain]:hover {
@@ -86,20 +78,18 @@
 }
 
 .laytp-btn-success[plain] {
-	color: #67c23a !important;
+	color: #36b368 !important;
 	background: #f0f9eb !important;
-	border-color: #c2e7b0 !important;
 }
 
 .laytp-btn-success[plain]:hover {
 	color: white !important;
-	background-color: #67c23a !important
+	background-color: #36b368 !important
 }
 
 .laytp-btn-warming[plain] {
 	color: #e6a23c !important;
 	background: #fdf6ec !important;
-	border-color: #f5dab1 !important;
 }
 
 .laytp-btn-warming[plain]:hover {
@@ -110,7 +100,6 @@
 .laytp-btn-danger[plain] {
 	color: #f56c6c !important;
 	background: #fef0f0 !important;
-	border-color: #fbc4c4 !important;
 }
 
 .laytp-btn-danger[plain]:hover {
@@ -168,8 +157,8 @@
 }
 
 .laytp-btn-xs {
-	height: 28px;
-	line-height: 28px;
+	height: 24px;
+	line-height: 24px;
 	padding: 0 8px;
 	font-size: 12px;
 }

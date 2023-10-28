@@ -3150,7 +3150,7 @@ window.tinymce.Resource.add("tinymce.plugins.emoticons", {
     fitzpatrick_scale: false,
     category: "food_and_drink"
   },
-  pear: {
+  laytp: {
     keywords: [ "fruit", "nature", "food" ],
     "char": "\ud83c\udf50",
     fitzpatrick_scale: false,
@@ -6823,7 +6823,7 @@ window.tinymce.Resource.add("tinymce.plugins.emoticons", {
     category: "symbols"
   },
   trident: {
-    keywords: [ "weapon", "spear" ],
+    keywords: [ "weapon", "slaytp" ],
     "char": "\ud83d\udd31",
     fitzpatrick_scale: false,
     category: "symbols"
