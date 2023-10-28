@@ -69,7 +69,7 @@ layui.use(["laytp"], function () {
                     }
                 }
                 , {field: "create_time", title: "创建时间", align: "center", width: 160}
-                , {field: "operation", title: "操作", align: "center", fixed: 'right', toolbar: "#default-bar", width: 140}
+                , {field: "operation", title: "操作", align: "center", fixed: 'right', toolbar: "#default-bar", width: 180}
             ]]
         });
 

@@ -55,7 +55,7 @@ layui.use(["laytp"], function () {
                     });
                 }}
 				,{field:'create_time',title:'创建时间',align:'center'}
-                ,{field:'operation',title:'操作',align:'center',toolbar:'#default-bar',width:150,fixed:'right'}
+                ,{field:'operation',title:'操作',align:'center',toolbar:'#default-bar',width:180,fixed:'right'}
             ]]
         });
 

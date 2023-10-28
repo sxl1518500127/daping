@@ -44,7 +44,7 @@ layui.use(["laytp"], function () {
 				,{field:'sort',title:'排序',align:'center',templet:function(d){
                         return laytpForm.tableForm.editInput('sort',d,'/admin.files.category/setSort');
                     }}
-                ,{field:'operation',title:'操作',align:'center',toolbar:'#default-bar',width:185,fixed:'right'}
+                ,{field:'operation',title:'操作',align:'center',toolbar:'#default-bar',width:180,fixed:'right'}
             ]]
         });
 

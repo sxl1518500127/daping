@@ -38,18 +38,23 @@
 
 /** Button 主题 */
 .laytp-btn-primary {
+	border: 0px;
 	background-color: #2D8CF0 !important;
 }
 .laytp-btn-danger {
+	border: 0px;
 	background-color: #f56c6c !important;
 }
 .laytp-btn-warming {
+	border: 0px;
 	background-color: #f6ad55 !important;
 }
 .laytp-btn-success {
+	border: 0px;
 	background-color: #36b368 !important;
 }
 .laytp-btn-normal {
+	border: 0px;
 	background-color: #1E9FFF !important;
 }
 
@@ -149,20 +154,23 @@
 }
 
 /** Button Size*/
+/* 极小 */
+.laytp-btn-xs {
+	height: 24px;
+	line-height: 24px;
+	padding: 0 4px;
+	font-size: 10px!important;
+}
+
+/* 小 */
 .laytp-btn-sm {
-	height: 32px;
-	line-height: 32px;
+	height: 28px;
+	line-height: 28px;
 	padding: 0 10px;
 	font-size: 12px;
 }
 
-.laytp-btn-xs {
-	height: 24px;
-	line-height: 24px;
-	padding: 0 8px;
-	font-size: 12px;
-}
-
+/* 中 */
 .laytp-btn-md {
 	height: 34px;
 	line-height: 34px;
@@ -170,6 +178,7 @@
 	font-size: 12.5px;
 }
 
+/* 大 */
 .laytp-btn-lg {
 	height: 44px;
 	line-height: 44px;

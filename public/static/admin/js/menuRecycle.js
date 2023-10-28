@@ -62,7 +62,7 @@ layui.use(['laytp'], function () {
                     toolbar: '#recycle-default-bar',
                     fixed: 'right',
                     align: 'center',
-                    width: 140
+                    width: 180
                 }
             ]]
         });
