@@ -13,22 +13,22 @@ layui.define(['jquery'], function(exports) {
 
     /**
 	 * Button start loading
-	 **/
+	 * */
 	button.prototype.load = function(opt) {
-
+		
 		var option = {
 			elem: opt.elem,
 			time: opt.time ? opt.time : false,
 			done: opt.done ? opt.done : function(){}
 		}
 		var text = $(option.elem).html();
-
+		
 		$(option.elem).html("<i class='layui-anim layui-anim-rotate layui-icon layui-anim-loop layui-icon-loading'/>");
-
+		
 		$(option.elem).attr("disabled", "disabled");
-
+		
 		var buttons = $(option.elem);
-
+		
 		if (option.time != "" || option.time !=false) {
 			setTimeout(function() {
 				$(option.elem).attr("disabled", false);

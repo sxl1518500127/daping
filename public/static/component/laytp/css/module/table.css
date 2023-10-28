@@ -1,72 +1,41 @@
-table{
-	/*border-collapse: separate !important;*/
-}
-
 .layui-table-tool-panel {
 	margin-top: 10px !important;
 }
 
 .layui-table-tool {
 	background-color: white !important;
-	/*border-bottom: none !important;*/
+	border-bottom: none !important;
 	padding-bottom: 10px !important;
-	border-width: 0 0 1px 0 !important;
-	border-color: #fff;
 }
 
-.layui-table-tool.laytp-tree-table-tool {
-	border-width: 0 0 1px 0;
-	border-color: #eee;
-}
-
-.layui-table-view .layui-table-header{
-	/*border-width: 0 1px 0 0;*/
-	/*border-width: 0;*/
-}
-
-.layui-table-view .layui-table-header .layui-table th{
-	font-weight: bold;
-}
-
-.laytp-tree-table-box .layui-table thead th{
-	font-weight: bold;
-}
-
-.layui-table-view .layui-table-header .layui-table[lay-skin=line]{
-	border-width: 0 0 1px 1px;
-	border-style: solid;
-	border-color: #eee;
-}
-
-.layui-table-view .layui-table[lay-skin=line]{
-	border-width: 0;
-}
-
-.layui-table-view .layui-table-header .layui-table[lay-skin=line] td, .layui-table[lay-skin=line] th {
-	border-width: 0 1px 1px 1px !important;
+.layui-table-header,
+.layui-table-header th {
+	background-color: white !important;
 }
 
 .layui-table-view {
 	border: none !important;
 }
 
+/** 兼容 layui 2.7.0 升级 table cell 单元格边距的调整 */
+.layui-table-view .layui-table td, .layui-table-view .layui-table th {
+	padding: 5px 0px;
+}
+
 .layui-table-cell {
-	height: 34px !important;
-	line-height: 34px !important;
+	height: 34px;
+	line-height: 34px;
 }
 
 .layui-table .layui-laypage .layui-laypage-curr .layui-laypage-em {
 	border-radius: 50px !important;
+	border-radius: 4px!important;
 	background-color: #5FB878 !important;
 }
 
-.layui-table-view .layui-table{
-	width: 100%;
-}
-
 .layui-table tr {
-	height: 34px !important;
-	line-height: 34px !important;
+	height: 34px;
+	line-height: 34px;
 }
 
 .layui-table-cell {
@@ -83,7 +52,15 @@ table{
 }
 
 .layui-table-box button {
-	font-size: 12px !important;
+	font-size: 15px !important;
+}
+
+.layui-table-cell .laytp-btn {
+	margin-right: 5px;
+}
+
+.layui-table-cell .laytp-btn:last-child {
+	margin-right: 0px;
 }
 
 .layui-table-page {
@@ -98,10 +75,15 @@ table{
 	line-height: 20px !important;
 }
 
-.layui-table-view .layui-table-body .layui-table[lay-skin=line] {
+.layui-table-view .layui-table[lay-skin=line] {
 	border: none !important;
-	height: 100%;
 }
+
+.layui-table-init .layui-icon{
+    font-size: 40px !important;
+    margin: -15px 0 0 -15px;
+}
+
 .layui-table-body::-webkit-scrollbar {
 	width: 0px;
 	height: 0px;
@@ -127,24 +109,4 @@ table{
 
 .layui-table-body::-webkit-scrollbar-corner {
 	background: #f6f6f6;
-}
-
-.laytp-table-textarea{
-	line-height : 20px;
-	padding : 6px 10px;
-	resize : vertical;
-	display : block;
-	width : 100%;
-	border-width: 1px;
-	border-style: solid;
-	background-color: #fff;
-	color: rgba(0,0,0,.85);
-	border-radius: 2px;
-	position: relative;
-	border-color: #eee;
-	outline: 0;
-	-webkit-appearance: none;
-	transition: all .3s;
-	-webkit-transition: all .3s;
-	box-sizing: border-box;
 }

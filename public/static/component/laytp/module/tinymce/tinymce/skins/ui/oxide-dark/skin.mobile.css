@@ -282,7 +282,7 @@
   flex: 1;
   padding-bottom: 0.4em;
   padding-top: 0.4em;
-  /* Make any buttons appearing on the left and right display in the centre (e.g. color edges) */
+  /* Make any buttons aplaytping on the left and right display in the centre (e.g. color edges) */
   /* For widgets like the colour picker, use the whole height */
 }
 .tinymce-mobile-toolstrip .tinymce-mobile-toolbar.tinymce-mobile-context-toolbar .tinymce-mobile-toolbar-group .tinymce-mobile-serialised-dialog {
@@ -630,7 +630,7 @@
   width: 100%;
 }
 .tinymce-mobile-editor-socket .tinymce-mobile-mask-edit-icon {
-  /* Note, on the iPod touch in landscape, this isn't visible when the navbar appears */
+  /* Note, on the iPod touch in landscape, this isn't visible when the navbar aplaytps */
   background-color: #207ab7;
   border-radius: 50%;
   bottom: 1em;

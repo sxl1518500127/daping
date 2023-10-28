@@ -32,6 +32,7 @@ layui.config({
         "/component/laytp/css/module/dtree/dtree.css",
         "/component/laytp/css/module/iconPicker.css",
         "/component/laytp/css/module/treetable.css",
+        "/component/laytp/css/module/nprogress.css",
         "/component/laytp/css/module/message.css",
         "/component/laytp/css/module/cropper.css",
         "/component/laytp/css/module/loading.css",
@@ -45,6 +46,7 @@ layui.config({
         "/component/laytp/css/module/frame.css",
         "/component/laytp/css/module/icon.css",
         "/component/laytp/css/module/layer.css",
+        "/component/laytp/css/module/toast.css",
         "/component/laytp/css/module/menu.css",
         "/component/laytp/css/module/form.css",
         "/component/laytp/css/module/link.css",
@@ -52,14 +54,12 @@ layui.config({
         "/component/laytp/css/module/step.css",
         "/component/laytp/css/module/card.css",
         "/component/laytp/css/module/tab.css",
+        "/component/laytp/css/module/tag.css",
+        "/component/laytp/css/module/fullscreen.css",
+        "/component/laytp/css/module/popover.min.css",
         "/component/laytp/css/module/verticalCard.css",
         "/component/laytp/css/module/prettify.css",
         "/component/laytp/css/module/operationDropdown.css",
-
-        // 静态页面html独立的css
-        // "admin/css/admin.css", // index.html布局页面，在这里来加载它的css页面样式会错乱，放在index.html页面顶部加载需要的css
-        // "admin/css/load.css", // index.html布局页面，在这里来加载它的css页面样式会错乱，放在index.html页面顶部加载需要的css
-        "/admin/css/other/console.css", // 控制面板的css
     ];
 
     for(let k in cssPath){

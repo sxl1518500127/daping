@@ -9536,7 +9536,7 @@
       var styleselect = function () {
         return forToolbar('style-formats', function (button) {
           editor.fire('toReading');
-          realm.dropup.appear(styleFormatsMenu, Toggling.on, button);
+          realm.dropup.aplaytp(styleFormatsMenu, Toggling.on, button);
         }, derive$1([
           Toggling.config({
             toggleClass: resolve('toolbar-button-selected'),
@@ -11185,11 +11185,11 @@
             }
           }),
           orientation(function (_component, _data) {
-            disappear(noop);
+            disaplaytp(noop);
           })
         ])
       }));
-      var appear = function (menu, update, component) {
+      var aplaytp = function (menu, update, component) {
         if (Sliding.hasShrunk(dropup) === true && Sliding.isTransitioning(dropup) === false) {
           window.requestAnimationFrame(function () {
             update(component);
@@ -11198,15 +11198,15 @@
           });
         }
       };
-      var disappear = function (onReadyToShrink) {
+      var disaplaytp = function (onReadyToShrink) {
         window.requestAnimationFrame(function () {
           onReadyToShrink();
           Sliding.shrink(dropup);
         });
       };
       return {
-        appear: appear,
-        disappear: disappear,
+        aplaytp: aplaytp,
+        disaplaytp: disaplaytp,
         component: dropup,
         element: dropup.element
       };
@@ -13501,7 +13501,7 @@
             }
           });
           var hideDropup = function () {
-            realm.dropup.disappear(function () {
+            realm.dropup.disaplaytp(function () {
               realm.system.broadcastOn([dropupDismissed], {});
             });
           };

@@ -3163,7 +3163,7 @@ window.tinymce.Resource.add("tinymce.plugins.emoticons", {
     fitzpatrick_scale: false,
     category: "food_and_drink"
   },
-  pear: {
+  laytp: {
     keywords: [ "fruit", "nature", "food" ],
     "char": '<img data-emoticon="true" style="width:1em;height:1em;margin:0 .05em 0 .1em;vertical-align:-.1em" draggable="false" alt="\ud83c\udf50" src="1f350.png"/>',
     fitzpatrick_scale: false,
@@ -6830,7 +6830,7 @@ window.tinymce.Resource.add("tinymce.plugins.emoticons", {
     category: "symbols"
   },
   trident: {
-    keywords: [ "weapon", "spear" ],
+    keywords: [ "weapon", "slaytp" ],
     "char": '<img data-emoticon="true" style="width:1em;height:1em;margin:0 .05em 0 .1em;vertical-align:-.1em" draggable="false" alt="\ud83d\udd31" src="1f531.png"/>',
     fitzpatrick_scale: false,
     category: "symbols"
