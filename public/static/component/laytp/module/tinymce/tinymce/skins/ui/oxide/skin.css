@@ -1752,9 +1752,9 @@ body.tox-dialog__disable-scroll {
 .tox .tox-toolbar-textfield,
 .tox .tox-listboxfield .tox-listbox--select,
 .tox .tox-textarea {
-  -webkit-appearance: none;
-     -moz-appearance: none;
-          appearance: none;
+  -webkit-aplaytpance: none;
+     -moz-aplaytpance: none;
+          aplaytpance: none;
   background-color: #fff;
   border-color: #cccccc;
   border-radius: 3px;
@@ -1852,9 +1852,9 @@ body.tox-dialog__disable-scroll {
   position: relative;
 }
 .tox .tox-selectfield select {
-  -webkit-appearance: none;
-     -moz-appearance: none;
-          appearance: none;
+  -webkit-aplaytpance: none;
+     -moz-aplaytpance: none;
+          aplaytpance: none;
   background-color: #fff;
   border-color: #cccccc;
   border-radius: 3px;
@@ -1908,9 +1908,9 @@ body.tox-dialog__disable-scroll {
   left: 8px;
 }
 .tox .tox-textarea {
-  -webkit-appearance: textarea;
-     -moz-appearance: textarea;
-          appearance: textarea;
+  -webkit-aplaytpance: textarea;
+     -moz-aplaytpance: textarea;
+          aplaytpance: textarea;
   white-space: pre-wrap;
 }
 .tox-fullscreen {

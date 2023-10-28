@@ -4677,8 +4677,8 @@
     var hasAdvancedTableTab = function (editor) {
       return editor.getParam('table_advtab', true, 'boolean');
     };
-    var hasAppearanceOptions = function (editor) {
-      return editor.getParam('table_appearance_options', true, 'boolean');
+    var hasAplaytpanceOptions = function (editor) {
+      return editor.getParam('table_aplaytpance_options', true, 'boolean');
     };
     var hasTableGrid = function (editor) {
       return editor.getParam('table_grid', true, 'boolean');
@@ -7655,7 +7655,7 @@
           label: 'Height'
         }
       ];
-      var appearanceItems = hasAppearanceOptions(editor) ? [
+      var aplaytpanceItems = hasAplaytpanceOptions(editor) ? [
         {
           type: 'input',
           name: 'cellspacing',
@@ -7712,7 +7712,7 @@
           label: 'Class',
           items: classes
         }] : [];
-      return rowColCountItems.concat(alwaysItems).concat(appearanceItems).concat(alignmentItem).concat(classListItem);
+      return rowColCountItems.concat(alwaysItems).concat(aplaytpanceItems).concat(alignmentItem).concat(classListItem);
     };
 
     var styleTDTH = function (dom, elm, name, value) {

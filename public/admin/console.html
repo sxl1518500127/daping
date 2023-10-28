@@ -8,6 +8,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
     <!-- 主 题 更 换 -->
     <style id="laytpadmin-bg-color"></style>
+    <script>
+        if(localStorage.getItem("staticDomain")){
+            document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/layui/css/layui.css?v="+localStorage.getItem("version")+"'>");
+            document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/admin/css/other/console.css?v="+localStorage.getItem("version")+"'>");
+        }else{
+            document.write("<link rel='stylesheet' href='/static/component/layui/css/layui.css?v="+localStorage.getItem("version")+"'>");
+            document.write("<link rel='stylesheet' href='/static/admin/css/other/console.css?v="+localStorage.getItem("version")+"'>");
+        }
+    </script>
 </head>
 <body class="laytp-container" style="display:none;">
 <div>
@@ -241,11 +250,9 @@
 </div>
 <script>
     if(localStorage.getItem("staticDomain")){
-        document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/layui/css/layui.css?v=" + localStorage.getItem("version") + "'>");
         document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
         document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
     }else{
-        document.write("<link rel='stylesheet' href='/static/component/layui/css/layui.css?v=" + localStorage.getItem("version") + "'>");
         document.write("<script src='/static/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
         document.write("<script src='/static/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
     }

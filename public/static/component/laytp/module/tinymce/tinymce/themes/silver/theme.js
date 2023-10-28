@@ -25728,14 +25728,14 @@
       { absolute: ['positionCss'] },
       { fixed: ['positionCss'] }
     ]);
-    var appear = function (component, contextualInfo) {
+    var aplaytp = function (component, contextualInfo) {
       var elem = component.element;
       add$2(elem, contextualInfo.transitionClass);
       remove$4(elem, contextualInfo.fadeOutClass);
       add$2(elem, contextualInfo.fadeInClass);
       contextualInfo.onShow(component);
     };
-    var disappear = function (component, contextualInfo) {
+    var disaplaytp = function (component, contextualInfo) {
       var elem = component.element;
       add$2(elem, contextualInfo.transitionClass);
       remove$4(elem, contextualInfo.fadeInClass);
@@ -25860,7 +25860,7 @@
               add$3(component.element, [contextInfo.fadeOutClass]);
               contextInfo.onHide(component);
             } else {
-              var method = isVisible ? appear : disappear;
+              var method = isVisible ? aplaytp : disaplaytp;
               method(component, contextInfo);
             }
           }

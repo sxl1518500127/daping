@@ -1,16 +1,16 @@
-layui.define(['table', 'jquery', 'element','facade'], function(exports) {
+layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 	"use strict";
 
-	var MOD_NAME = 'menu',
+	var MOD_NAME = 'laytpMenu',
 		$ = layui.jquery,
 		element = layui.element;
 
-	var laytpMenu = function(opt) {
+	var laytpMenu = function (opt) {
 		this.option = opt;
 	};
 
-	// 供外部调用的，渲染菜单方法
-	laytpMenu.prototype.render = function(opt) {
+	laytpMenu.prototype.render = function (opt) {
+
 		var option = {
 			elem: opt.elem,
 			async: opt.async,
@@ -25,35 +25,43 @@ layui.define(['table', 'jquery', 'element','facade'], function(exports) {
 			height: opt.height,
 			theme: opt.theme,
 			data: opt.data ? opt.data : [],
-			change: opt.change ? opt.change : function() {},
-			done: opt.done ? opt.done : function() {}
-		};
+			change: opt.change ? opt.change : function () { },
+			done: opt.done ? opt.done : function () { }
+		}
+		var tempDone = option.done;
+		option.done = function(){
+			if (option.control) {
+				rationalizeHeaderControlWidthAuto(option);
+			}
+			tempDone();
+		}
+
 		if (option.async) {
 			if (option.method === "GET") {
-				getData(option.url).then(function(data) {
+				getData(option.url).then(function (data) {
 					option.data = data;
 					renderMenu(option);
 				});
 			} else {
-				postData(option.url).then(function(data) {
+				postData(option.url).then(function (data) {
 					option.data = data;
 					renderMenu(option);
 				});
 			}
 		} else {
-			//renderMenu中需要调用done事件，done事件中需要menu对象，但是此时还未返回menu对象，做个延时提前返回对象
-			window.setTimeout(function() { renderMenu(option);}, 500);
+			// 延时返回，和 javascript 执行时序关联
+			window.setTimeout(function () { renderMenu(option); }, 500);
 		}
-		
-		// 处理高度
-		$("#"+opt.elem).height(option.height);
-		return new laytpMenu(opt);
-	};
 
-	// 任意左侧菜单绑定点击事件
-	laytpMenu.prototype.click = function(clickEvent) {
+		// 处理高度
+		$("#" + opt.elem).height(option.height)
+        return new laytpMenu(option);
+	}
+
+    // 任意左侧菜单绑定点击事件
+	laytpMenu.prototype.click = function (clickEvent) {
 		var _this = this;
-		$(document).off("click", "#" + _this.option.elem + " .site-demo-active").on("click", "#" + _this.option.elem + " .site-demo-active", function() {
+        $(document).off("click", "#" + _this.option.elem + " .site-demo-active").on("click", "#" + _this.option.elem + " .site-demo-active", function() {
 			var dom = $(this);
 			var data = {
 				menuId: dom.attr("menu-id"),
@@ -71,17 +79,19 @@ layui.define(['table', 'jquery', 'element','facade'], function(exports) {
 			}
 			if (doms != null) {
 				var domss = hash(doms);
-				if(domss!=null){
-				if (domss.text() != '') {
-					data['menuPath'] = domss.find("span").text() + " / " + data['menuPath'];
-				}}
+				if (domss != null) {
+					if (domss.text() != '') {
+						data['menuPath'] = domss.find("span").text() + " / " + data['menuPath'];
+					}
+				}
 			}
 			if (domss != null) {
 				var domsss = hash(domss);
-				if(domsss!=null){
-				if (domsss.text() != '') {
-					data['menuPath'] = domsss.find("span").text() + " / " + data['menuPath'];
-				}}
+				if (domsss != null) {
+					if (domsss.text() != '') {
+						data['menuPath'] = domsss.find("span").text() + " / " + data['menuPath'];
+					}
+				}
 			}
 			if ($("#" + _this.option.elem).is(".laytp-nav-mini")) {
 				if (_this.option.accordion) {
@@ -92,7 +102,7 @@ layui.define(['table', 'jquery', 'element','facade'], function(exports) {
 			}
 			clickEvent(dom, data);
 		})
-	};
+	}
 
 	function hash(dom) {
 		var d = dom.parent().parent().prev();
@@ -102,16 +112,16 @@ layui.define(['table', 'jquery', 'element','facade'], function(exports) {
 		return d;
 	}
 
-	// 样式选择
-	laytpMenu.prototype.skin = function(skin) {
+    // 样式选择
+	laytpMenu.prototype.skin = function (skin) {
 		var menu = $(".laytp-nav-tree[lay-filter='" + this.option.elem + "']").parent();
 		menu.removeClass("dark-theme");
 		menu.removeClass("light-theme");
 		menu.addClass(skin);
-	};
+	}
 
-	// 选择没有子级的菜单节点
-	laytpMenu.prototype.selectItem = function(laytpId) {
+    // 选择没有子级的菜单节点
+	laytpMenu.prototype.selectItem = function (laytpId) {
 		if (this.option.control != false) {
 			$("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parents(".layui-side-scroll ").find("ul").css({
 				display: "none"
@@ -121,32 +131,65 @@ layui.define(['table', 'jquery', 'element','facade'], function(exports) {
 			$("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parents("ul").css({
 				display: "block"
 			});
-			var controlId = $("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parents("ul").attr("menu-id");
+			var controlId = $("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parents("ul").attr("laytp-id");
 			if (controlId != undefined) {
 				$("#" + this.option.control).find(".layui-this").removeClass("layui-this");
-				$("#" + this.option.control).find("[menu-id='" + controlId + "']").addClass("layui-this");
+				$("#" + this.option.control).find("[laytp-id='" + controlId + "']").addClass("layui-this");
 			}
 		}
-		if (this.option.accordion === true) {
-			$("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parents(".laytp-nav-tree").find(".layui-nav-itemed").removeClass(
-				"layui-nav-itemed");
-		}
+
 		$("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parents(".laytp-nav-tree").find(".layui-this").removeClass(
 			"layui-this");
 		if (!$("#" + this.option.elem).is(".laytp-nav-mini")) {
-			$("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parents(".layui-nav-item").addClass("layui-nav-itemed");
-			$("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parents("dd").addClass("layui-nav-itemed");
+			var openEle = null;
+			var openEleHeight = 0;
+			$($("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parents('.layui-nav-child').get().reverse()).each(function () {
+				if (!$(this).parent().is('.layui-nav-itemed')) {
+					if (openEleHeight == 0) {
+						openEle = $(this);
+					} else {
+						$(this).parent().addClass('layui-nav-itemed');
+						$(this).css({
+							height: 'auto',
+						});
+					}
+					openEleHeight += $(this).children("dd").length * 48;
+				}
+			});
+			if (this.option.accordion) {
+				if (openEleHeight > 0) {
+					var currentDom = openEle.parent().siblings('.layui-nav-itemed').children(".layui-nav-child");
+					currentDom.animate({
+						height: "0px"
+					}, 240, function () {
+						currentDom.css({
+							height: "auto"
+						});
+						$(this).parent().removeClass("layui-nav-itemed");
+						$(this).find('.layui-nav-itemed').removeClass("layui-nav-itemed");
+					});
+				}
+			}
+			if (openEleHeight > 0) {
+				openEle.parent().addClass("layui-nav-itemed");
+				openEle.height(0);
+				openEle.animate({
+					height: openEleHeight + "px"
+				}, 240, function () {
+					$(this).css({ height: 'auto' });
+				});
+			}
 		}
 		$("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parent().addClass("layui-this");
 	}
 
 	var activeMenus;
-	// 手机模式下，右下角按钮点击展开收缩左侧菜单事件
-	laytpMenu.prototype.collaspe = function(time) {
+    // 手机模式下，右下角按钮点击展开收缩左侧菜单事件
+	laytpMenu.prototype.collapse = function (time) {
 		var elem = this.option.elem;
 		var config = this.option;
 		if ($("#" + this.option.elem).is(".laytp-nav-mini")) {
-			$.each(activeMenus, function(i, item) {
+			$.each(activeMenus, function (i, item) {
 				$("#" + elem + " a[menu-id='" + $(this).attr("menu-id") + "']").parent().addClass("layui-nav-itemed");
 			});
 			$("#" + this.option.elem).removeClass("laytp-nav-mini");
@@ -154,6 +197,14 @@ layui.define(['table', 'jquery', 'element','facade'], function(exports) {
 				width: "220px"
 			}, 150);
 			isHoverMenu(false, config);
+			var that = this;
+			$("#" + this.option.elem)
+			.promise()
+			.done(function () {
+				if (that.option.control) {
+					rationalizeHeaderControlWidth(that.option);
+				}
+			})
 		} else {
 			activeMenus = $("#" + this.option.elem).find(".layui-nav-itemed>a");
 			$("#" + this.option.elem).find(".layui-nav-itemed").removeClass("layui-nav-itemed");
@@ -161,38 +212,42 @@ layui.define(['table', 'jquery', 'element','facade'], function(exports) {
 			$("#" + this.option.elem).animate({
 				width: "60px"
 			}, 400);
-			isHoverMenu(true, config);
+			var that = this;
+			$("#" + this.option.elem)
+			.promise()
+			.done(function () {
+				isHoverMenu(true, config);
+				if (that.option.control) {
+					rationalizeHeaderControlWidth(that.option);
+				}
+			})		
 		}
-	};
-
-	function getData(route) {
-		var defer = $.Deferred();
-		var contact = (route.indexOf('?') > -1) ? "&" : "?";
-		facade.ajax({
-			type: 'GET',
-			route: route + contact + "fresh=" + Math.random(),
-			successAlert: false
-		}).done(function(result){
-			defer.resolve(result);
-		});
-		// $.get(localStorage.getItem("adminApiDomain") + url + contact + "fresh=" + Math.random(), function(result) {
-		// 	defer.resolve(result)
-		// });
-		return defer.promise();
 	}
 
-	function postData(url) {
-		var defer = $.Deferred();
-		$.post(localStorage.getItem("staticDomain") + url + "?fresh=" + Math.random(), function(result) {
-			defer.resolve(result)
-		});
-		return defer.promise();
-	}
+    function getData(route) {
+        var defer = $.Deferred();
+        var contact = (route.indexOf('?') > -1) ? "&" : "?";
+        facade.ajax({
+            type: 'GET',
+            route: route + contact + "fresh=" + Math.random(),
+            successAlert: false
+        }).done(function(result){
+            defer.resolve(result);
+        });
+        return defer.promise();
+    }
 
-	// 内部使用，渲染菜单函数
+    function postData(url) {
+        var defer = $.Deferred();
+        $.post(localStorage.getItem("staticDomain") + url + "?fresh=" + Math.random(), function(result) {
+            defer.resolve(result)
+        });
+        return defer.promise();
+    }
+
 	function renderMenu(option) {
 		if (option.parseData != false) {
-			option.data = option.parseData(option.data);
+            option.data = option.parseData(option.data);
 		}
 		if (option.data.length > 0) {
 			if (option.control != false) {
@@ -206,14 +261,13 @@ layui.define(['table', 'jquery', 'element','facade'], function(exports) {
 		option.done();
 	}
 
-	// 创建菜单
 	function createMenu(option) {
 		var menuHtml = '<div style="height:100%!important;" class="laytp-side-scroll layui-side-scroll ' + option.theme + '"><ul lay-filter="' + option.elem +
-			'" class="layui-nav arrow laytp-menu layui-nav-tree laytp-nav-tree">';
-		$.each(option.data, function(i, item) {
+			'" class="layui-nav arrow   laytp-menu layui-nav-tree laytp-nav-tree">';
+		$.each(option.data, function (i, item) {
 			var content = '<li class="layui-nav-item">';
 			if (i === option.defaultOpen) {
-				content = '<li class="layui-nav-item layui-nav-itemed">';
+				content = '<li class="layui-nav-item layui-nav-itemed" >';
 			}
 			var href = "javascript:;";
 			var target = "";
@@ -246,50 +300,52 @@ layui.define(['table', 'jquery', 'element','facade'], function(exports) {
 		$("#" + option.elem).html(menuHtml);
 	}
 
-	// 创建多系统菜单, 包括渲染静态html和绑定顶部菜单点击事件
+    // 创建多系统菜单, 包括渲染静态html和绑定顶部菜单点击事件
 	function createMenuAndControl(option) {
-		var control = '<ul class="layui-nav  laytp-nav-control pc layui-hide-xs">';
+		var control = '<div class="control"><ul class="layui-nav laytp-nav-control pc layui-hide-xs" style="width: fit-content;">';
+		control+= '<li class="layui-nav-item tabdrop layui-hide" style="float:right !important;"><a href="javascript:;"><i class="layui-icon layui-icon-more layui-font-20"></i></a><dl class="layui-nav-child"></dl></li>';
 		var controlPe = '<ul class="layui-nav laytp-nav-control layui-hide-sm">';
 		// 声 明 头 部
-		var menu = '<div class="layui-side-scroll ' + option.theme + '">';
+		var menu = '<div class="layui-side-scroll ' + option.theme + '">'
 		// 开 启 同 步 操 作
 		var index = 0;
 		var controlItemPe = '<dl class="layui-nav-child">';
-		var config = layui.admin.readConfig();
-		$.each(option.data, function(i, item) {
+        var config = layui.admin.readConfig();
+		$.each(option.data, function (i, item) {
 			var menuItem = '';
 			var controlItem = '';
-			if(index < config.menu['maxTopMenuNum']){
+            if(index < config.menu['maxTopMenuNum']){
                 if (i === option.defaultMenu) {
-                    controlItem = '<li menu-href="' + item.href + '" menu-title="' + item.title + '" menu-id="' + item.id +
-                        '" class="layui-this layui-nav-item"><a href="javascript:void(0);">' + item.title + '</a></li>';
-                    menuItem = '<ul  menu-id="' + item.id + '" lay-filter="' + option.elem +
-                        '" class="layui-nav arrow laytp-menu layui-nav-tree laytp-nav-tree">';
-                    // 兼容移动端
-                    controlPe += '<li class="layui-nav-item"><a class="pe-title" href="javascript:;" >' + item.title + '</a>';
-                    controlItemPe += '<dd  menu-href="' + item.href + '" menu-title="' + item.title + '" menu-id="' + item.id +
-                        '"><a href="javascript:void(0);">' + item.title + '</a></dd>';
-                } else {
-                    controlItem = '<li  menu-href="' + item.href + '" menu-title="' + item.title + '" menu-id="' + item.id +
-                        '" class="layui-nav-item"><a href="javascript:void(0);">' + item.title + '</a></li>';
-                    menuItem = '<ul style="display:none" menu-id="' + item.id + '" lay-filter="' + option.elem +
+                    controlItem = '<li laytp-href="' + item.href + '" laytp-title="' + item.title + '" laytp-id="' + item.id +
+                        '" class="layui-this layui-nav-item"><a href="#">' + item.title + '</a></li>';
+                    menuItem = '<ul laytp-id="' + item.id + '" lay-filter="' + option.elem +
                         '" class="layui-nav arrow layui-nav-tree laytp-nav-tree">';
 
-                    controlItemPe += '<dd menu-href="' + item.href + '" menu-title="' + item.title + '" menu-id="' + item.id +
-                        '"><a href="javascript:void(0);">' + item.title + '</a></dd>';
+                    controlPe += '<li class="layui-nav-item"><a class="pe-title" href="javascript:;" >' + item.title + '</a>';
 
+                    controlItemPe += '<dd laytp-href="' + item.href + '" laytp-title="' + item.title + '" laytp-id="' + item.id +
+                        '"><a href="javascript:void(0);">' + item.title + '</a></dd>';
+                } else {
+
+                    controlItem = '<li laytp-href="' + item.href + '" laytp-title="' + item.title + '" laytp-id="' + item.id +
+                        '" class="layui-nav-item"><a href="#">' + item.title + '</a></li>';
+
+                    menuItem = '<ul style="display:none" laytp-id="' + item.id + '" lay-filter="' + option.elem +
+                        '" class="layui-nav arrow layui-nav-tree laytp-nav-tree">';
+
+                    controlItemPe += '<dd laytp-href="' + item.href + '" laytp-title="' + item.title + '" laytp-id="' + item.id +
+                        '"><a href="javascript:void(0);">' + item.title + '</a></dd>';
                 }
                 index++;
-			}else{
+            }else{
                 menuItem = '<ul style="display:none" menu-id="' + item.id + '" lay-filter="' + option.elem +
                     '" class="layui-nav arrow layui-nav-tree laytp-nav-tree">';
 
                 controlItemPe += '<dd menu-href="' + item.href + '" menu-title="' + item.title + '" menu-id="' + item.id +
                     '"><a href="javascript:void(0);">' + item.title + '</a></dd>';
                 index++;
-			}
-
-			$.each(item.children, function(i, note) {
+            }
+			$.each(item.children, function (i, note) {
 				// 创 建 每 一 个 菜 单 项
 				var content = '<li class="layui-nav-item" >';
 				var href = "javascript:;";
@@ -321,11 +377,11 @@ layui.define(['table', 'jquery', 'element','facade'], function(exports) {
 			control += controlItem;
 		})
 
-		if(option.data.length > config.menu['maxTopMenuNum']){
+        if(option.data.length > config.menu['maxTopMenuNum']){
             control += '<li class="layui-nav-item">\n' +
-					'<a href="javascript:void(0);" class="laytp-icon laytp-icon-elipsis"></a>' +
-					'<!-- 功 能 菜 单 -->\n' +
-					'<dl class="layui-nav-child">';
+                '<a href="javascript:void(0);" class="laytp-icon laytp-icon-elipsis"></a>' +
+                '<!-- 功 能 菜 单 -->\n' +
+                '<dl class="layui-nav-child">';
             var moreTopMenuIndex = 0;
             $.each(option.data, function(i, item) {
                 var moreTopMenuItem = '';
@@ -335,17 +391,17 @@ layui.define(['table', 'jquery', 'element','facade'], function(exports) {
                 moreTopMenuIndex++;
                 control += 	moreTopMenuItem;
             });
-			control += 	'</dl></li></ul>';
-		}
+            control += 	'</dl></li></ul>';
+        }
 
-		controlItemPe += "</li></dl></ul>";
+		controlItemPe += "</li></dl></ul>"
 		controlPe += controlItemPe;
-		$("#" + option.control).html(control);
+		$("#" + option.control).html(control + "</div>");
 		$("#" + option.control).append(controlPe);
 		$("#" + option.elem).html(menu);
-		// 绑定顶部菜单点击事件
-		$(document).off("click", "#" + option.control + " .laytp-nav-control [menu-id]").on("click", "#" + option.control + " .laytp-nav-control [menu-id]", function() {
-		// $("#" + option.control + " .laytp-nav-control").on("click", "[menu-id]", function() {
+        // 绑定顶部菜单点击事件
+        $(document).off("click", "#" + option.control + " .laytp-nav-control [menu-id]").on("click", "#" + option.control + " .laytp-nav-control [menu-id]", function() {
+		// $("#" + option.control + " .laytp-nav-control").on("click", "[menu-id]", function () {
 			$("#" + option.elem).find(".laytp-nav-tree").css({
 				display: 'none'
 			});
@@ -353,26 +409,16 @@ layui.define(['table', 'jquery', 'element','facade'], function(exports) {
 				display: 'block'
 			});
 			$("#" + option.control).find(".pe-title").html($(this).attr("menu-title"));
-			$("#" + option.control).find("");
-			option.change($(this).attr("menu-id"), $(this).attr("menu-title"), $(this).attr("menu-href"));
-			// 自动点击左侧的第一个菜单
-			var s = $("a:first",$("#" + option.elem).find("ul[style='display: block;']")).parent();
-			if(s.hasClass("layui-nav-itemed")){
-				recursionFindA(s);
-			}else{
-				$("a:first",$("#" + option.elem).find("ul[style='display: block;']")).click();
-			}
-		});
-	}
-
-	// 点击顶部菜单，自动点击左侧菜单，当菜单已经是展开状态时，要递归找到最低级别的A标签进行点击
-	function recursionFindA(obj){
-		var dlObj = $("dl:first", obj);
-		if(dlObj.length === 0){
-			$("a:first", obj).click();
-		}else{
-			recursionFindA($("dd:first",dlObj));
-		}
+			$("#" + option.control).find("")
+			option.change($(this).attr("menu-id"), $(this).attr("menu-title"), $(this).attr("menu-href"))
+            // 自动点击左侧的第一个菜单
+            var s = $("a:first",$("#" + option.elem).find("ul[style='display: block;']")).parent();
+            if(s.hasClass("layui-nav-itemed")){
+                recursionFindA(s);
+            }else{
+                $("a:first",$("#" + option.elem).find("ul[style='display: block;']")).click();
+            }
+        });
 	}
 
 	/** 加载子菜单 (递归)*/
@@ -386,7 +432,7 @@ layui.define(['table', 'jquery', 'element','facade'], function(exports) {
 		// 如 果 嵌 套 不 等 于 空 
 		if (obj.children != null && obj.children.length > 0) {
 			// 遍 历 子 项 目
-			$.each(obj.children, function(i, note) {
+			$.each(obj.children, function (i, note) {
 				// 创 建 子 项 结 构
 				content += '<dd>';
 				var href = "javascript:;";
@@ -415,28 +461,39 @@ layui.define(['table', 'jquery', 'element','facade'], function(exports) {
 			});
 			// 封 装
 		} else {
-			content += '<div class="toast"> 无 内 容 </div>';
+			content += '<dd style="background-color: transparent!important;"><a style="background-color: transparent!important;margin-left: 26px">目录为空</a></dd>';
 		}
 		content += '</dl>';
 		return content;
 	}
 
-	// 左侧菜单点击事件
 	function downShow(option) {
-		$(document).off("click", "#" + option.elem + " a[menu-type='0']").on("click", "#" + option.elem + " a[menu-type='0']", function() {
-		// $("body #" + option.elem).on("click", "a[menu-type='0']", function() {
+        $(document).off("click", "#" + option.elem + " a[menu-type='0']").on("click", "#" + option.elem + " a[menu-type='0']", function() {
+	    // $("body #" + option.elem).on("click", "a[menu-type='0']", function () {
 			if (!$("#" + option.elem).is(".laytp-nav-mini")) {
 				var superEle = $(this).parent();
 				var ele = $(this).next('.layui-nav-child');
 				var heights = ele.children("dd").length * 48;
 
 				if (superEle.is(".layui-nav-itemed")) {
-					if (option.accordion) {
-						superEle.parent().find(".layui-nav-itemed").removeClass("layui-nav-itemed");
-						superEle.addClass("layui-nav-itemed");
-						//自动点击第一个子菜单
-						$("a:first",ele).click();
-					}
+					// if (option.accordion) {
+					// 	var currentDom = $(this).parent().siblings('.layui-nav-itemed').children('.layui-nav-child');
+					// 	currentDom.animate({
+					// 		height: '0px'
+					// 	}, 240, function () {
+					// 		currentDom.css({
+					// 			height: "auto",
+					// 		});
+					// 		$(this).parent().removeClass("layui-nav-itemed");
+					// 		$(this).find('.layui-nav-itemed').removeClass("layui-nav-itemed");
+					// 	});
+					// }
+                    if (option.accordion) {
+                        superEle.parent().find(".layui-nav-itemed").removeClass("layui-nav-itemed");
+                        superEle.addClass("layui-nav-itemed");
+                        //自动点击第一个子菜单
+                        $("a:first",ele).click();
+                    }
 					ele.height(0);
 					ele.animate({
 						height: heights + "px"
@@ -463,8 +520,11 @@ layui.define(['table', 'jquery', 'element','facade'], function(exports) {
 	/** 二 级 悬 浮 菜 单*/
 	function isHoverMenu(b, option) {
 		if (b) {
-			$("#" + option.elem + ".laytp-nav-mini .layui-nav-item,#" + option.elem + ".laytp-nav-mini dd").hover(function(e) {
-				e.stopPropagation();
+			var navItem = "#" + option.elem + ".laytp-nav-mini .layui-nav-item";
+			var navChildDl = navItem + " .layui-nav-child>dl";
+			var navChildDd = navItem + " .layui-nav-child>dd";
+
+			$(navItem + "," + navChildDd).mouseenter(function () {
 				var _this = $(this);
 				_this.siblings().find(".layui-nav-child")
 					.removeClass("layui-nav-hover").css({
@@ -472,7 +532,6 @@ layui.define(['table', 'jquery', 'element','facade'], function(exports) {
 						top: 0
 					});
 				_this.children(".layui-nav-child").addClass("layui-nav-hover");
-				_this.closest('.layui-nav-item').data('time') && clearTimeout(_this.closest('.layui-nav-item').data('time'));
 				var height = $(window).height();
 				var topLength = _this.offset().top;
 				var thisHeight = _this.children(".layui-nav-child").height();
@@ -485,26 +544,99 @@ layui.define(['table', 'jquery', 'element','facade'], function(exports) {
 				}
 				_this.children(".layui-nav-child").offset({
 					top: topLength,
-					left: left + 3
+					left: left
 				});
-			}, function(e) {
-				e.stopPropagation();
+			});
+
+			$(navItem + "," + navChildDl).mouseleave(function () {
 				var _this = $(this);
-				_this.closest('.layui-nav-item').data('time', setTimeout(function() {
-					_this.closest('.layui-nav-item')
-						.find(".layui-nav-child")
-						.removeClass("layui-nav-hover")
-						.css({
-							left: 0,
-							top: 0
-						});
-				}, 50));
-			})
+				_this.closest('.layui-nav-item')
+					.find(".layui-nav-child")
+					.removeClass("layui-nav-hover")
+					.css({
+						left: 0,
+						top: 0
+					});
+			});
+
 		} else {
 			$("#" + option.elem + " .layui-nav-item").off('mouseenter').unbind('mouseleave');
 			$("#" + option.elem + " dd").off('mouseenter').unbind('mouseleave');
 		}
 	}
 
+	function rationalizeHeaderControlWidth(option) {
+		var $headerControl = $("#" + option.control);
+		var $nextEl = $headerControl.next();
+		var rationalizeWidth;
+		if ($nextEl.length) {
+			rationalizeWidth = $nextEl.position().left - $headerControl.position().left;
+		} else {
+			rationalizeWidth = $headerControl.parent().innerWidth() - $headerControl.position().left;
+		}
+
+		$("#" + option.control + " .control").css({"width": rationalizeWidth});
+
+		var navobj = $("#" + option.control+' ul.laytp-nav-control.pc');
+		var dropdown = $(".tabdrop", navobj);
+
+        var collection = 0;
+        var maxwidth = rationalizeWidth - 60;
+
+        var liwidth = 0;
+        //检查超过一行的标签页
+        $('.tabdrop').find('dd').each(function(){
+        	var newLI = $('<li></li>').html($(this).html());
+        	newLI.addClass('layui-nav-item');
+            newLI.attr('laytp-href', $(this).attr('laytp-href'));
+            newLI.attr('laytp-title', $(this).attr('laytp-title'));
+            newLI.attr('laytp-id', $(this).attr('laytp-id'));
+        	navobj.append(newLI);
+        	$(this).remove();
+
+        })
+        var litabs = navobj.find('>li').not('.tabdrop');
+
+        var totalwidth = 0;
+        litabs.each(function () {
+            totalwidth += $(this).outerWidth(true);
+        });
+
+        if (rationalizeWidth < totalwidth) {
+            litabs.each(function () {
+                liwidth += $(this).outerWidth(true);
+                if (liwidth > maxwidth) {
+                    var newDD = $('<dd></dd>').html($(this).html());
+                    newDD.attr('laytp-href', $(this).attr('laytp-href'));
+                    newDD.attr('laytp-title', $(this).attr('laytp-title'));
+                    newDD.attr('laytp-id', $(this).attr('laytp-id'));
+                    dropdown.find('dl').append(newDD);
+                    collection++;
+                    $(this).remove();
+                }
+            });
+            if (collection > 0) {
+                dropdown.removeClass('layui-hide');
+                if (dropdown.find('.active').length === 1) {
+                    dropdown.addClass('active');
+                } else {
+                    dropdown.removeClass('active');
+                }
+            }
+        }else {
+            dropdown.addClass('layui-hide');
+        }
+	}
+
+	function rationalizeHeaderControlWidthAuto(option){
+		$(window).on('resize', function () {
+			rationalizeHeaderControlWidth(option);
+		})
+
+		$(document).ready(function () {
+			rationalizeHeaderControlWidth(option);
+		});
+	}
+
 	exports(MOD_NAME, new laytpMenu());
-});
+})
