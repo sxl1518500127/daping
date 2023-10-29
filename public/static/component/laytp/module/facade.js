@@ -639,6 +639,7 @@ layui.define([
                 , title: options.title
                 , anim: 2
                 , shade: options.shade
+                , shadeClose: true
                 , content: options.url
                 , area: [options.width, options.height]
                 , maxmin: true

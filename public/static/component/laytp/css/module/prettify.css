@@ -70,9 +70,9 @@
     text-overflow: ellipsis;
 }
 
-.layui-table .layui-form-switch{
-    margin-top: 0;
-}
+/*.layui-table .layui-form-switch{*/
+    /*margin-top: 0;*/
+/*}*/
 
 .conf-des {
     padding: 0 !important;

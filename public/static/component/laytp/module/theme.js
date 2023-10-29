@@ -9,7 +9,8 @@ layui.define(["jquery","layer"], function (exports) {
 		this.autoHead = autoHead;
 		var color = localStorage.getItem("theme-color-color");
 		var second = localStorage.getItem("theme-color-second");
-		this.colorSet(color, second);
+		var tableChecked = localStorage.getItem("theme-color-table_checked");
+		this.colorSet(color, second, tableChecked);
 		if (target.frames.length == 0) return;
 		for (var i = 0; i < target.frames.length; i++) {
 			try {
@@ -22,7 +23,7 @@ layui.define(["jquery","layer"], function (exports) {
 		}
 	}
 
-	theme.colorSet = function(color, second) {
+	theme.colorSet = function(color, second, tableChecked) {
 		var style = '';
 		style += '.light-theme .laytp-nav-tree .layui-this a:hover,.light-theme .laytp-nav-tree .layui-this,.light-theme .laytp-nav-tree .layui-this a,.laytp-nav-tree .layui-this a,.laytp-nav-tree .layui-this{background-color: ' +color + '!important;}';
 		style += '.laytp-admin .layui-logo .title{color:' + color + '!important;}';
@@ -40,11 +41,13 @@ layui.define(["jquery","layer"], function (exports) {
 		style += '.laytp-btn-primary {background-color:' + color + '!important}';
 		style += '.layui-input:focus,.layui-textarea:focus {border-color: ' + color + '!important;box-shadow: 0 0 0 3px ' + second + ' !important;}'
 		style += '.layui-form-checkbox[lay-skin=primary]:hover span {background-color: initial;}'
-		style += '.layui-form-checked[lay-skin=primary] i {border-color: ' + color + '!important;background-color: ' + color + ';}'
+		style += '.layui-form-checked[lay-skin=primary] i {border-color: ' + color + '!important;background-color: ' + color + '!important;}'
 		style += '.layui-form-checked,.layui-form-checked:hover {border-color: ' + color + '!important;}'
 		style += '.layui-form-checked span,.layui-form-checked:hover span {background-color: ' + color + ';}'
 		style += '.layui-form-checked i,.layui-form-checked:hover i {color: ' + color + ';}'
-		style += '.layui-form-onswitch { border-color: ' + color + '; background-color: ' + color + ';}'
+		style += '.layui-form-checkbox[lay-skin=primary]>.layui-icon-indeterminate:before{background-color: ' + color + '!important;}'
+		style += '.layui-form-checkbox[lay-skin=primary]>.layui-icon-indeterminate{border-color:' + color + '!important}'
+		style += '.layui-form-onswitch { border-color: ' + color + '!important; background-color: ' + color + '!important;}'
 		style += '.layui-form-radio>i:hover, .layui-form-radioed>i {color: ' + color + ';}'
 		style += '.layui-laypage .layui-laypage-curr .layui-laypage-em{background-color:'+ color +'!important}'
 		style += '.layui-tab-brief>.layui-tab-more li.layui-this:after, .layui-tab-brief>.layui-tab-title .layui-this:after{border-bottom: 3px solid '+color+'!important}'
@@ -88,6 +91,7 @@ layui.define(["jquery","layer"], function (exports) {
 			style += '.laytp-admin .layui-header .layui-layout-control .layui-this *,.laytp-admin.banner-layout .layui-header .layui-layout-control .layui-this *{ background-color: rgba(0,0,0,.1)!important;}'
 		}
     	style += '.menu-search-list li:hover,.menu-search-list li.this{background-color:'+ color +'}';
+		style += '.layui-table-checked{background-color:' + tableChecked + '!important}'
 		var colorPane = $("#laytp-admin-color");
 		if(colorPane.length>0){
 			colorPane.html(style);
