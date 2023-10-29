@@ -581,7 +581,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 				'      <input type="text" name="menuSearch" value="" placeholder="搜索菜单" autocomplete="off" class="layui-input" lay-affix="clear">',
 				'    </div>',
 				'  </div>',
-				'  <div class="menu-search-no-data">暂无搜索结果</div>',
+				'  <div class="menu-search-no-data">请输入关键字进行搜索</div>',
 				'  <ul class="menu-search-list">',
 				'  </ul>',
 				'</div>'
@@ -605,28 +605,32 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 					const $list = $(".menu-search-list");
 					const menuData = sideMenu.option.data;
 
-
 					$layer.css("border-radius", "6px");
 					$input.off("focus").focus();
 					// 搜索菜单
 					$input.off("input").on("input", debounce(function(){
-							const keywords = $input.val().trim();
-							const filteredMenus = filterHandle(menuData, keywords);
+						const keywords = $input.val().trim();
+						if(keywords){
+                            $('.menu-search-no-data').html('暂无搜索结果');
+						}else{
+                            $('.menu-search-no-data').html('请输入关键字进行搜索');
+						}
+						const filteredMenus = filterHandle(menuData, keywords);
 
-							if(filteredMenus.length){
-								const tiledMenus = tiledHandle(filteredMenus);
-								const listHtml = createList(tiledMenus);
-								$noData.css("display", "none");
-								$list.html("").append(listHtml).children(":first").addClass("this")
+						if(filteredMenus.length){
+							const tiledMenus = tiledHandle(filteredMenus);
+							const listHtml = createList(tiledMenus);
+							$noData.css("display", "none");
+							$list.html("").append(listHtml).children(":first").addClass("this")
 						}else{
 							$list.html("");
 							$noData.css("display", "flex");
 						}
-							const currentHeight = $(".menu-search-content").outerHeight();
-							$layer.css("height", currentHeight);
-							$content.css("height", currentHeight);
+						const currentHeight = $(".menu-search-content").outerHeight();
+						$layer.css("height", currentHeight);
+						$content.css("height", currentHeight);
 						}, 500)
-					)
+					);
 					// 搜索列表点击事件
 					$list.off("click").on("click", "li", function () {
 						const menuId = $(this).attr("smenu-id");
@@ -646,14 +650,14 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 						}
 						compatible();
 						layer.close(layeridx);
-					})
+					});
 
 					$list.off('mouseenter').on("mouseenter", "li", function () {
 						$(".menu-search-list li.this").removeClass("this");
 						$(this).addClass("this");
 					}).off("mouseleave").on("mouseleave", "li", function(){
 						$(this).removeClass("this");
-					})
+					});
 
 					// 监听键盘事件
 					// Enter:13 Spacebar:32 UpArrow:38 DownArrow:40 Esc:27
