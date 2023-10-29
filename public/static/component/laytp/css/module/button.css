@@ -30,6 +30,7 @@
 .laytp-btn-danger,
 .laytp-btn-warming,
 .laytp-btn-success,
+.laytp-btn-normal,
 .laytp-btn-primary {
 	height: 37px;
 	line-height: 37px;
@@ -39,7 +40,7 @@
 /** Button 主题 */
 .laytp-btn-primary {
 	border: 0px;
-	background-color: #2D8CF0 !important;
+	background-color: #2D8CF0;
 }
 .laytp-btn-danger {
 	border: 0px;
