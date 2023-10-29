@@ -165,6 +165,20 @@
 					$('.layui-layout-admin').html('');
 					$('body').show();
 				});
+
+                // 重新渲染菜单
+                window.renderMenu = function(){
+                    layui.admin.setConfigType("yml");
+                    var laytpConfigYmlPath= '';
+                    if(localStorage.getItem("staticDomain")){
+                        laytpConfigYmlPath = localStorage.getItem("staticDomain") + "/component/laytp/config/laytp.config.yml?v=" + localStorage.getItem("version");
+                    }else{
+                        laytpConfigYmlPath = "/static/component/laytp/config/laytp.config.yml?v=" + localStorage.getItem("version")
+                    }
+                    layui.admin.setConfigPath(laytpConfigYmlPath);
+                    var config = layui.admin.readConfig();
+                    layui.admin.menuRender(config);
+                };
 			});
 		</script>
 		<script type="text/html" id="default-toolbar">

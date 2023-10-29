@@ -104,3 +104,15 @@ xm-select > .xm-body .xm-option.selected .xm-option-content span{
 xm-select > .xm-body .xm-option .xm-option-content span{
     color: #8799a3 !important;
 }
+
+/**
+ * 美化layer弹窗，当设置的遮罩层透明度很低时，弹窗周边会有黑色阴影部分
+ */
+.layui-layer{
+    box-shadow: 1px 1px 2px rgba(0,0,0,.3);
+}
+
+.layui-layer-border{
+    border-width:0;
+    box-shadow: 1px 1px 2px rgba(0,0,0,.2);
+}
