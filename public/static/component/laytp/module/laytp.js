@@ -121,13 +121,13 @@ layui.define([
             options.path = facade.compatibleHtmlPath(window.htmlPrefix) + "add.html";
             facade.popupDiv(options);
         } else if (obj.event === "edit") {
-            let checkData;
+            let checkData,checkStatus;
             if (isTreeTable) {
-                checkData = laytpTreeTable.checkStatus(false);
+                checkStatus = layui.treeTable.checkStatus(obj.config.id);
             } else {
-                let checkStatus = layui.table.checkStatus(obj.config.id);
-                checkData = checkStatus.data;
+                checkStatus = layui.table.checkStatus(obj.config.id);
             }
+            checkData = checkStatus.data;
             if (checkData.length === 0) {
                 facade.error("请选择数据");
                 return false;
@@ -144,13 +144,13 @@ layui.define([
                 });
             }
         } else if (obj.event === "del") {
-            let checkData;
+            let checkData,checkStatus;
             if (isTreeTable) {
-                checkData = laytpTreeTable.checkStatus(false);
+                checkStatus = layui.treeTable.checkStatus(obj.config.id);
             } else {
-                let checkStatus = layui.table.checkStatus(obj.config.id);
-                checkData = checkStatus.data;
+                checkStatus = layui.table.checkStatus(obj.config.id);
             }
+            checkData = checkStatus.data;
             if (checkData.length === 0) {
                 facade.error("请选择数据");
                 return false;
@@ -191,13 +191,13 @@ layui.define([
             options.path = facade.compatibleHtmlPath(window.htmlPrefix) + "recycle.html";
             facade.popupDiv(options);
         } else if (obj.event === "restore") {
-            let checkData;
+            let checkData,checkStatus;
             if (isTreeTable) {
-                checkData = laytpTreeTable.checkStatus(false);
+                checkStatus = layui.treeTable.checkStatus(obj.config.id);
             } else {
-                let checkStatus = layui.table.checkStatus(obj.config.id);
-                checkData = checkStatus.data;
+                checkStatus = layui.table.checkStatus(obj.config.id);
             }
+            checkData = checkStatus.data;
             if (checkData.length === 0) {
                 facade.error("请选择数据");
                 return false;
@@ -218,13 +218,13 @@ layui.define([
                 }
             });
         } else if (obj.event === "true-del") {
-            let checkData;
+            let checkData,checkStatus;
             if (isTreeTable) {
-                checkData = laytpTreeTable.checkStatus(false);
+                checkStatus = layui.treeTable.checkStatus(obj.config.id);
             } else {
-                let checkStatus = layui.table.checkStatus(obj.config.id);
-                checkData = checkStatus.data;
+                checkStatus = layui.table.checkStatus(obj.config.id);
             }
+            checkData = checkStatus.data;
             if (checkData.length === 0) {
                 facade.error("请选择数据");
                 return false;
