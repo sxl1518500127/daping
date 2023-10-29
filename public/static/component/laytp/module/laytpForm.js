@@ -393,7 +393,7 @@ layui.define([
                     list: ['ALL', 'REVERSE', 'CLEAR']
                 },
                 theme: {
-                    color: localStorage.getItem("theme-color-context")
+                    color: localStorage.getItem("theme-color-color")
                 },
                 direction: window.xmSelectData[id].direction,
                 textField: window.xmSelectData[id].textField,
@@ -768,7 +768,7 @@ layui.define([
                 clickClose: true,
                 tips: window.linkageXmSelectData[id].placeholder,
                 theme: {
-                    color: localStorage.getItem("theme-color-context")
+                    color: localStorage.getItem("theme-color-color")
                 },
                 filterMethod: function (val, item, index, prop) {
                     if (val) {
@@ -1592,7 +1592,7 @@ layui.define([
                 list: ['ALL', 'REVERSE', 'CLEAR']
             },
             theme: {
-                color: localStorage.getItem("theme-color-context")
+                color: localStorage.getItem("theme-color-color")
             },
             direction: window.xmSelectData[id].direction,
             textField: window.xmSelectData[id].textField,
