@@ -42,6 +42,7 @@ layui.define(["jquery","layer"], function (exports) {
 		style += '.layui-input:hover,.layui-textarea:hover {border-color: ' + color + '!important;}'
 		style += '.layui-input:focus,.layui-textarea:focus {border-color: ' + color + '!important;}'
 		style += 'xm-select:hover{border-color: ' + color + '!important;}'
+		style += 'xm-select > .xm-tips{color:#c6c6c6!important;font-size:14px;}'
 		style += '.layui-form-checkbox[lay-skin=primary]:hover span {background-color: initial;}'
 		style += '.layui-form-checked[lay-skin=primary] i {border-color: ' + color + '!important;background-color: ' + color + '!important;}'
 		style += '.layui-form-checked,.layui-form-checked:hover {border-color: ' + color + '!important;}'
@@ -54,9 +55,9 @@ layui.define(["jquery","layer"], function (exports) {
 		style += '.layui-laypage .layui-laypage-curr .layui-laypage-em{background-color:'+ color +'!important}'
 		style += '.layui-tab-brief>.layui-tab-more li.layui-this:after, .layui-tab-brief>.layui-tab-title .layui-this:after{border-bottom: 3px solid '+color+'!important}'
 		style += '.layui-tab-brief>.layui-tab-title .layui-this{color:'+color+'!important}'
-		style += '.layui-progress-bar{background-color:'+color+'}';
-		style += '.layui-elem-quote{border-left: 5px solid '+ color +'}';
-		style += '.layui-timeline-axis{color:' + color + '}';
+        style += '.layui-progress-bar{background-color:'+color+'!important}';
+		style += '.layui-elem-quote{border-left: 5px solid '+ color +'!important}';
+		style += '.layui-timeline-axis{color:' + color + '!important}';
 		style += '.layui-laydate .layui-this{background-color:'+color+'!important}';
 		style += '.laytp-this,.laytp-text{color:' + color + '!important}';
 		style += '.laytp-back{background-color:'+ color +'!important}';
