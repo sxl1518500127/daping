@@ -7,19 +7,6 @@ textarea::-webkit-input-placeholder {
   color: #ccc;
 }
 
-.layui-input:hover,
-.layui-textarea:hover,
-.layui-input:focus,
-.layui-textarea:focus {
-  border-color: #eee;
-}
-
-.layui-input:focus,
-.layui-textarea:focus {
-  border-color: #5FB878 !important;
-  box-shadow: 0 0 0 3px #f0f9eb !important;
-}
-
 .layui-input[success] {
 	box-shadow: 0px 0px 0px 3px #f0f9eb !important;
 	border: #5FB878 1px solid!important;
@@ -33,10 +20,9 @@ textarea::-webkit-input-placeholder {
 
 .layui-input,
 .layui-select,
-.layui-textarea {
-  border-radius: 4px;
-  border-color: #eee;
-  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+.layui-textarea{
+	border-color: #eee;
+	transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
 
 .layui-form-select dl::-webkit-scrollbar {

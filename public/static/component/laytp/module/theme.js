@@ -39,7 +39,8 @@ layui.define(["jquery","layer"], function (exports) {
 		style += '.laytp-admin .pe-collapse {background-color:' + color + '!important}';
 		style += '.layui-fixbar li {background-color:' + color + '!important}';
 		style += '.laytp-btn-primary {background-color:' + color + '!important}';
-		style += '.layui-input:focus,.layui-textarea:focus {border-color: ' + color + '!important;box-shadow: 0 0 0 3px ' + second + ' !important;}'
+		style += '.layui-input:hover,.layui-textarea:hover {border-color: ' + color + '!important;}'
+		style += '.layui-input:focus,.layui-textarea:focus {border-color: ' + color + '!important;}'
 		style += '.layui-form-checkbox[lay-skin=primary]:hover span {background-color: initial;}'
 		style += '.layui-form-checked[lay-skin=primary] i {border-color: ' + color + '!important;background-color: ' + color + '!important;}'
 		style += '.layui-form-checked,.layui-form-checked:hover {border-color: ' + color + '!important;}'
@@ -92,7 +93,7 @@ layui.define(["jquery","layer"], function (exports) {
 		}
     	style += '.menu-search-list li:hover,.menu-search-list li.this{background-color:'+ color +'}';
 		style += '.layui-table-checked{background-color:' + tableChecked + '!important}'
-		var colorPane = $("#laytp-admin-color");
+        var colorPane = $("#laytp-admin-color");
 		if(colorPane.length>0){
 			colorPane.html(style);
 		}else{
