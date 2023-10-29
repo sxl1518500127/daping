@@ -41,6 +41,7 @@ layui.define(["jquery","layer"], function (exports) {
 		style += '.laytp-btn-primary {background-color:' + color + '!important}';
 		style += '.layui-input:hover,.layui-textarea:hover {border-color: ' + color + '!important;}'
 		style += '.layui-input:focus,.layui-textarea:focus {border-color: ' + color + '!important;}'
+		style += 'xm-select:hover{border-color: ' + color + '!important;}'
 		style += '.layui-form-checkbox[lay-skin=primary]:hover span {background-color: initial;}'
 		style += '.layui-form-checked[lay-skin=primary] i {border-color: ' + color + '!important;background-color: ' + color + '!important;}'
 		style += '.layui-form-checked,.layui-form-checked:hover {border-color: ' + color + '!important;}'
