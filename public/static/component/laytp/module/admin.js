@@ -244,6 +244,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 				localStorage.setItem("theme-color", currentColor.id);
 				localStorage.setItem("theme-color-color", currentColor.color);
 				localStorage.setItem("theme-color-second", currentColor.second);
+				localStorage.setItem("theme-color-table_checked", currentColor.tableChecked);
 				laytpTheme.changeTheme(window, isAutoHead(config));
 
 				let menu = localStorage.getItem("theme-menu");
@@ -934,6 +935,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 			localStorage.setItem("theme-color", currentColor.id);
 			localStorage.setItem("theme-color-color", currentColor.color);
 			localStorage.setItem("theme-color-second", currentColor.second);
+			localStorage.setItem("theme-color-table_checked", currentColor.tableChecked);
 			laytpTheme.changeTheme(window, isAutoHead(config));
 		});
 
