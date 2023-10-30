@@ -5,75 +5,74 @@
     <title>用户回收站</title>
 </head>
 <body class="laytp-container-recycle">
-<div class="layui-card" id="recycle-search-form" style="display:none;">
-    <div class="layui-card-body">
-        <form class="layui-form" lay-filter="layui-form">
-            <div class="layui-form-item">
-                <div class="layui-form-item layui-inline">
-                    <label class="layui-form-label">ID</label>
-                    <div class="layui-input-inline">
-                        <input type="text" name="search_param[id][value]" class="layui-input" autocomplete="off" />
-                        <input type="hidden" name="search_param[id][condition]" value="=">
-                    </div>
-                </div>
-                <div class="layui-form-item layui-inline">
-                    <label class="layui-form-label">用户名</label>
-                    <div class="layui-input-inline">
-                        <input type="text" name="search_param[username][value]" class="layui-input" autocomplete="off" />
-                        <input type="hidden" name="search_param[username][condition]" value="LIKE">
-                    </div>
-                </div>
-                <div class="layui-form-item layui-inline">
-                    <label class="layui-form-label">昵称</label>
-                    <div class="layui-input-inline">
-                        <input type="text" name="search_param[nickname][value]" class="layui-input" autocomplete="off" />
-                        <input type="hidden" name="search_param[nickname][condition]" value="LIKE">
-                    </div>
-                </div>
-                <div class="layui-form-item layui-inline">
-                    <label class="layui-form-label">是否超管</label>
-                    <div class="layui-input-inline">
-                        <select name="search_param[is_super_manager][value]" class="layui-select">
-                            <option value="">全部</option>
-                            <option value="1">是</option>
-                            <option value="2">否</option>
-                        </select>
-                        <input type="hidden" name="search_param[is_super_manager][condition]" value="=">
-                    </div>
-                </div>
-                <div class="layui-form-item layui-inline">
-                    <label class="layui-form-label">账号状态</label>
-                    <div class="layui-input-inline">
-                        <select name="search_param[status][value]" class="layui-select">
-                            <option value="">全部</option>
-                            <option value="1">正常</option>
-                            <option value="2">禁用</option>
-                        </select>
-                        <input type="hidden" name="search_param[status][condition]" value="=">
-                    </div>
-                </div>
-                <div class="layui-form-item layui-inline">
-                    <label class="layui-form-label">创建时间</label>
-                    <div class="layui-input-inline">
-                        <input type="text" class="layui-input laydate"
-                               id="create_time" name="search_param[create_time][value]"
-                               data-type="datetime" data-isRange="true" placeholder="请选择创建时间">
-                        <input type="hidden" name="search_param[create_time][condition]" value="BETWEEN">
-                    </div>
-                </div>
-                <div class="layui-form-item layui-inline">
-                    <button class="laytp-btn laytp-btn-md laytp-btn-primary" lay-submit lay-filter="laytp-recycle-search-form">
-                        <i class="layui-icon layui-icon-search"></i>
-                        查询
-                    </button>
-                    <button type="button" class="laytp-btn laytp-btn-md laytp-recycle-search-form-reset">
-                        <i class="layui-icon layui-icon-refresh"></i>
-                        重置
-                    </button>
-                </div>
+<div id="recycle-search-form" style="display:none;">
+    <div class="layui-layer-title">搜索</div>
+    <form class="layui-form search-form-body" lay-filter="layui-form">
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label">ID</label>
+            <div class="layui-input-inline">
+                <input type="text" name="search_param[id][value]" class="layui-input" autocomplete="off" />
+                <input type="hidden" name="search_param[id][condition]" value="=">
             </div>
-        </form>
-    </div>
+        </div>
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label">用户名</label>
+            <div class="layui-input-inline">
+                <input type="text" name="search_param[username][value]" class="layui-input" autocomplete="off" />
+                <input type="hidden" name="search_param[username][condition]" value="LIKE">
+            </div>
+        </div>
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label">昵称</label>
+            <div class="layui-input-inline">
+                <input type="text" name="search_param[nickname][value]" class="layui-input" autocomplete="off" />
+                <input type="hidden" name="search_param[nickname][condition]" value="LIKE">
+            </div>
+        </div>
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label">是否超管</label>
+            <div class="layui-input-inline">
+                <select name="search_param[is_super_manager][value]" class="layui-select">
+                    <option value="">全部</option>
+                    <option value="1">是</option>
+                    <option value="2">否</option>
+                </select>
+                <input type="hidden" name="search_param[is_super_manager][condition]" value="=">
+            </div>
+        </div>
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label">账号状态</label>
+            <div class="layui-input-inline">
+                <select name="search_param[status][value]" class="layui-select">
+                    <option value="">全部</option>
+                    <option value="1">正常</option>
+                    <option value="2">禁用</option>
+                </select>
+                <input type="hidden" name="search_param[status][condition]" value="=">
+            </div>
+        </div>
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label">创建时间</label>
+            <div class="layui-input-inline">
+                <input type="text" class="layui-input laydate"
+                       id="create_time" name="search_param[create_time][value]"
+                       data-type="datetime" data-isRange="true" placeholder="请选择创建时间">
+                <input type="hidden" name="search_param[create_time][condition]" value="BETWEEN">
+            </div>
+        </div>
+        <div class="bottom">
+            <div class="button-container">
+                <button type="button" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="laytp-recycle-search-form">
+                    <i class="layui-icon layui-icon-ok"></i>
+                    提交
+                </button>
+                <button type="button" class="laytp-btn laytp-btn-sm laytp-recycle-search-form-reset">
+                    <i class="layui-icon layui-icon-refresh"></i>
+                    重置
+                </button>
+            </div>
+        </div>
+    </form>
 </div>
 <div class="layui-card">
     <div class="layui-card-body">
