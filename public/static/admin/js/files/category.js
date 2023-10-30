@@ -11,7 +11,7 @@ layui.use(["laytp"], function () {
         laytpTreeTable = layui.treeTable.render({
             id: "#laytp-tree-table"
             , elem: "#laytp-tree-table"
-            , url: facade.url("/admin.files.category/index",{paging:1})
+            , url: facade.url("/admin.files.category/index",{is_tree:1})
             , where: where
             , method: "GET"
             , toolbar: "#default-toolbar"
@@ -23,6 +23,9 @@ layui.use(["laytp"], function () {
             , skin: 'line'
             , parseData: function (res) {
                 return facade.parseTableData(res, true);
+            }
+            , done: function(res, curr, count, origin){
+                layui.laytpTable.done();
             }
             , cols: [[
                 {type:'checkbox',fixed:'left'}

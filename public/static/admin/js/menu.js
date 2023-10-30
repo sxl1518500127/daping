@@ -9,7 +9,7 @@ layui.use(["laytp"], function () {
     funController.tableRender = function (where) {
         //treeTable必须赋值，批量操作需要使用这个值获取复选框选中的数据
         laytpTreeTable = layui.treeTable.render({
-            id: "menuTreeTable"
+            id: "laytp-tree-table"
             , elem: "#laytp-tree-table"
             , url: facade.url("/admin.menu/index",{is_tree:1})
             , where: where
@@ -26,12 +26,17 @@ layui.use(["laytp"], function () {
                     icon: "show_icon"
                 }
             }
-            , done: function(){
+            , parseData: function (res) {
+                return facade.parseTableData(res, true);
+            }
+            , done: function(res, curr, count, origin){
                 // 树形表格渲染完成后，展开第一行
-                layui.treeTable.expandNode('menuTreeTable', {
+                layui.treeTable.expandNode('laytp-tree-table', {
                     index: 0, // 第一行
                     expandFlag: true // 展开
                 });
+
+                layui.laytpTable.done();
             }
             , cols: [[ //表头
                 {type: "checkbox"}
@@ -74,7 +79,7 @@ layui.use(["laytp"], function () {
         //监听数据表格顶部左侧按钮点击事件
         layui.treeTable.on("toolbar(laytp-tree-table)", function (obj) {
             if (obj.event === "del") {
-                let checkData = laytpTreeTable.checkStatus(false);
+                let checkData = layui.treeTable.checkStatus(obj.config.id).data;
                 if (checkData.length === 0) {
                     facade.error("请选择数据");
                     return false;
@@ -99,7 +104,7 @@ layui.use(["laytp"], function () {
                     switch(obj.event){
                         //复制
                         case "copy":
-                            var checkData = laytpTreeTable.checkStatus(false);
+                            var checkData = layui.treeTable.checkStatus(obj.config.id).data;
                             if (checkData.length === 0) {
                                 facade.error("请选择数据");
                                 return false;
@@ -111,7 +116,7 @@ layui.use(["laytp"], function () {
                             break;
                         //移动
                         case "move":
-                            var checkData = laytpTreeTable.checkStatus(false);
+                            var checkData = layui.treeTable.checkStatus(obj.config.id).data;
                             if (checkData.length === 0) {
                                 facade.error("请选择数据");
                                 return false;
