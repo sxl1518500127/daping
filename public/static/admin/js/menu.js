@@ -36,7 +36,7 @@ layui.use(["laytp"], function () {
                     expandFlag: true // 展开
                 });
 
-                layui.laytpTable.done();
+                layui.laytpTable.treeDone();
             }
             , cols: [[ //表头
                 {type: "checkbox"}
