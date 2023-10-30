@@ -12,6 +12,7 @@ layui.define([
     "laytpDropdown",    // 数据表格顶部批量操作下拉组件
     "laytpTable",       // 数据表格处理完成后需要执行的操作组件
     "button",           // 按钮点击过渡效果组件
+    "drawer",           // 抽屉组件
 ], function (exports) {
     const MOD_NAME = "laytp";
 
@@ -174,21 +175,32 @@ layui.define([
                 facade.popupConfirm({text: "确定删除么?", route: window.apiPrefix + "del", data: {ids: ids}});
             }
         } else if (obj.event === "search") {
-            if ($("#search-form").css("display") === "none") {
-                $("#search-form").show();
-            } else {
-                $("#search-form").hide();
-            }
+            layui.drawer.open({
+                direction: "right",
+                dom: "#search-form",
+                distance: "60%",
+                success: function(d){
+                    var windowHeight = d.height;
+                    var height = parseInt(windowHeight) - 115;
+                    $(".search-form-body").css("height", height + 'px');
+                    $(".search-form-body").css("max-height", height + 'px');
+                    $(".search-form-body").css("overflow-y", "auto");
+                }
+            });
         } else if (obj.event === "recycle-search") {
-            if ($("#recycle-search-form").css("display") === "none") {
-                $("#recycle-search-form").show();
-            } else {
-                $("#recycle-search-form").hide();
-            }
+            layui.drawer.open({
+                direction: "right",
+                dom: "#recycle-search-form",
+                distance: "60%"
+            });
         } else if (obj.event === "recycle") {
             let options = {};
             options.title = "回收站";
             options.path = facade.compatibleHtmlPath(window.htmlPrefix) + "recycle.html";
+            options.offset = "auto";
+            options.width = facade.isMobile()?'100%':'90%';
+            options.height = facade.isMobile()?'100%':'90%';
+            options.anim = 2;
             facade.popupDiv(options);
         } else if (obj.event === "restore") {
             let checkData,checkStatus;

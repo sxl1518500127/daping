@@ -593,13 +593,17 @@ layui.define([
          * @param options
          * {
          *  title  必设，弹出层标题
-         *  path   url和path二选一，优先使用path，请求的静态文件path，例:plugin/core/auth.menu/add.html，函数内部会自动兼容单域名和多域名部署模式
-         *  url    url和path二选一，优先使用path，弹窗内容的完整url，例:http://www.baidu.com/index.html
+         *  type   非必设，弹出层类型，1=页面层，2=iframe层，默认2
+         *  path   当type=2时有效，url和path二选一，优先使用path，请求的静态文件path，例:plugin/core/auth.menu/add.html，函数内部会自动兼容单域名和多域名部署模式
+         *  url    当type=2时有效，url和path二选一，优先使用path，弹窗内容的完整url，例:http://www.baidu.com/index.html
+         *  content 当type=1时有效，传弹窗中需要展示的html文本内容
+         *  anim 动画效果，默认slideLeft
+         *  offset 弹窗位置，默认r
          *  shade  非必设，阴影，默认0.0001
          *  width  非必设，宽度，单位支持px和%，默认，手机模式下100%，PC模式下90%
          *  height 高度，单位支持px和%，默认，手机模式下100%，PC模式下90%
          *  closeBtn layer提供了两种风格的关闭按钮，可通过配置1和2来展示，如果不显示，则closeBtn: 1
-         *  type   非必设，弹出层类型，1=页面层，2=iframe层，默认2
+         *  success 弹窗成功后的回调函数
          * }
          */
         popupDiv: function (options) {
@@ -609,18 +613,29 @@ layui.define([
                 facade.closeLoading(loading);
                 return false;
             }
-            if (!options.url && !options.path) {
-                facade.error("facade.popupDiv()的url和path参数都没有设置");
-                facade.closeLoading(loading);
-                return false;
+            if(options.type == null){
+                options.type = 2;
+            }
+            if(options.type === 2){
+                if (!options.url && !options.path) {
+                    facade.error("title为" + options.title + "的facade.popupDiv()的url和path参数都没有设置");
+                    facade.closeLoading(loading);
+                    return false;
+                }
+            }else{
+                if (!options.content) {
+                    facade.error("title为" + options.title + "的facade.popupDiv()的content参数没有设置");
+                    facade.closeLoading(loading);
+                    return false;
+                }
             }
             if(!options.width){
-                options.width = facade.isMobile()?'100%':'90%';
+                options.width = facade.isMobile()?'100%':'60%';
             }
             if(!options.height){
-                options.height = facade.isMobile()?'100%':'90%';
+                options.height = facade.isMobile()?'100%':'100%';
             }
-            if (options.shade === undefined) options.shade = 0.0001;
+            if (options.shade === undefined) options.shade = 0.03;
             if(options.path){
                 if(options.path.indexOf("?") !== -1){
                     options.url = facade.compatibleHtmlPath(options.path) + "&f=" + Math.random();
@@ -631,22 +646,35 @@ layui.define([
             if(options.closeBtn == null){
                 options.closeBtn = 1;
             }
-            if(options.type == null){
-                options.type = 2;
+            if(options.anim == null){
+                options.anim = 'slideLeft';
+            }
+            if(options.offset == null){
+                options.offset = 'r';
+            }
+            if(options.success == null){
+                options.success = function(){
+                    if(options.type === 1){
+                        layui.form.render();
+                        layui.laytpForm.render();
+                    }
+                    facade.closeLoading(loading);
+                }
             }
             let layerDivConfig = {
                 type: options.type
                 , title: options.title
-                , anim: 2
+                , anim: options.anim
                 , shade: options.shade
                 , shadeClose: true
-                , content: options.url
+                , content: (options.type === 2) ? options.url : options.content
                 , area: [options.width, options.height]
                 , maxmin: true
                 , skin: "laytp"
+                , offset: options.offset
                 , closeBtn : options.closeBtn
+                , success : options.success
             };
-            facade.closeLoading(loading);
             return layui.layer.open(layerDivConfig);
         },
 

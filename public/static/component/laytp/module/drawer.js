@@ -385,6 +385,7 @@ layui.define(['jquery', 'element', 'layer', 'loading'], function (exports) {
 				d.inner.style.transform = "translate3d(0,0,0)";
 				d.inner.style.webkitTransform = "translate3d(0,0,0)";
 				d.mask.style.opacity = 0.1
+                d.opts.callback && d.opts.callback(d)
 			}, 30);
 			if (d.opts.time) {
 				d.timer = setTimeout(function () {
@@ -401,7 +402,6 @@ layui.define(['jquery', 'element', 'layer', 'loading'], function (exports) {
 			setTimeout(function () {
 				d.wrap.style.display = "none";
 				d.timer = null;
-				d.opts.callback && d.opts.callback()
 			}, 300)
 		},
 		events: function () {
