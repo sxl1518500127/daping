@@ -321,4 +321,12 @@
 	animation-name: layer-bt-close
 }
 
+.layui-layer-tips.laytpLayerImgTips .layui-layer-content{
+	padding: 0;
+}
+
+.layui-layer-tips.laytpLayerImgTips i.layui-layer-TipsG {
+	border-width: 0;
+}
+
 /* 扩展动画结束 */
