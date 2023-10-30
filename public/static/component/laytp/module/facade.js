@@ -830,7 +830,7 @@ layui.define([
                 allLimit = {};
             }
             if(!allLimit[key]){
-                allLimit[key] = 10;
+                allLimit[key] = 20;
             }else{
                 allLimit[key] = limit;
             }
