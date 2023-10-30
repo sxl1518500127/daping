@@ -22,7 +22,7 @@ layui.use(["laytp"], function () {
             }, 'filter', 'print', 'exports']
             , skin: 'line'
             , parseData: function (res) {
-                return facade.parseTableData(res, true);
+                return facade.parseTableData(res, false);
             }
             , done: function(res, curr, count, origin){
                 layui.laytpTable.done();
