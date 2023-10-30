@@ -25,7 +25,7 @@ layui.use(["laytp"], function () {
                 return facade.parseTableData(res, false);
             }
             , done: function(res, curr, count, origin){
-                layui.laytpTable.done();
+                layui.laytpTable.treeDone();
             }
             , cols: [[
                 {type:'checkbox',fixed:'left'}

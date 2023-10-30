@@ -20,17 +20,8 @@ layui.use(["laytp"], function () {
                 icon: 'layui-icon-refresh',
             }, 'filter', 'print', 'exports']
             , skin: 'line'
-            , tree: {
-                iconIndex: 2        // 折叠图标显示在第几列
-                , arrowType: 'arrow3'   // 自定义箭头风格
-                , getIcon: function (d) {  // 自定义图标
-                    // d是当前行的数据
-                    if (d.children && d.children.length > 0) {  // 判断是否有子集
-                        return '<i class="laytp-tree-icon laytp-tree-icon-folder"></i>';
-                    } else {
-                        return '<i class="laytp-tree-icon laytp-tree-icon-file"></i>';
-                    }
-                }
+            , done: function(res, curr, count, origin){
+                layui.laytpTable.treeDone();
             }
             , parseData: function (res) {
                 return facade.parseTableData(res, false);
