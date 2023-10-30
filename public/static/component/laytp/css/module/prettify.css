@@ -34,6 +34,10 @@
     width:10px;
 }
 
+.laytp-container .layui-card{
+    margin-bottom: 0px;
+}
+
 .layui-table-body::-webkit-scrollbar{
     height:10px;
 }
