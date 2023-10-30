@@ -777,7 +777,7 @@ layui.define([
                     "code": res.code, //解析接口状态
                     "msg": res.msg, //解析提示文本
                     "count": res.data.total, //解析数据长度
-                    "data": res.data //解析数据列表
+                    "data": res.data.data //解析数据列表
                 };
             }else{
                 return {

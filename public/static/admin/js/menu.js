@@ -27,7 +27,7 @@ layui.use(["laytp"], function () {
                 }
             }
             , parseData: function (res) {
-                return facade.parseTableData(res, true);
+                return facade.parseTableData(res, false);
             }
             , done: function(res, curr, count, origin){
                 // 树形表格渲染完成后，展开第一行
