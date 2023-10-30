@@ -59,6 +59,8 @@ layui.define(["jquery","layer"], function (exports) {
 		style += '.layui-elem-quote{border-left: 5px solid '+ color +'!important}';
 		style += '.layui-timeline-axis{color:' + color + '!important}';
 		style += '.layui-laydate .layui-this{background-color:'+color+'!important}';
+		style += '.layui-laydate-content td.laydate-day-now{color:'+color+'!important}';
+		style += '.layui-laydate-content td.laydate-day-now:after{border-color:'+color+'!important}';
 		style += '.laytp-this,.laytp-text{color:' + color + '!important}';
 		style += '.laytp-back{background-color:'+ color +'!important}';
 		style += '.laytp-collapsed-pe{background-color:'+color+'!important}'
