@@ -1325,10 +1325,16 @@ layui.define([
             let type = obj.data('type') ? obj.data('type') : 'datetime';
             let isRange = obj.data('isrange');
             let doneFun = obj.data('done');
+            if(isRange){
+                $('#' + obj.attr('id')).css('width','292px');
+                $('#' + obj.attr('id')).parent().removeClass('layui-input-inline').addClass('layui-input-block');
+            }
+            $('#' + obj.attr('id')).attr('autocomplete','off');
             layui.laydate.render({
                 elem: '#' + obj.attr('id') //指定元素
                 , type: type
                 , range: isRange
+                , rangeLinked: true
                 , done: function (value, date, endDate) {
                     if (doneFun) {
                         window[doneFun].call(this, value, date, endDate);
