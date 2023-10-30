@@ -191,7 +191,14 @@ layui.define([
             layui.drawer.open({
                 direction: "right",
                 dom: "#recycle-search-form",
-                distance: "60%"
+                distance: "60%",
+                success: function(d){
+                    var windowHeight = d.height;
+                    var height = parseInt(windowHeight) - 115;
+                    $(".search-form-body").css("height", height + 'px');
+                    $(".search-form-body").css("max-height", height + 'px');
+                    $(".search-form-body").css("overflow-y", "auto");
+                }
             });
         } else if (obj.event === "recycle") {
             let options = {};
