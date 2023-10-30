@@ -9,7 +9,8 @@ layui.use(["laytp"], function () {
     funController.tableRender = function (where) {
         //treeTable必须赋值，批量操作需要使用这个值获取复选框选中的数据
         laytpTreeTable = layui.treeTable.render({
-            elem: "#laytp-tree-table"
+            id: "#laytp-tree-table"
+            , elem: "#laytp-tree-table"
             , url: facade.url("/admin.files.category/index",{paging:1})
             , where: where
             , method: "GET"
@@ -20,20 +21,8 @@ layui.use(["laytp"], function () {
                 icon: 'layui-icon-refresh',
             }, 'filter', 'print', 'exports']
             , skin: 'line'
-            , tree: {
-                iconIndex: 2        // 折叠图标显示在第几列
-                , arrowType: 'arrow3'   // 自定义箭头风格
-                , getIcon: function (d) {  // 自定义图标
-                    // d是当前行的数据
-                    if (d.children && d.children.length > 0) {  // 判断是否有子集
-                        return '<i class="laytp-tree-icon laytp-tree-icon-folder"></i>';
-                    } else {
-                        return '<i class="laytp-tree-icon laytp-tree-icon-file"></i>';
-                    }
-                }
-            }
             , parseData: function (res) {
-                return facade.parseTableData(res, false);
+                return facade.parseTableData(res, true);
             }
             , cols: [[
                 {type:'checkbox',fixed:'left'}

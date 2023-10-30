@@ -760,7 +760,7 @@ layui.define([
          * 格式化数据表格的数据
          * @param res
          * @param isPage
-         * @returns {{msg: *, code: *, data: *, count: PaymentItem | number | p.fileLength}}
+         * @returns {boolean | {code: *, msg: *, count: PaymentItem | number | p.fileLength, data: *}}
          */
         parseTableData: function (res, isPage) {
             if(!res){
