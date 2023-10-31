@@ -934,11 +934,11 @@ layui.define([
                         }
                     });
 
-                    if (window.linkageXmSelectObj[window.linkageXmSelectData[id].id].onchange) {
-                        if (typeof window[window.linkageXmSelectObj[window.linkageXmSelectData[id].id].onchange] === "function") {
-                            window[window.linkageXmSelectObj[window.linkageXmSelectData[id].id].onchange].call(this, params);
+                    if (window.linkageXmSelectData[id].onchange) {
+                        if (typeof window[window.linkageXmSelectData[id].onchange] === "function") {
+                            window[window.linkageXmSelectData[id].onchange].call(this, params);
                         } else {
-                            facade.error(window.linkageXmSelectObj[window.linkageXmSelectData[id].id].onchange + "回调函数未定义");
+                            facade.error(window.linkageXmSelectData[id].onchange + "回调函数未定义");
                         }
                     }
                 }
