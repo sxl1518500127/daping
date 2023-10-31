@@ -5,95 +5,93 @@
     <title>列表页面</title>
 </head>
 <body class="laytp-container">
-<div class="layui-card" id="search-form" style="display:none;">
-    <div class="layui-card-body">
-        <form class="layui-form" lay-filter="layui-form">
-            <div class="layui-form-item">
-                <div class="layui-form-item layui-inline">
-                    <label class="layui-form-label" title="ID">ID</label>
-                    <div class="layui-input-inline">
-                        <input autocomplete="off" type="text" id="id" name="search_param[id][value]" id="id" placeholder="请输入ID" class="layui-input">
-                        <input type="hidden" name="search_param[id][condition]" value="=">
-                    </div>
-                </div>
-
-                <div class="layui-form-item layui-inline">
-                <label class="layui-form-label" title="登录状态">登录状态</label>
-                <div class="layui-input-inline">
-                    <select id="login_status" name="search_param[login_status][value]">
-        <option value="">请选择登录状态</option>
-        				<option value=""></option>
-						<option value="1">成功</option>
-						<option value="2">失败</option>
-                    </select>
-                    <input type="hidden" name="search_param[login_status][condition]" value="=">
-                </div>
+<div id="search-form" style="display:none;">
+    <form class="layui-form search-form-body" lay-filter="layui-form">
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label" title="ID">ID</label>
+            <div class="layui-input-inline">
+                <input autocomplete="off" type="text" id="id" name="search_param[id][value]" placeholder="请输入ID" class="layui-input">
+                <input type="hidden" name="search_param[id][condition]" value="=">
             </div>
+        </div>
 
-		<div class="layui-form-item layui-inline">
-                <label class="layui-form-label" title="登录者">登录者</label>
-                <div class="layui-input-inline">
-                    <div class="xmSelect"
-                        data-name="search_param[admin_id][value]"
-                        data-sourceType="route"
-                        data-source="/admin.user/index"
-                        data-sourceTree="false"
-                        data-paging="true"
-                        data-valueField="id"
-						data-textField="nickname"
-						data-placeholder="请选择登录者"
-                    ></div>
-                    <input type="hidden" name="search_param[admin_id][condition]" value="FIND_IN_SET">
-                </div>
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label" title="登录状态">登录状态</label>
+            <div class="layui-input-inline">
+                <select id="login_status" name="search_param[login_status][value]">
+                    <option value="">请选择登录状态</option>
+                    <option value=""></option>
+                    <option value="1">成功</option>
+                    <option value="2">失败</option>
+                </select>
+                <input type="hidden" name="search_param[login_status][condition]" value="=">
             </div>
+        </div>
 
-		<div class="layui-form-item layui-inline">
-                <label class="layui-form-label" title="请求体">请求体</label>
-                <div class="layui-input-inline">
-                    <input type="text" id="request_body" name="search_param[request_body][value]" placeholder="请输入请求体" class="layui-input">
-                            <input type="hidden" name="search_param[request_body][condition]" value="LIKE">
-                </div>
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label" title="登录者">登录者</label>
+            <div class="layui-input-inline">
+                <div class="xmSelect"
+                    data-name="search_param[admin_id][value]"
+                    data-sourceType="route"
+                    data-source="/admin.user/index"
+                    data-sourceTree="false"
+                    data-paging="true"
+                    data-valueField="id"
+                    data-textField="nickname"
+                    data-placeholder="请选择登录者"
+                ></div>
+                <input type="hidden" name="search_param[admin_id][condition]" value="FIND_IN_SET">
             </div>
+        </div>
 
-		<div class="layui-form-item layui-inline">
-                <label class="layui-form-label" title="请求头">请求头</label>
-                <div class="layui-input-inline">
-                    <input type="text" id="request_header" name="search_param[request_header][value]" placeholder="请输入请求头" class="layui-input">
-                            <input type="hidden" name="search_param[request_header][condition]" value="LIKE">
-                </div>
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label" title="请求体">请求体</label>
+            <div class="layui-input-inline">
+                <input type="text" id="request_body" name="search_param[request_body][value]" placeholder="请输入请求体" class="layui-input">
+                        <input type="hidden" name="search_param[request_body][condition]" value="LIKE">
             </div>
+        </div>
 
-		<div class="layui-form-item layui-inline">
-                <label class="layui-form-label" title="IP">IP</label>
-                <div class="layui-input-inline">
-                    <input autocomplete="off" type="text" id="ip" name="search_param[ip][value]" placeholder="请输入IP" class="layui-input">
-                    <input type="hidden" name="search_param[ip][condition]" value="LIKE">
-                </div>
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label" title="请求头">请求头</label>
+            <div class="layui-input-inline">
+                <input type="text" id="request_header" name="search_param[request_header][value]" placeholder="请输入请求头" class="layui-input">
+                <input type="hidden" name="search_param[request_header][condition]" value="LIKE">
             </div>
+        </div>
 
-		<div class="layui-form-item layui-inline">
-                <label class="layui-form-label" title="创建时间">创建时间</label>
-                <div class="layui-input-inline">
-                    <input type="text" class="layui-input laydate"
-    id="create_time" name="search_param[create_time][value]"
-    data-type="datetime" data-isRange="true" placeholder="请选择创建时间">
-<input type="hidden" name="search_param[create_time][condition]" value="BETWEEN">
-                </div>
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label" title="IP">IP</label>
+            <div class="layui-input-inline">
+                <input autocomplete="off" type="text" id="ip" name="search_param[ip][value]" placeholder="请输入IP" class="layui-input">
+                <input type="hidden" name="search_param[ip][condition]" value="LIKE">
             </div>
+        </div>
 
-                <div class="layui-form-item layui-inline">
-                    <button class="laytp-btn laytp-btn-md laytp-btn-primary" lay-submit lay-filter="laytp-search-form">
-                        <i class="layui-icon layui-icon-search"></i>
-                        查询
-                    </button>
-                    <button type="button" class="laytp-btn laytp-btn-md laytp-search-form-reset">
-                        <i class="layui-icon layui-icon-refresh"></i>
-                        重置
-                    </button>
-                </div>
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label" title="创建时间">创建时间</label>
+            <div class="layui-input-inline">
+                <input type="text" class="layui-input laydate"
+                    id="create_time" name="search_param[create_time][value]"
+                    data-type="datetime" data-isRange="true" placeholder="请选择创建时间">
+                <input type="hidden" name="search_param[create_time][condition]" value="BETWEEN">
             </div>
-        </form>
-    </div>
+        </div>
+
+        <div class="bottom">
+            <div class="button-container">
+                <button class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="laytp-search-form">
+                    <i class="layui-icon layui-icon-ok"></i>
+                    提交
+                </button>
+                <button type="button" class="laytp-btn laytp-btn-sm laytp-search-form-reset">
+                    <i class="layui-icon layui-icon-refresh"></i>
+                    重置
+                </button>
+            </div>
+        </div>
+    </form>
 </div>
 <div class="layui-card">
     <div class="layui-card-body">

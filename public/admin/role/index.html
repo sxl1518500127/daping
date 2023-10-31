@@ -5,41 +5,39 @@
     <title>角色管理</title>
 </head>
 <body class="laytp-container">
-<div class="layui-card" id="search-form" style="display:none;">
-    <div class="layui-card-body">
-        <form class="layui-form" lay-filter="layui-form">
-            <div class="layui-form-item">
-                <div class="layui-form-item layui-inline">
-                    <label class="layui-form-label" title="ID">ID</label>
-                    <div class="layui-input-inline">
-                        <input type="text" name="search_param[id][value]" id="id" placeholder="请输入ID"
-                               class="layui-input" autocomplete="off">
-                        <input type="hidden" name="search_param[id][condition]" value="=">
-                    </div>
-                </div>
-
-                <div class="layui-form-item layui-inline">
-                    <label class="layui-form-label" title="角色名">角色名</label>
-                    <div class="layui-input-inline">
-                        <input type="text" name="search_param[name][value]" id="name" placeholder="请输入角色名"
-                               class="layui-input" autocomplete="off">
-                        <input type="hidden" name="search_param[name][condition]" value="LIKE">
-                    </div>
-                </div>
-
-                <div class="layui-form-item layui-inline">
-                    <button class="laytp-btn laytp-btn-md laytp-btn-primary" lay-submit lay-filter="laytp-search-form">
-                        <i class="layui-icon layui-icon-search"></i>
-                        查询
-                    </button>
-                    <button type="button" class="laytp-btn laytp-btn-md laytp-search-form-reset">
-                        <i class="layui-icon layui-icon-refresh"></i>
-                        重置
-                    </button>
-                </div>
+<div id="search-form" style="display:none;">
+    <form class="layui-form" lay-filter="layui-form">
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label" title="ID">ID</label>
+            <div class="layui-input-inline">
+                <input type="text" name="search_param[id][value]" id="id" placeholder="请输入ID"
+                       class="layui-input" autocomplete="off">
+                <input type="hidden" name="search_param[id][condition]" value="=">
             </div>
-        </form>
-    </div>
+        </div>
+
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label" title="角色名">角色名</label>
+            <div class="layui-input-inline">
+                <input type="text" name="search_param[name][value]" id="name" placeholder="请输入角色名"
+                       class="layui-input" autocomplete="off">
+                <input type="hidden" name="search_param[name][condition]" value="LIKE">
+            </div>
+        </div>
+
+        <div class="bottom">
+            <div class="button-container">
+                <button class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="laytp-search-form">
+                    <i class="layui-icon layui-icon-ok"></i>
+                    提交
+                </button>
+                <button type="button" class="laytp-btn laytp-btn-sm laytp-search-form-reset">
+                    <i class="layui-icon layui-icon-refresh"></i>
+                    重置
+                </button>
+            </div>
+        </div>
+    </form>
 </div>
 <div class="layui-card">
     <div class="layui-card-body">
