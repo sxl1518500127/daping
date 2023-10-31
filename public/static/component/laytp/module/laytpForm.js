@@ -904,7 +904,7 @@ layui.define([
                             if (window.linkageXmSelectData[window.linkageXmSelectData[id].rightId].leftOnchangeParam) {
                                 for (key in window.linkageXmSelectData[window.linkageXmSelectData[id].rightId].leftOnchangeParam) {
                                     rightRemoteSearchParam[key] = {
-                                        value: params["arr"][0]["id"],
+                                        value: params["arr"][0][window.linkageXmSelectData[id].valueField],
                                         condition: window.linkageXmSelectData[window.linkageXmSelectData[id].rightId].leftOnchangeParam[key].condition,
                                     }
                                 }
