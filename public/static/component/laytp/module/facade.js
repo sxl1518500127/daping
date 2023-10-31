@@ -846,7 +846,7 @@ layui.define([
                 allLimit = {};
             }
             if(!allLimit[key]){
-                allLimit[key] = 10;
+                allLimit[key] = 20;
                 layui.context.put('allLimit', allLimit);
             }
             return allLimit[key];
@@ -857,11 +857,7 @@ layui.define([
             if(!allLimit){
                 allLimit = {};
             }
-            if(!allLimit[key]){
-                allLimit[key] = 20;
-            }else{
-                allLimit[key] = limit;
-            }
+            allLimit[key] = limit;
             layui.context.put('allLimit', allLimit);
             return true;
         }
