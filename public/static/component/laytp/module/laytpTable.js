@@ -29,6 +29,7 @@ layui.define([
             var maxHeight = parseInt(windowHeight) - (172 + reduceHeight);
             // 设置.layui-table-body的最大高度和y轴滚动条自动出现
             // 为了防止fixed="left" 固定层也出现滚动条，增加上.layui-table-main类的限制
+            $(".layui-table-body.layui-table-main").css("height", maxHeight + 'px');
             $(".layui-table-body.layui-table-main").css("max-height", maxHeight + 'px');
             $(".layui-table-body.layui-table-main").css("overflow-y", "auto");
         },
@@ -49,6 +50,7 @@ layui.define([
             var maxHeight = parseInt(windowHeight) - (130 + reduceHeight);
             // 设置.layui-table-body的最大高度和y轴滚动条自动出现
             // 为了防止fixed="left" 固定层也出现滚动条，增加上.layui-table-main类的限制
+            $(".layui-table-body.layui-table-main").css("height", maxHeight + 'px');
             $(".layui-table-body.layui-table-main").css("max-height", maxHeight + 'px');
             $(".layui-table-body.layui-table-main").css("overflow-y", "auto");
         },
