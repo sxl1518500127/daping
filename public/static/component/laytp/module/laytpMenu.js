@@ -469,7 +469,7 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 
 	function downShow(option) {
         $(document).off("click", "#" + option.elem + " a[menu-type='0']").on("click", "#" + option.elem + " a[menu-type='0']", function() {
-	    // $("body #" + option.elem).on("click", "a[menu-type='0']", function () {
+            // $("body #" + option.elem).on("click", "a[menu-type='0']", function () {
 			if (!$("#" + option.elem).is(".laytp-nav-mini")) {
 				var superEle = $(this).parent();
 				var ele = $(this).next('.layui-nav-child');
@@ -503,7 +503,7 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 						});
 					});
 				} else {
-					superEle.addClass("layui-nav-itemed");
+					// superEle.addClass("layui-nav-itemed");
 					ele.animate({
 						height: "0px"
 					}, 200, function() {
