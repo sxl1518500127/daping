@@ -37,11 +37,6 @@ class PluginRoute extends Route
 
         $this->request->setController($controller)->setAction($classAndAction['action']);
 
-        $common_func_file = app()->getRootPath() . DS . 'plugin' . DS . $plugin . DS . 'common.php';
-        if (file_exists($common_func_file)) {
-            include_once app()->getRootPath() . DS . 'plugin' . DS . $plugin . DS . 'common.php';
-        }
-
         $class            = $classAndAction['class'];
         $action           = $classAndAction['action'];
         $instance         = app()->make($class, [], true);
