@@ -696,8 +696,23 @@ layui.define([
              * @returns 
              */
             regHooks: function (obj) {
-                if (typeof obj !== 'object') {
-                    console.error('请传入钩子对象');
+                if (typeof obj !== 'function' && typeof obj !== 'object') {
+                    console.error('请传入钩子对象或一个具名函数');
+                    return;
+                }
+
+                if (typeof obj === 'function') {
+                    if (obj.name === '') {
+                        console.error('不支持传入闭包');
+                        return;
+                    }
+
+                    proxyData.hooks.push({
+                        target: obj.name,
+                        type: 'pre',
+                        handler: obj
+                    });
+
                     return;
                 }
 
@@ -746,7 +761,29 @@ layui.define([
              */
             regMethods: function (obj) {
                 if (typeof obj === 'function') {
-                    console.error('不支持传入具名函数或闭包');
+                    if (obj.name === '') {
+                        console.error('不支持传入闭包');
+                        return;
+                    }
+
+                    if (proxyData.methods.findIndex(v => { return v.key === key; }) > -1) {
+                        proxyData.methods.find(v => { return v.key === key }).handler = func;
+                        return;
+                    }
+
+                    proxyData.methods.push({
+                        key: obj.name,
+                        handler: func
+                    });
+
+                    Object.defineProperty(laytp.methods, `${obj.name}`, {
+                        get() {
+                            let q = proxyData.methods.find(v => {
+                                return v.key === obj.name;
+                            });
+                            return q === undefined ? undefined : q.handler;
+                        }
+                    });
                     return;
                 }
 
@@ -760,7 +797,7 @@ layui.define([
                         }
 
                         if (proxyData.methods.findIndex(v => { return v.key === key; }) > -1) {
-                            proxyData.methods.find(v => {return v.key === key}).handler = func;
+                            proxyData.methods.find(v => { return v.key === key }).handler = func;
                             continue;
                         }
 
