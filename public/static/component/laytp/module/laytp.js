@@ -754,6 +754,11 @@ layui.define([
                     if (Object.hasOwnProperty.call(obj, key)) {
                         const func = obj[key];
 
+                        if (typeof func !== 'function') {
+                            console.warn(`${key} 不是一个合法的函数`);
+                            continue;
+                        }
+
                         if (proxyData.methods.findIndex(v => { return v.key === key; }) > -1) {
                             proxyData.methods.find(v => {return v.key === key}).handler = func;
                             continue;
