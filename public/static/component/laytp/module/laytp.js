@@ -630,7 +630,6 @@ layui.define([
                 }
             });
 
-
             $(document).on('click', '#lockScreen', function () {
                 layui.layer.confirm('锁屏后，需要使用登录密码解锁，确定锁屏么?', { title: "锁屏确认继续", skin: "laytp" }, function (index) {
                     layui.layer.close(index);
@@ -645,10 +644,9 @@ layui.define([
         },
     };
 
-    
     // 简单响应式
     laytp.reaction = function () {
-        // 监听数据
+        // 监听数据，后面可以用一个WeakMap + 存放key的数组替换
         let proxyData = {
             data: [], // 数据
             methods: [], // 方法
@@ -707,18 +705,20 @@ layui.define([
                     if (Object.hasOwnProperty.call(obj, key)) {
                         const func = obj[key];
 
-                        if (typeof func === 'object')
+                        if (typeof func === 'object' && typeof func.type === 'string' && typeof func.handler === 'function')
                             proxyData.hooks.push({
                                 target: key,
                                 type: func.type,
                                 handler: func.handler
                             });
-                        else
+                        else if (typeof func === 'function')
                             proxyData.hooks.push({
                                 target: key,
                                 type: 'pre',
                                 handler: func
                             });
+                        else
+                            console.warn(`${key} 不是一个合法的钩子`);
                     }
                 }
             },
@@ -753,6 +753,12 @@ layui.define([
                 for (const key in obj) {
                     if (Object.hasOwnProperty.call(obj, key)) {
                         const func = obj[key];
+
+                        if (proxyData.methods.findIndex(v => { return v.key === key; }) > -1) {
+                            proxyData.methods.find(v => {return v.key === key}).handler = func;
+                            continue;
+                        }
+
                         proxyData.methods.push({
                             key,
                             handler: func
@@ -806,7 +812,7 @@ layui.define([
                                 get value() {
                                     return value;
                                 },
-    
+
                                 set value(v) {
                                     value = v;
                                 }
@@ -827,7 +833,7 @@ layui.define([
                             console.error(error);
                             return;
                         }
-                        
+
                         // 写入
                         target[prop] = value;
 
@@ -849,6 +855,12 @@ layui.define([
                 for (const key in obj) {
                     if (Object.hasOwnProperty.call(obj, key)) {
                         const element = obj[key];
+
+                        if (proxyData.data.findIndex(v => { return v.key === key }) > -1) {
+                            proxyData.data.find(v => { return v.key === key }).value = element;
+                            continue;
+                        }
+
                         proxyData.data.push(new Proxy({
                             key,
                             value: element
@@ -861,7 +873,7 @@ layui.define([
                                 });
                                 return q === undefined ? undefined : q.value;
                             },
-    
+
                             set(v) {
                                 let q = proxyData.data.find(v => {
                                     return v.key === key;
@@ -886,12 +898,42 @@ layui.define([
     //输出模块
     exports(MOD_NAME, laytp);
 
-    laytp.data = {};
-    laytp.methods = {};
-    laytp.hooks = {};
-    laytp.react = laytp.reaction();
-    layui.laytp = laytp;
+    laytp.data = new Proxy({}, {
+        set(target, p, newVal) {
+            laytp.react.regData({
+                [p]: newVal
+            });
+        },
 
+        get(target, p) {
+            return target[p];
+        }
+    });
+    laytp.methods = new Proxy({}, {
+        set(target, p, newVal) {
+            laytp.react.regMethods({
+                [p]: newVal
+            });
+        },
+
+        get(target, p) {
+            return target[p];
+        }
+    });
+    laytp.hooks = new Proxy({}, {
+        set(target, p, newVal) {
+            laytp.react.regHooks({
+                [p]: newVal
+            });
+        },
+
+        get(target, p) {
+            return target[p];
+        }
+    });
+    laytp.react = laytp.reaction();
+
+    layui.laytp = laytp;
     window.laytp = laytp;
     window.$ = $;
 });
