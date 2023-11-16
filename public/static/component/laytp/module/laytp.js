@@ -645,7 +645,7 @@ layui.define([
     };
 
     // 简单响应式
-    laytp.reaction = function () {
+    laytp.react = (function () {
         // 监听数据，后面可以用一个WeakMap + 存放key的数组替换
         let proxyData = {
             data: [], // 数据
@@ -654,6 +654,20 @@ layui.define([
         };
 
         return {
+            /**
+             * @abstract 通知并执行钩子函数
+             * 
+             * @param {String} funcName 监听的变量名
+             * @param {'pre'|'post'} type 类型
+             * @param  {...any} args 
+             */
+            notifyHooks: (funcName, type, ...args) => {
+                for (const f of proxyData.hooks.filter(v => {
+                    return v.target === funcName && v.type === type;
+                })) {
+                    f.handler(args);
+                }
+            },
             /**
              * @abstract 注册一些钩子，当托管变量发生改变时触发
              * 
@@ -927,7 +941,7 @@ layui.define([
                 }
             }
         }
-    }
+    })();
 
     layui.each(laytp.init, function (key, item) {
         if (typeof item === "function") {
@@ -940,6 +954,8 @@ layui.define([
     //输出模块
     exports(MOD_NAME, laytp);
 
+    laytp.notify = (func, ...args) => laytp.methods[func](...args);
+    laytp.notifyHooks = (hook, ...args) => laytp.hooks.
     laytp.data = new Proxy({}, {
         set(target, p, newVal) {
             laytp.react.regData({
@@ -973,7 +989,6 @@ layui.define([
             return target[p];
         }
     });
-    laytp.react = laytp.reaction();
 
     layui.laytp = laytp;
     window.laytp = laytp;
