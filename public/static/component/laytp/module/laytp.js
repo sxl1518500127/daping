@@ -333,6 +333,41 @@ layui.define([
      * 监听数据表格操作列，默认按钮点击事件
      */
     laytp.tableTool = function (obj, isTreeTable) {
+        let indexes = [];
+        // 按钮扩展属性
+        let extend = {
+            actions: {},
+            options: {}
+        };
+        // 扩展options
+        let __ext = {};
+        let d = $($(obj.tr.selector + ` [lay-event="${obj.event}"]`)[0]).data();
+        for (const key in d) {
+            if (Object.hasOwnProperty.call(d, key)) {
+                const value = d[key];
+                if (key.indexOf('actions') === 0)
+                    extend.actions[`${key}`.replace('actions', '')] = value;
+                if (key.indexOf('options') === 0)
+                    extend.options[`${key}`.replace('options', '')] = value;
+            }
+        }
+
+        /**
+         * 处理yes、cencel和end的回调
+         * 从注册到laytp的托管函数中按名调用函数
+         */
+        if (extend.options.hasOwnProperty('Yes')) {
+            __ext['yes'] = laytp.methods[extend.options['Yes']];
+        }
+
+        if (extend.options.hasOwnProperty('Cancel')) {
+            __ext['cancel'] = laytp.methods[extend.options['Cancel']];
+        }
+
+        if (extend.options.hasOwnProperty('End')) {
+            __ext['end'] = laytp.methods[extend.options['End']];
+        }
+
         if (obj.event === "del") {
             if (isTreeTable) {
                 facade.popupConfirm({ text: "真的删除么?", route: window.apiPrefix + "del", data: { ids: [obj.data.id] } }, function (res) {
@@ -347,7 +382,10 @@ layui.define([
             let options = {};
             options.title = "编 辑";
             options.path = facade.compatibleHtmlPath(window.htmlPrefix) + "edit.html?id=" + obj.data.id;
-            facade.popupDiv(options);
+            indexes.push(facade.popupDiv({
+                ...options,
+                ...__ext
+            }));
         } else if (obj.event === "restore") {
             facade.ajax({ route: window.apiPrefix + "restore", data: { ids: [obj.data.id] } }).done(function (res) {
                 if (res.code === 0) {
@@ -362,6 +400,21 @@ layui.define([
                 data: { ids: [obj.data.id] }
             });
         }
+
+        // 自动最大化
+        if (extend.actions.hasOwnProperty('WindowMax'))
+            indexes.forEach(win => {
+                layui.layer.full(win);
+            });
+
+        // 自动最小化
+        if (extend.actions.hasOwnProperty('WindowMin'))
+            indexes.forEach(win => {
+                layui.layer.min(win);
+            });
+
+        if (indexes.length === 1) return indexes.pop();
+        else return indexes;
     };
 
     //初始化
