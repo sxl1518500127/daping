@@ -657,13 +657,13 @@ layui.define([
             /**
              * @abstract 通知并执行钩子函数
              * 
-             * @param {String} funcName 监听的变量名
+             * @param {String} hook 监听的变量名
              * @param {'pre'|'post'} type 类型
              * @param  {...any} args 
              */
-            notifyHooks: (funcName, type, ...args) => {
+            notifyHooks: (hook, type = 'pre', ...args) => {
                 for (const f of proxyData.hooks.filter(v => {
-                    return v.target === funcName && v.type === type;
+                    return v.target === hook && v.type === type;
                 })) {
                     f.handler(args);
                 }
@@ -955,7 +955,7 @@ layui.define([
     exports(MOD_NAME, laytp);
 
     laytp.notify = (func, ...args) => laytp.methods[func](...args);
-    laytp.notifyHooks = (hook, ...args) => laytp.hooks.
+    laytp.notifyHooks = (hook, type, ...args) => laytp.react.notifyHooks(hook, type, args);
     laytp.data = new Proxy({}, {
         set(target, p, newVal) {
             laytp.react.regData({
