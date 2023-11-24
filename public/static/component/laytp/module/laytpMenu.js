@@ -131,10 +131,10 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 			$("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parents("ul").css({
 				display: "block"
 			});
-			var controlId = $("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parents("ul").attr("laytp-id");
+			var controlId = $("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parents("ul").attr("menu-id");
 			if (controlId != undefined) {
 				$("#" + this.option.control).find(".layui-this").removeClass("layui-this");
-				$("#" + this.option.control).find("[laytp-id='" + controlId + "']").addClass("layui-this");
+				$("#" + this.option.control).find("[menu-id='" + controlId + "']").addClass("layui-this");
 			}
 		}
 
@@ -316,24 +316,24 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 			var controlItem = '';
             if(index < config.menu['maxTopMenuNum']){
                 if (i === option.defaultMenu) {
-                    controlItem = '<li laytp-href="' + item.href + '" laytp-title="' + item.title + '" laytp-id="' + item.id +
+                    controlItem = '<li laytp-href="' + item.href + '" laytp-title="' + item.title + '" menu-id="' + item.id +
                         '" class="layui-this layui-nav-item"><a href="javascript:void(0);">' + item.title + '</a></li>';
-                    menuItem = '<ul laytp-id="' + item.id + '" lay-filter="' + option.elem +
+                    menuItem = '<ul menu-id="' + item.id + '" lay-filter="' + option.elem +
                         '" class="layui-nav arrow layui-nav-tree laytp-nav-tree">';
 
                     controlPe += '<li class="layui-nav-item"><a class="pe-title" href="javascript:void(0);" >' + item.title + '</a>';
 
-                    controlItemPe += '<dd laytp-href="' + item.href + '" laytp-title="' + item.title + '" laytp-id="' + item.id +
+                    controlItemPe += '<dd laytp-href="' + item.href + '" laytp-title="' + item.title + '" menu-id="' + item.id +
                         '"><a href="javascript:void(0);">' + item.title + '</a></dd>';
                 } else {
 
-                    controlItem = '<li laytp-href="' + item.href + '" laytp-title="' + item.title + '" laytp-id="' + item.id +
+                    controlItem = '<li laytp-href="' + item.href + '" laytp-title="' + item.title + '" menu-id="' + item.id +
                         '" class="layui-nav-item"><a href="javascript:void(0);">' + item.title + '</a></li>';
 
-                    menuItem = '<ul style="display:none" laytp-id="' + item.id + '" lay-filter="' + option.elem +
+                    menuItem = '<ul style="display:none" menu-id="' + item.id + '" lay-filter="' + option.elem +
                         '" class="layui-nav arrow layui-nav-tree laytp-nav-tree">';
 
-                    controlItemPe += '<dd laytp-href="' + item.href + '" laytp-title="' + item.title + '" laytp-id="' + item.id +
+                    controlItemPe += '<dd laytp-href="' + item.href + '" laytp-title="' + item.title + '" menu-id="' + item.id +
                         '"><a href="javascript:void(0);">' + item.title + '</a></dd>';
                 }
                 index++;
@@ -590,7 +590,7 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
         	newLI.addClass('layui-nav-item');
             newLI.attr('laytp-href', $(this).attr('laytp-href'));
             newLI.attr('laytp-title', $(this).attr('laytp-title'));
-            newLI.attr('laytp-id', $(this).attr('laytp-id'));
+            newLI.attr('menu-id', $(this).attr('menu-id'));
         	navobj.append(newLI);
         	$(this).remove();
 
@@ -609,7 +609,7 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
                     var newDD = $('<dd></dd>').html($(this).html());
                     newDD.attr('laytp-href', $(this).attr('laytp-href'));
                     newDD.attr('laytp-title', $(this).attr('laytp-title'));
-                    newDD.attr('laytp-id', $(this).attr('laytp-id'));
+                    newDD.attr('menu-id', $(this).attr('menu-id'));
                     dropdown.find('dl').append(newDD);
                     collection++;
                     $(this).remove();
