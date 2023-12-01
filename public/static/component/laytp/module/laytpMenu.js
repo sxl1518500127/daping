@@ -411,9 +411,25 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 			$("#" + option.control).find(".pe-title").html($(this).attr("menu-title"));
 			$("#" + option.control).find("")
 			option.change($(this).attr("menu-id"), $(this).attr("menu-title"), $(this).attr("menu-href"))
-            $("a:first",$("#" + option.elem).find("ul[style='display: block;']")).click();
+            // 自动点击左侧的第一个菜单
+            var s = $("a:first",$("#" + option.elem).find("ul[style='display: block;']")).parent();
+            if(s.hasClass("layui-nav-itemed")){
+                recursionFindA(s);
+            }else{
+                $("a:first",$("#" + option.elem).find("ul[style='display: block;']")).click();
+            }
         });
 	}
+
+    // 点击顶部菜单，自动点击左侧菜单，当菜单已经是展开状态时，要递归找到最低级别的A标签进行点击
+    function recursionFindA(obj){
+        var dlObj = $("dl:first", obj);
+        if(dlObj.length === 0){
+            $("a:first", obj).click();
+        }else{
+            recursionFindA($("dd:first",dlObj));
+        }
+    }
 
 	/** 加载子菜单 (递归)*/
 	function loadchild(obj) {
