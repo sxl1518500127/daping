@@ -604,6 +604,9 @@ layui.define([
          *  height 高度，单位支持px和%，默认，手机模式下100%，PC模式下90%
          *  closeBtn layer提供了两种风格的关闭按钮，可通过配置1和2来展示，如果不显示，则closeBtn: 1
          *  success 弹窗成功后的回调函数
+         *  yes 确定按钮回调
+         *  cancel 右上角关闭按钮触发的回调
+         *  end 层销毁后触发的回调
          * }
          */
         popupDiv: function (options) {
@@ -674,6 +677,9 @@ layui.define([
                 , offset: options.offset
                 , closeBtn : options.closeBtn
                 , success : options.success
+                , yes: options.yes
+                , cancel: options.cancel
+                , end: options.end
             };
             return layui.layer.open(layerDivConfig);
         },
