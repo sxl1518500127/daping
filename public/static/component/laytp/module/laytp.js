@@ -125,31 +125,36 @@ layui.define([
         };
         // 扩展options
         let __ext = {};
-        let d = $(obj.config.elem.context.activeElement).data();
-        for (const key in d) {
-            if (Object.hasOwnProperty.call(d, key)) {
-                const value = d[key];
-                if (key.indexOf('actions') === 0)
-                    extend.actions[`${key}`.replace('actions', '')] = value;
-                if (key.indexOf('options') === 0)
-                    extend.options[`${key}`.replace('options', '')] = value;
+        try {
+            let d = $(obj.elem ? obj.elem.context : obj.config.elem.context.activeElement).data();
+            for (const key in d) {
+                if (Object.hasOwnProperty.call(d, key)) {
+                    const value = d[key];
+                    if (key.indexOf('actions') === 0)
+                        extend.actions[`${key}`.replace('actions', '')] = value;
+                    if (key.indexOf('options') === 0)
+                        extend.options[`${key}`.replace('options', '')] = value;
+                }
             }
-        }
 
-        /**
-         * 处理yes、cencel和end的回调
-         * 从注册到laytp的托管函数中按名调用函数
-         */
-        if (extend.options.hasOwnProperty('Yes')) {
-            __ext['yes'] = laytp.methods[extend.options['Yes']];
-        }
+            /**
+             * 处理yes、cencel和end的回调
+             * 从注册到laytp的托管函数中按名调用函数
+             */
+            if (extend.options.hasOwnProperty('Yes')) {
+                __ext['yes'] = laytp.methods[extend.options['Yes']];
+            }
 
-        if (extend.options.hasOwnProperty('Cancel')) {
-            __ext['cancel'] = laytp.methods[extend.options['Cancel']];
-        }
+            if (extend.options.hasOwnProperty('Cancel')) {
+                __ext['cancel'] = laytp.methods[extend.options['Cancel']];
+            }
 
-        if (extend.options.hasOwnProperty('End')) {
-            __ext['end'] = laytp.methods[extend.options['End']];
+            if (extend.options.hasOwnProperty('End')) {
+                __ext['end'] = laytp.methods[extend.options['End']];
+            }
+        } catch (error) {
+            console.error(error);
+            __ext = {};
         }
 
         if (obj.event === "add") {
@@ -341,31 +346,36 @@ layui.define([
         };
         // 扩展options
         let __ext = {};
-        let d = $($(obj.tr.selector + ` [lay-event="${obj.event}"]`)[0]).data();
-        for (const key in d) {
-            if (Object.hasOwnProperty.call(d, key)) {
-                const value = d[key];
-                if (key.indexOf('actions') === 0)
-                    extend.actions[`${key}`.replace('actions', '')] = value;
-                if (key.indexOf('options') === 0)
-                    extend.options[`${key}`.replace('options', '')] = value;
+        try {
+            let d = $($(obj.tr.selector + ` [lay-event="${obj.event}"]`)[0]).data();
+            for (const key in d) {
+                if (Object.hasOwnProperty.call(d, key)) {
+                    const value = d[key];
+                    if (key.indexOf('actions') === 0)
+                        extend.actions[`${key}`.replace('actions', '')] = value;
+                    if (key.indexOf('options') === 0)
+                        extend.options[`${key}`.replace('options', '')] = value;
+                }
             }
-        }
 
-        /**
-         * 处理yes、cencel和end的回调
-         * 从注册到laytp的托管函数中按名调用函数
-         */
-        if (extend.options.hasOwnProperty('Yes')) {
-            __ext['yes'] = laytp.methods[extend.options['Yes']];
-        }
+            /**
+             * 处理yes、cencel和end的回调
+             * 从注册到laytp的托管函数中按名调用函数
+             */
+            if (extend.options.hasOwnProperty('Yes')) {
+                __ext['yes'] = laytp.methods[extend.options['Yes']];
+            }
 
-        if (extend.options.hasOwnProperty('Cancel')) {
-            __ext['cancel'] = laytp.methods[extend.options['Cancel']];
-        }
+            if (extend.options.hasOwnProperty('Cancel')) {
+                __ext['cancel'] = laytp.methods[extend.options['Cancel']];
+            }
 
-        if (extend.options.hasOwnProperty('End')) {
-            __ext['end'] = laytp.methods[extend.options['End']];
+            if (extend.options.hasOwnProperty('End')) {
+                __ext['end'] = laytp.methods[extend.options['End']];
+            }
+        } catch (error) {
+            console.error(error);
+            __ext = {};
         }
 
         if (obj.event === "del") {
