@@ -182,4 +182,20 @@ class Http
             }
         }
     }
+
+    /**
+     * 获取远程https的图片保存到本地
+     * @param $imgUrl string 图片地址
+     * @param $saveToPath string 本地保存路径
+     */
+    public static function saveImageFromHttps($imgUrl, $saveToPath){
+        $arrContextOptions = array(
+            "ssl"=>array(
+                "verify_peer"=>false,
+                "verify_peer_name"=>false,
+            ),
+        );
+        $file_contents = file_get_contents($imgUrl, false, stream_context_create($arrContextOptions));
+        file_put_contents($saveToPath, $file_contents);
+    }
 }
