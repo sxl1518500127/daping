@@ -112,9 +112,9 @@
 	background-color: whitesmoke;
 }
 
-.laytp-nav-control.pc *{
-	color: darkslategray!important;
-}
+/*.laytp-nav-control.pc *{*/
+	/*color: darkslategray!important;*/
+/*}*/
 
 .laytp-nav-control.pc .layui-nav-bar{
 	display: none!important;
