@@ -7,7 +7,7 @@
  * @Last Modified time: 2021-09-22 17:19:40
  */
 layui.define([
-	"facade",           // 助手函数
+    "facade",           // 助手函数
     "laytpForm",        // 表单元素组件
     "laytpDropdown",    // 数据表格顶部批量操作下拉组件
     "laytpTable",       // 数据表格处理完成后需要执行的操作组件
@@ -19,7 +19,7 @@ layui.define([
     let $ = layui.jquery
         , facade = layui.facade
         , laytp = {}
-    ;
+        ;
 
     window.$ = $;
 
@@ -28,12 +28,12 @@ layui.define([
         custom: ["#FF5722", "#009688", "#FFB800", "#2F4056", "#1E9FFF", "#393D49", "#999999", "#0b1bf8", "#7a0bf8", "#f00bf8", "#5FB878", "#1E9FFF", "#2F4056"],
         status: function (field, value, json, isTreeTable) {
             let customIndex = 0, key;
-            if(value){
+            if (value) {
                 for (key in json['value']) {
                     if (value.toString() === json['value'][key].toString()) {
-                        if(isTreeTable){
+                        if (isTreeTable) {
                             return '<span class="layui-icon layui-icon-circle-dot" style="color:' + laytp.tableFormatter.custom[customIndex] + ';font-size:14px;">' + json['text'][key] + '</span>';
-                        }else{
+                        } else {
                             return '<a href="javascript:void(0);" class="laytpClickSearch layerTips layui-icon layui-icon-circle-dot" data-field="' + field + '" data-val="' + value + '" data-text="点击搜索 ' + json['text'][key] + '" data-tipsColor="#393D49" style="color:' + laytp.tableFormatter.custom[customIndex] + ';font-size:14px;">' + json['text'][key] + '</a>';
                         }
                     }
@@ -116,13 +116,57 @@ layui.define([
      * 监听数据表格顶部左侧默认按钮点击事件
      */
     laytp.tableToolbar = function (obj, isTreeTable) {
+        // 窗口句柄
+        let indexes = [];
+        // 按钮扩展属性
+        let extend = {
+            actions: {},
+            options: {}
+        };
+        // 扩展options
+        let __ext = {};
+        try {
+            let d = $(obj.elem ? obj.elem.context : obj.config.elem.context.activeElement).data();
+            for (const key in d) {
+                if (Object.hasOwnProperty.call(d, key)) {
+                    const value = d[key];
+                    if (key.indexOf('actions') === 0)
+                        extend.actions[`${key}`.replace('actions', '')] = value;
+                    if (key.indexOf('options') === 0)
+                        extend.options[`${key}`.replace('options', '')] = value;
+                }
+            }
+
+            /**
+             * 处理yes、cencel和end的回调
+             * 从注册到laytp的托管函数中按名调用函数
+             */
+            if (extend.options.hasOwnProperty('Yes')) {
+                __ext['yes'] = laytp.methods[extend.options['Yes']];
+            }
+
+            if (extend.options.hasOwnProperty('Cancel')) {
+                __ext['cancel'] = laytp.methods[extend.options['Cancel']];
+            }
+
+            if (extend.options.hasOwnProperty('End')) {
+                __ext['end'] = laytp.methods[extend.options['End']];
+            }
+        } catch (error) {
+            console.error(error);
+            __ext = {};
+        }
+
         if (obj.event === "add") {
             let options = {};
             options.title = "添 加";
             options.path = facade.compatibleHtmlPath(window.htmlPrefix) + "add.html";
-            facade.popupDiv(options);
+            indexes.push(facade.popupDiv({
+                ...options,
+                ...__ext
+            }));
         } else if (obj.event === "edit") {
-            let checkData,checkStatus;
+            let checkData, checkStatus;
             if (isTreeTable) {
                 checkStatus = layui.treeTable.checkStatus(obj.config.id);
             } else {
@@ -139,13 +183,14 @@ layui.define([
             }
             let key;
             for (key in checkData) {
-                facade.popupDiv({
+                indexes.push(facade.popupDiv({
                     title: "编辑",
-                    path: facade.compatibleHtmlPath(window.htmlPrefix) + "edit.html?id=" + checkData[key].id
-                });
+                    path: facade.compatibleHtmlPath(window.htmlPrefix) + "edit.html?id=" + checkData[key].id,
+                    ...__ext
+                }));
             }
         } else if (obj.event === "del") {
-            let checkData,checkStatus;
+            let checkData, checkStatus;
             if (isTreeTable) {
                 checkStatus = layui.treeTable.checkStatus(obj.config.id);
             } else {
@@ -161,25 +206,25 @@ layui.define([
             for (key in checkData) {
                 ids.push(checkData[key].id);
             }
-            if(isTreeTable){
-                facade.popupConfirm({text: "确定删除么?", route: window.apiPrefix + "del", data: {ids: ids}}, function(res){
-                    if(res.code === 0){
-                        if(typeof obj.del === "function"){
+            if (isTreeTable) {
+                facade.popupConfirm({ text: "确定删除么?", route: window.apiPrefix + "del", data: { ids: ids } }, function (res) {
+                    if (res.code === 0) {
+                        if (typeof obj.del === "function") {
                             obj.del();
-                        }else{
+                        } else {
                             funController.tableRender();
                         }
                     }
                 });
-            }else{
-                facade.popupConfirm({text: "确定删除么?", route: window.apiPrefix + "del", data: {ids: ids}});
+            } else {
+                facade.popupConfirm({ text: "确定删除么?", route: window.apiPrefix + "del", data: { ids: ids } });
             }
         } else if (obj.event === "search") {
             layui.drawer.open({
                 direction: "right",
                 dom: "#search-form",
                 distance: "60%",
-                success: function(d){
+                success: function (d) {
                     var windowHeight = d.height;
                     var height = parseInt(windowHeight) - 115;
                     $(".search-form-body").css("height", height + 'px');
@@ -192,7 +237,7 @@ layui.define([
                 direction: "right",
                 dom: "#recycle-search-form",
                 distance: "60%",
-                success: function(d){
+                success: function (d) {
                     var windowHeight = d.height;
                     var height = parseInt(windowHeight) - 115;
                     $(".search-form-body").css("height", height + 'px');
@@ -205,12 +250,15 @@ layui.define([
             options.title = "回收站";
             options.path = facade.compatibleHtmlPath(window.htmlPrefix) + "recycle.html";
             options.offset = "auto";
-            options.width = facade.isMobile()?'100%':'90%';
-            options.height = facade.isMobile()?'100%':'90%';
+            options.width = facade.isMobile() ? '100%' : '90%';
+            options.height = facade.isMobile() ? '100%' : '90%';
             options.anim = 2;
-            facade.popupDiv(options);
+            indexes.push(facade.popupDiv({
+                ...options,
+                ...__ext
+            }));
         } else if (obj.event === "restore") {
-            let checkData,checkStatus;
+            let checkData, checkStatus;
             if (isTreeTable) {
                 checkStatus = layui.treeTable.checkStatus(obj.config.id);
             } else {
@@ -228,7 +276,7 @@ layui.define([
             }
             facade.ajax({
                 route: window.apiPrefix + "restore",
-                data: {ids: ids},
+                data: { ids: ids },
                 showLoading: true
             }).done(function (res) {
                 if (res.code === 0) {
@@ -237,7 +285,7 @@ layui.define([
                 }
             });
         } else if (obj.event === "true-del") {
-            let checkData,checkStatus;
+            let checkData, checkStatus;
             if (isTreeTable) {
                 checkStatus = layui.treeTable.checkStatus(obj.config.id);
             } else {
@@ -257,40 +305,99 @@ layui.define([
             facade.popupConfirm({
                 text: "真的在回收站删除么？此次删除将不能还原",
                 route: window.apiPrefix + "trueDel",
-                data: {ids: ids}
+                data: { ids: ids }
             });
-        } else if (obj.event === "refresh"){
-            if(typeof funController !== "undefined"){
-                funController.tableRender(layui.form.val("layui-form"),$(".layui-laypage-em").next().html());
+        } else if (obj.event === "refresh") {
+            if (typeof funController !== "undefined") {
+                funController.tableRender(layui.form.val("layui-form"), $(".layui-laypage-em").next().html());
             }
-        } else if(obj.event === "recycle-refresh"){
-            if(typeof funRecycleController !== "undefined"){
-                funRecycleController.tableRender(layui.form.val("layui-form"),$(".layui-laypage-em").next().html());
+        } else if (obj.event === "recycle-refresh") {
+            if (typeof funRecycleController !== "undefined") {
+                funRecycleController.tableRender(layui.form.val("layui-form"), $(".layui-laypage-em").next().html());
             }
         }
+
+        // 自动最大化
+        if (extend.actions.hasOwnProperty('WindowMax'))
+            indexes.forEach(win => {
+                layui.layer.full(win);
+            });
+
+        // 自动最小化
+        if (extend.actions.hasOwnProperty('WindowMin'))
+            indexes.forEach(win => {
+                layui.layer.min(win);
+            });
+
+        // 返回窗口句柄
+        if (indexes.length === 1) return indexes.pop();
+        else return [...indexes];
     };
 
     /**
      * 监听数据表格操作列，默认按钮点击事件
      */
     laytp.tableTool = function (obj, isTreeTable) {
+        let indexes = [];
+        // 按钮扩展属性
+        let extend = {
+            actions: {},
+            options: {}
+        };
+        // 扩展options
+        let __ext = {};
+        try {
+            let d = $($(obj.tr.selector + ` [lay-event="${obj.event}"]`)[0]).data();
+            for (const key in d) {
+                if (Object.hasOwnProperty.call(d, key)) {
+                    const value = d[key];
+                    if (key.indexOf('actions') === 0)
+                        extend.actions[`${key}`.replace('actions', '')] = value;
+                    if (key.indexOf('options') === 0)
+                        extend.options[`${key}`.replace('options', '')] = value;
+                }
+            }
+
+            /**
+             * 处理yes、cencel和end的回调
+             * 从注册到laytp的托管函数中按名调用函数
+             */
+            if (extend.options.hasOwnProperty('Yes')) {
+                __ext['yes'] = laytp.methods[extend.options['Yes']];
+            }
+
+            if (extend.options.hasOwnProperty('Cancel')) {
+                __ext['cancel'] = laytp.methods[extend.options['Cancel']];
+            }
+
+            if (extend.options.hasOwnProperty('End')) {
+                __ext['end'] = laytp.methods[extend.options['End']];
+            }
+        } catch (error) {
+            console.error(error);
+            __ext = {};
+        }
+
         if (obj.event === "del") {
-            if(isTreeTable){
-                facade.popupConfirm({text: "真的删除么?", route: window.apiPrefix + "del", data: {ids: [obj.data.id]}},function(res){
-                    if(res.code === 0){
+            if (isTreeTable) {
+                facade.popupConfirm({ text: "真的删除么?", route: window.apiPrefix + "del", data: { ids: [obj.data.id] } }, function (res) {
+                    if (res.code === 0) {
                         obj.del();
                     }
                 });
-            }else{
-                facade.popupConfirm({text: "真的删除么?", route: window.apiPrefix + "del", data: {ids: [obj.data.id]}});
+            } else {
+                facade.popupConfirm({ text: "真的删除么?", route: window.apiPrefix + "del", data: { ids: [obj.data.id] } });
             }
         } else if (obj.event === "edit") {
             let options = {};
             options.title = "编 辑";
             options.path = facade.compatibleHtmlPath(window.htmlPrefix) + "edit.html?id=" + obj.data.id;
-            facade.popupDiv(options);
+            indexes.push(facade.popupDiv({
+                ...options,
+                ...__ext
+            }));
         } else if (obj.event === "restore") {
-            facade.ajax({route: window.apiPrefix + "restore", data: {ids: [obj.data.id]}}).done(function (res) {
+            facade.ajax({ route: window.apiPrefix + "restore", data: { ids: [obj.data.id] } }).done(function (res) {
                 if (res.code === 0) {
                     parent.funController.tableRender();
                     funRecycleController.tableRender();
@@ -300,9 +407,24 @@ layui.define([
             facade.popupConfirm({
                 text: "真的在回收站删除么？此次删除将不能还原",
                 route: window.apiPrefix + "trueDel",
-                data: {ids: [obj.data.id]}
+                data: { ids: [obj.data.id] }
             });
         }
+
+        // 自动最大化
+        if (extend.actions.hasOwnProperty('WindowMax'))
+            indexes.forEach(win => {
+                layui.layer.full(win);
+            });
+
+        // 自动最小化
+        if (extend.actions.hasOwnProperty('WindowMin'))
+            indexes.forEach(win => {
+                layui.layer.min(win);
+            });
+
+        if (indexes.length === 1) return indexes.pop();
+        else return indexes;
     };
 
     //初始化
@@ -353,7 +475,7 @@ layui.define([
          *  data-url 必填,弹窗展示的静态文件url
          *  data-title tab菜单的名称
          */
-        openTabMenu: function(){
+        openTabMenu: function () {
             $(document).off("click", ".openTabMenu").on("click", ".openTabMenu", function () {
                 if (parent.config.tab.muiltTab) {
                     parent.bodyTab.addTabOnly({
@@ -394,13 +516,13 @@ layui.define([
          * 监听.delArrayItem节点，删除表格中的一行
          *  .delArrayItem节点存在的位置举例：系统配置，数组类型配置，删除某一个数组元素
          */
-        delArrayItem: function(){
-            $(document).off("click", ".delArrayItem").on('click','.delArrayItem',function(){
+        delArrayItem: function () {
+            $(document).off("click", ".delArrayItem").on('click', '.delArrayItem', function () {
                 let clickObj = $(this);
                 let childrenLength = clickObj.parent().parent().parent().children().length;
-                if(childrenLength>2){
+                if (childrenLength > 2) {
                     clickObj.parent().parent().remove();
-                }else{
+                } else {
                     facade.error('请留下这唯一的一行数据');
                 }
             });
@@ -410,8 +532,8 @@ layui.define([
          * 监听.addArrayItem节点，追加表格中的一行
          *  .addArrayItem节点存在的位置举例：系统配置，数组类型配置，追加一个数组元素
          */
-        addArrayItem: function(){
-            $(document).off("click", ".addArrayItem").on('click','.addArrayItem',function(){
+        addArrayItem: function () {
+            $(document).off("click", ".addArrayItem").on('click', '.addArrayItem', function () {
                 let clickObj = $(this);
                 var itemHtml = clickObj.parent().parent().prev().prop("outerHTML");
                 clickObj.parent().parent().before(itemHtml);
@@ -443,8 +565,8 @@ layui.define([
          *          - 再加载jquery_3.3.1.js
          *          - 最后加载第三方jQuery库jquery.tablednd.js
          */
-        tableDnd:function(){
-            layui.each($(".tableDnd"),function(key,item) {
+        tableDnd: function () {
+            layui.each($(".tableDnd"), function (key, item) {
                 $(item).tableDnD({});
             });
         },
@@ -485,12 +607,12 @@ layui.define([
             // 鼠标进入层就展示Tips
             $(document).off('mouseover', '.layerImgTips').on('mouseover', '.layerImgTips', function (e) {
                 let position = 2;
-                if(e.screenY > (window.screen.height) / 2){
+                if (e.screenY > (window.screen.height) / 2) {
                     position = 1
                 }
                 let obj = $(this);
                 let time = (typeof obj.data('time') != 'undefined') ? obj.data('time') : 5000;
-                var img = "<img src='"+$(this).attr('src')+"' style='width:300px; max-height:400px;' />";
+                var img = "<img src='" + $(this).attr('src') + "' style='width:300px; max-height:400px;' />";
                 tipsIndex = layui.layer.tips(img, this, {
                     tips: [position]
                     , time: time
@@ -506,10 +628,10 @@ layui.define([
         },
 
         //锁屏
-        lockScreen: function(){
+        lockScreen: function () {
             let lockScreenStatus = localStorage.getItem("laytpLockScreen");
-            $(document).ready(function(){
-                if( lockScreenStatus === "locked" ){
+            $(document).ready(function () {
+                if (lockScreenStatus === "locked") {
                     layui.facade.popupDiv({
                         title: '锁屏',
                         path: '/admin/lockScreen.html',
@@ -518,9 +640,8 @@ layui.define([
                 }
             });
 
-
-            $(document).on('click','#lockScreen',function(){
-                layui.layer.confirm('锁屏后，需要使用登录密码解锁，确定锁屏么?', {title: "锁屏确认继续", skin: "laytp"}, function(index){
+            $(document).on('click', '#lockScreen', function () {
+                layui.layer.confirm('锁屏后，需要使用登录密码解锁，确定锁屏么?', { title: "锁屏确认继续", skin: "laytp" }, function (index) {
                     layui.layer.close(index);
                     localStorage.setItem("laytpLockScreen", "locked");
                     layui.facade.popupDiv({
@@ -533,6 +654,305 @@ layui.define([
         },
     };
 
+    // 简单响应式
+    laytp.react = (function () {
+        // 监听数据，后面可以用一个WeakMap + 存放key的数组替换
+        let proxyData = {
+            data: [], // 数据
+            methods: [], // 方法
+            hooks: [], // 钩子
+        };
+
+        return {
+            /**
+             * @abstract 通知并执行钩子函数
+             * 
+             * @param {String} hook 监听的变量名
+             * @param {'pre'|'post'} type 类型
+             * @param  {...any} args 
+             */
+            notifyHooks: (hook, type = 'pre', ...args) => {
+                for (const f of proxyData.hooks.filter(v => {
+                    return v.target === hook && v.type === type;
+                })) {
+                    f.handler(args);
+                }
+            },
+            /**
+             * @abstract 注册一些钩子，当托管变量发生改变时触发
+             * 
+             * 注册钩子：
+             * @example
+             * ```javascript
+             *  // 注册托管变量
+             *  laytp.react.regData({
+             *      hello: 0,
+             *      world: 2
+             *  });
+             * 
+             *  // 注册钩子
+             *  laytp.react.regHooks({
+             *      // 监听名为hello的变量改变
+             *      hello: () => {
+             *          console.log('Here!');
+             *      },
+             * 
+             *      world: {
+             *          type: 'post',  // 默认都为'pre'，为变量修改前回调，'post'为变量修改后回调
+             *          handler: (target, prop, data) => {
+             *              data.value = 50;
+             *          }
+             *      }
+             *  });
+             * ```
+             * 
+             * 调用：
+             * @example
+             * ```javascript
+             * laytp.data.hello = 10;
+             * // laytp.data.hello -> 10
+             * 
+             * laytp.data.world = 20;
+             * // laytp.data.world -> 50
+             * ```
+             * 
+             * @param {Object} obj 需注册的钩子的Object
+             * @returns 
+             */
+            regHooks: function (obj) {
+                if (typeof obj !== 'function' && typeof obj !== 'object') {
+                    console.error('请传入钩子对象或一个具名函数');
+                    return;
+                }
+
+                if (typeof obj === 'function') {
+                    if (obj.name === '') {
+                        console.error('不支持传入闭包');
+                        return;
+                    }
+
+                    proxyData.hooks.push({
+                        target: obj.name,
+                        type: 'pre',
+                        handler: obj
+                    });
+
+                    return;
+                }
+
+                for (const key in obj) {
+                    if (Object.hasOwnProperty.call(obj, key)) {
+                        const func = obj[key];
+
+                        if (typeof func === 'object' && typeof func.type === 'string' && typeof func.handler === 'function')
+                            proxyData.hooks.push({
+                                target: key,
+                                type: func.type,
+                                handler: func.handler
+                            });
+                        else if (typeof func === 'function')
+                            proxyData.hooks.push({
+                                target: key,
+                                type: 'pre',
+                                handler: func
+                            });
+                        else
+                            console.warn(`${key} 不是一个合法的钩子`);
+                    }
+                }
+            },
+            /**
+             * @abstract 注册一些托管方法
+             * 
+             * 注册：
+             * @example
+             * ```javascript
+             *  laytp.react.regMethods({
+             *      alert() {
+             *          alert('warning');
+             *      }
+             *  });
+             * ```
+             * 
+             * 调用：
+             * @example
+             * ```javascript
+             *  laytp.methods.alert();
+             * ```
+             * 
+             * @param {Object} obj 需注册的方法的Object
+             * @returns 
+             */
+            regMethods: function (obj) {
+                if (typeof obj === 'function') {
+                    if (obj.name === '') {
+                        console.error('不支持传入闭包');
+                        return;
+                    }
+
+                    if (proxyData.methods.findIndex(v => { return v.key === key; }) > -1) {
+                        proxyData.methods.find(v => { return v.key === key }).handler = func;
+                        return;
+                    }
+
+                    proxyData.methods.push({
+                        key: obj.name,
+                        handler: func
+                    });
+
+                    Object.defineProperty(laytp.methods, `${obj.name}`, {
+                        get() {
+                            let q = proxyData.methods.find(v => {
+                                return v.key === obj.name;
+                            });
+                            return q === undefined ? undefined : q.handler;
+                        }
+                    });
+                    return;
+                }
+
+                for (const key in obj) {
+                    if (Object.hasOwnProperty.call(obj, key)) {
+                        const func = obj[key];
+
+                        if (typeof func !== 'function') {
+                            console.warn(`${key} 不是一个合法的函数`);
+                            continue;
+                        }
+
+                        if (proxyData.methods.findIndex(v => { return v.key === key; }) > -1) {
+                            proxyData.methods.find(v => { return v.key === key }).handler = func;
+                            continue;
+                        }
+
+                        proxyData.methods.push({
+                            key,
+                            handler: func
+                        });
+
+                        Object.defineProperty(laytp.methods, `${key}`, {
+                            get() {
+                                let q = proxyData.methods.find(v => {
+                                    return v.key === key;
+                                });
+                                return q === undefined ? undefined : q.handler;
+                            }
+                        });
+                    }
+                }
+            },
+
+            /**
+             * @abstract 注册一些托管数据，当托管数据发生变化时调用同名钩子函数，暂不支持深度监听
+             * 
+             * 注册：
+             * @example
+             * ```javascript
+             *  laytp.react.regData({
+             *      some: 1,
+             *      other: 10,
+             *      meow: "I'm hungry"
+             *  });
+             * ```
+             * 
+             * 调用：
+             * @example
+             * ```javascript
+             *  laytp.data.some = 10;
+             *  laytp.data.other = 'Ok';
+             * ```
+             * 
+             * @param {Object} obj 需注册的数据的Object
+             * @returns 
+             */
+            regData: function (obj) {
+                if (typeof obj !== 'object') {
+                    console.error('请传入数据对象');
+                    return;
+                }
+
+                const handler = {
+                    setByOutside(hooks, target, prop, value) {
+                        for (const h of hooks) {
+                            let data = {
+                                get value() {
+                                    return value;
+                                },
+
+                                set value(v) {
+                                    value = v;
+                                }
+                            };
+
+                            h.handler(target, prop, data);
+                            target[prop] = value;
+                        }
+                    },
+
+                    set(target, prop, value) {
+                        // 写入前钩子
+                        try {
+                            handler.setByOutside(proxyData.hooks.filter(o => {
+                                return o.target === target.key && o.type === 'pre';
+                            }), target, prop, value);
+                        } catch (error) {
+                            console.error(error);
+                            return;
+                        }
+
+                        // 写入
+                        target[prop] = value;
+
+                        // 写入后钩子
+                        try {
+                            handler.setByOutside(proxyData.hooks.filter(o => {
+                                return o.target === target.key && o.type === 'post';
+                            }), target, prop, value);
+                        } catch (error) {
+                            console.error(error);
+                        }
+                    },
+
+                    get(target, prop) {
+                        return target[prop];
+                    }
+                };
+
+                for (const key in obj) {
+                    if (Object.hasOwnProperty.call(obj, key)) {
+                        const element = obj[key];
+
+                        if (proxyData.data.findIndex(v => { return v.key === key }) > -1) {
+                            proxyData.data.find(v => { return v.key === key }).value = element;
+                            continue;
+                        }
+
+                        proxyData.data.push(new Proxy({
+                            key,
+                            value: element
+                        }, handler));
+
+                        Object.defineProperty(laytp.data, `${key}`, {
+                            get() {
+                                let q = proxyData.data.find(v => {
+                                    return v.key === key;
+                                });
+                                return q === undefined ? undefined : q.value;
+                            },
+
+                            set(v) {
+                                let q = proxyData.data.find(v => {
+                                    return v.key === key;
+                                });
+                                (q) && (q.value = v);
+                            }
+                        });
+                    }
+                }
+            }
+        }
+    })();
+
     layui.each(laytp.init, function (key, item) {
         if (typeof item === "function") {
             item();
@@ -544,8 +964,43 @@ layui.define([
     //输出模块
     exports(MOD_NAME, laytp);
 
-    layui.laytp = laytp;
+    laytp.notify = (func, ...args) => laytp.methods[func](...args);
+    laytp.notifyHooks = (hook, type, ...args) => laytp.react.notifyHooks(hook, type, args);
+    laytp.data = new Proxy({}, {
+        set(target, p, newVal) {
+            laytp.react.regData({
+                [p]: newVal
+            });
+        },
 
+        get(target, p) {
+            return target[p];
+        }
+    });
+    laytp.methods = new Proxy({}, {
+        set(target, p, newVal) {
+            laytp.react.regMethods({
+                [p]: newVal
+            });
+        },
+
+        get(target, p) {
+            return target[p];
+        }
+    });
+    laytp.hooks = new Proxy({}, {
+        set(target, p, newVal) {
+            laytp.react.regHooks({
+                [p]: newVal
+            });
+        },
+
+        get(target, p) {
+            return target[p];
+        }
+    });
+
+    layui.laytp = laytp;
     window.laytp = laytp;
     window.$ = $;
 });
