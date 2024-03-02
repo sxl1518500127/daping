@@ -16,8 +16,12 @@
 	border-radius: 2px;
 }
 
-.laytp-btn i {
+.laytp-btn-md i {
 	font-size: 13px;
+}
+
+.laytp-btn-xs i {
+	font-size: 10px;
 }
 
 .laytp-btn:hover {
