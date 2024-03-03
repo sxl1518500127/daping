@@ -1294,6 +1294,7 @@ layui.define([
          *      - time=时间选择器，可选择格式为时:分:秒，
          *      - datetime=日期时间选择器，可选择格式为：年-月-日 时:分:秒
          *  date-isRange="false" // 表示是否为范围选择器，默认为false
+         *  data-shortcuts="" // 允许没有，用于开启面板左侧的快捷选择栏，此处需要使用laytp.react.regData注册的数据
          *  data-done="时间选择完毕之后的回调函数名" // 非必填
          - 比如定义的值为callbackFun，然后在全局定义如下函数即可执行回调
          function callbackFun(value, date, endDate){
@@ -1325,6 +1326,7 @@ layui.define([
             let type = obj.data('type') ? obj.data('type') : 'datetime';
             let isRange = obj.data('isrange');
             let doneFun = obj.data('done');
+            let shortcuts = obj.data('shortcuts');
             if(isRange){
                 $('#' + obj.attr('id')).css('width','292px');
                 $('#' + obj.attr('id')).parent().removeClass('layui-input-inline').addClass('layui-input-block');
@@ -1335,6 +1337,7 @@ layui.define([
                 , type: type
                 , range: isRange
                 , rangeLinked: true
+                , shortcuts: layui.react.data[shortcuts]
                 , done: function (value, date, endDate) {
                     if (doneFun) {
                         window[doneFun].call(this, value, date, endDate);
