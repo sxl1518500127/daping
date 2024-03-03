@@ -143,15 +143,15 @@ layui.define([
              * 从注册到laytp的托管函数中按名调用函数
              */
             if (extend.options.hasOwnProperty('Yes')) {
-                __ext['yes'] = laytp.methods[extend.options['Yes']];
+                __ext['yes'] = layui.react.methods[extend.options['Yes']];
             }
 
             if (extend.options.hasOwnProperty('Cancel')) {
-                __ext['cancel'] = laytp.methods[extend.options['Cancel']];
+                __ext['cancel'] = layui.react.methods[extend.options['Cancel']];
             }
 
             if (extend.options.hasOwnProperty('End')) {
-                __ext['end'] = laytp.methods[extend.options['End']];
+                __ext['end'] = layui.react.methods[extend.options['End']];
             }
         } catch (error) {
             console.error(error);
@@ -364,15 +364,15 @@ layui.define([
              * 从注册到laytp的托管函数中按名调用函数
              */
             if (extend.options.hasOwnProperty('Yes')) {
-                __ext['yes'] = laytp.methods[extend.options['Yes']];
+                __ext['yes'] = layui.react.methods[extend.options['Yes']];
             }
 
             if (extend.options.hasOwnProperty('Cancel')) {
-                __ext['cancel'] = laytp.methods[extend.options['Cancel']];
+                __ext['cancel'] = layui.react.methods[extend.options['Cancel']];
             }
 
             if (extend.options.hasOwnProperty('End')) {
-                __ext['end'] = laytp.methods[extend.options['End']];
+                __ext['end'] = layui.react.methods[extend.options['End']];
             }
         } catch (error) {
             console.error(error);
