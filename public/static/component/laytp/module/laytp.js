@@ -13,6 +13,7 @@ layui.define([
     "laytpTable",       // 数据表格处理完成后需要执行的操作组件
     "button",           // 按钮点击过渡效果组件
     "drawer",           // 抽屉组件
+    "react",            // 模拟react的响应式组件，允许注册一些数据，方法，钩子并提供简单的响应式
 ], function (exports) {
     const MOD_NAME = "laytp";
 
