@@ -1294,7 +1294,21 @@ layui.define([
          *      - time=时间选择器，可选择格式为时:分:秒，
          *      - datetime=日期时间选择器，可选择格式为：年-月-日 时:分:秒
          *  date-isRange="false" // 表示是否为范围选择器，默认为false
-         *  data-shortcuts="" // 允许没有，用于开启面板左侧的快捷选择栏，此处需要使用laytp.react.regData注册的数据
+         *  data-shortcuts="" // 允许没有，用于开启面板左侧的快捷选择栏，此处需要使用layui.react.regData注册的数据，注册数据的写法：
+         *  layui.use(['react'],function(){
+         *      shortcuts:[
+         *          {
+                        text: "昨天",
+                        value: function(){
+                            var now = new Date();
+                            now.setDate(now.getDate() - 1);
+                            return now;
+                        }
+                    }
+         *      ]
+         *  }).use(['laytp'],funciton(){
+         *
+         *  });
          *  data-done="时间选择完毕之后的回调函数名" // 非必填
          - 比如定义的值为callbackFun，然后在全局定义如下函数即可执行回调
          function callbackFun(value, date, endDate){
