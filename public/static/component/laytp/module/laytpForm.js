@@ -767,6 +767,10 @@ layui.define([
                 radio: true,
                 clickClose: true,
                 tips: window.linkageXmSelectData[id].placeholder,
+                toolbar: {
+                    show: true,
+                    list: ['CLEAR']
+                },
                 theme: {
                     color: localStorage.getItem("theme-color-color")
                 },
@@ -1611,8 +1615,8 @@ layui.define([
             clickClose: window.xmSelectData[id].radio,
             tips: window.xmSelectData[id].placeholder,
             toolbar: {
-                show: !(window.xmSelectData[id].radio === true),
-                list: ['ALL', 'REVERSE', 'CLEAR']
+                show: true,
+                list: !(obj.data("radio") === true) ? ['ALL', 'REVERSE', 'CLEAR'] : ['CLEAR']
             },
             theme: {
                 color: localStorage.getItem("theme-color-color")
