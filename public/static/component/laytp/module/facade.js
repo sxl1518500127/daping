@@ -407,7 +407,7 @@ layui.define([
                 data : options.data,
                 contentType: options.contentType,//此参数是指定ajax请求的参数格式为json字符串
                 type: options.type,
-                dataType: "json",//此参数是指定将ajax请求返回的字符串结果转换为json对象
+                dataType: options.dataType,//此参数是指定将ajax请求返回的字符串结果转换为json对象
                 success: function(res, statusText, xhr){
                     if (xhr.status === 204) {
                         facade.error("后端接口没有返回结果", "异常提示");
