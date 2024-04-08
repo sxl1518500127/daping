@@ -1616,7 +1616,7 @@ layui.define([
             tips: window.xmSelectData[id].placeholder,
             toolbar: {
                 show: true,
-                list: !(obj.data("radio") === true) ? ['ALL', 'REVERSE', 'CLEAR'] : ['CLEAR']
+                list: !(window.xmSelectData[id].radio === true) ? ['ALL', 'REVERSE', 'CLEAR'] : ['CLEAR']
             },
             theme: {
                 color: localStorage.getItem("theme-color-color")
