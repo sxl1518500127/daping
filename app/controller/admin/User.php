@@ -91,11 +91,14 @@ class User extends Backend
         $loginUserInfo = UserServiceFacade::getUserInfo();
         $authList      = AuthServiceFacade::getAuthList($loginUserInfo['id']);
 
+        if (!Cache::get('LT_VERSION', null))
+            Cache::set('LT_VERSION', sha1(LT_VERSION . microtime()));
+
         return $this->success('获取成功', [
             'user'       => $loginUserInfo,
             'authList'   => $authList,
             'pluginConf' => Config::get('plugin'),
-            'ltVersion'  => LT_VERSION,
+            'ltVersion'  => Cache::get('LT_VERSION'),
         ]);
     }
 
