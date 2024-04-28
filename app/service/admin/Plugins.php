@@ -9,6 +9,7 @@ use laytp\traits\Error;
 use app\model\Migrations;
 use think\facade\Config;
 use think\facade\Filesystem;
+use think\facade\Env;
 
 /**
  * 插件市场服务实现者
@@ -232,6 +233,18 @@ class Plugins
                     $migrationNameArr[] = ucfirst($tempArr[1]);
                 }
             }
+
+
+            // 使用多域名部署时，修改插件的数据库文件，将所有admin的前缀去掉
+            // TODO 插件信息中应当增加包含是否对多域名做特殊处理的字段，或者按黑白名单决定是否处理文件内容
+            if (Env::get('DOMAIN.ADMIN', false)) {
+                foreach ($migrationNameArr as $migrationName) {
+                    $content = file_get_contents(path_join($pluginDir, ['database', 'migrations', lcfirst($migrationName) . 'php']));
+                    $content = preg_replace("/\/admin./", '/', $content);
+                    file_put_contents(path_join($pluginDir, ['database', 'migrations', lcfirst($migrationName) . 'php']), $content);
+                }
+            }
+
             Migrations::where('migration_name', 'in', $migrationNameArr)->delete();
             sleep(1);
             exec('php ' . app()->getRootPath() . '\think migrate:run');
@@ -297,6 +310,14 @@ class Plugins
         if(!is_file($menuFile)){
             return true;
         }
+
+        // 多域名部署时，修改插件的菜单文件，将所有admin的前缀去掉
+        if (Env::get('DOMAIN.ADMIN', false)) {
+            $content = file_get_contents(path_join(LT_ROOT, ['plugin', $plugin, 'menu.php']));
+            $content = preg_replace("/\/admin./", '/', $content);
+            file_put_contents(path_join(LT_ROOT, ['plugin', $plugin, 'menu.php']), $content);
+        }
+
         $menus = include_once $menuFile;
         $info = $this->getPluginInfo($plugin);
         if(isset($info['parent_menu']) && $info['parent_menu'] === 'first'){

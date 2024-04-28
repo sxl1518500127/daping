@@ -36,6 +36,7 @@ if (!file_exists(LT_ROOT . DS . '.env') || !file_exists(LT_ROOT . DS . 'config' 
 }
 
 require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/../app/common.php';
 
 // 执行HTTP应用并响应
 $http = (new App())->http;
