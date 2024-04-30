@@ -125,7 +125,7 @@ class Plugins extends Backend
             ]);
         } else {
             $error = PluginsServiceFacade::getError();
-            return $this->error($error);
+            return $this->error($error['msg'], $error['code']);
         }
     }
 }
