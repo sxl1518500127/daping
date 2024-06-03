@@ -14,10 +14,5 @@ class Menu extends BaseModel
 
     protected $name = 'admin_menu';
 
-    protected $append = ['show_icon'];
-
-    public function getShowIconAttr($value, $data)
-    {
-        return '<i class="' . $data['icon'] . '"></i>';
-    }
+    protected $append = [];
 }
