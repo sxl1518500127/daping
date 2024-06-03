@@ -108,6 +108,7 @@ class Plugins extends Backend
 
         if (PluginsServiceFacade::install($plugin, $laytpGwToken)) {
             // 如果是文件存储，插件安装信息，刚安装完成马上要取出来，取出来的不会是最新的文件内容
+            sleep(1);
             $pluginConf = Config::get('plugin');
             $pluginConf['installed'][] = $plugin;
             $pluginConf['installed'] = array_unique($pluginConf['installed']);
