@@ -1,6 +1,6 @@
 <?php
 
-namespace app\validate\api\user;
+namespace app\validate\api\member;
 
 //邮箱密码登录验证器
 use app\model\Member;

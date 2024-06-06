@@ -1,9 +1,9 @@
 <?php
 
-namespace app\validate\api\user;
+namespace app\validate\api\member;
 
 //邮箱密码注册验证器
-use app\common\model\User;
+use app\model\Member;
 use think\Validate;
 
 class EmailReg extends Validate
@@ -27,7 +27,7 @@ class EmailReg extends Validate
     ];
 
     protected function checkEmail($email, $rule, $data){
-        $exist = User::getFieldByEmail($email,'id');
+        $exist = Member::getFieldByEmail($email,'id');
         if($exist){
             return '邮箱已存在';
         }

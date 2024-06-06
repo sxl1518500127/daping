@@ -3,8 +3,8 @@
 namespace app\controller\api;
 
 use app\service\api\MemberServiceFacade;
-use app\validate\api\user\EmailLogin;
-use app\validate\api\user\EmailReg;
+use app\validate\api\member\EmailLogin;
+use app\validate\api\member\EmailReg;
 use laytp\controller\Api;
 
 /**
