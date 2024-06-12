@@ -1233,7 +1233,8 @@ layui.define([
                 uploaded: $(item).data("uploaded") && $(item).data("uploaded") !== "undefined" ? $(item).data("uploaded") : "",
                 uploadedId: $(item).data("uploadedid") && $(item).data("uploadedid") !== "undefined" ? $(item).data("uploadedid") : "",
                 uploadedFilename: $(item).data("uploadedfilename") && $(item).data("uploadedfilename") !== "undefined" ? $(item).data("uploadedfilename") : "",
-                uploadedCallback: $(item).data("uploadedcallback") ? $(item).data("uploadedcallback") : ""
+                uploadedCallback: $(item).data("uploadedcallback") ? $(item).data("uploadedcallback") : "",
+                route: $(item).data("route") ? $(item).data("route") : false,
             };
             options.layVerify = $(item).data("layverify") ? $(item).data("layverify") : "";
             options.layVerType = $(item).data("layvertype") ? $(item).data("layvertype") : "";
