@@ -3,7 +3,7 @@
 namespace laytp\library;
 
 /**
- * 字符串类
+ * Http请求工具类
  */
 class Http
 {
@@ -70,8 +70,13 @@ class Http
         $defaults[CURLOPT_CONNECTTIMEOUT] = 3;
         $defaults[CURLOPT_TIMEOUT]        = 3;
 
+        // 方便外部设置CURLOPT_HTTPHEADER，做此修改
+        if(isset($options['CURLOPT_HTTPHEADER']) && is_array($options['CURLOPT_HTTPHEADER'])){
+            curl_setopt($ch, CURLOPT_HTTPHEADER, $options['CURLOPT_HTTPHEADER']);
+            unset($options['CURLOPT_HTTPHEADER']);
+        }
         // disable 100-continue
-        curl_setopt($ch, CURLOPT_HTTPHEADER, ['Expect:']);
+//        curl_setopt($ch, CURLOPT_HTTPHEADER, ['Expect:']);
 
         if ('https' == $protocol) {
             $defaults[CURLOPT_SSL_VERIFYPEER] = false;
