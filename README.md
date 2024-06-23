@@ -89,7 +89,7 @@ Laytp开发的初衷是避免重复造轮子，提高开发效率！
 ```
 git clone https://gitee.com/junstar/laytp
 ```
-2、创建一个数据库
+2、先设置mysql的sql_mode=NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION 然后创建一个数据库
 ```
 数据库字符集 utf8mb4 -- UTF-8 Unicode
 排序规则 utf8mb4_general_ci
