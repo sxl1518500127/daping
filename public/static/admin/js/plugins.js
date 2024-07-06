@@ -240,6 +240,9 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
         ,done: function(res){
             if(res.code === 0){
                 facade.success(res.msg);
+                layui.context.put("pluginConf", res.data.pluginConf);//修改插件配置信息
+                layui.table.reload("laytp-table");
+                parent.parent.renderMenu();//重新渲染菜单
             }else{
                 facade.error(res.msg);
             }

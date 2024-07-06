@@ -57,7 +57,26 @@ class Plugins extends Backend
     public function offLineInstall()
     {
         if (PluginsServiceFacade::offLineInstall()) {
-            return $this->success('安装成功');
+            sleep(1);
+            $file = request()->file('laytpUploadFile'); // 获取上传的文件
+            $pluginConf = Config::get('plugin');
+            $fileName = $file->getOriginalName();
+            $pathinfo = pathinfo($fileName);
+            $plugin = $pathinfo['filename'];
+            $pluginConf['installed'][] = $plugin;
+            $pluginConf['installed'] = array_unique($pluginConf['installed']);
+            sort($pluginConf['installed']);
+
+            $info = PluginsServiceFacade::getPluginInfo($plugin);
+            if(isset($info['is_editor']) && $info['is_editor']){
+                $pluginConf['installedEditor'][] = $plugin;
+                $pluginConf['installedEditor'] = array_unique($pluginConf['installedEditor']);
+                sort($pluginConf['installedEditor']);
+            }
+
+            return $this->success('安装成功', [
+                'pluginConf' => $pluginConf
+            ]);
         } else {
             return $this->error(PluginsServiceFacade::getError());
         }
