@@ -140,7 +140,7 @@ layui.define([
 
             /**
              * 处理yes、cencel和end的回调
-             * 从注册到laytp的托管函数中按名调用函数
+             * 从注册到layui.react的托管函数中按名调用函数
              */
             if (extend.options.hasOwnProperty('Yes')) {
                 __ext['yes'] = layui.react.methods[extend.options['Yes']];

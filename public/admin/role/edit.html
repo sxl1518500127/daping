@@ -134,7 +134,7 @@
             }).done(function(res){
                 if(res.code === 0){
                     parent.layer.close(parent.layer.getFrameIndex(window.name));//关闭当前页
-                    parent.layui.table.reload("laytp-table");
+                    parent.layui.table.reloadData("laytp-table");
                 }
                 btnAnim.stop();
             }).fail(function(){
