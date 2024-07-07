@@ -504,12 +504,6 @@ layui.define([
                 layui.form.render('select');
                 $("button[lay-filter=laytp-search-form]").click();
                 $("button[lay-filter=laytp-recycle-search-form]").click();
-                if ($("#search-form").css("display") === "none") {
-                    $("#search-form").show();
-                }
-                if ($("#recycle-search-form").css("display") === "none") {
-                    $("#recycle-search-form").show();
-                }
             });
         },
 
