@@ -126,8 +126,7 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 			$("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parents(".layui-side-scroll ").find("ul").css({
 				display: "none"
 			});
-			$("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parents(".layui-side-scroll ").find(".layui-this").removeClass(
-				"layui-this");
+			$("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parents(".layui-side-scroll ").find(".layui-this").removeClass("layui-this");
 			$("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parents("ul").css({
 				display: "block"
 			});
@@ -138,8 +137,8 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 			}
 		}
 
-		$("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parents(".laytp-nav-tree").find(".layui-this").removeClass(
-			"layui-this");
+		$("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parents(".laytp-nav-tree").find(".layui-this").removeClass("layui-this");
+
 		if (!$("#" + this.option.elem).is(".laytp-nav-mini")) {
 			var openEle = null;
 			var openEleHeight = 0;
@@ -157,6 +156,7 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 				}
 			});
 			if (this.option.accordion) {
+				$("#" + this.option.elem + " a[menu-id='" + laytpId + "']").parent().parent().find("li").removeClass("layui-nav-itemed");
 				if (openEleHeight > 0) {
 					var currentDom = openEle.parent().siblings('.layui-nav-itemed').children(".layui-nav-child");
 					currentDom.animate({
