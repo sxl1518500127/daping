@@ -479,6 +479,7 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 
 	function downShow(option) {
         $(document).off("click", "#" + option.elem + " a[menu-type='0']").on("click", "#" + option.elem + " a[menu-type='0']", function() {
+			console.log('downShow');
             // $("body #" + option.elem).on("click", "a[menu-type='0']", function () {
 			if (!$("#" + option.elem).is(".laytp-nav-mini")) {
 				var superEle = $(this).parent();
@@ -504,14 +505,14 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
                         //自动点击第一个子菜单
                         $("a:first",ele).click();
                     }
-					ele.height(0);
-					ele.animate({
-						height: heights + "px"
-					}, 200, function() {
-						ele.css({
-							height: "auto"
-						});
-					});
+					// ele.height(0);
+					// ele.animate({
+					// 	height: heights + "px"
+					// }, 200, function() {
+					// 	ele.css({
+					// 		height: "auto"
+					// 	});
+					// });
 				} else {
 					// superEle.addClass("layui-nav-itemed");
 					ele.animate({
