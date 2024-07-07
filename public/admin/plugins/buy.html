@@ -186,7 +186,7 @@
                                     if(installRes.code === 0){
                                         parent.facade.success("安装成功");
                                         parent.layui.layer.close(parent.layui.layer.getFrameIndex(window.name));//关闭当前页
-                                        parent.layui.table.reload("laytp-table");
+                                        parent.layui.table.reloadData("laytp-table");
                                     }else{
                                         facade.error("插件包程序错误，无法安装，请联系管理员");
                                     }
