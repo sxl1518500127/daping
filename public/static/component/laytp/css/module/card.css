@@ -18,7 +18,7 @@
 }
 
 .project-list-item-body {
-	padding: 20px;
+	padding: 15px;
 	border: 1px solid #e8e8e8;
 }
 
@@ -29,7 +29,6 @@
 }
 
 .project-list-item .project-list-item-text {
-	height: 40px;
 	overflow: hidden;
 	margin-bottom: 12px;
 }
@@ -91,3 +90,14 @@
     left: 0;
     right: 0;
 }
+
+/*.card-tool{*/
+/*	background-color: white !important;*/
+/*	border-bottom: none !important;*/
+/*	padding-bottom: 0px !important;*/
+/*	position: relative;*/
+/*	width: 100%;*/
+/*	padding: 5px 15px;*/
+/*	border-width: 0;*/
+/*	border-bottom-width: 1px;*/
+/*}*/

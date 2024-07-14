@@ -38,10 +38,19 @@ layui.use(['laytp'], function () {
                         return layui.laytpl('{{=d.name}}').render({name:d.name});
                     }}
 				,{field:'file_type',title:'文件类型',align:'center',templet:function(d){
-                    return laytp.tableFormatter.status('file_type',d.file_type,{"value":["image","video","music","file"],"text":["图片","视频","音频","文件"]});
+                    return laytp.tableFormatter.status('file_type',d.file_type,{"value":["image","video","audio","file"],"text":["图片","视频","音频","文件"]});
                 }}
 				,{field:'path',title:'文件路径',align:'center',templet:function(d){
-					return laytp.tableFormatter.file(d.path);
+					// return laytp.tableFormatter.file(d.path);
+                    if(d.file_type === "image"){
+                        return laytp.tableFormatter.images(d.path);
+                    }else if(d.file_type === "video"){
+                        return laytp.tableFormatter.video(d.path);
+                    }else if(d.file_type === "audio"){
+                        return laytp.tableFormatter.audio(d.path);
+                    }else if(d.file_type === "file"){
+                        return laytp.tableFormatter.file(d.path);
+                    }
 				}}
 				,{field:'upload_type',title:'上传方式',align:'center',templet:function(d){
                     return laytp.tableFormatter.status('upload_type',d.upload_type,{"value":["local","ali-oss","qiniu-kodo"],"text":["本地上传","阿里云OSS","七牛云KODO"]});

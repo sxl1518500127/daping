@@ -1,4 +1,4 @@
-layui.use(["laytp"], function () {
+layui.use(["laytp","card"], function () {
     const funController = {};
     //静态页面地址前缀
     window.htmlPrefix = facade.compatibleHtmlPath("/admin/files/");
@@ -6,7 +6,7 @@ layui.use(["laytp"], function () {
     window.apiPrefix  = facade.compatibleApiRoute("/admin.files/");
 
     //表格渲染
-    funController.tableRender = function (where, page) {
+    funController.tableRender1 = function (where, page) {
         layui.table.render({
             elem: "#laytp-table"
             , limit: facade.getLimit('/admin/files/')
@@ -41,7 +41,7 @@ layui.use(["laytp"], function () {
                         return layui.laytpl('{{=d.name}}').render({name:d.name});
                     }}
 				,{field:'file_type',title:'文件类型',align:'center',templet:function(d){
-                    return laytp.tableFormatter.status('file_type',d.file_type,{"value":["image","video","music","file"],"text":["图片","视频","音频","文件"]});
+                    return laytp.tableFormatter.status('file_type',d.file_type,{"value":["image","video","audio","file"],"text":["图片","视频","音频","文件"]});
                 }}
 				,{field:'path',title:'文件路径',align:'center',templet:function(d){
 					return laytp.tableFormatter.file(d.path);
@@ -90,7 +90,7 @@ layui.use(["laytp"], function () {
 
         //监听表头排序事件
         layui.table.on('sort(laytp-table)', function(obj){
-            layui.table.reload('laytp-table', {
+            layui.table.reloadData('laytp-table', {
                 initSort: obj //记录初始排序，如果不设的话，将无法标记表头的排序状态。
                 , where: {
                     "order_param" : {
@@ -101,6 +101,76 @@ layui.use(["laytp"], function () {
             });
         });
     };
+
+    funController.tableRender = function(where, page){
+        layui.card.render({
+            elem:'#laytp-card',
+            url:facade.url("/admin.files/index",{paging:1}),
+            parseData: function (res) { //res 即为ajax原始返回的数据
+                layui.laytpTable.setLimit('/admin/files/', res.data.per_page);
+                return facade.parseTableData(res, true);
+            },
+            parseItem: function(row){ //row 为每条数据
+                return {
+                    "title": row.name,
+                    "file_type": row.file_type,
+                    "file_path": row.path,
+                    "remark": row.file_type,
+                    "create_time": row.create_time,
+                    "create_avatar": row.createAdminUser.avatarFile.path,
+                    "create_nickname": row.createAdminUser.nickname,
+                }
+            },
+            where:where,
+            currentPage:page,
+            toolbar: '#default-toolbar', //顶部操作按钮
+            bar: '#default-bar',//每个卡片的操作按钮
+        });
+
+        //监听数据表格顶部左侧按钮点击事件
+        layui.card.on('toolbar(laytp-card)', function(obj){
+            var defaultTableToolbar = layui.context.get("defaultTableToolbar");
+            if (defaultTableToolbar.indexOf(obj.event) !== -1) {
+                layui.laytp.tableToolbar(obj);
+            } else {
+                // //自定义按钮点击事件
+                // switch(obj.event){
+                // //自定义按钮点击事件
+                // case "":
+                //
+                //     break;
+                // }
+            }
+        });
+
+        //监听数据表格[操作列]按钮点击事件
+        layui.card.on('tool(laytp-card)', function(obj){
+            var defaultTableTool = layui.context.get("defaultTableTool");
+            if (defaultTableTool.indexOf(obj.event) !== -1) {
+                layui.laytp.tableTool(obj);
+            } else {
+                //自定义按钮点击事件
+                switch(obj.event){
+                    //预览
+                    case "preview":
+                        if(obj.data.file_type === "image"){
+                            return laytp.tableFormatter.showImage(obj.data.path);
+                        }else if(obj.data.file_type === "video"){
+                            return laytp.tableFormatter.showVideo(obj.data.path);
+                        }else if(obj.data.file_type === "audio"){
+                            return laytp.tableFormatter.showAudio(obj.data.path);
+                        }else if(obj.data.file_type === "file"){
+                            return laytp.tableFormatter.file(obj.data.path);
+                        }
+                        break;
+                    //下载
+                    case "download":
+                        return facade.downloadFile(obj.data.path, obj.data.name);
+                        break;
+                }
+            }
+        });
+    }
 
     funController.tableRender();
 

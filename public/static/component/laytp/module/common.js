@@ -74,7 +74,7 @@ layui.define(['jquery', 'element', 'table'], function (exports) {
                             if (frameIndex) {
                                 parent.layer.close(frameIndex);//关闭当前页
                             }
-                            table && parent.layui.table.reload(table);
+                            table && parent.layui.table.reloadData(table);
                         });
                     } else {
                         layer.msg(result.msg, {icon: 2, time: 1000});

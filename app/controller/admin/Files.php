@@ -34,7 +34,7 @@ class Files extends Backend
     {
         $where        = $this->buildSearchParams();
         $order        = $this->buildOrder();
-        $data         = $this->model->where($where)->order($order)->with(['category', 'createAdminUser', 'updateAdminUser']);
+        $data         = $this->model->where($where)->order($order)->with(['category', 'createAdminUser'=>['avatarFile']]);
         $paging = $this->request->param('paging', false);
         if ($paging) {
             $limit        = $this->request->param('limit', Config::get('paginate.limit'));
@@ -106,20 +106,15 @@ class Files extends Backend
     //删除
     public function del()
     {
-        $id                           = $this->request->param('id');
-        $info                         = $this->model->find($id);
-        $post                         = CommonFun::filterPostData($this->request->post());
-        $post['update_admin_user_id'] = UserServiceFacade::getUser()->id;
-        $post['path']                 = UploadDomain::singleDelUploadDomain($post['path']);
-        foreach ($post as $k => $v) {
-            $info->$k = $v;
+        $ids = array_filter($this->request->post('ids'));
+        if (!$ids) {
+            return $this->error('参数ids不能为空');
         }
         try {
-            $updateRes = $info->save();
-            if (!$updateRes) {
-                return $this->error('操作失败');
+            if ($this->model->destroy($ids)) {
+                return $this->success('数据删除成功');
             } else {
-                return $this->success('编辑成功');
+                return $this->error('数据删除失败');
             }
         } catch (\Exception $e) {
             return $this->exceptionError($e);

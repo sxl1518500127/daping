@@ -66,10 +66,16 @@ layui.define([
             if (value) {
                 let valueArr = value.split(", "), key;
                 for (key in valueArr) {
-                    html += "<a target='_blank' href='" + valueArr[key] + "'><img src='" + valueArr[key] + "' class='layerImgTips' style='width:30px;height:30px;' /></a> ";
+                    html += '<a href="javascript:void(0);" onclick="layui.laytp.tableFormatter.showImage(\'' + valueArr[key] + '\')"><img src="' + valueArr[key] + '" class="layerImgTips" style="width:30px;height:30px;" /></a> ';
                 }
             }
             return html;
+        },
+        showImage: function (url) {
+            layui.facade.popupDiv({
+                title: '查看图片',
+                path: "/admin/showImage.html?img_url=" + window.btoa(url)
+            });
         },
         video: function (value) {
             let html = '';
@@ -92,12 +98,20 @@ layui.define([
         audio: function (value) {
             let html = '';
             if (value) {
+                let i = 1;
                 let valueArr = value.split(','), key;
                 for (key in valueArr) {
-                    html += '<audio src="' + valueArr[key] + '" width="200px" height="30px" controls="controls"></audio>';
+                    html += '<a href="javascript:void(0);" onclick="layui.laytp.tableFormatter.showAudio(\'' + valueArr[key] + '\')" class=\"layui-link\">音频' + i + '</a> ';
+                    i++;
                 }
             }
             return html;
+        },
+        showAudio: function (url) {
+            layui.facade.popupDiv({
+                title: '查看音频',
+                path: "/admin/showAudio.html?audio_url=" + window.btoa(url)
+            });
         },
         file: function (value) {
             let html = '';
@@ -119,53 +133,11 @@ layui.define([
     laytp.tableToolbar = function (obj, isTreeTable) {
         // 窗口句柄
         let indexes = [];
-        // 按钮扩展属性
-        let extend = {
-            actions: {},
-            options: {}
-        };
-        // 扩展options
-        let __ext = {};
-        try {
-            let d = $(obj.elem ? obj.elem.context : obj.config.elem.context.activeElement).data();
-            for (const key in d) {
-                if (Object.hasOwnProperty.call(d, key)) {
-                    const value = d[key];
-                    if (key.indexOf('actions') === 0)
-                        extend.actions[`${key}`.replace('actions', '')] = value;
-                    if (key.indexOf('options') === 0)
-                        extend.options[`${key}`.replace('options', '')] = value;
-                }
-            }
-
-            /**
-             * 处理yes、cencel和end的回调
-             * 从注册到layui.react的托管函数中按名调用函数
-             */
-            if (extend.options.hasOwnProperty('Yes')) {
-                __ext['yes'] = layui.react.methods[extend.options['Yes']];
-            }
-
-            if (extend.options.hasOwnProperty('Cancel')) {
-                __ext['cancel'] = layui.react.methods[extend.options['Cancel']];
-            }
-
-            if (extend.options.hasOwnProperty('End')) {
-                __ext['end'] = layui.react.methods[extend.options['End']];
-            }
-        } catch (error) {
-            console.error(error);
-            __ext = {};
-        }
-
         if (obj.event === "add") {
             let options = {};
             options.title = "添 加";
             options.path = facade.compatibleHtmlPath(window.htmlPrefix) + "add.html";
-            indexes.push(facade.popupDiv({
-                ...options,
-                ...__ext
-            }));
+            indexes.push(facade.popupDiv(options));
         } else if (obj.event === "edit") {
             let checkData, checkStatus;
             if (isTreeTable) {
@@ -186,8 +158,7 @@ layui.define([
             for (key in checkData) {
                 indexes.push(facade.popupDiv({
                     title: "编辑",
-                    path: facade.compatibleHtmlPath(window.htmlPrefix) + "edit.html?id=" + checkData[key].id,
-                    ...__ext
+                    path: facade.compatibleHtmlPath(window.htmlPrefix) + "edit.html?id=" + checkData[key].id
                 }));
             }
         } else if (obj.event === "del") {
@@ -224,7 +195,7 @@ layui.define([
             layui.drawer.open({
                 direction: "right",
                 dom: "#search-form",
-                distance: "60%",
+                distance: "70%",
                 success: function (d) {
                     var windowHeight = d.height;
                     var height = parseInt(windowHeight) - 115;
@@ -237,7 +208,7 @@ layui.define([
             layui.drawer.open({
                 direction: "right",
                 dom: "#recycle-search-form",
-                distance: "60%",
+                distance: "70%",
                 success: function (d) {
                     var windowHeight = d.height;
                     var height = parseInt(windowHeight) - 115;
@@ -254,10 +225,7 @@ layui.define([
             options.width = facade.isMobile() ? '100%' : '90%';
             options.height = facade.isMobile() ? '100%' : '90%';
             options.anim = 2;
-            indexes.push(facade.popupDiv({
-                ...options,
-                ...__ext
-            }));
+            indexes.push(facade.popupDiv(options));
         } else if (obj.event === "restore") {
             let checkData, checkStatus;
             if (isTreeTable) {
@@ -318,18 +286,6 @@ layui.define([
             }
         }
 
-        // 自动最大化
-        if (extend.actions.hasOwnProperty('WindowMax'))
-            indexes.forEach(win => {
-                layui.layer.full(win);
-            });
-
-        // 自动最小化
-        if (extend.actions.hasOwnProperty('WindowMin'))
-            indexes.forEach(win => {
-                layui.layer.min(win);
-            });
-
         // 返回窗口句柄
         if (indexes.length === 1) return indexes.pop();
         else return [...indexes];
@@ -340,45 +296,6 @@ layui.define([
      */
     laytp.tableTool = function (obj, isTreeTable) {
         let indexes = [];
-        // 按钮扩展属性
-        let extend = {
-            actions: {},
-            options: {}
-        };
-        // 扩展options
-        let __ext = {};
-        try {
-            let d = $($(obj.tr.selector + ` [lay-event="${obj.event}"]`)[0]).data();
-            for (const key in d) {
-                if (Object.hasOwnProperty.call(d, key)) {
-                    const value = d[key];
-                    if (key.indexOf('actions') === 0)
-                        extend.actions[`${key}`.replace('actions', '')] = value;
-                    if (key.indexOf('options') === 0)
-                        extend.options[`${key}`.replace('options', '')] = value;
-                }
-            }
-
-            /**
-             * 处理yes、cencel和end的回调
-             * 从注册到laytp的托管函数中按名调用函数
-             */
-            if (extend.options.hasOwnProperty('Yes')) {
-                __ext['yes'] = layui.react.methods[extend.options['Yes']];
-            }
-
-            if (extend.options.hasOwnProperty('Cancel')) {
-                __ext['cancel'] = layui.react.methods[extend.options['Cancel']];
-            }
-
-            if (extend.options.hasOwnProperty('End')) {
-                __ext['end'] = layui.react.methods[extend.options['End']];
-            }
-        } catch (error) {
-            console.error(error);
-            __ext = {};
-        }
-
         if (obj.event === "del") {
             if (isTreeTable) {
                 facade.popupConfirm({ text: "真的删除么?", route: window.apiPrefix + "del", data: { ids: [obj.data.id] } }, function (res) {
@@ -393,10 +310,7 @@ layui.define([
             let options = {};
             options.title = "编 辑";
             options.path = facade.compatibleHtmlPath(window.htmlPrefix) + "edit.html?id=" + obj.data.id;
-            indexes.push(facade.popupDiv({
-                ...options,
-                ...__ext
-            }));
+            indexes.push(facade.popupDiv(options));
         } else if (obj.event === "restore") {
             facade.ajax({ route: window.apiPrefix + "restore", data: { ids: [obj.data.id] } }).done(function (res) {
                 if (res.code === 0) {
@@ -411,18 +325,6 @@ layui.define([
                 data: { ids: [obj.data.id] }
             });
         }
-
-        // 自动最大化
-        if (extend.actions.hasOwnProperty('WindowMax'))
-            indexes.forEach(win => {
-                layui.layer.full(win);
-            });
-
-        // 自动最小化
-        if (extend.actions.hasOwnProperty('WindowMin'))
-            indexes.forEach(win => {
-                layui.layer.min(win);
-            });
 
         if (indexes.length === 1) return indexes.pop();
         else return indexes;

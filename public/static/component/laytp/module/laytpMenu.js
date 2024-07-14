@@ -479,7 +479,6 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 
 	function downShow(option) {
         $(document).off("click", "#" + option.elem + " a[menu-type='0']").on("click", "#" + option.elem + " a[menu-type='0']", function() {
-			console.log('downShow');
             // $("body #" + option.elem).on("click", "a[menu-type='0']", function () {
 			if (!$("#" + option.elem).is(".laytp-nav-mini")) {
 				var superEle = $(this).parent();

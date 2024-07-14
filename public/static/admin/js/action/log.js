@@ -91,7 +91,7 @@ layui.use(["laytp"], function () {
 
         //监听表头排序事件
         layui.table.on('sort(laytp-table)', function(obj){
-            layui.table.reload('laytp-table', {
+            layui.table.reloadData('laytp-table', {
                 initSort: obj //记录初始排序，如果不设的话，将无法标记表头的排序状态。
                 , where: {
                     "order_param" : {
