@@ -5,9 +5,9 @@
 
 namespace app\model\admin\menu;
 
-use laytp\BaseModel;
+use think\model\Pivot;
 
-class Role extends BaseModel
+class Role extends Pivot
 {
     protected $name = 'admin_menu_role';
 }
