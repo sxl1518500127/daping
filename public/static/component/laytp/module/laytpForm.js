@@ -205,7 +205,7 @@ layui.define([
          *      data-layVerify="required"//非必设，与layui的lay-verify相同
          *      data-layVerType="tips"//非必设，与layui的lay-verType相同
          *      data-direction="up"//非必设，下拉方向，增加这个参数是因为xmSelect没有做成漂浮，在弹出窗最底层有xmSelect时，会影响美观度
-         *      data-paging="true"//非必设，是否分页，true=分页，false=不分页，默认false。目前仅在data-sourceType="route"时有效，且后台返回的数据结构是使用thinkphp的paginate方法返回的数据结构
+         *      data-paging="true"//非必设，是否分页，true=分页，false=不分页，默认false。目前仅在data-sourceType="route"且是非树形结构时有效，后台返回的数据结构需要使用thinkphp的paginate方法返回
          *      data-pageSize="10"//非必设，分页清空下，每页条数，默认10
          *      data-onchange="xmcb"//非必设，监听选中变化的函数名称，类似select元素的onchage事件，这里需要输入的是函数名称字符串，函数的定义方式和参数详解如下：
          *          window.xmcb = function(params){

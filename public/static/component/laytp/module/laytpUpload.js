@@ -154,7 +154,9 @@ layui.define(["jquery", "element"], function (exports) {
                 "   {{# var uploadedIdArr=uploadedId.split(laytpUpload.idSplitStr); }}" +
                 "   {{# for(key in uploadedArr){ }}" +
                 "       <li class=\"item_video\">" +
-                "           <video src=\"{{uploadedArr[key]}}\" controls=\"controls\" width=\"200px\" height=\"200px\"></video>" +
+                "           <div style=\"height:200px;display: grid;place-items: center\">" +
+                "               <video src=\"{{uploadedArr[key]}}\" controls=\"controls\" width=\"200px\"></video>" +
+                "           </div>" +
                 "           <button type=\"button\" class=\"layui-btn layui-btn-sm layui-btn-danger upload_delete\" style=\"display: block; width: 100%;\" data-fileUrl=\"{{uploadedArr[key]}}\" data-fileId=\"{{uploadedIdArr[key]}}\" data-id=\"{{d.name}}\"><i class=\"layui-icon\">&#xe640;</i></button>" +
                 "       </li>" +
                 "   {{# } }}" +

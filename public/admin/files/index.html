@@ -7,7 +7,7 @@
 <body class="laytp-container">
 <div id="search-form" style="display:none;">
     <div class="layui-layer-title">搜索</div>
-    <form class="layui-form search-form-body" lay-filter="layui-form">
+    <form class="layui-form search-form-body" lay-filter="layui-form" style="margin-top:20px;">
         <div class="layui-form-item layui-inline">
             <label class="layui-form-label" title="ID">ID</label>
             <div class="layui-input-inline">
@@ -49,7 +49,7 @@
                     <option value=""></option>
                     <option value="image">图片</option>
                     <option value="video">视频</option>
-                    <option value="music">音频</option>
+                    <option value="audio">音频</option>
                     <option value="file">文件</option>
                 </select>
                 <input type="hidden" name="search_param[file_type][condition]" value="=">
@@ -88,23 +88,6 @@
         </div>
 
         <div class="layui-form-item layui-inline">
-            <label class="layui-form-label" title="最后更新者">最后更新者</label>
-            <div class="layui-input-inline">
-                <div class="xmSelect"
-                    data-name="search_param[update_admin_user_id][value]"
-                    data-sourceType="route"
-                    data-source="/admin.user/index"
-                    data-sourceTree="false"
-                    data-paging="true"
-                    data-valueField="id"
-                    data-textField="nickname"
-                    data-placeholder="请选择最后更新者"
-                ></div>
-                <input type="hidden" name="search_param[update_admin_user_id][condition]" value="FIND_IN_SET">
-            </div>
-        </div>
-
-        <div class="layui-form-item layui-inline">
             <label class="layui-form-label" title="创建时间">创建时间</label>
             <div class="layui-input-inline">
                 <input type="text" class="layui-input laydate"
@@ -130,7 +113,7 @@
 </div>
 <div class="layui-card">
     <div class="layui-card-body">
-        <table id="laytp-table" lay-filter="laytp-table"></table>
+        <table id="laytp-card" lay-filter="laytp-card" style="width:100%"></table>
     </div>
 </div>
 
@@ -139,6 +122,40 @@
         <i class="layui-icon layui-icon-search"></i>
         搜索
     </button>
+    {{# if(facade.hasAuth("/admin.files/recycle")){ }}
+    <button class="laytp-btn laytp-btn-success laytp-btn-md" lay-event="recycle">
+        <i class="layui-icon layui-icon-delete"></i>
+        回收站
+    </button>
+    {{# } }}
+</script>
+
+<script type="text/html" id="default-bar">
+    <div class="layui-row">
+    {{# if(facade.hasAuth("/admin.files/del")){ }}
+    <div class="layui-col-md4">
+        <button class="laytp-btn laytp-btn-danger laytp-btn-xs" lay-event="del">
+            <i class="layui-icon layui-icon-delete"></i> 删除
+        </button>
+    </div>
+    {{# } }}
+    {{# if(facade.hasAuth("/admin.files/preview")){ }}
+    <div class="layui-col-md4">
+        {{# if(d.file_type!="file"){ }}
+        <button class="laytp-btn laytp-btn-normal laytp-btn-xs" lay-event="preview">
+            <i class="layui-icon layui-icon-eye"></i> 预览
+        </button>
+        {{# } }}
+    </div>
+    {{# } }}
+    {{# if(facade.hasAuth("/admin.files/download")){ }}
+    <div class="layui-col-md4">
+        <button class="laytp-btn laytp-btn-warming laytp-btn-xs" lay-event="download">
+            <i class="layui-icon layui-icon-download-circle"></i> 下载
+        </button>
+    </div>
+    {{# } }}
+    </div>
 </script>
 
 <script>

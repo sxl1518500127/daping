@@ -326,7 +326,6 @@ layui.define(['laypage', 'form'], function(exports) {
 				a.event('click', item, function(e) {
 					var el = $(e.currentTarget).find('.' + ICON_prefix),
 						icon = '';
-					console.log( el.attr('class'));
 					if (isFontClass || isCustom) {
 						var clsArr = el.attr('class').split(/[\s\n]/),
 							cls = clsArr[1],

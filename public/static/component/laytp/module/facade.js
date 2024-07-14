@@ -15,6 +15,13 @@ layui.define([
     let $ = layui.$;
 
     let facade = {
+        arrayToUrlParams: function(paramsArray) {
+            var urlParams = [];
+            for(let key in paramsArray){
+                urlParams.push( encodeURIComponent(key) + '=' + encodeURIComponent(paramsArray[key]));
+            }
+            return urlParams.join('&');
+        },
         /**
          * 当前是否为与移动端
          * */
@@ -139,7 +146,7 @@ layui.define([
                     let id = $(item).data('id');
                     let type = $(item).data('type');
                     let pluginConf = layui.context.get("pluginConf");
-                    if(pluginConf.installedEditor.length > 0){
+                    if(facade.inArray("ueditor", pluginConf.installedEditor)){
                         try{
                             data.field[id] = $(item)[0].contentWindow.getEditorContent();//这一句不能省略，否则第一次提交表单时会获取不到值
                         }catch (e) {
@@ -866,6 +873,43 @@ layui.define([
             allLimit[key] = limit;
             layui.context.put('allLimit', allLimit);
             return true;
+        },
+
+        downloadImg: function(imgUrl, imgTitle){
+            var img = new Image();
+            img.src = imgUrl;
+            // 必须设置，否则canvas中的内容无法转换为blob
+            img.setAttribute('crossOrigin', 'Anonymous');
+            img.onload = function () {
+                var canvas = document.createElement('canvas');
+                canvas.width = img.width;
+                canvas.height = img.height;
+                // 将img中的内容画到画布上
+                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                // 将画布内容转换为Blob
+                canvas.toBlob(blob => {
+                    // blob转为同源url
+                    var blobUrl = window.URL.createObjectURL(blob);
+                    // 创建a链接
+                    var a = document.createElement('a');
+                    a.href = blobUrl;
+                    a.download = imgTitle || '下载图片'; // 设置图片名称
+                    // 触发a链接点击事件，浏览器开始下载文件
+                    a.click();
+                });
+            };
+        },
+
+        downloadFile: function(url, fileName){
+            fetch(url)
+                .then(response => response.blob())
+                .then(blob => {
+                    const link = document.createElement('a');
+                    link.href = URL.createObjectURL(blob);
+                    link.download = fileName;
+                    link.target = "_blank";// 可选，如果希望在新窗口中下载文件，请取消注释此行
+                    link.click();
+                });
         }
     };
 

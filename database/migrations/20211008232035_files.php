@@ -20,7 +20,7 @@ class Files extends Migrator
         $table
             ->addColumn('category_id', 'integer', ['limit' => 11, 'default' => '0','comment' => '所属分类'])
 			->addColumn('name', 'string', ['limit' => 255, 'default' => '','comment' => '文件名称'])
-			->addColumn('file_type', 'string', ['limit' => 255, 'default' => '','comment' => '文件类型.image=图片,video=视频,music=音频,file=文件,'])
+			->addColumn('file_type', 'string', ['limit' => 255, 'default' => '','comment' => '文件类型.image=图片,video=视频,audio=音频,file=文件,'])
 			->addColumn('path', 'string', ['limit' => 255, 'default' => '','comment' => '文件路径'])
 			->addColumn('upload_type', 'string', ['limit' => 255, 'default' => '','comment' => '上传方式.local=本地上传,ali-oss=阿里云OSS,qiniu-kodo=七牛云KODO,'])
 			->addColumn('via_server', 'string', ['limit' => 255, 'default' => 'via','comment' => '上传是否经过服务器。via=经过，unVia=不经过，默认via'])
