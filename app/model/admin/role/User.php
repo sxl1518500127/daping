@@ -1,13 +1,13 @@
 <?php
 /**
- * 角色与菜单关联模型
+ * 角色与用户关系
  */
 
 namespace app\model\admin\role;
 
-use laytp\BaseModel;
+use think\model\Pivot;
 
-class User extends BaseModel
+class User extends Pivot
 {
     protected $name = 'admin_role_user';
 
