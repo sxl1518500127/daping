@@ -195,8 +195,11 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 					});
 
 					bodyTab.click(function (id) {
-						if (!param.tab.keepState) {
-							bodyTab.refresh(false);
+						// [优化]当新增Tab的id含有字符串时，点击Tab不进行页面刷新
+						if(!isNaN(id)) {
+							if (!param.tab.keepState) {
+								bodyTab.refresh(false);
+							}
 						}
 						bodyTab.positionTab();
 						sideMenu.selectItem(id);
