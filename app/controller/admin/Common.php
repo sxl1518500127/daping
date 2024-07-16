@@ -9,12 +9,13 @@ use plugin\ali_oss\service\Oss;
 use plugin\qiniu_kodo\service\Kodo;
 use laytp\controller\Backend;
 use think\facade\Env;
+use think\facade\Cache;
 use think\facade\Filesystem;
 use think\File;
 
 class Common extends Backend
 {
-    protected $noNeedAuth  = ['*'];
+    protected $noNeedAuth = ['*'];
     protected $noNeedLogin = ['getLoginNeedCaptchaConf'];
 
     /**
@@ -26,13 +27,42 @@ class Common extends Backend
         return $this->success('获取成功', ConfServiceFacade::get('system.basic.loginNeedCaptcha', 0));
     }
 
+    public function clearCache()
+    {
+        $clearBrowserCache = function () {
+            Cache::set('LT_VERSION', sha1(LT_VERSION . microtime()));
+        };
+
+        $clearSystemCache = function () {
+            @del_dir(runtime_path('cache'));
+            @del_dir(runtime_path('temp'));
+        };
+
+        switch ($this->request->param('type')) {
+            case 'browser':
+                $clearBrowserCache();
+                break;
+
+            case 'system':
+                $clearSystemCache();
+                break;
+
+            case 'all':
+                $clearBrowserCache();
+                $clearSystemCache();
+                break;
+        }
+        return $this->success('清除缓存成功，请刷新框架');
+    }
+
     //上传接口
     public function upload()
     {
         try {
             $defaultType = ConfServiceFacade::get('system.upload.defaultType', 'local');
-            $uploadType  = $this->request->param('upload_type', 'default');
-            if ($uploadType == 'default') $uploadType = $defaultType;
+            $uploadType = $this->request->param('upload_type', 'default');
+            if ($uploadType == 'default')
+                $uploadType = $defaultType;
             if (!in_array($uploadType, ['local', 'ali-oss', 'qiniu-kodo'])) {
                 return $this->error($uploadType . '上传方式未定义');
             }
@@ -40,7 +70,7 @@ class Common extends Backend
             if (!$file) {
                 return $this->error('上传失败，请选择需要上传的文件');
             }
-            $fileExt      = strtolower($file->getOriginalExtension());
+            $fileExt = strtolower($file->getOriginalExtension());
             $uploadDomain = new UploadDomain();
             if (!$uploadDomain->check($file->getOriginalName(), $file->getSize(), $fileExt, $file->getMime())) {
                 return $this->error($uploadDomain->getError());
@@ -51,13 +81,13 @@ class Common extends Backend
              *  - 因为OSS存储时，不允许以/开头
              */
             $uploadDir = $this->request->param('dir');
-            $object    = $uploadDir ? $uploadDir . '/' . $saveName : $saveName;//设置了上传目录的上传文件名
-            $filePath  = $object; //保存到lt_files中的path
+            $object = $uploadDir ? $uploadDir . '/' . $saveName : $saveName;//设置了上传目录的上传文件名
+            $filePath = $object; //保存到lt_files中的path
 
             //如果上传的是图片，验证图片的宽和高
             $accept = $this->request->param('accept');
             if ($accept == "image") {
-                $width  = $this->request->param('width');
+                $width = $this->request->param('width');
                 $height = $this->request->param('height');
                 if ($width || $height) {
                     $imageInfo = getimagesize($file->getFileInfo());
@@ -76,11 +106,11 @@ class Common extends Backend
                 $kodoConf = [
                     'accessKey' => ConfServiceFacade::get('plugin.qiniu_kodo.accessKey'),
                     'secretKey' => ConfServiceFacade::get('plugin.qiniu_kodo.secretKey'),
-                    'bucket'    => ConfServiceFacade::get('plugin.qiniu_kodo.bucket'),
-                    'domain'    => ConfServiceFacade::get('plugin.qiniu_kodo.domain'),
+                    'bucket' => ConfServiceFacade::get('plugin.qiniu_kodo.bucket'),
+                    'domain' => ConfServiceFacade::get('plugin.qiniu_kodo.domain'),
                 ];
-                $kodo     = Kodo::instance();
-                $kodoRes  = $kodo->upload($file->getPathname(), $object, $kodoConf);
+                $kodo = Kodo::instance();
+                $kodoRes = $kodo->upload($file->getPathname(), $object, $kodoConf);
                 if ($kodoRes) {
                     $inputValue = $kodoRes;
                 } else {
@@ -93,14 +123,14 @@ class Common extends Backend
                 if (ConfServiceFacade::get('plugin.ali_oss.switch') != 1) {
                     return $this->error('未开启阿里云OSS存储，请到阿里云OSS配置中开启');
                 }
-                $ossConf      = [
-                    'accessKeyID'     => ConfServiceFacade::get('plugin.ali_oss.accessKeyID'),
+                $ossConf = [
+                    'accessKeyID' => ConfServiceFacade::get('plugin.ali_oss.accessKeyID'),
                     'accessKeySecret' => ConfServiceFacade::get('plugin.ali_oss.accessKeySecret'),
-                    'bucket'          => ConfServiceFacade::get('plugin.ali_oss.bucket'),
-                    'endpoint'        => ConfServiceFacade::get('plugin.ali_oss.endpoint'),
-                    'domain'          => ConfServiceFacade::get('plugin.ali_oss.domain'),
+                    'bucket' => ConfServiceFacade::get('plugin.ali_oss.bucket'),
+                    'endpoint' => ConfServiceFacade::get('plugin.ali_oss.endpoint'),
+                    'domain' => ConfServiceFacade::get('plugin.ali_oss.domain'),
                 ];
-                $oss          = Oss::instance();
+                $oss = Oss::instance();
                 $ossUploadRes = $oss->upload($file->getPathname(), $object, $ossConf);
                 if ($ossUploadRes) {
                     $inputValue = $ossUploadRes;
@@ -111,9 +141,9 @@ class Common extends Backend
 
             //本地上传
             if ($uploadType == 'local') {
-                $uploadDir    = ltrim('/', $uploadDir);
-                $saveName     = Filesystem::putFileAs('/' . $uploadDir, $file, '/' . $object);
-                $filePath     = $saveName;
+                $uploadDir = ltrim('/', $uploadDir);
+                $saveName = Filesystem::putFileAs('/' . $uploadDir, $file, '/' . $object);
+                $filePath = $saveName;
                 $staticDomain = Env::get('domain.static');
                 if ($staticDomain) {
                     $inputValue = $staticDomain . '/storage/' . $saveName;
@@ -124,22 +154,22 @@ class Common extends Backend
 
             //将inputValue存入lt_files表中
             $filesModel = new \app\model\Files();
-            $fileId     = $filesModel->insertGetId([
-                'category_id'          => 0,
-                'name'                 => $file->getOriginalName(),
-                'file_type'            => $this->request->param('accept'),
-                'path'                 => $filePath,
-                'upload_type'          => $uploadType,
-                'size'                 => $file->getSize(),
-                'ext'                  => $file->getExtension(),
+            $fileId = $filesModel->insertGetId([
+                'category_id' => 0,
+                'name' => $file->getOriginalName(),
+                'file_type' => $this->request->param('accept'),
+                'path' => $filePath,
+                'upload_type' => $uploadType,
+                'size' => $file->getSize(),
+                'ext' => $file->getExtension(),
                 'create_admin_user_id' => UserServiceFacade::getUser()->id,
                 'update_admin_user_id' => UserServiceFacade::getUser()->id,
-                'create_time'          => date('Y-m-d H:i:s'),
-                'update_time'          => date('Y-m-d H:i:s'),
+                'create_time' => date('Y-m-d H:i:s'),
+                'update_time' => date('Y-m-d H:i:s'),
             ]);
 
             return $this->success('上传成功', [
-                'id'   => $fileId,
+                'id' => $fileId,
                 'path' => $inputValue,
                 'name' => $file->getOriginalName(),
             ]);
@@ -155,28 +185,28 @@ class Common extends Backend
             return $this->error('阿里云OSS存储的STS方式，请到阿里云STS配置中开启');
         }
         $uploadDomain = new UploadDomain();
-        $fileName     = $this->request->param('name');
-        $fileSize     = $this->request->param('size');
-        $fileExt      = $this->request->param('ext');
+        $fileName = $this->request->param('name');
+        $fileSize = $this->request->param('size');
+        $fileExt = $this->request->param('ext');
         if (!$uploadDomain->check($fileName, $fileSize, $fileExt, '')) {
             return $this->error($uploadDomain->getError());
         }
         $stsConf = [
-            'accessKeyID'     => ConfServiceFacade::get('plugin.ali_oss_sts.accessKeyID'),
+            'accessKeyID' => ConfServiceFacade::get('plugin.ali_oss_sts.accessKeyID'),
             'accessKeySecret' => ConfServiceFacade::get('plugin.ali_oss_sts.accessKeySecret'),
-            'ARN'             => ConfServiceFacade::get('plugin.ali_oss_sts.ARN'),
-            'endpoint'        => ConfServiceFacade::get('plugin.ali_oss_sts.endpoint'),
-            'domain'          => ConfServiceFacade::get('plugin.ali_oss_sts.domain'),
-            'bucket'          => ConfServiceFacade::get('plugin.ali_oss_sts.bucket'),
+            'ARN' => ConfServiceFacade::get('plugin.ali_oss_sts.ARN'),
+            'endpoint' => ConfServiceFacade::get('plugin.ali_oss_sts.endpoint'),
+            'domain' => ConfServiceFacade::get('plugin.ali_oss_sts.domain'),
+            'bucket' => ConfServiceFacade::get('plugin.ali_oss_sts.bucket'),
         ];
-        $oss     = Oss::instance();
-        $sts     = $oss->sts($stsConf);
-        $file    = new File('', false);
+        $oss = Oss::instance();
+        $sts = $oss->sts($stsConf);
+        $file = new File('', false);
 
         if ($sts) {
             return $this->success('sts获取成功', [
-                'sts'   => $sts,
-                'path'  => str_replace('\\', '/', $file->hashName()) . $fileExt,
+                'sts' => $sts,
+                'path' => str_replace('\\', '/', $file->hashName()) . $fileExt,
                 'index' => $this->request->param('index'),
             ]);
         } else {
@@ -191,29 +221,29 @@ class Common extends Backend
             return $this->error('未开启七牛云KODO存储，请到七牛云KODO配置中开启');
         }
         $uploadDomain = new UploadDomain();
-        $fileName     = $this->request->param('name');
-        $fileSize     = $this->request->param('size');
-        $fileExt      = $this->request->param('ext');
+        $fileName = $this->request->param('name');
+        $fileSize = $this->request->param('size');
+        $fileExt = $this->request->param('ext');
         if (!$uploadDomain->check($fileName, $fileSize, $fileExt, '')) {
             return $this->error($uploadDomain->getError());
         }
         $kodoConf = [
             'accessKey' => ConfServiceFacade::get('plugin.qiniu_kodo.accessKey'),
             'secretKey' => ConfServiceFacade::get('plugin.qiniu_kodo.secretKey'),
-            'domain'    => ConfServiceFacade::get('plugin.qiniu_kodo.domain'),
-            'bucket'    => ConfServiceFacade::get('plugin.qiniu_kodo.bucket'),
+            'domain' => ConfServiceFacade::get('plugin.qiniu_kodo.domain'),
+            'bucket' => ConfServiceFacade::get('plugin.qiniu_kodo.bucket'),
         ];
-        $kodo     = Kodo::instance();
-        $token    = $kodo->token($kodoConf);
-        $file     = new File('', false);
+        $kodo = Kodo::instance();
+        $token = $kodo->token($kodoConf);
+        $file = new File('', false);
 
         if ($token) {
             return $this->success('KodoToken获取成功', [
-                'token'  => $token,
+                'token' => $token,
                 'domain' => ConfServiceFacade::get('plugin.qiniu_kodo.domain'),
                 'bucket' => ConfServiceFacade::get('plugin.qiniu_kodo.bucket'),
-                'path'   => str_replace('\\', '/', $file->hashName()) . $fileExt,
-                'index'  => $this->request->param('index'),
+                'path' => str_replace('\\', '/', $file->hashName()) . $fileExt,
+                'index' => $this->request->param('index'),
             ]);
         } else {
             return $this->error('KodoToken获取失败，' . $kodo->getError());
@@ -223,8 +253,8 @@ class Common extends Backend
     //解锁屏幕
     function unLockScreen()
     {
-        $password     = $this->request->post('password');
-        $userId       = UserServiceFacade::getUser()->id;
+        $password = $this->request->post('password');
+        $userId = UserServiceFacade::getUser()->id;
         $passwordHash = User::where('id', '=', $userId)->value('password');
         if (!password_verify(md5($password), $passwordHash)) {
             return $this->error('解锁失败，密码错误');

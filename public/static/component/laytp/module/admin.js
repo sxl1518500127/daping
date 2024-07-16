@@ -507,7 +507,16 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 			if (logout() && bodyTab) {
 				bodyTab.clear();
 			}
-		})
+		});
+
+		body.on("click", ".clear-cache", function(t) {
+			const type = $(t.currentTarget).attr('type');
+			facade.ajax({
+				route: '/admin.common/clearCache',
+				data: {type},
+				showLoading: true
+			});
+		});
 
 		body.on("click", ".collapse,.laytp-cover", function() {
 			collapse();

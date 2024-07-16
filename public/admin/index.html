@@ -18,9 +18,9 @@
 			// localStorage.setItem("adminDomainModel","true");// /public/admin目录是否独立绑定域名模式
 			// localStorage.setItem("adminApiDomain","http://localadminapi.laytp.com");// 请求后台接口的域名
 			// localStorage.setItem("staticDomain","http://localstatic.laytp.com");// 请求静态资源的域名
-			localStorage.setItem("adminDomainModel","false");// /public/admin目录是否独立绑定域名模式
-			localStorage.setItem("adminApiDomain","");// 请求后台接口的域名
-			localStorage.setItem("staticDomain","");// 请求静态资源的域名
+			localStorage.setItem("adminDomainModel","{adminDomainModel}");// /public/admin目录是否独立绑定域名模式
+			localStorage.setItem("adminApiDomain","{adminApiDomain}");// 请求后台接口的域名
+			localStorage.setItem("staticDomain","{staticDomain}");// 请求静态资源的域名
 			if(localStorage.getItem("staticDomain")){
 				document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/laytp/css/laytp.css?v="+localStorage.getItem("version")+"'>");
 				document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/admin/css/load.css?v="+localStorage.getItem("version")+"'>");
@@ -57,6 +57,17 @@
 					<li class="layui-nav-item layui-hide-xs"><a href="javascript:void(0);" class="fullScreen layui-icon layui-icon-screen-full"></a></li>
 					<li class="layui-nav-item layui-hide-xs"><a href="http://www.laytp.com" class="layui-icon layui-icon-website"></a></li>
 					<li class="layui-nav-item layui-hide-xs message"></li>
+					<li class="layui-nav-item">
+						<!-- 清 除 缓 存 -->
+						<a href="javascript:;" class="layui-icon layui-icon-delete"></a>
+						<!-- 功 能 菜 单 -->
+						<dl class="layui-nav-child">
+							<dd></span><a href="javascript:void(0);" class="clear-cache" type="all">清除全部</a></dd>
+							<dd><hr/></dd>
+							<dd><a href="javascript:void(0);" class="clear-cache" type="browser">清除浏览器缓存</a></dd>
+							<dd><a href="javascript:void(0);" class="clear-cache" type="system">清除系统缓存</a></dd>
+						</dl>
+					</li>
 					<li class="layui-nav-item user">
 						<!-- 头 像 -->
 						<a href="javascript:;">
@@ -121,6 +132,7 @@
 				facade.ajax({route: '/admin.user/loginInfo',successAlert:false}).done(function(res){
 					if (res['code'] === 0) {
 						ltVersion = res.data.ltVersion;
+						localStorage.setItem('version', ltVersion);
 						context.put("user", res.data.user);
 						context.put("authList", res.data.authList);
 						context.put("pluginConf", res.data.pluginConf);
