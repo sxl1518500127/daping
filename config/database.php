@@ -19,23 +19,23 @@ return [
     'connections'     => [
         'mysql' => [
             // 数据库类型
-            'type'            => env('database.type', 'mysql'),
+            'type'            => env('database.type', ''),
             // 服务器地址
-            'hostname'        => env('database.hostname', '127.0.0.1'),
+            'hostname'        => env('database.hostname', ''),
             // 数据库名
             'database'        => env('database.database', ''),
             // 用户名
-            'username'        => env('database.username', 'root'),
+            'username'        => env('database.username', ''),
             // 密码
             'password'        => env('database.password', ''),
             // 端口
-            'hostport'        => env('database.hostport', '3306'),
+            'hostport'        => env('database.hostport', ''),
             // 数据库连接参数
             'params'          => [],
             // 数据库编码默认采用utf8
-            'charset'         => env('database.charset', 'utf8'),
+            'charset'         => env('database.charset', ''),
             // 数据库表前缀
-            'prefix'          => env('database.prefix', 'lt_'),
+            'prefix'          => env('database.prefix', ''),
 
             // 数据库部署方式:0 集中式(单一服务器),1 分布式(主从服务器)
             'deploy'          => 0,
@@ -53,6 +53,31 @@ return [
             'trigger_sql'     => env('app_debug', true),
             // 开启字段缓存
             'fields_cache'    => false,
+        ],
+
+        'redis' =>  [
+            // Redis 配置
+            'type'       => 'redis',
+            // Redis 主机
+            'host'       => env('redis.host', '127.0.0.1'),
+            // Redis 端口
+            'port'       => env('redis.port', 6379),
+            // Redis 密码
+            'password'   => env('redis.password', ''),
+            // Redis 库编号
+            'select'     => env('redis.select', 0),
+            // Redis 连接超时时间
+            'timeout'    => env('redis.timeout', 0),
+            // Redis TTL
+            'expire'     => env('redis.expire', 0),
+            // Redis 长连接
+            'persistent' => env('redis.persistent', false),
+            // Redis key前缀
+            'prefix'     => env('redis.prefix', ''),
+            // Redis 标签前缀
+            'tag_prefix' => 'tag:',
+            // Redis 序列化
+            'serialize'  => [],
         ],
 
         // 更多的数据库配置信息
