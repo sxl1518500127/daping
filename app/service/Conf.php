@@ -68,7 +68,7 @@ class Conf
             }
             return $value ? $value : $defaultValue;
         }else{
-            return '';
+            return $defaultValue ? $defaultValue : '';
         }
     }
 
