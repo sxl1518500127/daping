@@ -17,5 +17,6 @@ trait Error
     public function setError($error)
     {
         $this->_error = $error;
+        return false;
     }
 }
