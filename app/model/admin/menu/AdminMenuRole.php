@@ -7,7 +7,7 @@ namespace app\model\admin\menu;
 
 use think\model\Pivot;
 
-class Role extends Pivot
+class AdminMenuRole extends Pivot
 {
     protected $name = 'admin_menu_role';
 }

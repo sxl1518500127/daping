@@ -23,15 +23,15 @@ class Files extends BaseModel
 
     //关联模型
     public function category(){
-        return $this->belongsTo('app\model\files\Category','category_id','id');
+        return $this->belongsTo('app\model\files\FilesCategory','category_id','id');
     }
 
 	public function createAdminUser(){
-        return $this->belongsTo('app\model\admin\User','create_admin_user_id','id');
+        return $this->belongsTo('app\model\admin\AdminUser','create_admin_user_id','id');
     }
 
 	public function updateAdminUser(){
-        return $this->belongsTo('app\model\admin\User','update_admin_user_id','id');
+        return $this->belongsTo('app\model\admin\AdminUser','update_admin_user_id','id');
     }
 
     //新增属性的方法

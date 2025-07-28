@@ -1,16 +1,16 @@
 <?php
 /**
- * Api请求日志模型
+ * 后台操作日志模型
  */
-namespace app\model\api;
+namespace app\model\admin\action;
 
 use laytp\BaseModel;
 
-class Log extends BaseModel
+class AdminActionLog extends BaseModel
 {
 
     //模型名
-    protected $name = 'api_log';
+    protected $name = 'admin_action_log';
 
     //附加属性
     protected $append = [];
@@ -22,7 +22,9 @@ class Log extends BaseModel
     
 
     //关联模型
-    
+    public function adminUser(){
+        return $this->belongsTo('app\model\admin\AdminUser','admin_id','id');
+    }
 
     //新增属性的方法
     public function getCreateTimeIntAttr($value, $data)

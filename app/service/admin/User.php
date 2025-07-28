@@ -2,6 +2,7 @@
 
 namespace app\service\admin;
 
+use app\model\admin\AdminUser;
 use laytp\library\Token;
 use laytp\traits\Error;
 
@@ -39,7 +40,7 @@ class User
 
         $userId = intval($data['user_id']);
         if ($userId > 0) {
-            $user = \app\model\admin\User::with(['avatar_file'])->findOrEmpty($userId);
+            $user = AdminUser::with(['avatar_file'])->findOrEmpty($userId);
             if (!$user) {
                 $this->setError('账号不存在，请重新登录');
                 return false;

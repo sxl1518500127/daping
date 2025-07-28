@@ -1,6 +1,6 @@
 <?php
 /**
- * 角色模型
+ * 后台菜单模型
  */
 
 namespace app\model\admin;
@@ -8,9 +8,11 @@ namespace app\model\admin;
 use laytp\BaseModel;
 use think\model\concern\SoftDelete;
 
-class Role extends BaseModel
+class AdminMenu extends BaseModel
 {
     use SoftDelete;
 
-    protected $name = 'admin_role';
+    protected $name = 'admin_menu';
+
+    protected $append = [];
 }

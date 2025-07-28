@@ -2,6 +2,7 @@
 
 namespace app\controller\admin\login;
 
+use app\model\admin\login\AdminLoginLog;
 use laytp\controller\Backend;
 use laytp\library\CommonFun;
 use think\facade\Config;
@@ -14,7 +15,7 @@ class Log extends Backend
 
     /**
      * admin_login_log模型对象
-     * @var \app\model\admin\login\Log
+     * @var AdminLoginLog
      */
     protected $model;
     protected $hasSoftDel = 0;//是否拥有软删除功能
@@ -24,7 +25,7 @@ class Log extends Backend
 
     public function _initialize()
     {
-        $this->model = new \app\model\admin\login\Log();
+        $this->model = new AdminLoginLog();
     }
 
 

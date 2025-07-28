@@ -6,7 +6,7 @@ namespace app\model\admin\login;
 
 use laytp\BaseModel;
 
-class Log extends BaseModel
+class AdminLoginLog extends BaseModel
 {
 
     //模型名
@@ -23,7 +23,7 @@ class Log extends BaseModel
 
     //关联模型
     public function adminUser(){
-        return $this->belongsTo('app\model\admin\User','admin_id','id');
+        return $this->belongsTo('app\model\admin\AdminUser','admin_id','id');
     }
 
     //新增属性的方法

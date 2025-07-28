@@ -2,7 +2,7 @@
 
 namespace app\validate\admin\user;
 
-use app\model\admin\User;
+use app\model\admin\AdminUser;
 use think\Validate;
 
 class Edit extends Validate
@@ -44,7 +44,7 @@ class Edit extends Validate
 
     //验证用户名的唯一性
     protected function checkUsername($username, $rule, $data){
-        $userId = User::getFieldByUsername($username,'id');
+        $userId = AdminUser::getFieldByUsername($username,'id');
         if($userId && $userId != $data['id']){
             return '用户名已存在';
         }

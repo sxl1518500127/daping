@@ -2,7 +2,7 @@
 
 namespace app\exception;
 
-use app\model\api\Log;
+use app\model\api\ApiLog;
 use think\exception\Handle;
 use Throwable;
 
@@ -38,7 +38,7 @@ class Http extends Handle
             // 记录数据库日志
             // 这里必须要try，不然，如果报数据库错误，系统会循环调用异常接管程序，导致500
             try{
-                Log::create([
+                ApiLog::create([
                     'rule' => $request->url(),
                     'request_body' => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
                     'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),

@@ -2,7 +2,9 @@
 
 namespace app\controller\admin;
 
-use app\model\admin\login\Log;
+use app\model\admin\AdminUser;
+use app\model\admin\login\AdminLoginLog;
+use app\model\admin\role\AdminRoleUser;
 use app\service\admin\AuthServiceFacade;
 use app\service\admin\UserServiceFacade;
 use app\validate\admin\user\Add;
@@ -30,7 +32,7 @@ class User extends Backend
 
     protected function _initialize()
     {
-        $this->model = new \app\model\admin\User();
+        $this->model = new AdminUser();
     }
 
     public function login()
@@ -45,7 +47,7 @@ class User extends Backend
         if (!$validate->check($param)) {
             $param['password'] = '******';
             //登录失败也不记录用户密码
-            Log::create([
+            AdminLoginLog::create([
                 'login_status'   => 2,
                 'admin_id'       => 0,
                 'request_body'   => json_encode($param),
@@ -57,7 +59,7 @@ class User extends Backend
             return $this->error($validate->getError());
         }
         //设置登录信息
-        $loginUserInfo             = \app\model\admin\User::where('username', '=', $param['username'])
+        $loginUserInfo             = AdminUser::where('username', '=', $param['username'])
             ->with(['avatar_file'])->field(UserServiceFacade::getAllowFields())->findOrEmpty();
         $loginUserInfo->login_time = date('Y-m-d H:i:s');
         $loginUserInfo->login_ip   = $this->request->ip();
@@ -69,7 +71,7 @@ class User extends Backend
 
         $param['password'] = '******';
         //登录成功不记录用户密码
-        Log::create([
+        AdminLoginLog::create([
             'login_status'   => 1,
             'admin_id'       => $userId,
             'request_body'   => json_encode($param),
@@ -143,7 +145,7 @@ class User extends Backend
                 foreach ($roleIds as $k => $v) {
                     $data[] = ['admin_role_id' => $v, 'admin_user_id' => $this->model->id];
                 }
-                $roleUser   = new \app\model\admin\role\User();
+                $roleUser   = new AdminRoleUser();
                 $saveAllRes = $roleUser->saveAll($data);
                 if (!$saveAllRes) throw new \Exception('保存角色信息失败');
             }
@@ -185,7 +187,7 @@ class User extends Backend
             $updateRes = $user->update($post);
             if (!$updateRes) throw new \Exception('保存基本信息失败');
 
-            $userRole  = new \app\model\admin\role\User();
+            $userRole  = new AdminRoleUser();
             $deleteRes = $userRole->where('admin_user_id', '=', $post['id'])->delete();
             if (!is_numeric($deleteRes)) throw new \Exception('删除用户角色失败');
 

@@ -2,7 +2,7 @@
 
 namespace app\validate\admin\user;
 
-use app\model\admin\User;
+use app\model\admin\AdminUser;
 use think\Validate;
 
 class Add extends Validate
@@ -31,7 +31,7 @@ class Add extends Validate
 
     //验证用户名的唯一性
     protected function checkUsername($username, $rule, $data){
-        $userId = User::getFieldByUsername($username, 'id');
+        $userId = AdminUser::getFieldByUsername($username, 'id');
         if($userId){
             return '用户名已存在';
         }
@@ -40,7 +40,7 @@ class Add extends Validate
 
     //验证昵称的唯一性
     protected function checkNickname($nickname, $rule, $data){
-        $userId = User::getFieldByUsername($nickname, 'id');
+        $userId = AdminUser::getFieldByUsername($nickname, 'id');
         if($userId){
             return '昵称已存在';
         }

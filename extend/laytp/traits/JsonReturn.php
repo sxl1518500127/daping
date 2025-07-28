@@ -3,7 +3,7 @@ declare (strict_types=1);
 
 namespace laytp\traits;
 
-use app\model\api\Log;
+use app\model\api\ApiLog;
 
 /**
  * 所有接口success和error返回数据格式定义
@@ -35,7 +35,7 @@ trait JsonReturn
 
         //记录Api请求日志
         if (app('http')->getName() === 'api') {
-            Log::create([
+            ApiLog::create([
                 'rule'           => request()->url(),
                 'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
                 'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
@@ -73,7 +73,7 @@ trait JsonReturn
 
         //记录Api请求日志
         if (app('http')->getName() === 'api') {
-            Log::create([
+            ApiLog::create([
                 'rule'           => request()->url(),
                 'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
                 'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
