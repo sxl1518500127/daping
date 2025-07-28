@@ -2,7 +2,7 @@
 
 namespace app\service\admin;
 
-use app\model\admin\Menu;
+use app\model\admin\AdminMenu;
 use laytp\library\DirFile;
 use laytp\library\Http;
 use laytp\traits\Error;
@@ -97,7 +97,7 @@ class Plugins
         $info = $this->getPluginInfo($plugin);
         $menuIds = $info['menu_ids'];
         if($menuIds){
-            Menu::destroy(function($query) use ($menuIds){
+            AdminMenu::destroy(function($query) use ($menuIds){
                 $query->where('id', 'in', explode(',', $menuIds));
             });
         }
@@ -300,7 +300,7 @@ class Plugins
         $menus = include_once $menuFile;
         $info = $this->getPluginInfo($plugin);
         if(isset($info['parent_menu']) && $info['parent_menu'] === 'first'){
-            $firstMenuId = Menu::where(['pid' => 0, 'is_show' => 1])->order(['sort'=>'desc', 'id'=>'asc'])->value('id');
+            $firstMenuId = AdminMenu::where(['pid' => 0, 'is_show' => 1])->order(['sort'=>'desc', 'id'=>'asc'])->value('id');
             $ids = $this->createMenuIds($menus, $firstMenuId);
         }else{
             $ids = $this->createMenuIds($menus, 0);
@@ -313,7 +313,7 @@ class Plugins
     public function createMenuIds($menus, $pid=0)
     {
         foreach($menus as $menu){
-            $id = Menu::insertGetId([
+            $id = AdminMenu::insertGetId([
                 'name' => $menu['name'],
                 'des' => isset($menu['des']) ? $menu['des'] : '',
                 'href' => isset($menu['href']) ? $menu['href'] : '',

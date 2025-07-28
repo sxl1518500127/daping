@@ -2,8 +2,8 @@
 
 namespace app\controller\admin\api;
 
+use app\model\api\ApiLog;
 use laytp\controller\Backend;
-use think\facade\Config;
 
 /**
  * Api请求日志
@@ -13,7 +13,7 @@ class Log extends Backend
 
     /**
      * api_log模型对象
-     * @var \app\model\api\Log
+     * @var ApiLog
      */
     protected $model;
     protected $hasSoftDel = 0;//是否拥有软删除功能
@@ -23,7 +23,7 @@ class Log extends Backend
 
     public function _initialize()
     {
-        $this->model = new \app\model\api\Log();
+        $this->model = new ApiLog();
     }
 
     //查看详情

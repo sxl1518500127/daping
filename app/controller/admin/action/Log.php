@@ -2,6 +2,7 @@
 
 namespace app\controller\admin\action;
 
+use app\model\admin\action\AdminActionLog;
 use laytp\controller\Backend;
 use think\facade\Config;
 
@@ -12,7 +13,7 @@ class Log extends Backend
 {
     /**
      * admin_action_log模型对象
-     * @var \app\model\admin\action\Log
+     * @var AdminActionLog
      */
     protected $model;
     protected $hasSoftDel = 0;//是否拥有软删除功能
@@ -22,7 +23,7 @@ class Log extends Backend
 
     public function _initialize()
     {
-        $this->model = new \app\model\admin\action\Log();
+        $this->model = new AdminActionLog();
     }
 
     //查看和搜索列表

@@ -2,11 +2,15 @@
 
 namespace app\controller\admin;
 
+use app\model\admin\AdminMenu;
+use app\model\admin\AdminRole;
+use app\model\admin\menu\AdminMenuRole;
 use laytp\controller\Backend;
 use laytp\library\CommonFun;
 use think\facade\Config;
 use think\facade\Db;
 use think\facade\Request;
+use think\response\Json;
 
 /**
  * 角色控制器
@@ -19,13 +23,13 @@ class Role extends Backend
 
     public function _initialize()
     {
-        $this->model = new \app\model\admin\Role();
+        $this->model = new AdminRole();
     }
 
     /**
      * 列表
      *  all_data参数的值为true时，表示查询表中所有数据集，否则进行分页查询
-     * @return mixed
+     * @return false|string|Json
      */
     public function index()
     {
@@ -45,7 +49,7 @@ class Role extends Backend
 
     /**
      * 添加，同时添加lt_plugin_core_role和lt_plugin_core_role_menu两个表的数据
-     * @return \think\response\Json
+     * @return Json
      */
     public function add()
     {
@@ -81,7 +85,7 @@ class Role extends Backend
 
     /**
      * 编辑，同时编辑lt_plugin_core_role和lt_plugin_core_role_menu两个表的数据
-     * @return bool|\think\response\Json
+     * @return bool|Json
      */
     public function edit()
     {
@@ -126,7 +130,7 @@ class Role extends Backend
     /**
      * 真实删除
      *  lt_admin_role、lt_admin_menu_role、lt_admin_role_user三表数据都要真实删除
-     * @return \think\response\Json
+     * @return Json
      */
     public function trueDel()
     {
@@ -156,7 +160,7 @@ class Role extends Backend
      * 获取编辑页面权限设置应该选中的菜单id
      *  只能获取最低级别的菜单id，有子菜单的菜单id不能返回
      *  原因：比如tree.setChecked('auth_node',1);会选中整棵树，因为layui的树组件，模拟点击了树的首节点
-     * @return false|string|\think\response\Json
+     * @return false|string|Json
      * @throws \think\db\exception\DataNotFoundException
      * @throws \think\db\exception\DbException
      * @throws \think\db\exception\ModelNotFoundException
@@ -164,10 +168,10 @@ class Role extends Backend
     public function getMenuIds()
     {
         $id      = $this->request->param('id');
-        $menuIds = \app\model\admin\menu\Role::where('admin_role_id', '=', $id)->column('admin_menu_id');
+        $menuIds = AdminMenuRole::where('admin_role_id', '=', $id)->column('admin_menu_id');
         $auth    = [];
         foreach ($menuIds as $menuId) {
-            $hasChild = \app\model\admin\Menu::where('pid', '=', $menuId)->find() ? true : false;
+            $hasChild = (bool)AdminMenu::where('pid', '=', $menuId)->find();
             if (!$hasChild) {
                 $auth[] = $menuId;
             }

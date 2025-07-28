@@ -7,7 +7,7 @@ namespace app\model\files;
 use laytp\BaseModel;
 use think\model\concern\SoftDelete;
 
-class Category extends BaseModel
+class FilesCategory extends BaseModel
 {
 	use SoftDelete;
 
@@ -22,7 +22,7 @@ class Category extends BaseModel
 
     //关联模型
     public function parent(){
-        return $this->belongsTo('app\model\files\Category','pid','id');
+        return $this->belongsTo('app\model\files\FilesCategory','pid','id');
     }
 
     //新增属性的方法

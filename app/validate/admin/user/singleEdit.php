@@ -2,7 +2,7 @@
 
 namespace app\validate\admin\user;
 
-use app\model\admin\User;
+use app\model\admin\AdminUser;
 use think\Validate;
 
 class singleEdit extends Validate
@@ -27,7 +27,7 @@ class singleEdit extends Validate
 
     //验证旧密码是否正确
     protected function checkOldPassword($oldPassword, $rule, $data){
-        $passwordHash = User::getFieldById($data['id'], 'password');
+        $passwordHash = AdminUser::getFieldById($data['id'], 'password');
         if(!password_verify(md5($oldPassword), $passwordHash)){
             return '旧密码错误';
         }

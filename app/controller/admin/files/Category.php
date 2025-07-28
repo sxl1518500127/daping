@@ -2,6 +2,7 @@
 
 namespace app\controller\admin\files;
 
+use app\model\files\FilesCategory;
 use laytp\controller\Backend;
 use laytp\library\Tree;
 use think\facade\Config;
@@ -13,7 +14,7 @@ class Category extends Backend
 {
     /**
      * files_category模型对象
-     * @var \app\model\files\Category
+     * @var FilesCategory
      */
     protected $model;
     public    $hasSoftDel = 1;//是否拥有软删除功能
@@ -22,7 +23,7 @@ class Category extends Backend
     public function initialize()
     {
         parent::initialize();
-        $this->model = new \app\model\files\Category();
+        $this->model = new FilesCategory();
     }
 
     //查看

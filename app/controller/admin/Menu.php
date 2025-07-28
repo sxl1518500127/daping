@@ -2,6 +2,9 @@
 
 namespace app\controller\admin;
 
+use app\model\admin\AdminMenu;
+use app\model\admin\menu\AdminMenuRole;
+use app\model\admin\role\AdminRoleUser;
 use app\service\admin\UserServiceFacade;
 use laytp\controller\Backend;
 use laytp\library\CommonFun;
@@ -19,7 +22,7 @@ class Menu extends Backend
 
     public function _initialize()
     {
-        $this->model = new \app\model\admin\Menu();
+        $this->model = new AdminMenu();
     }
 
     public function index()
@@ -75,10 +78,8 @@ class Menu extends Backend
         if ($user->is_super_manager === 1) {
             $sourceData = $this->model->order($this->orderRule)->where($where)->select()->toArray();
         } else {
-            $roleIds    = \app\model\admin\role\User::where('admin_user_id', '=', $user->id)
-                ->column('admin_role_id');
-            $menuIds    = \app\model\admin\menu\Role::where('admin_role_id', 'in', $roleIds)
-                ->column('admin_menu_id');
+            $roleIds    = AdminRoleUser::where('admin_user_id', '=', $user->id)->column('admin_role_id');
+            $menuIds    = AdminMenuRole::where('admin_role_id', 'in', $roleIds)->column('admin_menu_id');
             $where[]    = ['id', 'in', $menuIds];
             $sourceData = $this->model->order($this->orderRule)->where($where)->select()->toArray();
         }
@@ -232,7 +233,7 @@ class Menu extends Backend
             return $this->error('参数ids不能为空');
         }
 
-        $data = \app\model\admin\Menu::where('id', 'in', $ids)
+        $data = AdminMenu::where('id', 'in', $ids)
             ->withoutField('id')->select()
             ->each(function ($item) use ($pid) {
                 $item->pid = $pid;
@@ -255,8 +256,7 @@ class Menu extends Backend
             return $this->error('参数ids不能为空');
         }
 
-        $save = \app\model\admin\Menu::where('id', 'in', $ids)
-            ->save(['pid' => $pid]);
+        $save = AdminMenu::where('id', 'in', $ids)->save(['pid' => $pid]);
 
         if ($save) {
             return $this->success('移动成功');

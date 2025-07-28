@@ -3,7 +3,6 @@
 namespace app\controller\admin;
 
 use laytp\controller\Backend;
-use laytp\library\CommonFun;
 use laytp\library\Tree;
 use think\facade\Config;
 

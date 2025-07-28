@@ -9,7 +9,7 @@ use laytp\BaseModel;
 use laytp\library\UploadDomain;
 use think\model\concern\SoftDelete;
 
-class User extends BaseModel
+class AdminUser extends BaseModel
 {
     use SoftDelete;
 
@@ -47,6 +47,6 @@ class User extends BaseModel
 
     public function roleIds()
     {
-        return $this->hasMany(\app\model\admin\role\User::class, 'admin_user_id');
+        return $this->hasMany(\app\model\admin\role\AdminRoleUser::class, 'admin_user_id');
     }
 }

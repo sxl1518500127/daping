@@ -2,10 +2,9 @@
 
 namespace app\validate\admin\user;
 
-use app\model\admin\User;
+use app\model\admin\AdminUser;
 use app\service\ConfServiceFacade;
 use laytp\library\Str;
-use think\facade\Config;
 use think\Validate;
 
 class Login extends Validate
@@ -40,7 +39,7 @@ class Login extends Validate
     protected function checkPassword($password, $rule, $data)
     {
         $username = $data['username'];
-        $user     = User::where('username', '=', $username)->find();
+        $user     = AdminUser::where('username', '=', $username)->find();
         if (!$user) {
             return '用户名或密码错误';
         }
