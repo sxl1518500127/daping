@@ -33,7 +33,7 @@ Laytp开发的初衷是避免重复造轮子，提高开发效率！
 
 ## 框架优势
 
-* `PHP框架选用简单且优美的ThinkPHP6`
+* `PHP框架选用简单且优美的ThinkPHP6 , 4.x版本开始使用ThinkPHP8`
 
 * `参考官方文档，只需会PHP LayUI 开箱即用`
 
