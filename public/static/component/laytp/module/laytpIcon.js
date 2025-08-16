@@ -58,6 +58,159 @@ layui.define(["jquery"], function (exports) {
                 var layuiRes = {
                     "data": [
                         {
+                            "name": "layui-icon layui-icon-bot"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-leaf"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-folder"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-folder-open"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-gitee"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-github"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-light"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-moon"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-error"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-success"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-question"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-lock"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-eye"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-eye-invisible"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-clear"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-backspace"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-disabled"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-tips-fill"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-test"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-music"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-chrome"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-firefox"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-edge"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-ie"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-heart-fill"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-heart"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-time"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-at"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-email"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-rss"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-sound"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-mute"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-mike"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-key"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-gift"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-bluetooth"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-wifi"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-logout"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-android"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-ios"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-windows"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-transfer"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-service"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-subtraction"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-addition"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-slider"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-print"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-export"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-cols"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-screen-restore"
+                        },
+                        {
+                            "name": "layui-icon layui-icon-screen-full"
+                        },
+                        {
                             "name": "layui-icon layui-icon-rate-half"
                         },
                         {
