@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>系统配置样例</title>
+</head>
+<body class="laytp-container">
+<div id="app"></div>
+<script type="text/html" id="appTemplate">
+    <div class="layui-card">
+        <div class="layui-card-body">
+            <form class="layui-form" lay-filter="layui-form">
+                <div class="table-container"></div>
+                <div class="bottom">
+                    <div class="button-container">
+                        <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="add">
+                            <i class="layui-icon layui-icon-ok"></i>
+                            {{L('保存配置')}}
+                        </button>
+                        <button type="reset" class="laytp-btn laytp-btn-sm">
+                            <i class="layui-icon layui-icon-refresh"></i>
+                            {{L('重置')}}
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</script>
+<script id="confTableHtml" type="text/html">
+    <input type="hidden" name="group" id="group" value="{{=d.group}}"/>
+    <table class="layui-table" style="margin: 0;" lay-skin="nob">
+        <colgroup>
+            <col width="15%">
+            <col width="70%">
+            <col width="15%">
+        </colgroup>
+        <tbody>
+        <tr>
+            <td style="text-align:right;">
+                AccessKey
+            </td>
+            <td>
+                <input autocomplete="off" type="text" name="accessKey" id="accessKey" value="{{=d.accessKey}}" placeholder="{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}" class="layui-input">
+                <input type="hidden" name="form_type[accessKey]" value="input" />
+                <div class="layui-form-mid layui-text-em">{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}</div>
+            </td>
+            <td>
+                <div class="conf-des layui-form-mid layui-word-aux">
+                    <label title="{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}">{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}</label>
+                    <br/>
+                    <code title="{{=d.group}}.accessKey">{{=d.group}}.accessKey</code>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align:right;">
+                SecretKey
+            </td>
+            <td>
+                <input autocomplete="off" type="text" name="secretKey" id="secretKey" value="{{=d.secretKey}}" placeholder="{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}" class="layui-input">
+                <input type="hidden" name="form_type[secretKey]" value="input" />
+                <div class="layui-form-mid layui-text-em">{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}</div>
+            </td>
+            <td>
+                <div class="conf-des layui-form-mid layui-word-aux">
+                    <label title="{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}">{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}</label>
+                    <br/>
+                    <code title="{{=d.group}}.secretKey">{{=d.group}}.secretKey</code>
+                </div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</script>
+<script type="application/javascript">
+    if(localStorage.getItem("staticDomain")){
+        document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/jquery_3.3.1.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/jquery.tablednd.js?v="+localStorage.getItem("version")+"'><\/script>");
+    }else{
+        document.write("<link rel='stylesheet' href='/static/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
+        document.write("<script src='/static/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='/static/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='/static/component/jquery_3.3.1.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='/static/component/jquery.tablednd.js?v="+localStorage.getItem("version")+"'><\/script>");
+    }
+</script>
+<script>
+    layui.use(['laytp'],function(){
+        var group = "lang.volcengine";
+        // 先获取数据，渲染表单
+        // 渲染完表单之后，设置滚动条
+        facade.ajax({
+            route: "/admin.conf/getGroupConf",
+            data: {"group" : group},
+            successAlert: false,
+            showLoading: true
+        }).done(function(res){
+            // 先渲染一遍模板引擎，实现多语言
+            layui.laytpl($("#appTemplate").html()).render({},function(string) {
+                // 实现多语言
+                $("#app").html(string);
+                if(res.code === 0){
+                    res.data.group = group;
+                    layui.laytpl($("#confTableHtml").html()).render(res.data,function(string){
+                        $(".table-container").html(string);
+                        layui.laytpForm.render();
+                        layui.form.render();
+                        var windowHeight = $(window).height();
+                        var maxHeight = parseInt(windowHeight) - 86;
+                        var minHeight = parseInt(windowHeight) - 86;
+                        // 设置table-container的最大高度和超过高度后展示滚动条
+                        $(".table-container").css("margin-bottom", '40px');
+                        $(".table-container").css("max-height", maxHeight + 'px');
+                        $(".table-container").css("min-height", minHeight + 'px');
+                        $(".table-container").css("overflow-y", "auto");
+
+                        $('.bottom').css("background-color", "#f6f6f6");
+                    });
+                }
+            });
+        });
+
+        layui.form.on('submit(add)', function(data){
+            var btnAnim = layui.button.load({elem:$(this)});
+            try{
+                data = facade.setEditorField(data);
+            }catch (e) {
+                facade.error(e);
+                return false;
+            }
+            data.field.group = group;
+            facade.ajax({
+                route:'/admin.conf/saveGroupConf',
+                data : data.field
+            }).done(function(res){
+                btnAnim.stop();
+            }).fail(function(){
+                btnAnim.stop();
+            });
+            return false;
+        });
+    })
+</script>
+</body>
+</html>

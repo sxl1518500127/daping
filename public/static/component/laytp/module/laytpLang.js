@@ -1,0 +1,122 @@
+/**
+ * 语言包前端封装
+ * @version: 1.0
+ * @Author:  JunStar
+ * @Date:    2025-8-4 20:23:19
+ * @Last Modified by:   JunStar
+ * @Last Modified time: 2025-8-4 20:23:19
+ */
+layui.define([
+    "facade",           // 助手函数
+    "context",
+],function (exports) {
+    // 语言包对象
+    var laytpLang = {
+        // 获取语言包版本
+        getLangVersion: function(){
+            return layui.context.get("langVersion") ?? "";
+        },
+        // 获取语言包类型
+        getLangType: function(){
+            return layui.context.get("langType") ?? "zh-CN";
+        },
+        // 设置语言包类型
+        setLangType: function(langType){
+            layui.context.put("langType", langType);
+        },
+        // 获取语言包列表
+        getLangCode: function(){
+            return layui.context.get("langCode") ?? {};
+        },
+        // 语言包初始化
+        init: function(){
+            // ajax请求语言包版本，对比本地版本，不一致则更新
+            layui.facade.ajax({
+                route: "lang.code/version",
+                successAlert:false,
+            }).done(function(resVersion){
+                if(resVersion.data.version !== laytpLang.getLangVersion()){
+                    layui.context.put("langVersion", resVersion.data.version);
+                    layui.context.put("langType", laytpLang.getLangType());
+                    layui.facade.ajax({
+                        route: "lang.code/getLangCode",
+                        data: {
+                            lang: laytpLang.getLangType()
+                        },
+                        successAlert:false,
+                    }).done(function(resLangCode){
+                        layui.context.put("langCode", resLangCode.data);
+                    });
+                }
+            });
+        },
+        // 编辑语言包
+        editLang: function(){
+            // ajax请求语言包版本，对比本地版本，不一致则更新
+            layui.facade.ajax({
+                route: "lang.code/version",
+                successAlert:false,
+            }).done(function(resVersion){
+                if(resVersion.data.version !== laytpLang.getLangVersion()){
+                    layui.context.put("langVersion", resVersion.data.version);
+                    layui.context.put("langType", laytpLang.getLangType());
+                    layui.facade.ajax({
+                        route: "lang.code/getLangCode",
+                        data: {
+                            lang: laytpLang.getLangType()
+                        },
+                        successAlert:false,
+                    }).done(function(resLangCode){
+                        layui.context.put("langCode", resLangCode.data);
+                        parent.layui.layer.close(parent.layui.layer.getFrameIndex(window.name));//关闭当前页
+                        parent.layui.table.reloadData("laytp-table");
+                    });
+                }
+            });
+        },
+        // 切换语言包
+        switchLang: function(langType){
+            layui.context.del('langCode');
+            layui.context.del('langVersion');
+            layui.facade.setAjaxHeaders('Accept-Language', langType);
+            layui.facade.ajax({
+                route: "lang.code/version",
+                successAlert:false,
+            }).done(function(resVersion){
+                if(resVersion.data.version !== laytpLang.getLangVersion()){
+                    layui.context.put("langVersion", resVersion.data.version);
+                    layui.facade.ajax({
+                        route: "lang.code/getLangCode",
+                        data: {
+                            lang: laytpLang.getLangType()
+                        },
+                        successAlert:false,
+                    }).done(function(resLangCode){
+                        layui.context.put("langType", langType);
+                        layui.context.put("langCode", resLangCode.data);
+                        console.log(langType);
+                        // TODO 为了不刷新整个页面，这里可能要做修改，重新刷新菜单和当前活动的Tab窗口
+                        // location.reload();
+                    });
+                }
+            });
+        },
+    }
+
+    exports("laytpLang", laytpLang);
+
+    // 扩充语言包函数，提供给模板和JS调用语言包
+    window.L = function(langKeyCode){
+        const langCodeObj = layui.laytpLang.getLangCode();
+        const langType = layui.laytpLang.getLangType();
+        if(langCodeObj.hasOwnProperty(langType)){
+            if(langCodeObj[langType].hasOwnProperty(langKeyCode)){
+                return langCodeObj[langType][langKeyCode];
+            }else{
+                return langKeyCode;
+            }
+        }else{
+            return langKeyCode;
+        }
+    }
+});

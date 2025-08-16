@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>添加页面</title>
+</head>
+<body>
+<div id="app"></div>
+<script type="text/html" id="appTemplate">
+	<form class="layui-form" lay-filter="layui-form">
+		<div class="mainBox">
+			<div class="main-container">
+				<div class="layui-form-item">
+					<label class="layui-form-label" title="{{L('应用端')}}">{{L('应用端')}}</label>
+					<div class="layui-input-block">
+						<input type="radio" name="app_tag" id="app_tag-1" value="1" title="{{L('后台界面')}}" />
+						<input type="radio" name="app_tag" id="app_tag-2" value="2" title="{{L('接口（包括前台接口和后台接口）')}}" />
+						<input type="radio" name="app_tag" id="app_tag-3" value="3" title="{{L('前台界面')}}" />
+					</div>
+				</div>
+
+				<div class="layui-form-item">
+					<label class="layui-form-label" title="{{L('语言标识（需要翻译的语句）')}}">{{L('语言标识（需要翻译的语句）')}}</label>
+					<div class="layui-input-block">
+						<div class="layui-input-inline" style="width: 70%">
+							<input autocomplete="off" type="text" name="key_code" id="key_code" placeholder="{{L('请输入语言标识（需要翻译的语句）')}}" class="layui-input" lay-verify="">
+						</div>
+						<div class="layui-inline">
+							<button type="button" class="laytp-btn laytp-btn-normal laytp-btn-md" id="translateBtn">{{L('翻 译')}}</button>
+						</div>
+					</div>
+				</div>
+
+				<div class="layui-form-item" id="langTypeList">
+
+				</div>
+			</div>
+		</div>
+		<div class="bottom">
+			<div class="button-container">
+				<button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="add">
+					<i class="layui-icon layui-icon-ok"></i>
+					{{L('提交')}}
+				</button>
+				<button type="reset" class="laytp-btn laytp-btn-sm">
+					<i class="layui-icon layui-icon-refresh"></i>
+					{{L('重置')}}
+				</button>
+			</div>
+		</div>
+	</form>
+</script>
+<script type="text/html" id="langTypeListTemplate">
+	<table class="layui-table">
+		<colgroup>
+			<col width="150">
+			<col>
+			<col>
+		</colgroup>
+		<thead>
+		<tr>
+			<th>{{L('语言类型')}}</th>
+			<th>{{L('对应语言翻译结果')}}</th>
+			<th>{{L('备注')}}</th>
+		</tr>
+		</thead>
+		<tbody>
+		{{# d.forEach(function(item){ }}
+		<tr>
+			<td>{{item.name}}({{item.file_name}})<input type="hidden" name="type_id[]" value="{{item.id}}" /></td>
+			<td>
+				<input autocomplete="off" type="text" name="explain[{{item.id}}]" id="explain_{{item.id}}" placeholder="{{L('请输入对应语言的翻译结果')}}" class="layui-input" />
+			</td>
+			<td>
+				<input autocomplete="off" type="text" name="remarks[{{item.id}}]" id="remarks_{{item.id}}" placeholder="{{L('请输入备注')}}" class="layui-input" />
+			</td>
+		</tr>
+		{{# }); }}
+		</tbody>
+	</table>
+</script>
+<script>
+    if(localStorage.getItem("staticDomain")){
+        document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
+    }else{
+        document.write("<link rel='stylesheet' href='/static/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
+        document.write("<script src='/static/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='/static/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
+    }
+</script>
+<script>
+    layui.use(['laytp'],function(){
+		let form = layui.form;
+		let $ = layui.jquery;
+		layui.laytpl($("#appTemplate").html()).render({},function(string) {
+			$("#app").html(string);
+
+			//获取数据，渲染到对应的节点上
+			facade.ajax({
+				route: "/admin.lang.type/index",
+				data: {search_param:{'status': {'value':1,'condition':'='}}},
+				successAlert: false,
+				showLoading: true
+			}).done(function(res){
+				if(res.code === 0){
+					layui.laytpl($("#langTypeListTemplate").html()).render(res.data,function(string){
+						$("#langTypeList").html(string);
+						layui.laytpForm.render();
+						form.render();
+					});
+				}
+			});
+
+			$(document).off("click", "#translateBtn").on("click", "#translateBtn", function () {
+				var keyCode = $('#key_code').val();
+				facade.ajax({
+					route: "/admin.lang.code/translate",
+					data: {"key_code":keyCode},
+					successAlert: false,
+					showLoading: true
+				}).done(function(res){
+					if(res.code === 0){
+						res.data.forEach(function(item){
+							$('#explain_' + item['id']).val(item['translation_res']);
+						});
+					}
+				});
+			});
+
+			layui.form.on('submit(add)', function(data){
+				var btnAnim = layui.button.load({elem:$(this)});
+				try{
+					data = facade.setEditorField(data);
+				}catch (e) {
+					facade.error(e);
+					return false;
+				}
+
+				facade.ajax({
+					route:'/admin.lang.code/setLang',
+					data : data.field
+				}).done(function(res){
+					if(res.code === 0){
+						layui.laytpLang.editLang();
+					}
+					btnAnim.stop();
+				}).fail(function(){
+					btnAnim.stop();
+				});
+				return false;
+			});
+		});
+    })
+</script>
+</body>
+</html>

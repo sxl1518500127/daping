@@ -2,6 +2,7 @@
 
 namespace app\controller\api;
 
+use app\service\api\MemberServiceFacade;
 use laytp\controller\Api;
 use laytp\library\Random;
 
@@ -39,9 +40,9 @@ class Token extends Api
     /*@formatter:on*/
     public function check()
     {
-        $token     = $this->service_user->getToken();
-        $tokenInfo = \library\Token::get($token);
-        $this->success('Token有效', ['token' => $tokenInfo['token'], 'expires_in' => $tokenInfo['expires_in']]);
+        $token     = MemberServiceFacade::getToken();
+        $tokenInfo = \laytp\library\Token::get($token);
+        $this->success(L('Token有效'), ['token' => $tokenInfo['token'], 'expires_in' => $tokenInfo['expires_in']]);
     }
 
     /*@formatter:off*/
@@ -72,11 +73,11 @@ class Token extends Api
     public function refresh()
     {
         //删除源Token
-        $token = $this->service_user->getToken();
-        \library\Token::delete($token);
+        $token = MemberServiceFacade::getToken();
+        \laytp\library\Token::delete($token);
         //创建新Token
         $token = Random::uuid();
-        \library\Token::set($token, $this->service_user->id, $this->service_user->token_keep_time);
-        $this->success('成功刷新Token', ['token' => $token, 'expires_in' => $this->service_user->token_keep_time]);
+        \laytp\library\Token::set($token, MemberServiceFacade::getUser()->id, MemberServiceFacade::getTokenKeepTime());
+        $this->success(L('成功刷新Token'), ['token' => $token, 'expires_in' => MemberServiceFacade::getTokenKeepTime()]);
     }
 }

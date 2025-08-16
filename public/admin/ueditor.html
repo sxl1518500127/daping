@@ -1,2 +1,25 @@
-<p style="color:blue">请先到插件市场安装ueditor编辑器。</p>
-<p style="color:red">注意：安装或卸载编辑器后，需要清空浏览器缓存才能生效</p>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+<div id="app"></div>
+<script type="text/html" id="appTemplate">
+    <p style="color:blue">{{L('请先到插件市场安装ueditor编辑器')}}</p>
+    <p style="color:red">{{L('注意：安装或卸载编辑器后，需要清空浏览器缓存才能生效')}}</p>
+</script>
+</body>
+<script>
+    document.write("<script src='/static/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
+    document.write("<script src='/static/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
+</script>
+<script>
+    layui.use(['laytp'],function(){
+        layui.laytpl($("#appTemplate").html()).render({},function(string) {
+            // 实现多语言
+            $("#app").html(string);
+        });
+    });
+</script>
+</html>

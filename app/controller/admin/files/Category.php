@@ -47,7 +47,7 @@ class Category extends Backend
                 $data = $sourceData->select()->toArray();
             }
         }
-        return $this->success('获取成功', $data);
+        return $this->success(L('数据获取成功'), $data);
     }
 
     //删除
@@ -55,7 +55,7 @@ class Category extends Backend
     {
         $ids = $this->request->post('ids');
         if (!$ids) {
-            return $this->error('参数ids不能为空');
+            return $this->error(L('参数ids不能为空'));
         }
 
         $sourceData = $this->model->select()->toArray();
@@ -64,9 +64,9 @@ class Category extends Backend
         $childIds = $treeLib->getChildIds($ids);
 
         if ($this->model->destroy($childIds)) {
-            return $this->success('数据删除成功');
+            return $this->success(L('数据删除成功'));
         } else {
-            return $this->error('数据删除失败');
+            return $this->error(L('数据删除失败'));
         }
     }
 
@@ -79,7 +79,7 @@ class Category extends Backend
         $data  = $this->model->onlyTrashed()
             ->with(['parent'])
             ->order($order)->where($where)->paginate($limit)->toArray();
-        return $this->success('回收站数据获取成功', $data);
+        return $this->success(L('数据获取成功'), $data);
     }
 
     //设置排序
@@ -96,14 +96,14 @@ class Category extends Backend
                 $updateRes = $this->model->where('id', '=', $id)->update($update);
             }
             if ($updateRes) {
-                return $this->success('操作成功');
+                return $this->success(L('操作成功'));
             } else if ($updateRes === 0) {
-                return $this->success('未作修改');
+                return $this->success(L('未作修改'));
             } else {
-                return $this->error('操作失败');
+                return $this->error(L('操作失败'));
             }
         } catch (\Exception $e) {
-            return $this->error('数据库异常，操作失败');
+            return $this->error(L('数据库异常，操作失败'));
         }
     }
 }

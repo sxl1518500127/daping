@@ -8,8 +8,8 @@ use think\facade\Cache;
 use think\facade\Config;
 
 /**
- * 系统配置服务器实现者
- * Class Auth
+ * 系统配置服务实现者
+ * Class Conf
  * @package app\service
  */
 class Conf
@@ -205,7 +205,7 @@ class Conf
     {
         $arr = explode('.', $wholeKey);
         if(!$arr || count($arr) == 1){
-            $this->setError('请输入一个完整的key，一个完整的key必须包含至少一个.号');
+            $this->setError(L('请输入一个完整的key，一个完整的key必须包含至少一个.号'));
             return false;
         }
         $key = $arr[count($arr) - 1];

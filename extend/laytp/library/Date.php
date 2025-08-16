@@ -308,33 +308,33 @@ class Date
         //normal：n秒前，n分钟前，n小时前，日期
         if($type=='normal'){
             if($dTime == 0){
-                return '现在';
+                return L('现在');
             }elseif( $dTime < 60 ){
-                return $dTime."秒前";
+                return $dTime.' '.L("秒前");
             }elseif( $dTime < 3600 ){
-                return intval($dTime/60)."分钟前";
+                return intval($dTime/60).' '.L("分钟前");
                 //今天的数据.年份相同.日期相同.
             }elseif( $dYear==0 && $dDay == 0  ){
                 //return intval($dTime/3600)."小时前";
-                return '今天'.date('H:i',$sTime);
+                return L('今天').' '.date('H:i',$sTime);
             }elseif($dYear==0){
-                return date("m月d日 H:i",$sTime);
+                return date("m",L('月')."d".L('日')." H:i",$sTime);
             }else{
                 return date("Y-m-d H:i",$sTime);
             }
         }elseif($type=='mohu'){
             if( $dTime < 60 ){
-                return $dTime."秒前";
+                return $dTime.L("秒前");
             }elseif( $dTime < 3600 ){
-                return intval($dTime/60)."分钟前";
+                return intval($dTime/60).L("分钟前");
             }elseif( $dTime >= 3600 && $dDay == 0  ){
-                return intval($dTime/3600)."小时前";
+                return intval($dTime/3600).L("小时前");
             }elseif( $dDay > 0 && $dDay<=7 ){
-                return intval($dDay)."天前";
+                return intval($dDay).L("天前");
             }elseif( $dDay > 7 &&  $dDay <= 30 ){
-                return intval($dDay/7) . '周前';
+                return intval($dDay/7) . L('周前');
             }elseif( $dDay > 30 ){
-                return intval($dDay/30) . '个月前';
+                return intval($dDay/30) . L('个月前');
             }
             //full: Y-m-d , H:i:s
         }elseif($type=='full'){
@@ -343,11 +343,11 @@ class Date
             return date("Y-m-d",$sTime);
         }else{
             if( $dTime < 60 ){
-                return $dTime."秒前";
+                return $dTime.L("秒前");
             }elseif( $dTime < 3600 ){
-                return intval($dTime/60)."分钟前";
+                return intval($dTime/60).L("分钟前");
             }elseif( $dTime >= 3600 && $dDay == 0  ){
-                return intval($dTime/3600)."小时前";
+                return intval($dTime/3600).L("小时前");
             }elseif($dYear==0){
                 return date("Y-m-d H:i:s",$sTime);
             }else{

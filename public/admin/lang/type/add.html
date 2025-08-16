@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>添加页面</title>
+</head>
+<body>
+<div id="app"></div>
+<script type="text/html" id="appTemplate">
+    <form class="layui-form" lay-filter="layui-form">
+        <div class="mainBox">
+            <div class="main-container">
+                <div class="main-container">
+                    <div class="layui-form-item">
+                        <label class="layui-form-label" title="{{L('语言名')}}">{{L('语言名')}}</label>
+                        <div class="layui-input-block">
+                            <input autocomplete="off" type="text" name="name" id="name" placeholder="{{L('请输入语言名')}}" class="layui-input" lay-verify="">
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label" title="{{L('语言标识')}}">{{L('语言标识')}}</label>
+                        <div class="layui-input-block">
+                            <input autocomplete="off" type="text" name="file_name" id="file_name" placeholder="{{L('请输入语言标识')}}" class="layui-input" lay-verify="">
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label" title="{{L('启用状态')}}">{{L('启用状态')}}</label>
+                        <div class="layui-input-block">
+                            <!-- 隐藏域设置开关未选中时需要传递的参数值 -->
+                            <input type="hidden" name="status" id="status-2" value="2" />
+                            <input type="checkbox" name="status" id="status-1" lay-skin="switch" lay-text="{{L('启用')}}|{{L('禁用')}}" value="1" checked="checked" />
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label" title="{{L('是否默认')}}">{{L('是否默认')}}</label>
+                        <div class="layui-input-block">
+                            <!-- 隐藏域设置开关未选中时需要传递的参数值 -->
+                            <input type="hidden" name="is_default" id="is_default-2" value="2" />
+                            <input type="checkbox" name="is_default" id="is_default-1" lay-skin="switch" lay-text="{{L('默认')}}|{{L('非默认')}}" value="1"  />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bottom">
+            <div class="button-container">
+                <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="add">
+                    <i class="layui-icon layui-icon-ok"></i>
+                    {{L('提交')}}
+                </button>
+                <button type="reset" class="laytp-btn laytp-btn-sm">
+                    <i class="layui-icon layui-icon-refresh"></i>
+                    {{L('重置')}}
+                </button>
+            </div>
+        </div>
+    </form>
+</script>
+<script>
+    if(localStorage.getItem("staticDomain")){
+        document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
+    }else{
+        document.write("<link rel='stylesheet' href='/static/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
+        document.write("<script src='/static/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='/static/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
+    }
+</script>
+<script>
+    layui.use(['laytp'],function(){
+        // 先渲染一遍模板引擎，实现多语言
+        layui.laytpl($("#appTemplate").html()).render({},function(string) {
+            // 实现多语言
+            $("#app").html(string);
+            // 渲染表单元素
+            layui.form.render();
+            layui.laytpForm.render();
+
+            layui.form.on('submit(add)', function(data){
+                var btnAnim = layui.button.load({elem:$(this)});
+                try{
+                    data = facade.setEditorField(data);
+                }catch (e) {
+                    facade.error(e);
+                    return false;
+                }
+                facade.ajax({
+                    route:'/admin.lang.type/add',
+                    data : data.field
+                }).done(function(res){
+                    if(res.code === 0){
+                        parent.layui.layer.close(parent.layui.layer.getFrameIndex(window.name));//关闭当前页
+                        parent.layui.table.reloadData("laytp-table");
+                    }
+                    btnAnim.stop();
+                }).fail(function(){
+                    btnAnim.stop();
+                });
+                return false;
+            });
+        });
+    })
+</script>
+</body>
+</html>

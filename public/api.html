@@ -53,33 +53,12 @@
         position: fixed;
         left: 230px;
         right: 0;
-        top: 61px;
         z-index: 999999;
         background-color: #fff;
     }
 
-    .layui-layout-admin .layui-body {
-        top: 96px;
-    }
-
-    .layui-tab-title {
-        height: 45px;
-    }
-
-    .layui-tab-title .layui-this:after {
-        height: 46px;
-    }
-
-    .layui-tab-title li {
-        line-height: 46px;
-    }
-
-    .layui-card-header{
-        position: static;
-    }
-
-    .layui-card-body .layui-table{
-        margin: 0;
+    .layui-tab-bar{
+        display:none;
     }
 </style>
 <!-- 结 构 代 码 -->
@@ -113,7 +92,7 @@
         <div>
             <ul class="layui-nav arrow layui-nav-tree laytp-nav-tree" style="display: block;">
                 <li class="layui-nav-item">
-                    <div class="search">
+                    <div class="search" style="padding: 5px;">
                         <input type="text" class="layui-input search-menu" placeholder="搜索文档">
                     </div>
                 </li>
@@ -192,7 +171,7 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
 默认使用POST方式进行请求
 
 # 请求头Content-Type
-请求头的Content-Type定义请求参数的数据类型。ThinkPHP6兼容多种常用请求头方式。比如`application/json`、`application/form-data`和 `application/x-www-form-urlencoded`。
+请求头的Content-Type定义请求参数的数据类型。ThinkPHP8兼容多种常用请求头方式。比如`application/json`、`application/form-data`和 `application/x-www-form-urlencoded`。
 
 一般的接口，客户端可以使用`application/json`，自行将参数定义成`json`格式进行参数传递。
 
@@ -291,7 +270,11 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                     <div class="layui-tab-item layui-show editormd-html-preview">
                         <p><strong>简要说明</strong></p>
                         <ul>
-                            <li>文件上传，兼容阿里云OSS、七牛云KODO和本地上传，需在后台[系统配置 - 上传配置]选择上传方式</li>
+                            <li>文件上传，兼容阿里云OSS、七牛云KODO和本地上传，自行在接口中传递参数选择上传方式，阿里云OSS和七牛云KODO需要后端安装相应插件</li>
+                        </ul>
+                        <p><strong>请求方式</strong></p>
+                        <ul>
+                            <li><code class="api-url">POST</code></li>
                         </ul>
                         <p><strong>请求地址</strong></p>
                         <ul>
@@ -337,6 +320,13 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                                     <td>文件                                    </td>
                                 </tr>
                                                                 <tr>
+                                    <td style="text-align:left">upload_type</td>
+                                    <td style="text-align:left">string</td>
+                                    <td style="text-align:left">否</td>
+                                    <td>上传方式，允许为空，local=本地上传，ali-oss=阿里云OSS上传，qiniu-kodo=七牛云KODO上传，默认为local -
+                                        例:avatar                                    </td>
+                                </tr>
+                                                                <tr>
                                     <td style="text-align:left">upload_dir</td>
                                     <td style="text-align:left">string</td>
                                     <td style="text-align:left">否</td>
@@ -348,10 +338,10 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                         </div>
                                                 <p><strong>返回示例</strong></p>
                                                 <pre><code class="json">{
-    'code':0,
-    'msg':'上传成功',
-    'time':'15632654875',
-    'data':null
+    &#039;code&#039;:0,
+    &#039;msg&#039;:&#039;上传成功&#039;,
+    &#039;time&#039;:&#039;15632654875&#039;,
+    &#039;data&#039;:null
 }</code></pre>
                                                 <p><strong>返回说明</strong></p>
                                                 <div style="width: 100%;overflow-x: auto;">
@@ -405,6 +395,15 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                                                                                     </div>
                                     </div>
                                                                         <div class="layui-form-item">
+                                        <label class="layui-form-label">upload_type</label>
+                                        <div class="layui-input-block">
+                                                                                        <input type="text"
+                                                   name="upload_type" autocomplete="off"
+                                                   placeholder="上传方式，允许为空，local=本地上传，ali-oss=阿里云OSS上传，qiniu-kodo=七牛云KODO上传，默认为local - 例:avatar"
+                                                   class="layui-input">
+                                                                                    </div>
+                                    </div>
+                                                                        <div class="layui-form-item">
                                         <label class="layui-form-label">upload_dir</label>
                                         <div class="layui-input-block">
                                                                                         <input type="text"
@@ -447,6 +446,10 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                         <ul>
                             <li>发送邮箱验证码</li>
                         </ul>
+                        <p><strong>请求方式</strong></p>
+                        <ul>
+                            <li><code class="api-url">POST</code></li>
+                        </ul>
                         <p><strong>请求地址</strong></p>
                         <ul>
                             <li><code class="api-url" route="/api.common/sendEmailCode">/api.common/sendEmailCode</code></li>
@@ -485,10 +488,10 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                         </div>
                                                 <p><strong>返回示例</strong></p>
                                                 <pre><code class="json">{
-    'code':0,
-    'msg':'发送成功',
-    'time':'15632654875',
-    'data':null
+    &#039;code&#039;:0,
+    &#039;msg&#039;:&#039;发送成功&#039;,
+    &#039;time&#039;:&#039;15632654875&#039;,
+    &#039;data&#039;:null
 }</code></pre>
                                                 <p><strong>返回说明</strong></p>
                                                 <div style="width: 100%;overflow-x: auto;">
@@ -584,6 +587,10 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                         <ul>
                             <li>验证邮箱验证码</li>
                         </ul>
+                        <p><strong>请求方式</strong></p>
+                        <ul>
+                            <li><code class="api-url">POST</code></li>
+                        </ul>
                         <p><strong>请求地址</strong></p>
                         <ul>
                             <li><code class="api-url" route="/api.common/checkEmailCode">/api.common/checkEmailCode</code></li>
@@ -629,10 +636,10 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                         </div>
                                                 <p><strong>返回示例</strong></p>
                                                 <pre><code class="json">{
-    'code':0,
-    'msg':'发送成功',
-    'time':'15632654875',
-    'data':null
+    &#039;code&#039;:0,
+    &#039;msg&#039;:&#039;发送成功&#039;,
+    &#039;time&#039;:&#039;15632654875&#039;,
+    &#039;data&#039;:null
 }</code></pre>
                                                 <p><strong>返回说明</strong></p>
                                                 <div style="width: 100%;overflow-x: auto;">
@@ -736,6 +743,10 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                         <p><strong>简要说明</strong></p>
                         <ul>
                             <li>发送手机验证码</li>
+                        </ul>
+                        <p><strong>请求方式</strong></p>
+                        <ul>
+                            <li><code class="api-url">POST</code></li>
                         </ul>
                         <p><strong>请求地址</strong></p>
                         <ul>
@@ -891,9 +902,13 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                         <ul>
                             <li>根据token获取用户信息</li>
                         </ul>
+                        <p><strong>请求方式</strong></p>
+                        <ul>
+                            <li><code class="api-url">GET</code></li>
+                        </ul>
                         <p><strong>请求地址</strong></p>
                         <ul>
-                            <li><code class="api-url" route="/api.user/info">/api.user/info</code></li>
+                            <li><code class="api-url" route="/api.member/info">/api.member/info</code></li>
                         </ul>
                         <p><strong>Headers参数</strong></p>
                                                 <div style="width: 100%;overflow-x: auto;">
@@ -1005,7 +1020,7 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                             <div class="layui-card-header" style="background-color: #F2F2F2;">Body传参</div>
                             <div class="layui-card-body main-container">
                                 <form class="layui-form layui-form-pane" method="GET"
-                                      route="/api.user/info"
+                                      route="/api.member/info"
                                       lay-filter="test_inline_12" id="test_inline_12">
                                                                         <div class="layui-form-item">
                                         <div class="layui-input-block">
@@ -1041,9 +1056,13 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                         <ul>
                             <li>邮箱注册</li>
                         </ul>
+                        <p><strong>请求方式</strong></p>
+                        <ul>
+                            <li><code class="api-url">POST</code></li>
+                        </ul>
                         <p><strong>请求地址</strong></p>
                         <ul>
-                            <li><code class="api-url" route="/api.user/emailReg">/api.user/emailReg</code></li>
+                            <li><code class="api-url" route="/api.member/emailReg">/api.member/emailReg</code></li>
                         </ul>
                         <p><strong>Headers参数</strong></p>
                                                 <ul>
@@ -1131,7 +1150,7 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                             <div class="layui-card-header" style="background-color: #F2F2F2;">Body传参</div>
                             <div class="layui-card-body main-container">
                                 <form class="layui-form layui-form-pane" method="POST"
-                                      route="/api.user/emailReg"
+                                      route="/api.member/emailReg"
                                       lay-filter="test_inline_13" id="test_inline_13">
                                                                         <div class="layui-form-item">
                                         <label class="layui-form-label">email</label>
@@ -1194,9 +1213,13 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                         <ul>
                             <li>邮箱密码登录</li>
                         </ul>
+                        <p><strong>请求方式</strong></p>
+                        <ul>
+                            <li><code class="api-url">POST</code></li>
+                        </ul>
                         <p><strong>请求地址</strong></p>
                         <ul>
-                            <li><code class="api-url" route="/api.user/emailLogin">/api.user/emailLogin</code></li>
+                            <li><code class="api-url" route="/api.member/emailLogin">/api.member/emailLogin</code></li>
                         </ul>
                         <p><strong>Headers参数</strong></p>
                                                 <ul>
@@ -1278,7 +1301,7 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                             <div class="layui-card-header" style="background-color: #F2F2F2;">Body传参</div>
                             <div class="layui-card-body main-container">
                                 <form class="layui-form layui-form-pane" method="POST"
-                                      route="/api.user/emailLogin"
+                                      route="/api.member/emailLogin"
                                       lay-filter="test_inline_14" id="test_inline_14">
                                                                         <div class="layui-form-item">
                                         <label class="layui-form-label">email</label>
@@ -1332,9 +1355,13 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                         <ul>
                             <li>注销登录信息</li>
                         </ul>
+                        <p><strong>请求方式</strong></p>
+                        <ul>
+                            <li><code class="api-url">GET</code></li>
+                        </ul>
                         <p><strong>请求地址</strong></p>
                         <ul>
-                            <li><code class="api-url" route="/api.user/logout">/api.user/logout</code></li>
+                            <li><code class="api-url" route="/api.member/logout">/api.member/logout</code></li>
                         </ul>
                         <p><strong>Headers参数</strong></p>
                                                 <div style="width: 100%;overflow-x: auto;">
@@ -1408,7 +1435,7 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                             <div class="layui-card-header" style="background-color: #F2F2F2;">Body传参</div>
                             <div class="layui-card-body main-container">
                                 <form class="layui-form layui-form-pane" method="GET"
-                                      route="/api.user/logout"
+                                      route="/api.member/logout"
                                       lay-filter="test_inline_15" id="test_inline_15">
                                                                         <div class="layui-form-item">
                                         <div class="layui-input-block">
@@ -1442,257 +1469,11 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                     <div class="layui-tab-item layui-show editormd-html-preview">
                         <p><strong>简要说明</strong></p>
                         <ul>
-                            <li>检测Token是否过期</li>
-                        </ul>
-                        <p><strong>请求地址</strong></p>
-                        <ul>
-                            <li><code class="api-url" route="/api.token/check">/api.token/check</code></li>
-                        </ul>
-                        <p><strong>Headers参数</strong></p>
-                                                <div style="width: 100%;overflow-x: auto;">
-                            <table class="table table-bordered table-hover">
-                                <thead>
-                                <tr>
-                                    <th style="text-align: left;">名称</th>
-                                    <th style="text-align: left;">类型</th>
-                                    <th style="text-align: left;">必选</th>
-                                    <th style="text-align: left;">描述</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                                                <tr>
-                                    <td style="text-align:left">token</td>
-                                    <td style="text-align:left">string</td>
-                                    <td style="text-align:left">是</td>
-                                    <td>用户登录后得到的Token</td>
-                                </tr>
-                                                                </tbody>
-                            </table>
-                        </div>
-                                                <p><strong>Body参数</strong></p>
-                                                <ul>
-                            <li>无</li>
-                        </ul>
-                                                <p><strong>返回示例</strong></p>
-                                                <pre><code class="json">{
-    &quot;code&quot;: 0,
-    &quot;msg&quot;: &quot;Token有效&quot;,
-    &quot;time&quot;: 1591167181,
-    &quot;data&quot;: {
-        &quot;token&quot;: &quot;827fb87e-2064-45c8-839a-128e195a7411&quot;,
-        &quot;expires_in&quot;: 1789
-    }
-}</code></pre>
-                                                <p><strong>返回说明</strong></p>
-                                                <div style="width: 100%;overflow-x: auto;">
-                            <table class="table table-bordered table-hover">
-                                <thead>
-                                <tr>
-                                    <th style="text-align: left;">名称</th>
-                                    <th style="text-align: left;">类型</th>
-                                    <th style="text-align: left;">描述</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                                                <tr>
-                                    <td style="text-align:left">code</td>
-                                    <td style="text-align:left">integer</td>
-                                    <td style="text-align:left">接口返回码.0=常规正确码，表示常规操作成功；1=常规错误码，客户端仅需提示msg；其他返回码与具体业务相关。框架实现了的唯一其他返回码：10401，前端需要跳转至登录界面。在一个复杂的交互过程中，你可能需要自行定义其他返回码</td>
-                                </tr>
-                                                                <tr>
-                                    <td style="text-align:left">msg</td>
-                                    <td style="text-align:left">string</td>
-                                    <td style="text-align:left">返回描述</td>
-                                </tr>
-                                                                <tr>
-                                    <td style="text-align:left">time</td>
-                                    <td style="text-align:left">integer</td>
-                                    <td style="text-align:left">请求时间，Unix时间戳，单位秒</td>
-                                </tr>
-                                                                <tr>
-                                    <td style="text-align:left">data</td>
-                                    <td style="text-align:left">object</td>
-                                    <td style="text-align:left">返回的数据对象</td>
-                                </tr>
-                                                                <tr>
-                                    <td style="text-align:left">data.token</td>
-                                    <td style="text-align:left">string</td>
-                                    <td style="text-align:left">用户登录凭证，token</td>
-                                </tr>
-                                                                <tr>
-                                    <td style="text-align:left">data.expires_in</td>
-                                    <td style="text-align:left">integer</td>
-                                    <td style="text-align:left">token有效时间，单位秒</td>
-                                </tr>
-                                                                </tbody>
-                            </table>
-                        </div>
-                                            </div>
-                    <div class="layui-tab-item editormd-html-preview">
-                        <div class="layui-card">
-                            <div class="layui-card-header" style="background-color: #F2F2F2;">Body传参</div>
-                            <div class="layui-card-body main-container">
-                                <form class="layui-form layui-form-pane" method="POST"
-                                      route="/api.token/check"
-                                      lay-filter="test_inline_17" id="test_inline_17">
-                                                                        <div class="layui-form-item">
-                                        <div class="layui-input-block">
-                                            <button type="button" class="laytp-btn laytp-btn-primary"
-                                                    href="javascript:void(0);"
-                                                    onclick="api.testInline(17)">提 交
-                                            </button>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                        <div class="layui-card" id="response_card_17">
-                            <div class="layui-card-header" style="background-color: #F2F2F2;">响应输出</div>
-                            <div class="layui-card-body">
-                                <pre><code class="json" id="response_17"></code></pre>
-                                <pre class="layui-code" id="response_headers_17"></pre>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-                <div class="api-page-tab-content" id="api_18" style="display:none;">
-            <div class="layui-tab layui-tab-brief">
-                <ul class="layui-tab-title api-tab-title">
-                    <li class="layui-this">接口说明</li>
-                    <li>在线测试</li>
-                </ul>
-                <div class="layui-tab-content markdown-body api-content">
-                    <div class="layui-tab-item layui-show editormd-html-preview">
-                        <p><strong>简要说明</strong></p>
-                        <ul>
-                            <li>刷新Token</li>
-                        </ul>
-                        <p><strong>请求地址</strong></p>
-                        <ul>
-                            <li><code class="api-url" route="/api.token/refresh">/api.token/refresh</code></li>
-                        </ul>
-                        <p><strong>Headers参数</strong></p>
-                                                <div style="width: 100%;overflow-x: auto;">
-                            <table class="table table-bordered table-hover">
-                                <thead>
-                                <tr>
-                                    <th style="text-align: left;">名称</th>
-                                    <th style="text-align: left;">类型</th>
-                                    <th style="text-align: left;">必选</th>
-                                    <th style="text-align: left;">描述</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                                                <tr>
-                                    <td style="text-align:left">token</td>
-                                    <td style="text-align:left">string</td>
-                                    <td style="text-align:left">是</td>
-                                    <td>用户登录后得到的Token</td>
-                                </tr>
-                                                                </tbody>
-                            </table>
-                        </div>
-                                                <p><strong>Body参数</strong></p>
-                                                <ul>
-                            <li>无</li>
-                        </ul>
-                                                <p><strong>返回示例</strong></p>
-                                                <pre><code class="json">{
-    &quot;code&quot;: 0,
-    &quot;msg&quot;: &quot;成功刷新Token&quot;,
-    &quot;time&quot;: 1591167423,
-    &quot;data&quot;: {
-        &quot;token&quot;: &quot;e356df60-ff03-4f15-bb66-c0e3ef37f335&quot;,
-        &quot;expires_in&quot;: 1800
-    }
-}</code></pre>
-                                                <p><strong>返回说明</strong></p>
-                                                <div style="width: 100%;overflow-x: auto;">
-                            <table class="table table-bordered table-hover">
-                                <thead>
-                                <tr>
-                                    <th style="text-align: left;">名称</th>
-                                    <th style="text-align: left;">类型</th>
-                                    <th style="text-align: left;">描述</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                                                <tr>
-                                    <td style="text-align:left">code</td>
-                                    <td style="text-align:left">integer</td>
-                                    <td style="text-align:left">接口返回码.0=常规正确码，表示常规操作成功；1=常规错误码，客户端仅需提示msg；其他返回码与具体业务相关。框架实现了的唯一其他返回码：10401，前端需要跳转至登录界面。在一个复杂的交互过程中，你可能需要自行定义其他返回码</td>
-                                </tr>
-                                                                <tr>
-                                    <td style="text-align:left">msg</td>
-                                    <td style="text-align:left">string</td>
-                                    <td style="text-align:left">返回描述</td>
-                                </tr>
-                                                                <tr>
-                                    <td style="text-align:left">time</td>
-                                    <td style="text-align:left">integer</td>
-                                    <td style="text-align:left">请求时间，Unix时间戳，单位秒</td>
-                                </tr>
-                                                                <tr>
-                                    <td style="text-align:left">data</td>
-                                    <td style="text-align:left">object</td>
-                                    <td style="text-align:left">返回的数据对象</td>
-                                </tr>
-                                                                <tr>
-                                    <td style="text-align:left">data.token</td>
-                                    <td style="text-align:left">string</td>
-                                    <td style="text-align:left">用户登录凭证，token</td>
-                                </tr>
-                                                                <tr>
-                                    <td style="text-align:left">data.expires_in</td>
-                                    <td style="text-align:left">integer</td>
-                                    <td style="text-align:left">token有效时间，单位秒</td>
-                                </tr>
-                                                                </tbody>
-                            </table>
-                        </div>
-                                            </div>
-                    <div class="layui-tab-item editormd-html-preview">
-                        <div class="layui-card">
-                            <div class="layui-card-header" style="background-color: #F2F2F2;">Body传参</div>
-                            <div class="layui-card-body main-container">
-                                <form class="layui-form layui-form-pane" method="POST"
-                                      route="/api.token/refresh"
-                                      lay-filter="test_inline_18" id="test_inline_18">
-                                                                        <div class="layui-form-item">
-                                        <div class="layui-input-block">
-                                            <button type="button" class="laytp-btn laytp-btn-primary"
-                                                    href="javascript:void(0);"
-                                                    onclick="api.testInline(18)">提 交
-                                            </button>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                        <div class="layui-card" id="response_card_18">
-                            <div class="layui-card-header" style="background-color: #F2F2F2;">响应输出</div>
-                            <div class="layui-card-body">
-                                <pre><code class="json" id="response_18"></code></pre>
-                                <pre class="layui-code" id="response_headers_18"></pre>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-                        <div class="api-page-tab-content" id="api_20" style="display:none;">
-            <div class="layui-tab layui-tab-brief">
-                <ul class="layui-tab-title api-tab-title">
-                    <li class="layui-this">接口说明</li>
-                    <li>在线测试</li>
-                </ul>
-                <div class="layui-tab-content markdown-body api-content">
-                    <div class="layui-tab-item layui-show editormd-html-preview">
-                        <p><strong>简要说明</strong></p>
-                        <ul>
                             <li>需要登录的接口详细描述</li>
+                        </ul>
+                        <p><strong>请求方式</strong></p>
+                        <ul>
+                            <li><code class="api-url">POST</code></li>
                         </ul>
                         <p><strong>请求地址</strong></p>
                         <ul>
@@ -1807,7 +1588,7 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                             <div class="layui-card-body main-container">
                                 <form class="layui-form layui-form-pane" method="POST"
                                       route="/api.demo/test"
-                                      lay-filter="test_inline_20" id="test_inline_20">
+                                      lay-filter="test_inline_17" id="test_inline_17">
                                                                         <div class="layui-form-item">
                                         <label class="layui-form-label">id</label>
                                         <div class="layui-input-block">
@@ -1830,25 +1611,25 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                                         <div class="layui-input-block">
                                             <button type="button" class="laytp-btn laytp-btn-primary"
                                                     href="javascript:void(0);"
-                                                    onclick="api.testInline(20)">提 交
+                                                    onclick="api.testInline(17)">提 交
                                             </button>
                                         </div>
                                     </div>
                                 </form>
                             </div>
                         </div>
-                        <div class="layui-card" id="response_card_20">
+                        <div class="layui-card" id="response_card_17">
                             <div class="layui-card-header" style="background-color: #F2F2F2;">响应输出</div>
                             <div class="layui-card-body">
-                                <pre><code class="json" id="response_20"></code></pre>
-                                <pre class="layui-code" id="response_headers_20"></pre>
+                                <pre><code class="json" id="response_17"></code></pre>
+                                <pre class="layui-code" id="response_headers_17"></pre>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-                <div class="api-page-tab-content" id="api_21" style="display:none;">
+                <div class="api-page-tab-content" id="api_18" style="display:none;">
             <div class="layui-tab layui-tab-brief">
                 <ul class="layui-tab-title api-tab-title">
                     <li class="layui-this">接口说明</li>
@@ -1859,6 +1640,10 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                         <p><strong>简要说明</strong></p>
                         <ul>
                             <li>无需登录的接口详细描述</li>
+                        </ul>
+                        <p><strong>请求方式</strong></p>
+                        <ul>
+                            <li><code class="api-url">POST</code></li>
                         </ul>
                         <p><strong>请求地址</strong></p>
                         <ul>
@@ -1927,30 +1712,30 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                             <div class="layui-card-body main-container">
                                 <form class="layui-form layui-form-pane" method="POST"
                                       route="/api.demo/test1"
-                                      lay-filter="test_inline_21" id="test_inline_21">
+                                      lay-filter="test_inline_18" id="test_inline_18">
                                                                         <div class="layui-form-item">
                                         <div class="layui-input-block">
                                             <button type="button" class="laytp-btn laytp-btn-primary"
                                                     href="javascript:void(0);"
-                                                    onclick="api.testInline(21)">提 交
+                                                    onclick="api.testInline(18)">提 交
                                             </button>
                                         </div>
                                     </div>
                                 </form>
                             </div>
                         </div>
-                        <div class="layui-card" id="response_card_21">
+                        <div class="layui-card" id="response_card_18">
                             <div class="layui-card-header" style="background-color: #F2F2F2;">响应输出</div>
                             <div class="layui-card-body">
-                                <pre><code class="json" id="response_21"></code></pre>
-                                <pre class="layui-code" id="response_headers_21"></pre>
+                                <pre><code class="json" id="response_18"></code></pre>
+                                <pre class="layui-code" id="response_headers_18"></pre>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-                <div class="api-page-tab-content" id="api_22" style="display:none;">
+                <div class="api-page-tab-content" id="api_19" style="display:none;">
             <div class="layui-tab layui-tab-brief">
                 <ul class="layui-tab-title api-tab-title">
                     <li class="layui-this">接口说明</li>
@@ -1961,6 +1746,10 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                         <p><strong>简要说明</strong></p>
                         <ul>
                             <li>参数传递array的接口详细描述</li>
+                        </ul>
+                        <p><strong>请求方式</strong></p>
+                        <ul>
+                            <li><code class="api-url">POST</code></li>
                         </ul>
                         <p><strong>请求地址</strong></p>
                         <ul>
@@ -2058,7 +1847,7 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                             <div class="layui-card-body main-container">
                                 <form class="layui-form layui-form-pane" method="POST"
                                       route="/api.demo/arrayParam"
-                                      lay-filter="test_inline_22" id="test_inline_22">
+                                      lay-filter="test_inline_19" id="test_inline_19">
                                                                         <div class="layui-form-item">
                                         <label class="layui-form-label">id</label>
                                         <div class="layui-input-block">
@@ -2112,6 +1901,264 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                                             </table>
                                                                                     </div>
                                     </div>
+                                                                        <div class="layui-form-item">
+                                        <div class="layui-input-block">
+                                            <button type="button" class="laytp-btn laytp-btn-primary"
+                                                    href="javascript:void(0);"
+                                                    onclick="api.testInline(19)">提 交
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="layui-card" id="response_card_19">
+                            <div class="layui-card-header" style="background-color: #F2F2F2;">响应输出</div>
+                            <div class="layui-card-body">
+                                <pre><code class="json" id="response_19"></code></pre>
+                                <pre class="layui-code" id="response_headers_19"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+                        <div class="api-page-tab-content" id="api_21" style="display:none;">
+            <div class="layui-tab layui-tab-brief">
+                <ul class="layui-tab-title api-tab-title">
+                    <li class="layui-this">接口说明</li>
+                    <li>在线测试</li>
+                </ul>
+                <div class="layui-tab-content markdown-body api-content">
+                    <div class="layui-tab-item layui-show editormd-html-preview">
+                        <p><strong>简要说明</strong></p>
+                        <ul>
+                            <li>检测Token是否过期</li>
+                        </ul>
+                        <p><strong>请求方式</strong></p>
+                        <ul>
+                            <li><code class="api-url">POST</code></li>
+                        </ul>
+                        <p><strong>请求地址</strong></p>
+                        <ul>
+                            <li><code class="api-url" route="/api.token/check">/api.token/check</code></li>
+                        </ul>
+                        <p><strong>Headers参数</strong></p>
+                                                <div style="width: 100%;overflow-x: auto;">
+                            <table class="table table-bordered table-hover">
+                                <thead>
+                                <tr>
+                                    <th style="text-align: left;">名称</th>
+                                    <th style="text-align: left;">类型</th>
+                                    <th style="text-align: left;">必选</th>
+                                    <th style="text-align: left;">描述</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                                                <tr>
+                                    <td style="text-align:left">token</td>
+                                    <td style="text-align:left">string</td>
+                                    <td style="text-align:left">是</td>
+                                    <td>用户登录后得到的Token</td>
+                                </tr>
+                                                                </tbody>
+                            </table>
+                        </div>
+                                                <p><strong>Body参数</strong></p>
+                                                <ul>
+                            <li>无</li>
+                        </ul>
+                                                <p><strong>返回示例</strong></p>
+                                                <pre><code class="json">{
+    &quot;code&quot;: 0,
+    &quot;msg&quot;: &quot;Token有效&quot;,
+    &quot;time&quot;: 1591167181,
+    &quot;data&quot;: {
+        &quot;token&quot;: &quot;827fb87e-2064-45c8-839a-128e195a7411&quot;,
+        &quot;expires_in&quot;: 1789
+    }
+}</code></pre>
+                                                <p><strong>返回说明</strong></p>
+                                                <div style="width: 100%;overflow-x: auto;">
+                            <table class="table table-bordered table-hover">
+                                <thead>
+                                <tr>
+                                    <th style="text-align: left;">名称</th>
+                                    <th style="text-align: left;">类型</th>
+                                    <th style="text-align: left;">描述</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                                                <tr>
+                                    <td style="text-align:left">code</td>
+                                    <td style="text-align:left">integer</td>
+                                    <td style="text-align:left">接口返回码.0=常规正确码，表示常规操作成功；1=常规错误码，客户端仅需提示msg；其他返回码与具体业务相关。框架实现了的唯一其他返回码：10401，前端需要跳转至登录界面。在一个复杂的交互过程中，你可能需要自行定义其他返回码</td>
+                                </tr>
+                                                                <tr>
+                                    <td style="text-align:left">msg</td>
+                                    <td style="text-align:left">string</td>
+                                    <td style="text-align:left">返回描述</td>
+                                </tr>
+                                                                <tr>
+                                    <td style="text-align:left">time</td>
+                                    <td style="text-align:left">integer</td>
+                                    <td style="text-align:left">请求时间，Unix时间戳，单位秒</td>
+                                </tr>
+                                                                <tr>
+                                    <td style="text-align:left">data</td>
+                                    <td style="text-align:left">object</td>
+                                    <td style="text-align:left">返回的数据对象</td>
+                                </tr>
+                                                                <tr>
+                                    <td style="text-align:left">data.token</td>
+                                    <td style="text-align:left">string</td>
+                                    <td style="text-align:left">用户登录凭证，token</td>
+                                </tr>
+                                                                <tr>
+                                    <td style="text-align:left">data.expires_in</td>
+                                    <td style="text-align:left">integer</td>
+                                    <td style="text-align:left">token有效时间，单位秒</td>
+                                </tr>
+                                                                </tbody>
+                            </table>
+                        </div>
+                                            </div>
+                    <div class="layui-tab-item editormd-html-preview">
+                        <div class="layui-card">
+                            <div class="layui-card-header" style="background-color: #F2F2F2;">Body传参</div>
+                            <div class="layui-card-body main-container">
+                                <form class="layui-form layui-form-pane" method="POST"
+                                      route="/api.token/check"
+                                      lay-filter="test_inline_21" id="test_inline_21">
+                                                                        <div class="layui-form-item">
+                                        <div class="layui-input-block">
+                                            <button type="button" class="laytp-btn laytp-btn-primary"
+                                                    href="javascript:void(0);"
+                                                    onclick="api.testInline(21)">提 交
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="layui-card" id="response_card_21">
+                            <div class="layui-card-header" style="background-color: #F2F2F2;">响应输出</div>
+                            <div class="layui-card-body">
+                                <pre><code class="json" id="response_21"></code></pre>
+                                <pre class="layui-code" id="response_headers_21"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+                <div class="api-page-tab-content" id="api_22" style="display:none;">
+            <div class="layui-tab layui-tab-brief">
+                <ul class="layui-tab-title api-tab-title">
+                    <li class="layui-this">接口说明</li>
+                    <li>在线测试</li>
+                </ul>
+                <div class="layui-tab-content markdown-body api-content">
+                    <div class="layui-tab-item layui-show editormd-html-preview">
+                        <p><strong>简要说明</strong></p>
+                        <ul>
+                            <li>刷新Token</li>
+                        </ul>
+                        <p><strong>请求方式</strong></p>
+                        <ul>
+                            <li><code class="api-url">POST</code></li>
+                        </ul>
+                        <p><strong>请求地址</strong></p>
+                        <ul>
+                            <li><code class="api-url" route="/api.token/refresh">/api.token/refresh</code></li>
+                        </ul>
+                        <p><strong>Headers参数</strong></p>
+                                                <div style="width: 100%;overflow-x: auto;">
+                            <table class="table table-bordered table-hover">
+                                <thead>
+                                <tr>
+                                    <th style="text-align: left;">名称</th>
+                                    <th style="text-align: left;">类型</th>
+                                    <th style="text-align: left;">必选</th>
+                                    <th style="text-align: left;">描述</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                                                <tr>
+                                    <td style="text-align:left">token</td>
+                                    <td style="text-align:left">string</td>
+                                    <td style="text-align:left">是</td>
+                                    <td>用户登录后得到的Token</td>
+                                </tr>
+                                                                </tbody>
+                            </table>
+                        </div>
+                                                <p><strong>Body参数</strong></p>
+                                                <ul>
+                            <li>无</li>
+                        </ul>
+                                                <p><strong>返回示例</strong></p>
+                                                <pre><code class="json">{
+    &quot;code&quot;: 0,
+    &quot;msg&quot;: &quot;成功刷新Token&quot;,
+    &quot;time&quot;: 1591167423,
+    &quot;data&quot;: {
+        &quot;token&quot;: &quot;e356df60-ff03-4f15-bb66-c0e3ef37f335&quot;,
+        &quot;expires_in&quot;: 1800
+    }
+}</code></pre>
+                                                <p><strong>返回说明</strong></p>
+                                                <div style="width: 100%;overflow-x: auto;">
+                            <table class="table table-bordered table-hover">
+                                <thead>
+                                <tr>
+                                    <th style="text-align: left;">名称</th>
+                                    <th style="text-align: left;">类型</th>
+                                    <th style="text-align: left;">描述</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                                                <tr>
+                                    <td style="text-align:left">code</td>
+                                    <td style="text-align:left">integer</td>
+                                    <td style="text-align:left">接口返回码.0=常规正确码，表示常规操作成功；1=常规错误码，客户端仅需提示msg；其他返回码与具体业务相关。框架实现了的唯一其他返回码：10401，前端需要跳转至登录界面。在一个复杂的交互过程中，你可能需要自行定义其他返回码</td>
+                                </tr>
+                                                                <tr>
+                                    <td style="text-align:left">msg</td>
+                                    <td style="text-align:left">string</td>
+                                    <td style="text-align:left">返回描述</td>
+                                </tr>
+                                                                <tr>
+                                    <td style="text-align:left">time</td>
+                                    <td style="text-align:left">integer</td>
+                                    <td style="text-align:left">请求时间，Unix时间戳，单位秒</td>
+                                </tr>
+                                                                <tr>
+                                    <td style="text-align:left">data</td>
+                                    <td style="text-align:left">object</td>
+                                    <td style="text-align:left">返回的数据对象</td>
+                                </tr>
+                                                                <tr>
+                                    <td style="text-align:left">data.token</td>
+                                    <td style="text-align:left">string</td>
+                                    <td style="text-align:left">用户登录凭证，token</td>
+                                </tr>
+                                                                <tr>
+                                    <td style="text-align:left">data.expires_in</td>
+                                    <td style="text-align:left">integer</td>
+                                    <td style="text-align:left">token有效时间，单位秒</td>
+                                </tr>
+                                                                </tbody>
+                            </table>
+                        </div>
+                                            </div>
+                    <div class="layui-tab-item editormd-html-preview">
+                        <div class="layui-card">
+                            <div class="layui-card-header" style="background-color: #F2F2F2;">Body传参</div>
+                            <div class="layui-card-body main-container">
+                                <form class="layui-form layui-form-pane" method="POST"
+                                      route="/api.token/refresh"
+                                      lay-filter="test_inline_22" id="test_inline_22">
                                                                         <div class="layui-form-item">
                                         <div class="layui-input-block">
                                             <button type="button" class="laytp-btn laytp-btn-primary"
@@ -2513,6 +2560,7 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
             testInline: function (id) {
                 let route = $("#test_inline_" + id).attr('route');
                 let url = nowSetJson.apiUrl + route;
+                let method = $("#test_inline_" + id).attr('method');
 
                 if (nowSetJson.createSign === "1") {
                     nowSetJson.headerJson['request-time'] = Date.now();
@@ -2532,7 +2580,7 @@ Api文档配置使用的是localStorage存储在浏览器端进行持久化的�
                     url: url,
                     headers: nowSetJson.headerJson,
                     data: $('#test_inline_'+id).prop('method').toLowerCase() == 'get' ? $('#test_inline_'+id).serialize() : formData,
-                    type: 'POST',
+                    type: method,
                     dataType: 'json',
                     contentType: false,
                     processData: false,

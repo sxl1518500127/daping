@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>编辑页面</title>
+</head>
+<body>
+<script type="text/html" id="form">
+    <input type="hidden" name="id" value="{{= d.id }}" />
+    <div class="mainBox">
+        <div class="main-container">
+            <div class="layui-form-item">
+                <label class="layui-form-label" title="{{L('ID')}}">{{L('ID')}}</label>
+                <div class="layui-input-block">
+                    <div class="layui-form-mid layui-text">{{d.id}}</div>
+                </div>
+            </div>
+
+            <div class="layui-form-item">
+                <label class="layui-form-label" title="{{L('登录状态')}}">{{L('登录状态')}}</label>
+                <div class="layui-input-block">
+                    <div class="layui-form-mid layui-text">{{# if(d.login_status == 1){ }}{{L('成功')}}{{# }else{ }}{{L('失败')}}{{# } }}</div>
+                </div>
+            </div>
+
+            <div class="layui-form-item">
+                <label class="layui-form-label" title="{{L('登录者')}}">{{L('登录者')}}</label>
+                <div class="layui-input-block">
+                    <div class="layui-form-mid layui-text">{{# if(d.adminUser && d.adminUser.nickname){ }}{{d.admin_id}} / {{d.adminUser.nickname}}{{# }else{ }}{{d.admin_id}} / --{{# } }}</div>
+                </div>
+            </div>
+
+            <div class="layui-form-item">
+                <label class="layui-form-label" title="{{L('请求头')}}">{{L('请求头')}}</label>
+                <div class="layui-input-block">
+                    <textarea class="layui-textarea">{{d.request_header}}</textarea>
+                </div>
+            </div>
+
+            <div class="layui-form-item">
+                <label class="layui-form-label" title="{{L('请求体')}}">{{L('请求体')}}</label>
+                <div class="layui-input-block">
+                    <textarea class="layui-textarea">{{d.request_body}}</textarea>
+                </div>
+            </div>
+
+            <div class="layui-form-item">
+                <label class="layui-form-label" title="{{L('IP')}}">{{L('IP')}}</label>
+                <div class="layui-input-block">
+                    <div class="layui-form-mid layui-text">{{d.ip}}</div>
+                </div>
+            </div>
+
+            <div class="layui-form-item">
+                <label class="layui-form-label" title="{{L('创建时间')}}">{{L('创建时间')}}</label>
+                <div class="layui-input-block">
+                    <div class="layui-form-mid layui-text">{{d.create_time}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>
+<form class="layui-form" lay-filter="layui-form"></form>
+<script>
+    if(localStorage.getItem("staticDomain")){
+        document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
+    }else{
+        document.write("<link rel='stylesheet' href='/static/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
+        document.write("<script src='/static/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='/static/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
+    }
+</script>
+<script>
+    layui.use(['laytp'],function(){
+        let form = layui.form;
+        let $ = layui.jquery;
+        //获取参数ID
+        var id = facade.getUrlParam('id');
+        if(!id){
+            facade.error(L('参数ID不能为空'));
+            return false;
+        }
+
+        //获取数据，渲染到对应的节点上
+        facade.ajax({
+            route: "/admin.login.log/info",
+            data: {id: id},
+            successAlert: false,
+            showLoading: true
+        }).done(function(res){
+            if(res.code === 0){
+                layui.laytpl($("#form").html()).render(res.data,function(string){
+                    $("form").html(string);
+                    layui.laytpForm.render();
+                    form.render();
+                });
+            }
+        });
+    })
+</script>
+</body>
+</html>

@@ -28,13 +28,13 @@ class User
     public function init($token)
     {
         if (!$token) {
-            $this->setError('token不能为空，请重新登录');
+            $this->setError(L('token不能为空，请重新登录'));
             return false;
         }
 
         $data = Token::get($token);
         if (!$data) {
-            $this->setError('token无效，请重新登录');
+            $this->setError(L('token无效，请重新登录'));
             return false;
         }
 
@@ -42,12 +42,12 @@ class User
         if ($userId > 0) {
             $user = AdminUser::with(['avatar_file'])->findOrEmpty($userId);
             if (!$user) {
-                $this->setError('账号不存在，请重新登录');
+                $this->setError(L('账号不存在，请重新登录'));
                 return false;
             }
             //用户状态 1正常 2禁用
             if ($user['status'] != 1) {
-                $this->setError('账号被禁用，请联系管理员');
+                $this->setError(L('账号被禁用，请联系管理员'));
                 return false;
             }
             $this->_user    = $user;
@@ -55,7 +55,7 @@ class User
             $this->_token   = $token;
             return true;
         } else {
-            $this->setError('账号不存在，请重新登录');
+            $this->setError(L('账号不存在，请重新登录'));
             return false;
         }
     }
@@ -67,7 +67,7 @@ class User
     public function logout()
     {
         if (!$this->_isLogin) {
-            $this->setError('你没有登录');
+            $this->setError(L('你没有登录'));
             return false;
         }
         //设置登录标识

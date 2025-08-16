@@ -18,7 +18,7 @@ class FilesCategory extends Migrator
             $dbPrefix = Config::get('database.connections.' . Config::get('database.default') . '.prefix');
             $tableName = $table->getName();
             \think\facade\Db::execute('drop table if exists ' . $dbPrefix . $tableName);
-//            $table->drop(); // 为什么不用这个方法来删除表，因为在我使用thinkphp6时，think-migrate的composer包并没有对这个方法进行具体实现，所以不能删除表
+//            $table->drop(); // 为什么不用这个方法来删除表，因为在我使用thinkphp6(thinkphp8就没去测有没有这个方法了，直接沿用)时，think-migrate的composer包并没有对这个方法进行具体实现，所以不能删除表
         }
 
         $table

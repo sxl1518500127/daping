@@ -38,7 +38,7 @@ class Common extends Backend
             }
             $file = $this->request->file('laytpUploadFile'); // 获取上传的文件
             if (!$file) {
-                return $this->error('上传失败，请选择需要上传的文件');
+                return $this->error(L('上传失败，请选择需要上传的文件'));
             }
             $fileExt      = strtolower($file->getOriginalExtension());
             $uploadDomain = new UploadDomain();
@@ -50,7 +50,7 @@ class Common extends Backend
              * 不能以斜杆开头
              *  - 因为OSS存储时，不允许以/开头
              */
-            $uploadDir = $this->request->param('dir');
+            $uploadDir = $this->request->param('dir', '');
             $object    = $uploadDir ? $uploadDir . '/' . $saveName : $saveName;//设置了上传目录的上传文件名
             $filePath  = $object; //保存到lt_files中的path
 

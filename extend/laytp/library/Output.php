@@ -15,7 +15,7 @@ class Output extends \think\console\Output
         parent::__construct($driver);
     }
 
-    protected function block($style, $message)
+    protected function block($style, $message): void
     {
         $this->message[] = $message;
     }

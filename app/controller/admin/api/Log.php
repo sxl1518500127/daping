@@ -31,7 +31,7 @@ class Log extends Backend
     {
         $id   = $this->request->param('id');
         $info = $this->model->find($id);
-        return $this->success('获取成功', $info);
+        return $this->success(L('数据获取成功'), $info);
     }
 
 

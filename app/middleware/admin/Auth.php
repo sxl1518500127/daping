@@ -25,7 +25,7 @@ class Auth extends BaseMiddleware
             if (!$initUser) return $this->error(UserServiceFacade::getError(), 10401);
             if (!UserServiceFacade::isLogin()) {
                 if ($request->isAjax()) {
-                    return $this->error('登录信息已过期', 10401);
+                    return $this->error(L('登录信息已过期'), 10401);
                 } else {
                     return redirect('/admin/login.html');
                 }
@@ -43,7 +43,7 @@ class Auth extends BaseMiddleware
                     }
 
                     if (!AuthServiceFacade::hasAuth($userId, $node)) {
-                        return $this->error('无权请求：/' . $node);
+                        return $this->error(L('无权请求：/') . $node);
                     }
                 }
             }

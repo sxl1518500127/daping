@@ -14,6 +14,7 @@ layui.define([
     "button",           // 按钮点击过渡效果组件
     "drawer",           // 抽屉组件
     "react",            // 模拟react的响应式组件，允许注册一些数据，方法，钩子并提供简单的响应式
+    "laytpLang",        // laytp多语言前端部分实现
 ], function (exports) {
     const MOD_NAME = "laytp";
 
@@ -35,7 +36,7 @@ layui.define([
                         if (isTreeTable) {
                             return '<span class="layui-icon layui-icon-circle-dot" style="color:' + laytp.tableFormatter.custom[customIndex] + ';font-size:14px;">' + json['text'][key] + '</span>';
                         } else {
-                            return '<a href="javascript:void(0);" class="laytpClickSearch layerTips layui-icon layui-icon-circle-dot" data-field="' + field + '" data-val="' + value + '" data-text="点击搜索 ' + json['text'][key] + '" data-tipsColor="#393D49" style="color:' + laytp.tableFormatter.custom[customIndex] + ';font-size:14px;">' + json['text'][key] + '</a>';
+                            return '<a href="javascript:void(0);" class="laytpClickSearch layerTips layui-icon layui-icon-circle-dot" data-field="' + field + '" data-val="' + value + '" data-text="' + L('点击搜索') + ' ' + json['text'][key] + '" data-tipsColor="#393D49" style="color:' + laytp.tableFormatter.custom[customIndex] + ';font-size:14px;">' + json['text'][key] + '</a>';
                         }
                     }
                     customIndex++;
@@ -73,7 +74,7 @@ layui.define([
         },
         showImage: function (url) {
             layui.facade.popupDiv({
-                title: '查看图片',
+                title: L('查看图片'),
                 path: "/admin/showImage.html?img_url=" + window.btoa(url)
             });
         },
@@ -83,7 +84,7 @@ layui.define([
                 let i = 1;
                 let valueArr = value.split(','), key;
                 for (key in valueArr) {
-                    html += '<a href="javascript:void(0);" onclick="layui.laytp.tableFormatter.showVideo(\'' + valueArr[key] + '\')" class=\"layui-link\">视频' + i + '</a> ';
+                    html += '<a href="javascript:void(0);" onclick="layui.laytp.tableFormatter.showVideo(\'' + valueArr[key] + '\')" class=\"layui-link\">' + L('视频') + i + '</a> ';
                     i++;
                 }
             }
@@ -91,7 +92,7 @@ layui.define([
         },
         showVideo: function (url) {
             layui.facade.popupDiv({
-                title: '查看视频',
+                title: L('查看视频'),
                 path: "/admin/showVideo.html?video_url=" + window.btoa(url)
             });
         },
@@ -101,7 +102,7 @@ layui.define([
                 let i = 1;
                 let valueArr = value.split(','), key;
                 for (key in valueArr) {
-                    html += '<a href="javascript:void(0);" onclick="layui.laytp.tableFormatter.showAudio(\'' + valueArr[key] + '\')" class=\"layui-link\">音频' + i + '</a> ';
+                    html += '<a href="javascript:void(0);" onclick="layui.laytp.tableFormatter.showAudio(\'' + valueArr[key] + '\')" class=\"layui-link\">' + L('音频') + i + '</a> ';
                     i++;
                 }
             }
@@ -109,7 +110,7 @@ layui.define([
         },
         showAudio: function (url) {
             layui.facade.popupDiv({
-                title: '查看音频',
+                title: L('查看音频'),
                 path: "/admin/showAudio.html?audio_url=" + window.btoa(url)
             });
         },
@@ -119,7 +120,7 @@ layui.define([
                 let i = 1;
                 let valueArr = value.split(','), key;
                 for (key in valueArr) {
-                    html += '<a target="_blank" href="' + valueArr[key] + '" title="点击下载" class="layui-link">文件' + i + '</a> ';
+                    html += '<a target="_blank" href="' + valueArr[key] + '" title="点击下载" class="layui-link">' + L('文件') + i + '</a> ';
                     i++;
                 }
             }
@@ -135,7 +136,7 @@ layui.define([
         let indexes = [];
         if (obj.event === "add") {
             let options = {};
-            options.title = "添 加";
+            options.title = L("添加");
             options.path = facade.compatibleHtmlPath(window.htmlPrefix) + "add.html";
             indexes.push(facade.popupDiv(options));
         } else if (obj.event === "edit") {
@@ -147,17 +148,17 @@ layui.define([
             }
             checkData = checkStatus.data;
             if (checkData.length === 0) {
-                facade.error("请选择数据");
+                facade.error(L("请选择数据"));
                 return false;
             }
             if (checkData.length >= 30) {
-                facade.error("选择数据量过多，最多选择30条数据，总共选择了" + checkData.length + "条数据");
+                facade.error(L("选择数据量过多，最多选择30条数据，总共选择了") + checkData.length + L("条数据"));
                 return false;
             }
             let key;
             for (key in checkData) {
                 indexes.push(facade.popupDiv({
-                    title: "编辑",
+                    title: L("编辑"),
                     path: facade.compatibleHtmlPath(window.htmlPrefix) + "edit.html?id=" + checkData[key].id
                 }));
             }
@@ -170,7 +171,7 @@ layui.define([
             }
             checkData = checkStatus.data;
             if (checkData.length === 0) {
-                facade.error("请选择数据");
+                facade.error(L("请选择数据"));
                 return false;
             }
             let ids = [];
@@ -179,17 +180,17 @@ layui.define([
                 ids.push(checkData[key].id);
             }
             if (isTreeTable) {
-                facade.popupConfirm({ text: "确定删除么?", route: window.apiPrefix + "del", data: { ids: ids } }, function (res) {
+                facade.popupConfirm({ text: L("确定删除么") + "?", route: window.apiPrefix + "del", data: { ids: ids } }, function (res) {
                     if (res.code === 0) {
-                        if (typeof obj.del === "function") {
-                            obj.del();
-                        } else {
-                            funController.tableRender();
-                        }
+                        layui.treeTable.reloadData('laytp-tree-table');
                     }
                 });
             } else {
-                facade.popupConfirm({ text: "确定删除么?", route: window.apiPrefix + "del", data: { ids: ids } });
+                facade.popupConfirm({ text: L("确定删除么") + "?", route: window.apiPrefix + "del", data: { ids: ids } }, function (res) {
+                    if (res.code === 0) {
+                        layui.table.reloadData('laytp-table');
+                    }
+                });
             }
         } else if (obj.event === "search") {
             layui.drawer.open({
@@ -219,7 +220,7 @@ layui.define([
             });
         } else if (obj.event === "recycle") {
             let options = {};
-            options.title = "回收站";
+            options.title = L("回收站");
             options.path = facade.compatibleHtmlPath(window.htmlPrefix) + "recycle.html";
             options.offset = "auto";
             options.width = facade.isMobile() ? '100%' : '90%';
@@ -235,7 +236,7 @@ layui.define([
             }
             checkData = checkStatus.data;
             if (checkData.length === 0) {
-                facade.error("请选择数据");
+                facade.error(L("请选择数据"));
                 return false;
             }
             let key;
@@ -250,7 +251,7 @@ layui.define([
             }).done(function (res) {
                 if (res.code === 0) {
                     parent.funController.tableRender();
-                    funRecycleController.tableRender();
+                    layui.table.reloadData('laytp-recycle-table');
                 }
             });
         } else if (obj.event === "true-del") {
@@ -262,7 +263,7 @@ layui.define([
             }
             checkData = checkStatus.data;
             if (checkData.length === 0) {
-                facade.error("请选择数据");
+                facade.error(L("请选择数据"));
                 return false;
             }
 
@@ -272,7 +273,7 @@ layui.define([
                 ids.push(checkData[key].id);
             }
             facade.popupConfirm({
-                text: "真的在回收站删除么？此次删除将不能还原",
+                text: L("真的在回收站删除么？此次删除将不能还原"),
                 route: window.apiPrefix + "trueDel",
                 data: { ids: ids }
             });
@@ -298,29 +299,38 @@ layui.define([
         let indexes = [];
         if (obj.event === "del") {
             if (isTreeTable) {
-                facade.popupConfirm({ text: "真的删除么?", route: window.apiPrefix + "del", data: { ids: [obj.data.id] } }, function (res) {
+                facade.popupConfirm({ text: L("真的删除么?"), route: window.apiPrefix + "del", data: { ids: [obj.data.id] } }, function (res) {
                     if (res.code === 0) {
-                        obj.del();
+                        layui.treeTable.reloadData('laytp-tree-table');
                     }
                 });
             } else {
-                facade.popupConfirm({ text: "真的删除么?", route: window.apiPrefix + "del", data: { ids: [obj.data.id] } });
+                facade.popupConfirm({ text: L("真的删除么?"), route: window.apiPrefix + "del", data: { ids: [obj.data.id] } }, function (res) {
+                    if (res.code === 0) {
+                        layui.table.reloadData('laytp-table');
+                    }
+                });
             }
         } else if (obj.event === "edit") {
             let options = {};
-            options.title = "编 辑";
+            options.title = L("编辑");
             options.path = facade.compatibleHtmlPath(window.htmlPrefix) + "edit.html?id=" + obj.data.id;
+            indexes.push(facade.popupDiv(options));
+        } else if (obj.event === "detail") {
+            let options = {};
+            options.title = L("查看详情");
+            options.path = facade.compatibleHtmlPath(window.htmlPrefix) + "info.html?id=" + obj.data.id;
             indexes.push(facade.popupDiv(options));
         } else if (obj.event === "restore") {
             facade.ajax({ route: window.apiPrefix + "restore", data: { ids: [obj.data.id] } }).done(function (res) {
                 if (res.code === 0) {
                     parent.funController.tableRender();
-                    funRecycleController.tableRender();
+                    layui.table.reloadData('laytp-recycle-table');
                 }
             });
         } else if (obj.event === "true-del") {
             facade.popupConfirm({
-                text: "真的在回收站删除么？此次删除将不能还原",
+                text: L("真的在回收站删除么？此次删除将不能还原"),
                 route: window.apiPrefix + "trueDel",
                 data: { ids: [obj.data.id] }
             });
@@ -400,7 +410,7 @@ layui.define([
         laytpClickSearch: function () {
             $(document).off("click", ".laytpClickSearch").on("click", ".laytpClickSearch", function () {
                 let field = $(this).data('field');
-                if (!field) facade.error("tab的字段名未定义");
+                if (!field) facade.error(L("字段名未定义"));
                 let value = $(this).data('val');
                 $("#" + field).val(value);
                 layui.form.render('select');
@@ -420,7 +430,7 @@ layui.define([
                 if (childrenLength > 2) {
                     clickObj.parent().parent().remove();
                 } else {
-                    facade.error('请留下这唯一的一行数据');
+                    facade.error(L('请留下这唯一的一行数据'));
                 }
             });
         },
@@ -480,7 +490,7 @@ layui.define([
             $(document).off('mouseover', '.layerTips').on('mouseover', '.layerTips', function () {
                 let obj = $(this);
                 let color = (typeof obj.data('color') != 'undefined') ? obj.data('color') : '#3595CC';
-                let time = (typeof obj.data('time') != 'undefined') ? obj.data('time') : 5000;
+                let time = (typeof obj.data('time') != 'undefined') ? obj.data('time') : 0;
                 let text = $(this).data('text');
                 tipsIndex = layui.layer.tips(text, this, {
                     tips: [4, color]
@@ -530,7 +540,7 @@ layui.define([
             $(document).ready(function () {
                 if (lockScreenStatus === "locked") {
                     layui.facade.popupDiv({
-                        title: '锁屏',
+                        title: L('锁屏'),
                         path: '/admin/lockScreen.html',
                         shade: 0.5
                     });
@@ -538,11 +548,11 @@ layui.define([
             });
 
             $(document).on('click', '#lockScreen', function () {
-                layui.layer.confirm('锁屏后，需要使用登录密码解锁，确定锁屏么?', { title: "锁屏确认继续", skin: "laytp" }, function (index) {
+                layui.layer.confirm(L('锁屏后，需要使用登录密码解锁，确定锁屏么?'), { title: L("锁屏确认继续"), skin: "laytp" }, function (index) {
                     layui.layer.close(index);
                     localStorage.setItem("laytpLockScreen", "locked");
                     layui.facade.popupDiv({
-                        title: '锁屏',
+                        title: L('锁屏'),
                         path: '/admin/lockScreen.html',
                         shade: 0.5
                     });

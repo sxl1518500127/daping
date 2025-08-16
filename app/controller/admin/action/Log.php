@@ -40,7 +40,7 @@ class Log extends Backend
         } else {
             $data = $data->select()->toArray();
         }
-        return $this->success('数据获取成功', $data);
+        return $this->success(L('数据获取成功'), $data);
     }
 
     //查看详情
@@ -48,7 +48,7 @@ class Log extends Backend
     {
         $id   = $this->request->param('id');
         $info = $this->model->find($id);
-        return $this->success('获取成功', $info);
+        return $this->success(L('数据获取成功'), $info);
     }
 
     //回收站
@@ -60,7 +60,7 @@ class Log extends Backend
         $data  = $this->model->onlyTrashed()
             ->with(['adminUser'])
             ->order($order)->where($where)->paginate($limit)->toArray();
-        return $this->success('回收站数据获取成功', $data);
+        return $this->success(L('数据获取成功'), $data);
     }
 
 

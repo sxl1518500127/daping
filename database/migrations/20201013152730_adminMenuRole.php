@@ -40,6 +40,7 @@ class AdminMenuRole extends Migrator
         $table
             ->addColumn('admin_menu_id', 'integer', ['length' => 11, 'default' => 0, 'comment' => '菜单ID'])
             ->addColumn('admin_role_id', 'integer', ['length' => 11, 'default' => 0, 'comment' => '角色ID'])
+            ->addIndex('admin_role_id')
             ->create();
     }
 }

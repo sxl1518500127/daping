@@ -20,7 +20,7 @@ layui.define(["jquery"], function (exports) {
                 "    <i id=\"{{d.name}}_i\" class='{{d.value}}'></i>\n" +
                 "</div>\n" +
                 "<div class=\"layui-inline\">\n" +
-                "    <a class=\"laytp-btn laytp-btn-primary laytp-btn-md\" id=\"select-icon-{{d.name}}\" data-parentElem=\"{{d.parentElem}}\">选择图标</a>\n" +
+                "    <a class=\"laytp-btn laytp-btn-primary laytp-btn-md\" id=\"select-icon-{{d.name}}\" data-parentElem=\"{{d.parentElem}}\">{{L('选择图标')}}</a>\n" +
                 "</div>";
 
             return layui.laytpl(template).render(options);

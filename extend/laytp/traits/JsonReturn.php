@@ -34,7 +34,7 @@ trait JsonReturn
 //        return json($result);
 
         //记录Api请求日志
-        if (app('http')->getName() === 'api') {
+        if (str_starts_with(request()->pathinfo(), 'api.')) {
             ApiLog::create([
                 'rule'           => request()->url(),
                 'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
@@ -72,7 +72,7 @@ trait JsonReturn
         ];
 
         //记录Api请求日志
-        if (app('http')->getName() === 'api') {
+        if (str_starts_with(request()->pathinfo(), 'api.')) {
             ApiLog::create([
                 'rule'           => request()->url(),
                 'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),

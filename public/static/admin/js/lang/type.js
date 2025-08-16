@@ -1,0 +1,113 @@
+layui.use(["laytp"], function () {
+    // 先渲染一遍模板引擎，实现多语言
+    layui.laytpl($("#appTemplate").html()).render({},function(string) {
+        $("#app").html(string);
+        //渲染表单元素
+        layui.form.render();
+        layui.laytpForm.render();
+
+        const funController = {};
+        //静态页面地址前缀
+        window.htmlPrefix = facade.compatibleHtmlPath("/admin/lang/type/");
+        //后端接口地址前缀
+        window.apiPrefix  = facade.compatibleApiRoute("/admin.lang.type/");
+
+        //表格渲染
+        funController.tableRender = function (where, page) {
+            layui.table.render({
+                elem: "#laytp-table"
+                , text: {none:L('无数据')}
+                , limit: facade.getLimit('/admin/lang/type/')
+                , headers: layui.context.get('ajaxHeaders')
+                , id: "laytp-table"
+                , url: facade.url("/admin.lang.type/index",{paging:1})
+                , toolbar: "#default-toolbar"
+                , defaultToolbar: layui.laytpTable.defaultToolbar()
+                , where: where
+                , method: "GET"
+                , cellMinWidth: 120
+                , skin: 'line'
+                , height: 'full-30'
+                , loading: false
+                , page: layui.laytpTable.pageFormatShow(page)
+                , parseData: function (res) { //res 即为原始返回的数据
+                    layui.laytpTable.setLimit('/admin/lang/type/', res.data.per_page);
+                    return facade.parseTableData(res, true);
+                }
+                , done: function(res, curr, count, origin){
+                    layui.laytpTable.done(res, curr, count, origin, 'laytp-table');
+                }
+                , cols: [[
+                    {type:'checkbox',fixed:'left'}
+                    ,{field:'id',title:L('ID'),align:'center',width:80,fixed:'left'}
+                    ,{field:'name',title:L('语言名'),align:'center'}
+                    ,{field:'file_name',title:L('语言标识'),align:'center'}
+                    ,{field:'status',title:L('启用状态'),align:'center',templet:function(d){
+                        return laytpForm.tableForm.switch("status", d, {
+                            "open": {"value": 1, "text": L("启用")},
+                            "close": {"value": 2, "text": L("禁用")}
+                        });
+                    }}
+                    ,{field:'is_default',title:L('是否默认'),align:'center',templet:function(d){
+                        return laytpForm.tableForm.switch("is_default", d, {
+                            "open": {"value": 1, "text": L("默认")},
+                            "close": {"value": 2, "text": L("非默认")}
+                        });
+                    }}
+                    ,{field:'create_time',title:L('创建时间'),align:'center'}
+                    ,{field:'operation',title:L('操作'),align:'center',toolbar:'#default-bar',width:160,fixed:'right'}
+                ]]
+            });
+
+            //监听数据表格顶部左侧按钮点击事件
+            layui.table.on("toolbar(laytp-table)", function (obj) {
+                //默认按钮点击事件，包括添加按钮和回收站按钮
+                var defaultTableToolbar = layui.context.get("defaultTableToolbar");
+                if (defaultTableToolbar.indexOf(obj.event) !== -1) {
+                    laytp.tableToolbar(obj);
+                } else {
+                    // //自定义按钮点击事件
+                    // switch(obj.event){
+                    // //自定义按钮点击事件
+                    // case "":
+                    //
+                    //     break;
+                    // }
+                }
+            });
+
+            //监听数据表格[操作列]按钮点击事件
+            layui.table.on("tool(laytp-table)", function (obj) {
+                var defaultTableTool = layui.context.get("defaultTableTool");
+                if (defaultTableTool.indexOf(obj.event) !== -1) {
+                    laytp.tableTool(obj);
+                } else {
+                    // //自定义按钮点击事件
+                    // switch(obj.event){
+                    // //自定义按钮点击事件
+                    // case "":
+                    //
+                    //     break;
+                    // }
+                }
+            });
+
+            //监听表头排序事件
+            layui.table.on('sort(laytp-table)', function(obj){
+                layui.table.reloadData('laytp-table', {
+                    initSort: obj //记录初始排序，如果不设的话，将无法标记表头的排序状态。
+                    , where: {
+                        "order_param" : {
+                            "field" : obj.field,
+                            "type" : obj.type
+                        }
+                    }
+                });
+            });
+        };
+
+        funController.tableRender();
+
+        window.funController = funController;
+    });
+});

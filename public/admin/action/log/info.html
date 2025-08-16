@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>编辑页面</title>
+</head>
+<body>
+<div id="app"></div>
+<script type="text/html" id="appTemplate">
+    <form class="layui-form" lay-filter="layui-form">
+        <input type="hidden" name="id" value="{{= d.id }}" />
+        <div class="mainBox">
+            <div class="main-container">
+                <div class="layui-form-item">
+                    <label class="layui-form-label" title="{{L('ID')}}">{{L('ID')}}</label>
+                    <div class="layui-input-block">
+                        <div class="layui-form-mid layui-text">{{d.id}}</div>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label" title="{{L('操作者')}}">{{L('操作者')}}</label>
+                    <div class="layui-input-block">
+                        <div class="layui-form-mid layui-text">{{d.admin_id}}</div>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label" title="{{L('路由规则')}}">{{L('路由规则')}}</label>
+                    <div class="layui-input-block">
+                        <div class="layui-form-mid layui-text">{{d.rule}}</div>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label" title="{{L('操作菜单')}}">{{L('操作菜单')}}</label>
+                    <div class="layui-input-block">
+                        <div class="layui-form-mid layui-text">{{d.menu}}</div>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label" title="{{L('body参数')}}">{{L('body参数')}}</label>
+                    <div class="layui-input-block">
+                        <textarea name="request_header" class="layui-textarea" rows="10">{{d.request_body}}</textarea>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label" title="{{L('header参数')}}">{{L('header参数')}}</label>
+                    <div class="layui-input-block">
+                        <textarea name="request_header" class="layui-textarea" rows="10">{{d.request_header}}</textarea>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label" title="{{L('IP')}}">{{L('IP')}}</label>
+                    <div class="layui-input-block">
+                        <div class="layui-form-mid layui-text">{{d.ip}}</div>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label" title="{{L('创建时间')}}">{{L('创建时间')}}</label>
+                    <div class="layui-input-block">
+                        <div class="layui-form-mid layui-text">{{d.create_time}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</script>
+<script>
+    if(localStorage.getItem("staticDomain")){
+        document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
+    }else{
+        document.write("<link rel='stylesheet' href='/static/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
+        document.write("<script src='/static/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='/static/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
+    }
+</script>
+<script>
+    layui.use(['laytp'],function(){
+        let form = layui.form;
+        let $ = layui.jquery;
+        //获取参数ID
+        var id = facade.getUrlParam('id');
+        if(!id){
+            facade.error(L('参数ID不能为空'));
+            return false;
+        }
+
+        //获取数据，渲染到对应的节点上
+        facade.ajax({
+            route: "/admin.action.log/info",
+            data: {id: id},
+            successAlert: false,
+            showLoading: true
+        }).done(function(res){
+            if(res.code === 0){
+                layui.laytpl($("#appTemplate").html()).render(res.data,function(string){
+                    $("#app").html(string);
+                    layui.laytpForm.render();
+                    form.render();
+                });
+            }
+        });
+    })
+</script>
+</body>
+</html>

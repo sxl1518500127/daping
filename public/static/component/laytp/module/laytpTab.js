@@ -540,9 +540,9 @@ layui.define(['jquery', 'element'], function(exports) {
 
 		title += '</ul>';
 		content += '</div>';
-		control += '<dd id="closeThis"><a href="javascript:void(0);">关 闭 当 前</a></dd>'
-		control += '<dd id="closeOther"><a href="javascript:void(0);">关 闭 其 他</a></dd>'
-		control += '<dd id="closeAll"><a href="javascript:void(0);">关 闭 全 部</a></dd>'
+		control += '<dd id="closeThis"><a href="javascript:void(0);">' + L('关 闭 当 前') + '</a></dd>'
+		control += '<dd id="closeOther"><a href="javascript:void(0);">' + L('关 闭 其 他') + '</a></dd>'
+		control += '<dd id="closeAll"><a href="javascript:void(0);">' + L('关 闭 全 部') + '</a></dd>'
 		control += '</dl></li></ul></li></div>';
 
 		tab += title;
@@ -583,7 +583,7 @@ layui.define(['jquery', 'element'], function(exports) {
 				var currentId = currentTab.attr("lay-id");
 				tabDelete(option.elem, currentId, option.closeEvent, option);
 			} else {
-				layer.msg("当前页面不允许关闭", {
+				layer.msg(L("当前页面不允许关闭"), {
 					icon: 3,
 					time: 800
 				})
@@ -625,7 +625,7 @@ layui.define(['jquery', 'element'], function(exports) {
 				var currentId = currentTab.attr("lay-id");
 				tabDelete(option.elem, currentId, option.closeEvent, option);
 			} else {
-				layer.msg("当前页面不允许关闭", {
+				layer.msg(L("当前页面不允许关闭"), {
 					icon: 3,
 					time: 800
 				})

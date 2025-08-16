@@ -2,61 +2,63 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>编辑页面</title>
+    <title>{{L('编辑页面')}}</title>
 </head>
 <body>
-<script type="text/html" id="form">
+<div id="app"></div>
+<script type="text/html" id="appTemplate">
+	<form class="layui-form" lay-filter="layui-form">
     <input type="hidden" name="id" value="{{= d.id }}" />
     <div class="mainBox">
         <div class="main-container">
             <div class="main-container">
 				<div class="layui-form-item">
-    				<label class="layui-form-label" title="邮箱">邮箱</label>
+    				<label class="layui-form-label" title="{{L('邮箱')}}">{{L('邮箱')}}</label>
     				<div class="layui-input-block">
-            			<input autocomplete="off" type="text" name="email" id="email" placeholder="请输入邮箱" value="{{=d.email}}" class="layui-input" lay-verify="email">
+            			<input autocomplete="off" type="text" name="email" id="email" placeholder="{{L('请输入邮箱')}}" value="{{=d.email}}" class="layui-input" lay-verify="email">
     				</div>
 				</div>
 
 				<div class="layui-form-item">
-    				<label class="layui-form-label" title="密码">密码</label>
+    				<label class="layui-form-label" title="{{L('密码')}}">{{L('密码')}}</label>
     				<div class="layui-input-block">
-            			<input autocomplete="off" type="password" name="password" id="password" placeholder="请输入密码，留空表示不修改" class="layui-input" lay-verify="">
+            			<input autocomplete="off" type="password" name="password" id="password" placeholder="{{L('请输入密码')}}，{{L('留空表示不修改')}}" class="layui-input" lay-verify="">
     				</div>
 				</div>
 
 				<div class="layui-form-item">
-    				<label class="layui-form-label" title="重复密码">重复密码</label>
+    				<label class="layui-form-label" title="{{L('重复密码')}}">{{L('重复密码')}}</label>
     				<div class="layui-input-block">
-            			<input autocomplete="off" type="password" name="re_password" id="re_password" placeholder="请输入密码，留空表示不修改" class="layui-input" lay-verify="">
+            			<input autocomplete="off" type="password" name="re_password" id="re_password" placeholder="{{L('请输入密码')}}，{{L('留空表示不修改')}}" class="layui-input" lay-verify="">
     				</div>
 				</div>
 
 				<div class="layui-form-item">
-    				<label class="layui-form-label" title="昵称">昵称</label>
+    				<label class="layui-form-label" title="{{L('昵称')}}">{{L('昵称')}}</label>
     				<div class="layui-input-block">
-            			<input autocomplete="off" type="text" name="nickname" id="nickname" placeholder="请输入昵称" value="{{=d.nickname}}" class="layui-input" lay-verify="">
+            			<input autocomplete="off" type="text" name="nickname" id="nickname" placeholder="{{L('请输入昵称')}}" value="{{=d.nickname}}" class="layui-input" lay-verify="">
     				</div>
 				</div>
 
 				<div class="layui-form-item">
-    				<label class="layui-form-label" title="性别">性别</label>
+    				<label class="layui-form-label" title="{{L('性别')}}">{{L('性别')}}</label>
     				<div class="layui-input-block">
-            			<input type="radio" name="sex" id="sex-1" value="1" title="男" {{#if (d.sex == '1'){ }}checked="checked"{{# } }} />
-						<input type="radio" name="sex" id="sex-2" value="2" title="女" {{#if (d.sex == '2'){ }}checked="checked"{{# } }} />
+            			<input type="radio" name="sex" id="sex-1" value="1" title="{{L('男')}}" {{#if (d.sex == '1'){ }}checked="checked"{{# } }} />
+						<input type="radio" name="sex" id="sex-2" value="2" title="{{L('女')}}" {{#if (d.sex == '2'){ }}checked="checked"{{# } }} />
     				</div>
 				</div>
 
 				<div class="layui-form-item">
-    				<label class="layui-form-label" title="vip到期时间">vip到期时间</label>
+    				<label class="layui-form-label" title="{{L('vip到期时间')}}">{{L('vip到期时间')}}</label>
     				<div class="layui-input-block">
             			<input type="text" class="layui-input laydate"
             name="vip_time" id="vip_time" data-type="datetime"
-            autocomplete="off" placeholder="请选择vip到期时间" value="{{=d.vip_time}}" lay-verify="" />
+            autocomplete="off" placeholder="{{L('请选择vip到期时间')}}" value="{{=d.vip_time}}" lay-verify="" />
     				</div>
 				</div>
 
 				<div class="layui-form-item">
-    				<label class="layui-form-label" title="头像">头像</label>
+    				<label class="layui-form-label" title="{{L('头像')}}">{{L('头像')}}</label>
     				<div class="layui-input-block">
             			<div class="laytpUpload"
                              data-name="avatar_pic"
@@ -70,11 +72,11 @@
 				</div>
 
 				<div class="layui-form-item">
-    				<label class="layui-form-label" title="账号状态">账号状态</label>
+    				<label class="layui-form-label" title="{{L('账号状态')}}">{{L('账号状态')}}</label>
     				<div class="layui-input-block">
             			<!-- 隐藏域设置开关未选中时需要传递的参数值 -->
                         <input type="hidden" name="status" id="status-2" value="2" />
-                        <input type="checkbox" name="status" id="status-1" lay-skin="switch" lay-text="正常|锁定" value="1" {{# if(1 == d.status){ }}checked="checked"{{# } }} />
+                        <input type="checkbox" name="status" id="status-1" lay-skin="switch" lay-text="{{L('正常')}}|{{L('锁定')}}" value="1" {{# if(1 == d.status){ }}checked="checked"{{# } }} />
     				</div>
 				</div>
             </div>
@@ -84,16 +86,16 @@
         <div class="button-container">
             <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="laytp-form">
                 <i class="layui-icon layui-icon-ok"></i>
-                提交
+				{{L('提交')}}
             </button>
             <button type="reset" class="laytp-btn laytp-btn-sm">
                 <i class="layui-icon layui-icon-refresh"></i>
-                重置
+				{{L('重置')}}
             </button>
         </div>
     </div>
+	</form>
 </script>
-<form class="layui-form" lay-filter="layui-form"></form>
 <script>
     if(localStorage.getItem("staticDomain")){
         document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
@@ -124,8 +126,8 @@
             showLoading: true
         }).done(function(res){
             if(res.code === 0){
-                layui.laytpl($("#form").html()).render(res.data,function(string){
-                    $("form").html(string);
+                layui.laytpl($("#appTemplate").html()).render(res.data,function(string){
+                    $("#app").html(string);
                     layui.laytpForm.render();
                     form.render();
                 });

@@ -23,7 +23,7 @@ class ApiLog extends Migrator
             ->addColumn('request_header', 'text', ['comment' => 'header参数'])
             ->addColumn('ip', 'string', ['limit' => 255, 'default' => '', 'comment' => 'ip'])
             ->addColumn('status_code', 'string', ['limit' => 255, 'default' => '', 'comment' => '返回状态码'])
-            ->addColumn('response_body', 'string', ['limit' => 255, 'default' => '', 'comment' => '返回内容'])
+            ->addColumn('response_body', 'text', ['comment' => '返回内容'])
             ->addColumn('create_time', 'datetime', ['null' => 1, 'comment' => '创建时间'])
         ;
 

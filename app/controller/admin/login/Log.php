@@ -47,7 +47,7 @@ class Log extends Backend
         } else {
             $data = $data->select()->toArray();
         }
-        return $this->success('数据获取成功', $data);
+        return $this->success(L('数据获取成功'), $data);
     }
 
 
@@ -55,8 +55,8 @@ class Log extends Backend
     public function info()
     {
         $id   = $this->request->param('id');
-        $info = $this->model->find($id);
-        return $this->success('获取成功', $info);
+        $info = $this->model->with(['adminUser'])->find($id);
+        return $this->success(L('数据获取成功'), $info);
     }
 
 
@@ -70,7 +70,7 @@ class Log extends Backend
             ->where($where)
             ->with(['adminUser'])
             ->order($order)->paginate($limit)->toArray();
-        return $this->success('回收站数据获取成功', $data);
+        return $this->success(L('数据获取成功'), $data);
     }
 
 

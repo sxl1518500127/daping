@@ -40,8 +40,9 @@ layui.define(["jquery","layer"], function (exports) {
 		style += '.layui-fixbar li {background-color:' + color + '!important}';
 		style += '.laytp-btn-primary {background-color:' + color + '!important}';
 		style += '.layui-input:hover,.layui-textarea:hover {border-color: ' + color + '!important;}'
-		style += '.layui-input:focus,.layui-textarea:focus {border-color: ' + color + '!important;}'
-		style += '.layui-laypage input:focus,.layui-laypage select:focus{border-color:' + color + '!important;}'
+		style += 'body .layui-input:focus {border-color: ' + color + '!important;}'
+		style += 'body .layui-textarea:focus {border-color: ' + color + '!important;}'
+		style += 'body .layui-laypage input:focus,.layui-laypage select:focus{border-color:' + color + '!important;}'
 		style += 'xm-select:hover{border-color: ' + color + '!important;}'
 		style += 'xm-select > .xm-tips{color:#c6c6c6!important;font-size:14px;}'
 		style += '.layui-form-checkbox[lay-skin=primary]:hover span {background-color: initial;}'
@@ -59,9 +60,10 @@ layui.define(["jquery","layer"], function (exports) {
         style += '.layui-progress-bar{background-color:'+color+'!important}';
 		style += '.layui-elem-quote{border-left: 5px solid '+ color +'!important}';
 		style += '.layui-timeline-axis{color:' + color + '!important}';
-		style += '.layui-laydate .layui-this{background-color:'+color+'!important}';
+		style += '.layui-laydate .layui-laydate-content td.layui-this div{background-color:'+color+'!important}';
 		style += '.layui-laydate-content td.laydate-day-now{color:'+color+'!important}';
 		style += '.layui-laydate-content td.laydate-day-now:after{border-color:'+color+'!important}';
+		style += 'body .layui-laydate-linkage .layui-laydate-content td.laydate-selected>div{background-color:'+second+'!important}';
 		style += '.laytp-this,.laytp-text{color:' + color + '!important}';
 		style += '.laytp-back{background-color:'+ color +'!important}';
 		style += '.laytp-collapsed-pe{background-color:'+color+'!important}'
@@ -90,14 +92,16 @@ layui.define(["jquery","layer"], function (exports) {
 		style += '.light-theme .laytp-nav-tree .layui-this a:hover,.light-theme .laytp-nav-tree .layui-this,.light-theme .laytp-nav-tree .layui-this a {background-color:'+second+'!important;color:'+color+'!important;}'
 		style += '.light-theme .laytp-nav-tree .layui-this{ border-right: 3px solid '+color+'!important}'
 		style += '.loader:after {background:'+color+'}'
-		style += '.layui-laydate .layui-this, .layui-laydate .layui-this>div{background:'+color+'!important}'
+		// style += 'body .layui-table-cell {white-space:normal;}'
+		// style += 'body .layui-table-cell {white-space:normal;height:72px;}'
 		if(this.autoHead === true || this.autoHead === "true"){
 			style += '.laytp-admin.banner-layout .layui-header .layui-logo,.laytp-admin .layui-header{border:none;background-color:' + color + '!important;}.laytp-admin.banner-layout .layui-header .layui-logo .title,.laytp-admin .layui-header .layui-nav .layui-nav-item>a{color:whitesmoke!important;}';
 			style += '.laytp-admin.banner-layout .layui-header{ box-shadow: 2px 0 6px rgb(0 21 41 / 35%) }'
 			style += '.laytp-admin .layui-header .layui-layout-control .layui-this *,.laytp-admin.banner-layout .layui-header .layui-layout-control .layui-this *{ background-color: rgba(0,0,0,.1)!important;}'
 		}
     	style += '.menu-search-list li:hover,.menu-search-list li.this{background-color:'+ color +'}';
-		style += '.layui-table-checked{background-color:' + tableChecked + '!important}'
+		style += '.layui-table-checked{background-color:' + tableChecked + '!important}';
+		style += 'body .layui-form-mid{padding:2px 0!important}';
         var colorPane = $("#laytp-admin-color");
 		if(colorPane.length>0){
 			colorPane.html(style);

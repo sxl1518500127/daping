@@ -150,7 +150,7 @@ layui.define([
                         try{
                             data.field[id] = $(item)[0].contentWindow.getEditorContent();//这一句不能省略，否则第一次提交表单时会获取不到值
                         }catch (e) {
-                            throw new Error(type + '编辑器未初始化完成，请勿提交表单');
+                            throw new Error(type + L('编辑器未初始化完成，请勿提交表单'));
                         }
                     }
 
@@ -162,7 +162,7 @@ layui.define([
                             try{
                                 data.field[id+"_html"] = $(item)[0].contentWindow.getHtmlContent();//这一句不能省略，否则第一次提交表单时会获取不到值
                             }catch (e) {
-                                throw new Error('meditor编辑器未初始化完成，请勿提交表单');
+                                throw new Error(type + L('编辑器未初始化完成，请勿提交表单'));
                             }
                         }
                     }
@@ -234,7 +234,7 @@ layui.define([
 
         //layer提示操作成功
         success: function (text) {
-            layui.notice.success(text);
+            top.layui.notice.success(text);
         },
 
         /**
@@ -244,8 +244,7 @@ layui.define([
          * @param callback  点击确定后的匿名回调函数
          */
         error: function (text, title, callback) {
-            console.info(text);
-            layui.notice.error(text);
+            top.layui.notice.error(text);
             // if (title === undefined) {
             //     title = "错误提示信息"
             // }
@@ -267,7 +266,7 @@ layui.define([
         //layer提示框
         alert: function (text, title, callback) {
             if (title === undefined) {
-                title = "提示信息"
+                title = L("提示信息")
             }
             layui.layer.alert(text, {
                 closeBtn: 0
@@ -350,6 +349,13 @@ layui.define([
             top.location.href = url;
         },
 
+        //设置请求头
+        setAjaxHeaders: function(key, value){
+            var ajaxHeaders = layui.context.get("ajaxHeaders");
+            ajaxHeaders[key] = value;
+            layui.context.put("ajaxHeaders", ajaxHeaders);
+        },
+
         /**
          * ajax封装
          * @param options
@@ -417,7 +423,7 @@ layui.define([
                 dataType: options.dataType,//此参数是指定将ajax请求返回的字符串结果转换为json对象
                 success: function(res, statusText, xhr){
                     if (xhr.status === 204) {
-                        facade.error("后端接口没有返回结果", "异常提示");
+                        facade.error(L("后端接口没有返回结果"), L("异常提示"));
                     }
                     if (res.code === 10401) {
                         layui.popup.failure(res["msg"],function(){
@@ -438,12 +444,12 @@ layui.define([
                 error: function (xhr) {
                     if(options.exceptionAlert){
                         if(xhr.status === 0){
-                            facade.error('Ajax请求【' + options.url + '】时出现网络错误');
+                            facade.error(L('Ajax请求')+'【' + options.url + '】'+L('时出现网络错误'));
                         }else{
                             if (xhr["responseJSON"] === undefined) {
                                 facade.error(xhr["responseText"]);
                             } else {
-                                facade.error("[Message:]" + xhr["responseJSON"]["message"] + "<br /><br />[File:]" + xhr["responseJSON"]["traces"][0]["file"] + "<br /><br />[Line:]" + xhr["responseJSON"]["traces"][0]["line"], "异常提示");
+                                facade.error("[Message:]" + xhr["responseJSON"]["message"] + "<br /><br />[File:]" + xhr["responseJSON"]["traces"][0]["file"] + "<br /><br />[Line:]" + xhr["responseJSON"]["traces"][0]["line"], L("异常提示"));
                             }
                         }
                     }
@@ -591,7 +597,7 @@ layui.define([
         //修改浏览器地址栏地址和标题栏标题
         editHistory: function (url) {
             let stateObject = {};
-            let title = "LayTp2.0极速后台开发框架";
+            let title = L("LayTp极速后台开发框架");
             history.replaceState(stateObject, title, url);
         },
 
@@ -640,7 +646,7 @@ layui.define([
                 }
             }
             if(!options.width){
-                options.width = facade.isMobile()?'100%':'60%';
+                options.width = facade.isMobile()?'100%':'70%';
             }
             if(!options.height){
                 options.height = facade.isMobile()?'100%':'100%';
@@ -728,13 +734,13 @@ layui.define([
          */
         popupConfirm: function (options, callback) {
             if (!options.url && !options.route) {
-                facade.error("facade.popupConfirm()没有设置options.url和options.route");
+                facade.error(L("facade.popupConfirm()没有设置options.url和options.route"));
                 return false;
             }
             if (options.params === undefined) {
                 options.params = {};
             }
-            let layerConfirm = layui.layer.confirm(options.text, {title: "确认继续", skin: "laytp"}, function () {
+            let layerConfirm = layui.layer.confirm(options.text, {title: L("确认继续"), skin: "laytp", btn: [L('确定'), L('取消')]}, function () {
                 facade.ajax({route: options.route, url: options.url, data: options.data, showLoading: true}).done(function (res) {
                     if (res.code === 0) {
                         if (typeof callback === "function") {
@@ -805,7 +811,7 @@ layui.define([
          */
         parseTableData: function (res, isPage) {
             if(!res){
-                facade.error('接口返回结果为空');
+                facade.error(L('接口返回结果为空'));
                 return false;
             }
             if(res.code === 10401){
@@ -893,7 +899,7 @@ layui.define([
                     // 创建a链接
                     var a = document.createElement('a');
                     a.href = blobUrl;
-                    a.download = imgTitle || '下载图片'; // 设置图片名称
+                    a.download = imgTitle || L('下载图片'); // 设置图片名称
                     // 触发a链接点击事件，浏览器开始下载文件
                     a.click();
                 });

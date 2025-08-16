@@ -5,51 +5,53 @@
     <title>编辑用户</title>
 </head>
 <body>
-<script type="text/html" id="form">
+<div id="app"></div>
+<script type="text/html" id="appTemplate">
+    <form class="layui-form" lay-filter="layui-form">
     <input type="hidden" name="id" value="{{ d.id }}" />
     <div class="mainBox">
         <div class="main-container">
             <div class="main-container">
                 <div class="layui-form-item">
-                    <label class="layui-form-label"><text title="必填项" style="color:red;">*</text>用户名</label>
+                    <label class="layui-form-label" title="{{L('用户名')}}"><text title="{{L('必填项')}}" style="color:red;">*</text> {{L('用户名')}}</label>
                     <div class="layui-input-block">
-                        <input type="text" name="username" value="{{ d.username }}" lay-verify="required" autocomplete="off" placeholder="请输入用户名" class="layui-input">
+                        <input type="text" name="username" value="{{ d.username }}" lay-verify="required" autocomplete="off" placeholder="{{L('请输入用户名')}}" class="layui-input">
                     </div>
                 </div>
                 <div class="layui-form-item">
-                    <label class="layui-form-label"><text title="必填项" style="color:red;">*</text>昵称</label>
+                    <label class="layui-form-label" title="{{L('昵称')}}"><text title="{{L('必填项')}}" style="color:red;">*</text> {{L('昵称')}}</label>
                     <div class="layui-input-block">
-                        <input type="text"  name="nickname" value="{{ d.nickname }}" lay-verify="required" autocomplete="off" placeholder="请输入昵称" class="layui-input">
+                        <input type="text" name="nickname" value="{{ d.nickname }}" lay-verify="required" autocomplete="off" placeholder="{{L('请输入昵称')}}" class="layui-input">
                     </div>
                 </div>
                 <div class="layui-form-item">
-                    <label class="layui-form-label">密码</label>
+                    <label class="layui-form-label" title="{{L('密码')}}">{{L('密码')}}</label>
                     <div class="layui-input-block">
-                        <input type="password" name="password" autocomplete="off" placeholder="请输入密码" class="layui-input">
+                        <input type="password" name="password" autocomplete="off" placeholder="{{L('请输入密码')}}，{{L('留空表示不修改')}}" class="layui-input">
                     </div>
                 </div>
                 <div class="layui-form-item">
-                    <label class="layui-form-label">重复密码</label>
+                    <label class="layui-form-label" title="{{L('重复密码')}}">{{L('重复密码')}}</label>
                     <div class="layui-input-block">
-                        <input type="password" name="re_password" autocomplete="off" placeholder="请输入重复密码" class="layui-input">
+                        <input type="password" name="re_password" autocomplete="off" placeholder="{{L('请输入重复密码')}}，{{L('留空表示不修改')}}" class="layui-input">
                     </div>
                 </div>
                 <div class="layui-form-item">
-                    <label class="layui-form-label">账号状态</label>
+                    <label class="layui-form-label" title="{{L('账号状态')}}">{{L('账号状态')}}</label>
                     <div class="layui-input-block">
-                        <input type="radio" name="status" value="1" title="正常" {{# if(d.status===1){ }}checked="checked"{{# } }} />
-                        <input type="radio" name="status" value="2" title="禁用" {{# if(d.status===2){ }}checked="checked"{{# } }} />
+                        <input type="radio" name="status" value="1" title="{{L('正常')}}" {{# if(d.status===1){ }}checked="checked"{{# } }} />
+                        <input type="radio" name="status" value="2" title="{{L('禁用')}}" {{# if(d.status===2){ }}checked="checked"{{# } }} />
                     </div>
                 </div>
                 <div class="layui-form-item">
-                    <label class="layui-form-label">是否超管</label>
+                    <label class="layui-form-label" title="{{L('是否超管')}}">{{L('是否超管')}}</label>
                     <div class="layui-input-block">
-                        <input type="radio" name="is_super_manager" value="1" title="是" {{# if(d.is_super_manager===1){ }}checked="checked"{{# } }} />
-                        <input type="radio" name="is_super_manager" value="2" title="否" {{# if(d.is_super_manager===2){ }}checked="checked"{{# } }} />
+                        <input type="radio" name="is_super_manager" value="1" title="{{L('是')}}" {{# if(d.is_super_manager===1){ }}checked="checked"{{# } }} />
+                        <input type="radio" name="is_super_manager" value="2" title="{{L('否')}}" {{# if(d.is_super_manager===2){ }}checked="checked"{{# } }} />
                     </div>
                 </div>
                 <div class="layui-form-item">
-                    <label class="layui-form-label">头像</label>
+                    <label class="layui-form-label" title="{{L('头像')}}">{{L('头像')}}</label>
                     <div class="layui-input-block">
                         <div class="laytpUpload"
                              data-name="avatar"
@@ -61,7 +63,7 @@
                     </div>
                 </div>
                 <div class="layui-form-item">
-                    <label class="layui-form-label">角色</label>
+                    <label class="layui-form-label" title="{{L('角色')}}">{{L('角色')}}</label>
                     <div class="layui-input-block">
                         <div class="xmSelect"
                              data-name="role_ids"
@@ -82,16 +84,16 @@
         <div class="button-container">
             <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="laytp-form">
                 <i class="layui-icon layui-icon-ok"></i>
-                提交
+                {{L('提交')}}
             </button>
             <button type="reset" class="laytp-btn laytp-btn-sm">
                 <i class="layui-icon layui-icon-refresh"></i>
-                重置
+                {{L('重置')}}
             </button>
         </div>
     </div>
+    </form>
 </script>
-<form class="layui-form" lay-filter="layui-form"></form>
 <script>
     if(localStorage.getItem("staticDomain")){
         document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
@@ -110,7 +112,7 @@
         //获取参数ID
         var id = facade.getUrlParam('id');
         if(!id){
-            facade.error('参数ID不能为空');
+            facade.error(L('参数ID不能为空'));
             return false;
         }
 
@@ -122,8 +124,8 @@
             showLoading: true
         }).done(function(res){
             if(res.code === 0){
-                layui.laytpl($("#form").html()).render(res.data,function(string){
-                    $("form").html(string);
+                layui.laytpl($("#appTemplate").html()).render(res.data,function(string){
+                    $("#app").html(string);
                     layui.laytpForm.render();
                     form.render();
                 });

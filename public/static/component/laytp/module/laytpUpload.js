@@ -9,7 +9,7 @@
  * @Last Modified by:   JunStar
  * @Last Modified time: 2020-09-03 11:33:48
  */
-layui.define(["jquery", "element"], function (exports) {
+layui.define(["jquery", "element", "laytpLang"], function (exports) {
     const MOD_NAME = "laytpUpload";
     var $ = layui.$;
     var element = layui.element;
@@ -22,10 +22,10 @@ layui.define(["jquery", "element"], function (exports) {
         pathSplitStr: ", ",
         idSplitStr: ", ",
         uploadType: {
-            "image": "图片",
-            "video": "视频",
-            "audio": "音频",
-            "file": "文件"
+            "image": L("图片"),
+            "video": L("视频"),
+            "audio": L("音频"),
+            "file": L("文件")
         },
         // 展示上传按钮和选择附件的html内容
         uploadHtml: function (options) {
@@ -36,49 +36,49 @@ layui.define(["jquery", "element"], function (exports) {
                 "{{# if(d.showUploadBtn){ }}" +
                 "   <div class=\"layui-inline\">" +
                 "       <a id='laytpUploadBtn_{{d.name}}' class=\"laytp-btn laytp-btn-primary laytp-btn-md pull-left\">" +
-                "            <i class='layui-icon layui-icon-upload-drag'></i> 点击上传{{laytpUpload.uploadType[d.accept]}}" +
+                "            <i class='layui-icon layui-icon-upload-drag'></i> {{L('点击上传')}} {{laytpUpload.uploadType[d.accept]}}" +
                 "       </a>" +
                 "   </div>" +
                 "{{# } }}" +
                 "{{# if(d.showChoiceBtn){ }}" +
                 "   <div class=\"layui-inline\">" +
                 "       <a id='laytpCheckFileBtn_{{d.name}}' data-name='{{d.name}}' class=\"laytp-btn laytp-btn-warming laytp-btn-md pull-left\">" +
-                "            <i class='layui-icon layui-icon-file-b'></i> 选择附件" +
+                "            <i class='layui-icon layui-icon-file-b'></i> {{L('选择附件')}}" +
                 "       </a>" +
                 "   </div>" +
                 "{{# } }}" +
                 "   {{# if(d.accept === 'image'){ }}" +
                 "   {{#     var widthText = ''; var heightText = ''; var sizeText = ''; }}" +
                 "   {{#     if(d.width === '0' || d.width === 'undefined'){ }}" +
-                "   {{#         widthText = '不限制'; }}" +
+                "   {{#         widthText = L('不限制'); }}" +
                 "   {{#     }else{ }}" +
                 "   {{#         widthText = d.width + 'px'; }}" +
                 "   {{#     } }}" +
                 "   {{#     if(d.height === '0' || d.height === 'undefined'){ }}" +
-                "   {{#         heightText = '不限制'; }}" +
+                "   {{#         heightText = L('不限制'); }}" +
                 "   {{#     }else{ }}" +
                 "   {{#         heightText = d.height + 'px'; }}" +
                 "   {{#     } }}" +
                 "   {{#     if(d.size === 'undefined' || d.size === ''){ }}" +
-                "   {{#         sizeText = '不限制'; }}" +
+                "   {{#         sizeText = L('不限制'); }}" +
                 "   {{#     }else{ }}" +
                 "   {{#         sizeText = d.size; }}" +
                 "   {{#     } }}" +
                 "   <div class=\"layui-inline\">" +
                 "       <div class=\"layui-form-mid layui-word-aux\">" +
-                "            建议尺寸，宽：{{widthText}}，高：{{heightText}}；文件大小上限：{{sizeText}}" +
+                "            {{L('建议尺寸')}}，{{L('宽')}}：{{widthText}}，{{L('高')}}：{{heightText}}；{{L('文件大小上限')}}：{{sizeText}}" +
                 "       </div>" +
                 "   </div>" +
                 "   {{# }else if(d.accept === 'video' || d.accept === 'audio' || d.accept === 'file'){ }}" +
                 "   {{#     var sizeText = ''; }}" +
                 "   {{#     if(d.size === 'undefined' || d.size === ''){ }}" +
-                "   {{#         sizeText = '不限制'; }}" +
+                "   {{#         sizeText = L('不限制'); }}" +
                 "   {{#     }else{ }}" +
                 "   {{#         sizeText = d.size; }}" +
                 "   {{#     } }}" +
                 "   <div class=\"layui-inline\">" +
                 "       <div class=\"layui-form-mid layui-word-aux\">" +
-                "            文件大小上限：{{sizeText}}" +
+                "            {{L('文件大小上限')}}：{{sizeText}}" +
                 "       </div>" +
                 "   </div>" +
                 "   {{# } }}" +
@@ -332,7 +332,7 @@ layui.define(["jquery", "element"], function (exports) {
                         return;
                     }
                     if (res.code === 1) {
-                        facade.error(res["msg"], "失败提示");
+                        facade.error(res["msg"], L("失败提示"));
                         return;
                     }
                     options.data = res.data;
@@ -515,9 +515,9 @@ layui.define(["jquery", "element"], function (exports) {
                                                         options.uploadedCallback(storeAsOptions[storeAsKey]);
                                                     }
                                                     if (laytpUpload.hasUploadingStoreAsOptions()) {
-                                                        return facade.success('上传成功，页面上所有文件上传成功后，才可预览');
+                                                        return facade.success(L('上传成功，页面上所有文件上传成功后，才可预览'));
                                                     } else {
-                                                        facade.success('所有文件上传成功，正在渲染预览');
+                                                        facade.success(L('所有文件上传成功，正在渲染预览'));
                                                         for (let k in storeAsOptions) {
                                                             var item = storeAsOptions[k];
                                                             if (item.multi) {
@@ -709,9 +709,9 @@ layui.define(["jquery", "element"], function (exports) {
                                                     options.uploadedCallback(storeAsOptions[storeAsKey]);
                                                 }
                                                 if (laytpUpload.hasUploadingStoreAsOptions()) {
-                                                    return facade.success('上传成功，页面上所有文件上传成功后，才可预览');
+                                                    return facade.success(L('上传成功，页面上所有文件上传成功后，才可预览'));
                                                 } else {
-                                                    facade.success('所有文件上传成功，正在渲染预览');
+                                                    facade.success(L('所有文件上传成功，正在渲染预览'));
                                                     for (let k in storeAsOptions) {
                                                         var item = storeAsOptions[k];
                                                         if (item.multi) {
@@ -823,7 +823,7 @@ layui.define(["jquery", "element"], function (exports) {
             $("body").off("click", "#laytpCheckFileBtn_" + options.name).on("click", "#laytpCheckFileBtn_" + options.name, function () {
                 var checkedIds = $("#id_"+options.name).val();
                 facade.popupDiv({
-                    title : "选择附件",
+                    title : L('选择附件'),
                     path : facade.compatibleHtmlPath("/admin/files/choice.html?checked_ids="+checkedIds+"&name=" + options.name + "&multi=" + options.multi + "&file_type=" + options.accept + "&category_id=" + options.fileCategoryId),
                     width : '95%',
                     height : '100%'

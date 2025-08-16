@@ -5,26 +5,29 @@
     <title>系统配置样例</title>
 </head>
 <body class="laytp-container">
-<div class="layui-card">
-    <div class="layui-card-body">
-        <form class="layui-form" lay-filter="layui-form">
-            <div class="table-container">
-            </div>
-            <div class="bottom">
-                <div class="button-container">
-                    <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="add">
-                        <i class="layui-icon layui-icon-ok"></i>
-                        保存配置
-                    </button>
-                    <button type="reset" class="laytp-btn laytp-btn-sm">
-                        <i class="layui-icon layui-icon-refresh"></i>
-                        重置
-                    </button>
+<div id="app"></div>
+<script type="text/html" id="appTemplate">
+    <div class="layui-card">
+        <div class="layui-card-body">
+            <form class="layui-form" lay-filter="layui-form">
+                <div class="table-container">
                 </div>
-            </div>
-        </form>
+                <div class="bottom">
+                    <div class="button-container">
+                        <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="add">
+                            <i class="layui-icon layui-icon-ok"></i>
+                            {{L('保存配置')}}
+                        </button>
+                        <button type="reset" class="laytp-btn laytp-btn-sm">
+                            <i class="layui-icon layui-icon-refresh"></i>
+                            {{L('重置')}}
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
     </div>
-</div>
+</script>
 <script id="confTableHtml" type="text/html">
     <input type="hidden" name="group" id="group" value="{{=d.group}}"/>
     <table class="layui-table" style="margin: 0;" lay-skin="nob">
@@ -35,16 +38,17 @@
         </colgroup>
         <tbody>
         <tr>
-            <td style="text-align:right;">
-                单行文本输入框
+            <td style="text-align:right;margin-top: 0px;" title="{{L('单行文本输入框')}}">
+                {{L('单行文本输入框')}}
             </td>
             <td>
-                <input autocomplete="off" type="text" name="input" id="input" value="{{=d.input}}" placeholder="请输入单行文本输入框" class="layui-input" lay-verify="required">
+                <input autocomplete="off" type="text" name="input" id="input" value="{{=d.input}}" placeholder="{{L('请输入单行文本输入框')}}" class="layui-input" lay-verify="required">
                 <input type="hidden" name="form_type[input]" value="input" />
+                <div class="layui-form-mid layui-text-em">{{L('请输入单行文本输入框')}}</div>
             </td>
             <td>
                 <div class="conf-des layui-form-mid layui-word-aux">
-                    <label title="配置说明">这是一个单行输入框</label>
+                    <label title="{{L('这是一个单行输入框')}}">{{L('这是一个单行输入框')}}</label>
                     <br/>
                     <code title="{{=d.group}}.input">{{=d.group}}.input</code>
                 </div>
@@ -52,15 +56,16 @@
         </tr>
         <tr>
             <td style="text-align:right;">
-                文本域
+                {{L('文本域')}}
             </td>
             <td>
                 <textarea name="textarea" class="layui-textarea">{{=d.textarea}}</textarea>
                 <input type="hidden" name="form_type[textarea]" value="textarea" />
+                <div class="layui-form-mid layui-text-em">{{L('这是一个文本域')}}</div>
             </td>
             <td>
                 <div class="conf-des layui-form-mid layui-word-aux">
-                    <label title="配置说明">这是一个文本域</label>
+                    <label title="{{L('这是一个文本域')}}">{{L('这是一个文本域')}}</label>
                     <br/>
                     <code title="{{=d.group}}.textarea">{{=d.group}}.textarea</code>
                 </div>
@@ -68,7 +73,7 @@
         </tr>
         <tr>
             <td style="text-align:right;">
-                单选下拉框
+                {{L('单选下拉框')}}
             </td>
             <td>
                 <div class="xmSelect"
@@ -79,10 +84,11 @@
                      data-selected="{{=d.singleSelect}}"
                 ></div>
                 <input type="hidden" name="form_type[singleSelect]" value="xmSelect" />
+                <div class="layui-form-mid layui-text-em">{{L('这是一个单选下拉框')}}</div>
             </td>
             <td>
                 <div class="conf-des layui-form-mid layui-word-aux">
-                    <label title="配置说明">这个一个单选下拉框</label>
+                    <label title="这个一个单选下拉框">这个一个单选下拉框</label>
                     <br/>
                     <code title="{{=d.group}}.singleSelect')">{{=d.group}}.singleSelect</code>
                 </div>
@@ -90,7 +96,7 @@
         </tr>
         <tr>
             <td style="text-align:right;">
-                多选下拉框
+                {{L('多选下拉框')}}
             </td>
             <td>
                 <div class="xmSelect"
@@ -103,7 +109,7 @@
             </td>
             <td>
                 <div class="conf-des layui-form-mid layui-word-aux">
-                    <label title="配置说明">这是一个多选下拉框</label>
+                    <label title="{{L('这是一个多选下拉框')}}">{{L('这是一个多选下拉框')}}</label>
                     <br/>
                     <code title="{{=d.group}}.multiSelect">{{=d.group}}.multiSelect</code>
                 </div>
@@ -111,20 +117,20 @@
         </tr>
         <tr>
             <td style="text-align:right;">
-                开关
+                {{L('开关')}}
             </td>
             <td>
                 <!-- 隐藏域设置开关未选中时需要传递的参数值 -->
                 <input type="hidden" name="switch" value="2"/>
                 <input type="checkbox" name="switch" lay-skin="switch"
-                       lay-text="打开|关闭"
+                       lay-text="{{L('打开')}}|{{L('关闭')}}"
                        value="1" {{# if(d.switch == 1){ }}checked="checked"{{# } }}
                 />
                 <input type="hidden" name="form_type[switch]" value="switch" />
             </td>
             <td>
                 <div class="conf-des layui-form-mid layui-word-aux">
-                    <label title="这是一个开关">这是一个开关</label>
+                    <label title="{{L('这是一个开关')}}">{{L('这是一个开关')}}</label>
                     <br/>
                     <code title="{{=d.group}}.switch">{{=d.group}}.switch</code>
                 </div>
@@ -132,7 +138,7 @@
         </tr>
         <tr>
             <td style="text-align:right;">
-                数组
+                {{L('数组')}}
             </td>
             <td>
                 <input type="hidden" name="form_type[array]" value="array" />
@@ -176,10 +182,11 @@
                     </tr>
                     </tbody>
                 </table>
+                <div class="layui-form-mid layui-text-em">{{L('配置说明')}}</div>
             </td>
             <td>
                 <div class="conf-des layui-form-mid layui-word-aux">
-                    配置说明
+                    <label title="{{L('配置说明')}}">{{L('配置说明')}}</label>
                     <br/>
                     <code title="{{=d.group}}.array">{{=d.group}}.array</code>
                 </div>
@@ -187,7 +194,7 @@
         </tr>
         <tr>
             <td style="text-align:right;">
-                多个图片
+                {{L('多个图片')}}
             </td>
             <td>
                 <div class="laytpUpload"
@@ -202,7 +209,7 @@
             </td>
             <td>
                 <div class="conf-des layui-form-mid layui-word-aux">
-                    <label title="配置说明">配置说明</label>
+                    <label title="{{L('配置说明')}}">{{L('配置说明')}}</label>
                     <br/>
                     <code title="{{=d.group}}.imgs">{{=d.group}}.imgs</code>
                 </div>
@@ -210,7 +217,7 @@
         </tr>
         <tr>
             <td style="text-align:right;">
-                单个图片
+                {{L('单个图片')}}
             </td>
             <td>
                 <div class="laytpUpload"
@@ -224,7 +231,7 @@
             </td>
             <td>
                 <div class="conf-des layui-form-mid layui-word-aux">
-                    <label title="配置说明">配置说明</label>
+                    <label title="{{L('配置说明')}}">{{L('配置说明')}}</label>
                     <br/>
                     <code title="{{=d.group}}.img">{{=d.group}}.img</code>
                 </div>
@@ -232,7 +239,7 @@
         </tr>
         <tr>
             <td style="text-align:right;">
-                编辑器
+                {{L('编辑器')}}
             </td>
             <td>
                 <iframe src="/admin/ueditor.html?id=ueditor" class="editor" data-type="ueditor" data-id="ueditor" style="width:100%;height:530px;border: 0"></iframe>
@@ -240,7 +247,7 @@
             </td>
             <td>
                 <div class="conf-des layui-form-mid layui-word-aux">
-                    <label title="配置说明">配置说明</label>
+                    <label title="{{L('配置说明')}}">{{L('配置说明')}}</label>
                     <br/>
                     <code title="{{=d.group}}.ueditor">{{=d.group}}.ueditor</code>
                 </div>
@@ -276,24 +283,32 @@
             successAlert: false,
             showLoading: true
         }).done(function(res){
-            if(res.code === 0){
-                res.data.group = group;
-                layui.laytpl($("#confTableHtml").html()).render(res.data,function(string){
-                    $(".table-container").html(string);
-                    layui.laytpForm.render();
-                    layui.form.render();
-                    var windowHeight = $(window).height();
-                    var maxHeight = parseInt(windowHeight) - 86;
-                    var minHeight = parseInt(windowHeight) - 86;
-                    // 设置table-container的最大高度和超过高度后展示滚动条
-                    $(".table-container").css("margin-bottom", '40px');
-                    $(".table-container").css("max-height", maxHeight + 'px');
-                    $(".table-container").css("min-height", minHeight + 'px');
-                    $(".table-container").css("overflow-y", "auto");
+            // 先渲染一遍模板引擎，实现多语言
+            layui.laytpl($("#appTemplate").html()).render({},function(string) {
+                // 实现多语言
+                $("#app").html(string);
+                // 渲染表单元素
+                // layui.form.render();
+                // layui.laytpForm.render();
+                if(res.code === 0){
+                    res.data.group = group;
+                    layui.laytpl($("#confTableHtml").html()).render(res.data,function(string){
+                        $(".table-container").html(string);
+                        layui.laytpForm.render();
+                        layui.form.render();
+                        var windowHeight = $(window).height();
+                        var maxHeight = parseInt(windowHeight) - 86;
+                        var minHeight = parseInt(windowHeight) - 86;
+                        // 设置table-container的最大高度和超过高度后展示滚动条
+                        $(".table-container").css("margin-bottom", '40px');
+                        $(".table-container").css("max-height", maxHeight + 'px');
+                        $(".table-container").css("min-height", minHeight + 'px');
+                        $(".table-container").css("overflow-y", "auto");
 
-                    $('.bottom').css("background-color", "#f6f6f6");
-                });
-            }
+                        $('.bottom').css("background-color", "#f6f6f6");
+                    });
+                }
+            });
         });
 
         layui.form.on('submit(add)', function(data){

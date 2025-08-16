@@ -53,7 +53,7 @@ class Member extends Api
     /*@formatter:on*/
     public function info()
     {
-        return $this->success('获取成功', MemberServiceFacade::getUserInfo());
+        return $this->success(L('获取成功'), MemberServiceFacade::getUserInfo());
     }
 
     /*@formatter:off*/
@@ -89,12 +89,12 @@ class Member extends Api
         $validate = new EmailReg();
         if ($validate->check($param)) {
             if (MemberServiceFacade::emailRegLogin($param)) {
-                return $this->success('注册成功', ['token' => MemberServiceFacade::getToken()]);
+                return $this->success(L('注册成功'), ['token' => MemberServiceFacade::getToken()]);
             } else {
-                return $this->error('注册失败,' . MemberServiceFacade::getError());
+                return $this->error(L('注册失败,') . MemberServiceFacade::getError());
             }
         } else {
-            return $this->error('注册失败,' . $validate->getError());
+            return $this->error(L('注册失败,') . $validate->getError());
         }
     }
 
@@ -129,12 +129,12 @@ class Member extends Api
         $validate = new EmailLogin();
         if ($validate->check($param)) {
             if (MemberServiceFacade::emailRegLogin($param)) {
-                return $this->success('登录成功', ['token' => MemberServiceFacade::getToken()]);
+                return $this->success(L('登录成功'), ['token' => MemberServiceFacade::getToken()]);
             } else {
-                return $this->error('登录失败,' . MemberServiceFacade::getError());
+                return $this->error(L('登录失败,') . MemberServiceFacade::getError());
             }
         } else {
-            return $this->error('登录失败,' . $validate->getError());
+            return $this->error(L('登录失败,') . $validate->getError());
         }
     }
 
@@ -161,7 +161,7 @@ class Member extends Api
     public function logout()
     {
         if (MemberServiceFacade::logout()) {
-            return $this->success('注销成功');
+            return $this->success(L('退出成功'));
         } else {
             return $this->error(MemberServiceFacade::getError());
         }

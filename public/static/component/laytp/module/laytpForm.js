@@ -243,7 +243,7 @@ layui.define([
             let id = obj.data("id");
             let name = obj.data("name");
             if (!id && !name) {
-                facade.error("xmSelect组件data-id和data-name属性值均未定义");
+                facade.error(L("xmSelect组件data-id和data-name属性值均未定义"));
                 return false;
             }
             if (!id && name) id = name;
@@ -254,7 +254,7 @@ layui.define([
 
             let source = obj.data("source");
             if (!source) {
-                facade.error('xmSelect插件' + id + '未定义data-source属性值');
+                facade.error(L('xmSelect插件') + id + L('未定义data-source属性值'));
                 return false;
             }
 
@@ -284,7 +284,7 @@ layui.define([
                 direction: obj.data("direction") ? obj.data("direction") : "auto",
                 layVerify: obj.data("layverify") ? obj.data("layverify") : "",
                 layVerType: obj.data("layvertype") ? obj.data("layvertype") : "",
-                placeholder: obj.data("placeholder") ? obj.data("placeholder") : "请选择",
+                placeholder: obj.data("placeholder") ? obj.data("placeholder") : L("请选择"),
                 searchKeyword: '',
                 onNum: 0,
             }
@@ -292,14 +292,14 @@ layui.define([
             var jsonTypeAttr = ['param', 'customParam', 'searchParam', 'searchCustomParam'];
             for (key in jsonTypeAttr) {
                 if (typeof window.xmSelectData[id][jsonTypeAttr[key]] != "object") {
-                    facade.error("data-id=" + id + "的xmSelect下拉框组件，data-" + jsonTypeAttr[key] + "属性值需要是一个正确的json字符串");
+                    facade.error("data-id=" + id + L("的xmSelect下拉框组件") + "，data-" + jsonTypeAttr[key] + L("属性值需要是一个正确的json字符串"));
                     return false;
                 }
             }
 
-            if (window.xmSelectData[id].sourceType == 'data') {
+            if (window.xmSelectData[id].sourceType === 'data') {
                 if (typeof window.xmSelectData[id].source != "object") {
-                    facade.error("data-id=" + id + "的xmSelect下拉框组件，data-source属性值需要是一个正确的json字符串");
+                    facade.error("data-id=" + id + L("的xmSelect下拉框组件") + "，data-source" + L("属性值需要是一个正确的json字符串"));
                     return false;
                 }
             }
@@ -307,7 +307,7 @@ layui.define([
             // 定义树形结构渲染参数
             let renderTreeOptions = {};
             // 定义级联模式渲染参数
-            let renderCascaderOptions = {};
+            let renderCascadeOptions = {};
             // 赋值树形结构渲染参数和级联模式渲染参数
             if (window.xmSelectData[id].sourceTree) {
                 if (window.xmSelectData[id].treeType === 'tree') {
@@ -349,7 +349,7 @@ layui.define([
                         clickCheck: true,
                     };
                 } else {
-                    renderCascaderOptions.cascader = {
+                    renderCascadeOptions.cascader = {
                         show: true,
                         indent: 200,
                         //是否严格遵守父子模式
@@ -360,9 +360,9 @@ layui.define([
             // 定义渲染参数
             let renderOptions = {
                 el: el,
+                language: ( layui.laytpLang.getLangType() === 'zh-CN' ) ? 'zh' : 'en',
                 id: id,
                 name: name ? name : "",
-                language: 'zn',
                 data: [],
                 filterable: true,
                 filterMethod: function (val, item, index, prop) {
@@ -380,9 +380,9 @@ layui.define([
                     }
                 },
                 radio: window.xmSelectData[id].radio,
-                searchTips: "输入关键字进行搜索",
+                searchTips: L("输入关键字进行搜索"),
                 maxMethod: function (selectedData) {
-                    facade.error("最多可选" + selectedData.length + "个数据");
+                    facade.error(L("最多可选") + selectedData.length + L("个数据"));
                 },
                 layVerify: window.xmSelectData[id].layVerify,
                 layVerType: window.xmSelectData[id].layVerType,
@@ -425,7 +425,7 @@ layui.define([
                                 }
                             }
                         } else {
-                            facade.error(window.xmSelectData[id].onchange + "回调函数未定义");
+                            facade.error(window.xmSelectData[id].onchange + L("回调函数未定义"));
                         }
                     }
                 },
@@ -460,7 +460,7 @@ layui.define([
                     , value: window.xmSelectData[id].valueField
                 },
                 tree: renderTreeOptions,
-                cascader: renderCascaderOptions,
+                cascader: renderCascadeOptions,
                 autoRow: true, // 如果选中的项目过多，会自动变动输入框的高度
             };
 
@@ -609,6 +609,10 @@ layui.define([
                 }
             } else if (window.xmSelectData[id].sourceType === "data") {
                 renderOptions.data = window.xmSelectData[id].source;
+                // 统一实现多语言
+                renderOptions.data.forEach(function(item, key){
+                    renderOptions.data[key][window.xmSelectData[id].textField] = L(renderOptions.data[key][window.xmSelectData[id].textField]);
+                });
                 window.xmSelectObj[id] = xmSelect.render(renderOptions);
                 if (window.xmSelectData[id].selected && window.xmSelectData[id].selected !== "undefined") {
                     window.xmSelectObj[id].setValue(window.xmSelectData[id].selected.split(','));
@@ -667,26 +671,26 @@ layui.define([
             let id = $.trim($(item).data('id'));//id属性
             let name = $.trim($(item).data('name'));//name属性
             if (!id && !name) {
-                facade.error('linkageXmSelect组件data-id和data-name属性不能同时为空');
+                facade.error(L('linkageXmSelect组件data-id和data-name属性不能同时为空'));
                 return false;
             }
             if (!id && name) id = name;
 
             if (typeof window.linkageXmSelectObj[id] != "undefined") {
-                facade.error("linkageXmSelect联动下拉框的data-id或data-name属性值" + id + "重复");
+                facade.error(L("linkageXmSelect联动下拉框的data-id或data-name属性值") + id + L("重复"));
                 return false;
             }
 
             let textField = $(item).data('textfield') ? $(item).data('textfield') : '';
             if (!textField) {
-                facade.error('标识为' + id + '的linkageXmSelect联动下拉框组件未定义data-textField属性');
+                facade.error(L('标识为') + id + L('的linkageXmSelect联动下拉框组件未定义data-textField属性'));
                 return false;
             }
 
             let leftId = $(item).data('leftid') ? $(item).data('leftid') : '';
             let rightId = $(item).data('rightid') ? $(item).data('rightid') : '';
             if (!leftId && !rightId) {
-                facade.error('标识为' + id + '的linkageXmSelect联动下拉框组件data-leftId和data-rightId属性不能同时为空');
+                facade.error(L('标识为') + id + L('的linkageXmSelect联动下拉框组件data-leftId和data-rightId属性不能同时为空'));
                 return false;
             }
 
@@ -713,7 +717,7 @@ layui.define([
                 "valueField": $(item).data('valuefield') ? $(item).data('valuefield') : 'id',
                 "selected": $(item).data('selected') ? $(item).data('selected').toString() : '',
                 "onchange": $(item).data('onchange') ? $(item).data('onchange') : '',
-                "placeholder": $(item).data('placeholder') ? $(item).data('placeholder') : '请选择',
+                "placeholder": $(item).data('placeholder') ? $(item).data('placeholder') : L('请选择'),
                 "layVerify": $(item).data('layverify') ? $(item).data('layverify') : '',
                 "layVerType": $(item).data('layvertype') ? $(item).data('layvertype') : '',
                 "onNum": 0,
@@ -724,7 +728,7 @@ layui.define([
             var jsonTypeAttr = ['param', 'customParam', 'searchParam', 'leftOnchangeParam', 'leftOnchangeCustomParam'];
             for (key in jsonTypeAttr) {
                 if (typeof window.linkageXmSelectData[id][jsonTypeAttr[key]] != "object") {
-                    facade.error("data-id=" + id + "的linkageXmSelect联动下拉框组件，data-" + jsonTypeAttr[key] + "属性值需要是一个正确的json字符串");
+                    facade.error("data-id=" + id + L("的linkageXmSelect联动下拉框组件") + "，data-" + jsonTypeAttr[key] + L("属性值需要是一个正确的json字符串"));
                     return false;
                 }
             }
@@ -735,6 +739,7 @@ layui.define([
 
             window.linkageXmSelectObj[id] = xmSelect.render({
                 el: item,
+                language: ( layui.laytpLang.getLangType() === 'zh-CN' ) ? 'zh' : 'en',
                 name: window.linkageXmSelectData[id].name,
                 //配置搜索
                 filterable: window.linkageXmSelectData[id].search,
@@ -942,7 +947,7 @@ layui.define([
                         if (typeof window[window.linkageXmSelectData[id].onchange] === "function") {
                             window[window.linkageXmSelectData[id].onchange].call(this, params);
                         } else {
-                            facade.error(window.linkageXmSelectData[id].onchange + "回调函数未定义");
+                            facade.error(window.linkageXmSelectData[id].onchange + L("回调函数未定义"));
                         }
                     }
                 }
@@ -950,7 +955,7 @@ layui.define([
         },
 
         /**
-         * 联动下拉框，linkage的下拉框会渲染成普通select下拉框组件
+         * 联动下拉框，linkage的下拉框会渲染成普通select下拉框组件 已经弃用，使用linkageXmSelect代替
          * <select class="linkageSelect"
          *         lay-search="true"
          *         lay-filter="id"
@@ -1211,7 +1216,7 @@ layui.define([
         uploadOne: function (item) {
             let name = $(item).data("name");
             if (!name) {
-                facade.error("laytpUpload组件未定义name属性");
+                facade.error(L("laytpUpload组件未定义name属性"));
                 return false;
             }
             let options = {
@@ -1272,14 +1277,14 @@ layui.define([
         iconOne: function (item) {
             let name = $(item).data("name");
             if (!name) {
-                facade.error("laytpIcon组件未定义name属性");
+                facade.error(L("laytpIcon组件未定义name属性"));
                 return false;
             }
             let options = {
                 el: item
                 , name: name
                 , value: $(item).data("value") ? $(item).data("value") : ""
-                , placeholder: $(item).data("placeholder") ? $(item).data("placeholder") : "请选择"
+                , placeholder: $(item).data("placeholder") ? $(item).data("placeholder") : L("请选择")
                 , layVerify: $(item).data("layverify") ? $(item).data("layverify") : ""
                 , layVerType: $(item).data("layvertype") ? $(item).data("layvertype") : ""
             };
@@ -1339,7 +1344,7 @@ layui.define([
             obj = $(el);
             let id = obj.attr('id');
             if(!id){
-                facade.error('laydate时间选择器没有定义id属性');
+                facade.error(L('laydate时间选择器没有定义id属性'));
                 return false;
             }
             let type = obj.data('type') ? obj.data('type') : 'datetime';
@@ -1357,6 +1362,7 @@ layui.define([
                 , range: isRange
                 , rangeLinked: true
                 , shortcuts: layui.react.data[shortcuts]
+                , lang: (layui.laytpLang.getLangType() === 'zh-CN') ? 'cn' : 'en'
                 , done: function (value, date, endDate) {
                     if (doneFun) {
                         window[doneFun].call(this, value, date, endDate);
@@ -1517,19 +1523,19 @@ layui.define([
             onNum: 0,
         }
 
-        if (window.xmSelectData[id].sourceType != 'data') {
+        if (window.xmSelectData[id].sourceType !== 'data') {
             var jsonTypeAttr = ['param', 'customParam', 'searchParam', 'searchCustomParam'];
             for (key in jsonTypeAttr) {
                 if (typeof window.xmSelectData[id][jsonTypeAttr[key]] != "object") {
-                    facade.error(id + "在调用updateXmSelect时， " + jsonTypeAttr[key] + "属性值需要是一个对象");
+                    facade.error(id + L("在调用updateXmSelect时") + "， " + jsonTypeAttr[key] + L("属性值需要是一个对象"));
                     return false;
                 }
             }
         }
 
-        if (window.xmSelectData[id].sourceType == 'data') {
+        if (window.xmSelectData[id].sourceType === 'data') {
             if (typeof window.xmSelectData[id].source != "object") {
-                facade.error(id + '在调用updateXmSelect时，source属性值需要是一个对象');
+                facade.error(id + L('在调用updateXmSelect时，source属性值需要是一个对象'));
                 return false;
             }
         }
@@ -1607,9 +1613,9 @@ layui.define([
                 }
             },
             radio: window.xmSelectData[id].radio,
-            searchTips: "输入关键字进行搜索",
+            searchTips: L("输入关键字进行搜索"),
             maxMethod: function (selectedData) {
-                facade.error("最多可选" + selectedData.length + "个数据");
+                facade.error(L("最多可选") + " " + selectedData.length + " " + L("个数据"));
             },
             layVerify: window.xmSelectData[id].layVerify,
             layVerType: window.xmSelectData[id].layVerType,
@@ -1652,7 +1658,7 @@ layui.define([
                             }
                         }
                     } else {
-                        facade.error(window.xmSelectData[id].onchange + "回调函数未定义");
+                        facade.error(window.xmSelectData[id].onchange + L("回调函数未定义"));
                     }
                 }
             },
@@ -1836,6 +1842,10 @@ layui.define([
             }
         } else if (window.xmSelectData[id].sourceType === "data") {
             renderOptions.data = window.xmSelectData[id].source;
+            // 统一实现多语言
+            renderOptions.data.forEach(function(item, key){
+                renderOptions.data[key][window.xmSelectData[id].textField] = L(renderOptions.data[key][window.xmSelectData[id].textField]);
+            });
             window.xmSelectObj[id].update(renderOptions);
             if (window.xmSelectData[id].selected && window.xmSelectData[id].selected !== "undefined") {
                 window.xmSelectObj[id].setValue(window.xmSelectData[id].selected.split(','));
@@ -2035,7 +2045,7 @@ layui.define([
                     }
                     facade.ajax({route: url, data: postData});
                 } else {
-                    facade.error("无权进行此操作");
+                    facade.error(L("无权进行此操作"));
                 }
             });
         },
@@ -2046,7 +2056,7 @@ layui.define([
         laytpRecycleTableSwitch: function () {
             layui.form.on("switch(laytp-recycle-table-switch)", function (obj) {
                 if (!window.apiPrefix) {
-                    facade.error("window.apiPrefix未定义");
+                    facade.error(L("window.apiPrefix未定义"));
                     return false;
                 }
                 let openValue = obj.elem.attributes["openValue"].nodeValue;
@@ -2063,7 +2073,7 @@ layui.define([
                     }
                     facade.ajax({route: url, data: postData, showLoading: true});
                 } else {
-                    facade.error("无权进行此操作");
+                    facade.error(L("无权进行此操作"));
                 }
             });
         },
@@ -2076,7 +2086,7 @@ layui.define([
                 let obj = $(this);
                 let url = obj.data('url');
                 if (!url) {
-                    facade.error("输入框编辑url未定义");
+                    facade.error(L("输入框编辑url未定义"));
                     return false;
                 }
                 let id = obj.data('id');
@@ -2100,7 +2110,7 @@ layui.define([
                             }
                         });
                     } else {
-                        facade.error("无权进行此操作");
+                        facade.error(L("无权进行此操作"));
                     }
                 }
             });
@@ -2114,7 +2124,7 @@ layui.define([
                 let obj = $(this);
                 let url = obj.data('url');
                 if (!url) {
-                    facade.error("输入框编辑url未定义");
+                    facade.error(L("输入框编辑url未定义"));
                     return false;
                 }
                 let id = obj.data('id');
@@ -2134,7 +2144,7 @@ layui.define([
                             }
                         });
                     } else {
-                        facade.error("无权进行此操作");
+                        facade.error(L("无权进行此操作"));
                     }
                 }
             });

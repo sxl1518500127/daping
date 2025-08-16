@@ -16,6 +16,7 @@ use think\Facade;
  * @method static mixed isLogin() 获取登录状态
  * @method static mixed getToken() 获取token
  * @method static mixed getAllowFields() 允许输出的字段
+ * @method static mixed getTokenKeepTime() 获取Token保留时间
  */
 class MemberServiceFacade extends Facade
 {

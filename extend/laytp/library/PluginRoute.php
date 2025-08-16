@@ -101,7 +101,7 @@ class PluginRoute extends Route
         $class = 'plugin\\' . $plugin . '\\controller\\' . $controller;
 
         if (!class_exists($class)) {
-            throw new HttpException(404, $class . '类不存在');
+            throw new HttpException(404, $class . L('类不存在'));
         }
 
         $class = 'plugin\\' . $plugin . '\\controller\\' . $controller;
@@ -114,7 +114,7 @@ class PluginRoute extends Route
         $action = $action ? str_replace('.' . Config::get("route.url_html_suffix"), '', trim($action)) : 'index';
 
         if (!method_exists($class, $action)) {
-            throw new HttpException(404, $class . '->' . $action . '()' . '方法不存在');
+            throw new HttpException(404, $class . '->' . $action . '()' . L('方法不存在'));
         }
 
         return ['class' => $class, 'action' => $action];

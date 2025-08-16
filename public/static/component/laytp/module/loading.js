@@ -41,22 +41,22 @@ layui.define(['table', 'jquery', 'element'], function (exports) {
 			}
 		}
 		this.report = function(option){
-			if(option.type=="success"){
+			if(option.type==="success"){
 				Notiflix.Report.Success(
 				    option.title,
-				    option.message,'确认');
-			}else if(option.type=="failure"){
+				    option.message,L('确认'));
+			}else if(option.type==="failure"){
 				Notiflix.Report.Failure(
 				    option.title,
-				    option.message,'确认');
-			}else if(option.type=="warning"){
+				    option.message,L('确认'));
+			}else if(option.type==="warning"){
 				Notiflix.Report.Warning(
 				    option.title,
-				    option.message,'确认');
-			}else if(option.type=="info"){
+				    option.message,L('确认'));
+			}else if(option.type==="info"){
 				Notiflix.Report.Info(
 				    option.title,
-				    option.message,'确认');
+				    option.message,L('确认'));
 			}
 		}
 
@@ -64,16 +64,16 @@ layui.define(['table', 'jquery', 'element'], function (exports) {
 			Notiflix.Notify.Init({
 				position:option.position?"right-top":option.position,
 				});
-			if(option.type=="success"){
+			if(option.type==="success"){
 
 				Notiflix.Notify.Success(option.title);
-			}else if(option.type=="failure"){
+			}else if(option.type==="failure"){
 
 				Notiflix.Notify.Failure(option.title);
-			}else if(option.type=="warning"){
+			}else if(option.type==="warning"){
 
 				Notiflix.Notify.Warning(option.title);
-			}else if(option.type=="info"){
+			}else if(option.type==="info"){
 
 				Notiflix.Notify.Info(option.title);
 			}
@@ -83,8 +83,8 @@ layui.define(['table', 'jquery', 'element'], function (exports) {
 			Notiflix.Confirm.Show(
 			option.title,
 			option.message,
-			'确认',
-			'取消',
+			L('确认'),
+			L('取消'),
 			option.success,
 			option.cancle
 			);
@@ -118,19 +118,19 @@ layui.define(['table', 'jquery', 'element'], function (exports) {
 		}
 
 		this.msg = function(option){
-			if(option.type=="success"){
+			if(option.type==="success"){
 
 						   layer.msg(option.title,{icon:1,time:option.time},option.callback);
 
-			}else if(option.type=="failure"){
+			}else if(option.type==="failure"){
 
 						   layer.msg(option.title,{icon:2,time:option.time},option.callback);
 
-			}else if(option.type=="warning"){
+			}else if(option.type==="warning"){
 
 						   layer.msg(option.title,{icon:3,time:option.time},option.callback);
 
-			}else if(option.type=="info"){
+			}else if(option.type==="info"){
 
 						   layer.msg(option.title,{icon:4,time:option.time},option.callback);
 			}

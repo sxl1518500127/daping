@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>列表页面</title>
+</head>
+<body class="laytp-container">
+<div id="app"></div>
+<script type="text/html" id="appTemplate">
+    <div id="search-form" style="display:none;">
+        <div class="layui-layer-title">{{L('搜索')}}</div>
+        <form class="layui-form search-form-body" lay-filter="layui-form" style="margin-top:20px;">
+            <div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="{{L('ID')}}">{{L('ID')}}</label>
+                <div class="layui-input-inline">
+                    <input autocomplete="off" type="text" id="id" name="search_param[id][value]" placeholder="{{L('请输入ID')}}" class="layui-input">
+                    <input type="hidden" name="search_param[id][condition]" value="=">
+                </div>
+            </div>
+
+            <div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="{{L('所属语言')}}">{{L('所属语言')}}</label>
+                <div class="layui-input-inline">
+                    <div class="xmSelect"
+                         data-name="search_param[type_id][value]"
+                         data-sourceType="route"
+                         data-source='/admin.lang.type/index'
+                         data-sourceTree="false"
+                         data-paging="true"
+                         data-valueField="id"
+                         data-textField="name"
+                         data-subTextField="file_name"
+                         data-placeholder="{{L('请选择所属语言')}}"
+                    ></div>
+                    <input type="hidden" name="search_param[type_id][condition]" value="FIND_IN_SET">
+                </div>
+            </div>
+
+            <div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="{{L('语言标识')}}">{{L('语言标识')}}</label>
+                <div class="layui-input-inline">
+                    <input autocomplete="off" type="text" id="key_code" name="search_param[key_code][value]" placeholder="{{L('请输入语言标识')}}" class="layui-input">
+                    <input type="hidden" name="search_param[key_code][condition]" value="LIKE">
+                </div>
+            </div>
+
+            <div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="{{L('备注说明')}}">{{L('备注说明')}}</label>
+                <div class="layui-input-inline">
+                    <input autocomplete="off" type="text" id="remarks" name="search_param[remarks][value]" placeholder="{{L('请输入备注说明')}}" class="layui-input">
+                    <input type="hidden" name="search_param[remarks][condition]" value="LIKE">
+                </div>
+            </div>
+
+            <div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="{{L('翻译结果')}}">{{L('翻译结果')}}</label>
+                <div class="layui-input-inline">
+                    <input autocomplete="off" type="text" id="explain" name="search_param[explain][value]" placeholder="{{L('请输入翻译结果')}}" class="layui-input">
+                    <input type="hidden" name="search_param[explain][condition]" value="LIKE">
+                </div>
+            </div>
+
+            <div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="{{L('应用端')}}">{{L('应用端')}}</label>
+                <div class="layui-input-inline">
+                    <select id="app_tag" name="search_param[app_tag][value]">
+                        <option value="">{{L('请选择应用端')}}</option>
+                        <option value=""></option>
+                        <option value="1">{{L('后台界面')}}</option>
+                        <option value="2">{{L('接口（包括前台和后台接口）')}}</option>
+                        <option value="3">{{L('前台界面')}}</option>
+                    </select>
+                    <input type="hidden" name="search_param[app_tag][condition]" value="=">
+                </div>
+            </div>
+
+            <div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="{{L('创建时间')}}">{{L('创建时间')}}</label>
+                <div class="layui-input-inline">
+                    <input type="text" class="layui-input laydate" id="create_time" name="search_param[create_time][value]"
+                           data-type="datetime"
+                           data-isRange="true"
+                           placeholder="{{L('请选择创建时间')}}">
+                    <input type="hidden" name="search_param[create_time][condition]" value="BETWEEN_STRTOTIME">
+                </div>
+            </div>
+
+            <div class="bottom">
+                <div class="button-container">
+                    <button class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="laytp-search-form">
+                        <i class="layui-icon layui-icon-ok"></i>
+                        {{L('提交')}}
+                    </button>
+                    <button type="button" class="laytp-btn laytp-btn-sm laytp-search-form-reset">
+                        <i class="layui-icon layui-icon-refresh"></i>
+                        {{L('重置')}}
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="layui-card">
+        <div class="layui-card-body">
+            <table id="laytp-table" lay-filter="laytp-table"></table>
+        </div>
+    </div>
+</script>
+<script type="text/html" id="default-toolbar">
+    {{# if(facade.hasAuth("/admin.lang.code/del")){ }}
+    <button class="laytp-btn laytp-btn-normal laytp-btn-md" lay-event="del">
+        <i class="layui-icon layui-icon-delete"></i>
+        {{L('删除')}}
+    </button>
+    {{# } }}
+    {{# if(facade.hasAuth("/admin.lang.code/add")){ }}
+    <button class="laytp-btn laytp-btn-danger laytp-btn-md" lay-event="add">
+        <i class="layui-icon layui-icon-add-1"></i>
+        {{L('新增')}}
+    </button>
+    {{# } }}
+    <button class="laytp-btn laytp-btn-warming laytp-btn-md" lay-event="search">
+        <i class="layui-icon layui-icon-search"></i>
+        {{L('搜索')}}
+    </button>
+    {{# if(facade.hasAuth("/admin.lang.code/recycle")){ }}
+    <button class="laytp-btn laytp-btn-success laytp-btn-md" lay-event="recycle">
+        <i class="layui-icon layui-icon-delete"></i>
+        {{L('回收站')}}
+    </button>
+    {{# } }}
+</script>
+
+<script type="text/html" id="default-bar">
+    {{# if(facade.hasAuth("/admin.lang.code/edit")){ }}
+    <button class="laytp-btn laytp-btn-primary laytp-btn-xs" lay-event="edit"><i class="layui-icon layui-icon-edit"></i> {{L('编辑')}}</button>
+    {{# } }}
+    {{# if(facade.hasAuth("/admin.lang.code/del")){ }}
+    <button class="laytp-btn laytp-btn-danger laytp-btn-xs" lay-event="del"><i class="layui-icon layui-icon-delete"></i> {{L('删除')}}</button>
+    {{# } }}
+</script>
+
+<script>
+    if(localStorage.getItem("staticDomain")){
+        document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/admin/js/lang/code.js?v="+localStorage.getItem("version")+"'><\/script>");
+    }else{
+        document.write("<link rel='stylesheet' href='/static/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
+        document.write("<script src='/static/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='/static/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='/static/admin/js/lang/code.js?v="+localStorage.getItem("version")+"'><\/script>");
+    }
+</script>
+</body>
+</html>

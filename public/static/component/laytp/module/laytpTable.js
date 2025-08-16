@@ -15,13 +15,22 @@ layui.define([
     let laytpTable = {
         /**
          * 数据表格渲染完成调用的方法
-         *  主要工作，让layui-table-body的最大高度最多就是当前可见屏幕，超过了当前可见高度，就出现滚动条
-         *  增加参数reduceHeight的设置，是当底部有浮动的层时，需要把底部浮动层的高度也减去
-         *  弹窗展示数据表格时，底部可能需要加上操作按钮，reduceHeight的值设置上浮动层高度即可
+         * @param res array 数据集
+         * @param curr int 当前页码
+         * @param count int 数据数量
+         * @param origin any 回调函数所执行的来源
+         */
+        done : function(res, curr, count, origin, tableId){
+            layui.laytpTable.setLineHeight(res, curr, count, origin, tableId);
+        },
+
+        /**
+         * 主要工作，让layui-table-body的最大高度最多就是当前可见屏幕，超过了当前可见高度，就出现滚动条
+         * 此方法在laytp4版本后弃用，layui2.9.1+，表格组件新增了一个参数height，可以实现自动计算表格高度，使用layui表格的height属性替换
          * @param reduceHeight int 减少的高度，单位px
          * @param tableId string 表格的ID
          */
-        done : function(reduceHeight, tableId){
+        calcHeight: function(reduceHeight, tableId){
             if(!reduceHeight){
                 reduceHeight = 0;
             }
@@ -39,6 +48,42 @@ layui.define([
                 $("div[lay-id='"+tableId+"'] .layui-table-body.layui-table-main").css("max-height", maxHeight + 'px');
                 $("div[lay-id='"+tableId+"'] .layui-table-body.layui-table-main").css("overflow-y", "auto");
             }
+        },
+
+        // 根据设置的值，给表格的具体行设置高度，还需要兼容一个页面有多个表格的情况
+        /**
+         * <script type="text/html" id="default-bar">
+         *     {{# var row = 0; }}
+         *     {{# if(facade.hasAuth("/admin.lang.code/edit")){ }}
+         *     <button class="laytp-btn laytp-btn-primary laytp-btn-xs" lay-event="edit"><i class="layui-icon layui-icon-edit"></i> {{L('编辑翻译结果')}}</button>
+         *     {{# row++; }}
+         *     {{# } }}
+         *     {{# if(facade.hasAuth("/admin.lang.code/del")){ }}
+         *     {{# if((d.id % 2) == '1'){ }}
+         *     {{# row++; }}
+         *     <button class="laytp-btn laytp-btn-danger laytp-btn-xs" lay-event="del"><i class="layui-icon layui-icon-delete"></i> {{L('删除')}}</button>
+         *     {{# } }}
+         *     {{# } }}
+         *     <div class="operationRow" data-row="{{row}}"></div>
+         * </script>
+         */
+        setLineHeight: function(res, curr, count, origin, tableId){
+            if(typeof tableId == "undefined")tableId = "laytp-table";
+            res.data.forEach(function(item, index){
+                var row = $('div[lay-table-id="'+tableId+'"] .layui-table tr[data-index="' + index + '"] td[data-field=operation] .layui-table-cell .operationRow').data('row');
+                if(typeof row != "undefined"){
+                    var tr = $('div[lay-table-id="'+tableId+'"] .layui-table tr[data-index="' + index + '"]');
+                    // 设置表格的高度，34是表格一行的高度，在原本的样式表中定义的
+                    var height = Math.imul(row, 34);
+                    tr.css('height', height +'px');
+                    var operationTableCell = $('div[lay-table-id="'+tableId+'"] .layui-table tr[data-index="' + index + '"] td[data-field=operation] .layui-table-cell');
+                    operationTableCell.css('height', height +'px');
+                    operationTableCell.css('white-space', 'normal');
+                    var idTableCell = $('div[lay-table-id="'+tableId+'"] .layui-table tr[data-index="' + index + '"] td[data-field=id] .layui-table-cell');
+                    idTableCell.css('height', height +'px');
+                    idTableCell.css('line-height', height +'px');
+                }
+            });
         },
 
         /**
@@ -69,8 +114,100 @@ layui.define([
             }
         },
 
+        // 表格分页，记住用户选择的每页数量
         setLimit: function(key, limit){
             facade.setLimit(key, limit);
+        },
+
+        // 正常表格，右上角工具
+        defaultToolbar: function(){
+            return [
+                {
+                    title: L('刷新'),
+                    layEvent: 'refresh',
+                    icon: 'layui-icon-refresh',
+                },
+                {
+                    name: 'filter',
+                    title: L('筛选列'),
+                },
+                {
+                    name: 'print',
+                    title: L('打印'),
+                },
+                {
+                    name: 'exports',
+                    title: L('导出'),
+                    onClick: function(obj){
+                        layui.laytpTable.exportOnClickFun(obj);
+                    }
+                }
+            ];
+        },
+
+        // 回收站表格，右上角工具
+        defaultRecycleToolbar: function(){
+            return [
+                {
+                    title: L('刷新'),
+                    layEvent: 'recycle-refresh',
+                    icon: 'layui-icon-refresh',
+                },
+                {
+                    name: 'filter',
+                    title: L('筛选列'),
+                },
+                {
+                    name: 'print',
+                    title: L('打印'),
+                },
+                {
+                    name: 'exports',
+                    title: L('导出'),
+                    onClick: function(obj){
+                        layui.laytpTable.exportOnClickFun(obj);
+                    }
+                }
+            ];
+        },
+
+        // 为了实现多语言，表格顶部导出按钮统一调用方法
+        exportOnClickFun : function(obj){
+            // 获得数据并清除临时字段
+            layui.table.clearCacheKey(obj.data);
+            // 当前示例配置项
+            var options = obj.config;
+            // 弹出面板
+            obj.openPanel({
+                list: [ // 列表
+                    '<li data-type="csv">' + L('导出 CSV 文件') + '</li>',
+                ].join(''),
+                done: function(panel, list) { // 操作列表
+                    list.on('click', function() {
+                        var type = $(this).data('type')
+                        if (type === 'csv') {
+                            // 调用内置导出方法
+                            layui.table.exportFile(options.id, null, type);
+                        } else if(type === 'xlsx') {
+                            // 自助处理导出 - 如借助 sheetjs 库或服务端导出
+                            // …
+                        }
+                    });
+                }
+            });
+            return true;
+        },
+
+        // 分装表格底部分页展示函数
+        pageFormatShow: function(page){
+            return {
+                curr: page,
+                skipText:[L('到第'), L('页'), L('确定')],
+                countText:[L('共') + ' ',' ' + L('条')],
+                limitTemplet:function(item){
+                    return item + ' / ' + L('页');
+                }
+            }
         }
     };
 

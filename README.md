@@ -1,5 +1,5 @@
 ## 前言
-> 基于ThinkPHP6+LayUI开发
+> 基于ThinkPHP8+LayUI开发
 <div align="center">
 <img src="https://static.laytp.com/component/front/images/un28.png" width="126" height="66"/>
 </div>
@@ -13,6 +13,8 @@
 <p align="center">
 <font size="20" >开源不易，右上角请点击stars，感恩！</font>
 </p>
+
+<p>本版本在开发阶段，暂时不要使用到生成环境</p>
 
 <p>LayTp交流①群:843093362</p>
 
@@ -33,7 +35,7 @@ Laytp开发的初衷是避免重复造轮子，提高开发效率！
 
 ## 框架优势
 
-* `PHP框架选用简单且优美的ThinkPHP6 , 4.x版本开始使用ThinkPHP8`
+* `PHP框架选用简单且优美的ThinkPHP8 , 4.x版本开始使用ThinkPHP8`
 
 * `参考官方文档，只需会PHP LayUI 开箱即用`
 
@@ -107,11 +109,11 @@ CHARSET = utf8
 DEBUG = true
 PREFIX = 数据库前缀，推荐使用lt_
 ```
-4、根目录执行 composer install 安装必要的Composer包，包括ThinkPHP6框架和ThinkPHP6的其他代码！
+4、根目录执行 composer install 安装必要的Composer包，包括ThinkPHP8框架和ThinkPHP8的其他代码！
 ```
 composer install
 ```
-5、根目录执行ThinkPHP6的数据库迁移命令，这里会导入Laytp框架需要的数据库文件
+5、根目录执行ThinkPHP8数据库迁移命令，这里会导入Laytp框架需要的数据库文件
 ```
 php think migrate:run
 ```

@@ -10,7 +10,7 @@ Route::domain('localapi',function () {
     Route::miss(function() {
         return json([
             "code" => 0,
-            "msg" => '路由不存在',
+            "msg" => L('路由不存在'),
             "data" => new stdClass()
         ]);
     });
@@ -24,7 +24,7 @@ Route::domain('localadminapi',function () {
     Route::miss(function() {
         return json([
             "code" => 0,
-            "msg" => '路由不存在',
+            "msg" => L('路由不存在'),
             "data" => new stdClass()
         ]);
     });

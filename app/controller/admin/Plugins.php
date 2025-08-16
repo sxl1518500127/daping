@@ -24,7 +24,7 @@ class Plugins extends Backend
     {
         $url  = Config::get('plugin.apiUrl') . '/plugins/category';
         $data = json_decode(Http::get($url), true)['data'];
-        return $this->success('获取成功', $data);
+        return $this->success(L('数据获取成功'), $data);
     }
 
     // 查看
@@ -50,7 +50,7 @@ class Plugins extends Backend
                 $data['data'][$k]['installed'] = 2;
             }
         }
-        return $this->success('获取成功', $data);
+        return $this->success(L('数据获取成功'), $data);
     }
 
     // 离线安装 - 所有的离线安装都是覆盖安装
@@ -74,7 +74,7 @@ class Plugins extends Backend
                 sort($pluginConf['installedEditor']);
             }
 
-            return $this->success('安装成功', [
+            return $this->success(L('安装成功'), [
                 'pluginConf' => $pluginConf
             ]);
         } else {
@@ -110,7 +110,7 @@ class Plugins extends Backend
                 }
             }
 
-            return $this->success($plugin . '插件卸载成功', [
+            return $this->success($plugin . L('插件卸载成功'), [
                 'pluginConf' => $pluginConf,
                 'info' => $info
             ]);
@@ -140,7 +140,7 @@ class Plugins extends Backend
                 sort($pluginConf['installedEditor']);
             }
 
-            return $this->success($plugin . '插件安装成功', [
+            return $this->success($plugin . L('插件安装成功'), [
                 'pluginConf' => $pluginConf
             ]);
         } else {

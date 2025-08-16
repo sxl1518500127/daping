@@ -5,48 +5,48 @@
     <title>编辑角色</title>
 </head>
 <body>
-<script type="text/html" id="form">
-    <input type="hidden" name="id" value="{{ d.id }}" />
-    <div class="mainBox">
-        <div class="main-container">
+<div id="app"></div>
+<script type="text/html" id="appTemplate">
+    <form class="layui-form" lay-filter="layui-form">
+        <input type="hidden" name="id" value="{{ d.id }}" />
+        <div class="mainBox">
             <div class="main-container">
-                <input type="hidden" id="id" name="id" value="{{d.id}}"/>
-                <div class="layui-form-item">
-                    <label class="layui-form-label">角色名
-                        <text style="color:red;">*</text>
-                    </label>
-                    <div class="layui-input-block">
-                        <input type="text" name="name" id="name" value="{{d.name}}" placeholder="请输入角色名" class="layui-input"
-                               lay-verify="required" autocomplete="off"/>
-                    </div>
-                </div>
-
-                <div class="layui-form-item">
-                    <label class="layui-form-label">权限设置</label>
-                    <div class="layui-input-block">
-                        <div id="treeview" class="laytp-tree-horizontal layui-form-mid"><i
-                                class="layui-icon layui-icon-loading layui-icon layui-anim layui-anim-rotate layui-anim-loop"></i>
+                <div class="main-container">
+                    <input type="hidden" id="id" name="id" value="{{d.id}}"/>
+                    <div class="layui-form-item">
+                        <label class="layui-form-label" title="{{L('角色名')}}">{{L('角色名')}} <text style="color:red;">*</text></label>
+                        <div class="layui-input-block">
+                            <input type="text" name="name" id="name" value="{{d.name}}" placeholder="{{L('请输入角色名')}}" class="layui-input"
+                                   lay-verify="required" autocomplete="off"/>
                         </div>
-                        <input type="hidden" name="menu_ids" id="node_list"/>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label" title="{{L('权限设置')}}">{{L('权限设置')}}</label>
+                        <div class="layui-input-block">
+                            <div id="treeview" class="laytp-tree-horizontal layui-form-mid"><i
+                                    class="layui-icon layui-icon-loading layui-icon layui-anim layui-anim-rotate layui-anim-loop"></i>
+                            </div>
+                            <input type="hidden" name="menu_ids" id="node_list"/>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="bottom">
-        <div class="button-container">
-            <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="laytp-form">
-                <i class="layui-icon layui-icon-ok"></i>
-                提交
-            </button>
-            <button type="reset" class="laytp-btn laytp-btn-sm">
-                <i class="layui-icon layui-icon-refresh"></i>
-                重置
-            </button>
+        <div class="bottom">
+            <div class="button-container">
+                <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="laytp-form">
+                    <i class="layui-icon layui-icon-ok"></i>
+                    {{L('提交')}}
+                </button>
+                <button type="reset" class="laytp-btn laytp-btn-sm">
+                    <i class="layui-icon layui-icon-refresh"></i>
+                    {{L('重置')}}
+                </button>
+            </div>
         </div>
-    </div>
+    </form>
 </script>
-<form class="layui-form" lay-filter="layui-form"></form>
 <script>
     if(localStorage.getItem("staticDomain")){
         document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
@@ -78,8 +78,8 @@
             showLoading: true
         }).done(function(res){
             if(res.code === 0){
-                layui.laytpl($("#form").html()).render(res.data,function(string){
-                    $("form").html(string);
+                layui.laytpl($("#appTemplate").html()).render(res.data,function(string){
+                    $("#app").html(string);
                     layui.laytpForm.render();
                     form.render();
                     facade.ajax({
@@ -87,26 +87,29 @@
                         successAlert: false
                     }).done(function(res){
                         if(res.code === 0){
-                            let treeData = getTreeData(res.data);
-                            tree.render({
-                                elem: '#treeview'
-                                , data: treeData
-                                , showCheckbox: true
-                                , accordion: false
-                                , showLine: false
-                                , id: 'auth_node'
-                                , oncheck: function () {
-                                    var ids = facade.getTreeCheckedIds(tree.getChecked('auth_node'));
-                                    $('#node_list').val(ids);
-                                }
-                            });
+                            var allMenuTree = res.data;
                             facade.ajax({
                                 route: '/admin.role/getMenuIds',
                                 data: {id: id},
                                 successAlert: false,
                                 async: false
                             }).done(function (res) {
-                                tree.setChecked('auth_node', res.data);
+                                if(res.code === 0) {
+                                    let treeData = getTreeData(allMenuTree);
+                                    tree.render({
+                                        elem: '#treeview'
+                                        , data: treeData
+                                        , showCheckbox: true
+                                        , accordion: true
+                                        , showLine: false
+                                        , id: 'auth_node'
+                                        , oncheck: function () {
+                                            var ids = facade.getTreeCheckedIds(tree.getChecked('auth_node'));
+                                            $('#node_list').val(ids);
+                                        }
+                                    });
+                                    tree.setChecked('auth_node', res.data);
+                                }
                             });
                         }
                     });

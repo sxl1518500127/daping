@@ -101,7 +101,7 @@ layui.define(['table', 'laypage', 'jquery', 'element', 'laytpl', 'util', 'facade
 					if (data.code != option.response.statusCode) {
 						html = "<p>" + data.msg + "</p>";
 					} else {
-						html = "<p>没有数据</p>";
+						html = "<p>"+L('无数据')+"</p>";
 					}
 				}
 				$(option.elem).html(html);
@@ -138,7 +138,7 @@ layui.define(['table', 'laypage', 'jquery', 'element', 'laytpl', 'util', 'facade
 				html += "<div id='cardpage'></div>";
 			}
 			else {
-				html = "<p>没有数据</p>";
+				html = "<p>" + L('无数据')+ "</p>";
 			}
 			$(option.elem).html(html);
 			if (option.page) {

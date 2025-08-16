@@ -21,7 +21,7 @@ class Auth extends BaseMiddleware
             $initUser = MemberServiceFacade::init($request->header('token'));
             if (!$initUser) return $this->error(MemberServiceFacade::getError(), 10401);
             if (!MemberServiceFacade::isLogin()) {
-                return $this->error('登录信息已过期', 10401);
+                return $this->error(L('登录信息已过期'), 10401);
             }
         } else {
             //不需要登录的接口，也可能需要获取登录用户的信息
