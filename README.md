@@ -23,7 +23,7 @@
 <b>演示站仅提供数据查看功能，更多功能请自行在本地安装Laytp框架后体验<br/>
 
 <img src="https://img.shields.io/badge/license-Apache-blue.svg" />
-<img src="https://img.shields.io/badge/ThinkPHP-6.x.x-brightgreen.svg" alt="thinkphp">
+<img src="https://img.shields.io/badge/ThinkPHP-8.x.x-brightgreen.svg" alt="thinkphp">
 <img src="https://img.shields.io/badge/Layui-2.6.n-red.svg" alt="layui">
 <img src="https://gitee.com/junstar/laytp/badge/star.svg?theme=gvp" alt="star">
 <img src="https://gitee.com/junstar/laytp/badge/fork.svg?theme=gvp" alt="fork">
