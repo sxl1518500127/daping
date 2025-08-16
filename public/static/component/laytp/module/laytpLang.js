@@ -96,7 +96,7 @@ layui.define([
                         layui.context.put("langCode", resLangCode.data);
                         console.log(langType);
                         // TODO 为了不刷新整个页面，这里可能要做修改，重新刷新菜单和当前活动的Tab窗口
-                        // location.reload();
+                        location.reload();
                     });
                 }
             });
