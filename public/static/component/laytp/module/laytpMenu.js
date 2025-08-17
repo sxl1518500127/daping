@@ -280,13 +280,13 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 			if (item.type === 0) {
 				// 创 建 目 录 结 构
 				content += '<a  href="javascript:;" menu-type="' + item.type + '" menu-id="' + item.id + '" href="' + href +
-					'" ' + target + '><i class="' + item.icon + '"></i><span>' + item.title +
+					'" ' + target + ' title="' + L(item.title) + '"><i class="' + item.icon + '"></i><span>' + L(item.title) +
 					'</span></a>';
 			} else if (item.type === 1) {
 				content += '<a class="' + className + '" menu-type="' + item.type + '" menu-url="' + item.href + '" menu-id="' +
 					item.id +
-					'" menu-title="' + item.title + '"  href="' + href + '"  ' + target + '><i class="' + item.icon +
-					'"></i><span>' + item.title + '</span></a>';
+					'" menu-title="' + L(item.title) + '"  href="' + href + '"  ' + target + ' title="' + L(item.title) + '"><i class="' + item.icon +
+					'"></i><span>' + L(item.title) + '</span></a>';
 			}
 			// 调 用 递 归 方 法 加 载 无 限 层 级 的 子 菜 单 
 			content += loadchild(item);
@@ -316,33 +316,33 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 			var controlItem = '';
             if(index < config.menu['maxTopMenuNum']){
                 if (i === option.defaultMenu) {
-                    controlItem = '<li laytp-href="' + item.href + '" laytp-title="' + item.title + '" menu-id="' + item.id +
-                        '" class="layui-this layui-nav-item"><a href="javascript:void(0);">' + item.title + '</a></li>';
+                    controlItem = '<li laytp-href="' + item.href + '" laytp-title="' + L(item.title) + '" menu-id="' + item.id +
+                        '" class="layui-this layui-nav-item" title="' + L(item.title) + '"><a href="javascript:void(0);">' + L(item.title) + '</a></li>';
                     menuItem = '<ul menu-id="' + item.id + '" lay-filter="' + option.elem +
                         '" class="layui-nav arrow layui-nav-tree laytp-nav-tree">';
 
-                    controlPe += '<li class="layui-nav-item"><a class="pe-title" href="javascript:void(0);" >' + item.title + '</a>';
+                    controlPe += '<li class="layui-nav-item"><a class="pe-title" href="javascript:void(0);" >' + L(item.title) + '</a>';
 
-                    controlItemPe += '<dd laytp-href="' + item.href + '" laytp-title="' + item.title + '" menu-id="' + item.id +
-                        '"><a href="javascript:void(0);">' + item.title + '</a></dd>';
+                    controlItemPe += '<dd laytp-href="' + item.href + '" laytp-title="' + L(item.title) + '" menu-id="' + item.id +
+                        '" title="' + L(item.title) + '" title="' + L(item.title) + '"><a href="javascript:void(0);">' + L(item.title) + '</a></dd>';
                 } else {
 
-                    controlItem = '<li laytp-href="' + item.href + '" laytp-title="' + item.title + '" menu-id="' + item.id +
-                        '" class="layui-nav-item"><a href="javascript:void(0);">' + item.title + '</a></li>';
+                    controlItem = '<li laytp-href="' + item.href + '" laytp-title="' + L(item.title) + '" menu-id="' + item.id +
+                        '" class="layui-nav-item" title="' + L(item.title) + '"><a href="javascript:void(0);">' + L(item.title) + '</a></li>';
 
                     menuItem = '<ul style="display:none" menu-id="' + item.id + '" lay-filter="' + option.elem +
                         '" class="layui-nav arrow layui-nav-tree laytp-nav-tree">';
 
-                    controlItemPe += '<dd laytp-href="' + item.href + '" laytp-title="' + item.title + '" menu-id="' + item.id +
-                        '"><a href="javascript:void(0);">' + item.title + '</a></dd>';
+                    controlItemPe += '<dd laytp-href="' + item.href + '" laytp-title="' + L(item.title) + '" menu-id="' + item.id +
+                        '" title="' + L(item.title) + '"><a href="javascript:void(0);">' + L(item.title) + '</a></dd>';
                 }
                 index++;
             }else{
                 menuItem = '<ul style="display:none" menu-id="' + item.id + '" lay-filter="' + option.elem +
                     '" class="layui-nav arrow layui-nav-tree laytp-nav-tree">';
 
-                controlItemPe += '<dd menu-href="' + item.href + '" menu-title="' + item.title + '" menu-id="' + item.id +
-                    '"><a href="javascript:void(0);">' + item.title + '</a></dd>';
+                controlItemPe += '<dd menu-href="' + item.href + '" menu-title="' + L(item.title) + '" menu-id="' + item.id +
+                    '" title="' + L(item.title) + '"><a href="javascript:void(0);">' + L(item.title) + '</a></dd>';
                 index++;
             }
 			$.each(item.children, function (i, note) {
@@ -360,14 +360,13 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 				if (note.type == 0) {
 					// 创 建 目 录 结 构
 					content += '<a  href="' + href + '" ' + target + ' menu-type="' + note.type + '" menu-id="' + note.id +
-						'" ><i class="' + note.icon + '"></i><span>' + note.title +
+						'" title="' + L(note.title) + '"><i class="' + note.icon + '"></i><span>' + L(note.title) +
 						'</span></a>';
 				} else if (note.type == 1) {
 					// 创 建 菜 单 结 构
 					content += '<a ' + target + ' class="' + className + '" menu-type="' + note.type + '" menu-url="' + note.href +
 						'" menu-id="' + note.id +
-						'" menu-title="' + note.title + '" href="' + href + '"><i class="' + note.icon +
-						'"></i><span>' + note.title + '</span></a>';
+						'" menu-title="' + L(note.title) + '" href="' + href + '" title="' + L(note.title) + '"><i class="' + note.icon + '"></i><span>' + L(note.title) + '</span></a>';
 				}
 				content += loadchild(note);
 				content += '</li>';
@@ -386,7 +385,7 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
             $.each(option.data, function(i, item) {
                 var moreTopMenuItem = '';
                 if(moreTopMenuIndex >= config.menu['maxTopMenuNum']){
-                    moreTopMenuItem = '<dd><a menu-href="' + item.href + '" menu-title="' + item.title + '" menu-id="' + item.id +'">' + item.title + '</a></dd>';
+                    moreTopMenuItem = '<dd><a menu-href="' + item.href + '" menu-title="' + L(item.title) + '" menu-id="' + item.id +'" title="' + L(item.title) +'">' + L(item.title) + '</a></dd>';
                 }
                 moreTopMenuIndex++;
                 control += 	moreTopMenuItem;
@@ -457,12 +456,12 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 				if (note.type == 0) {
 					// 创 建 目 录 结 构
 					content += '<a ' + target + '  href="' + href + '" menu-type="' + note.type + '" menu-id="' + note.id +
-						'"><i class="' + note.icon + '"></i><span>' + note.title + '</span></a>';
+						'" title="' + L(note.title) + '" menu-title="' + L(note.title) + '"><i class="' + note.icon + '"></i><span>' + L(note.title) + '</span></a>';
 				} else if (note.type == 1) {
 					// 创 建 菜 单 结 构
 					content += '<a ' + target + ' class="' + className + '" menu-type="' + note.type + '" menu-url="' + note.href +
-						'" menu-id="' + note.id + '" menu-title="' + note.title + '" menu-icon="' + note.icon + '" href="' + href +
-						'" ><i class="' + note.icon + '"></i><span>' + note.title + '</span></a>';
+						'" menu-id="' + note.id + '" menu-title="' + L(note.title) + '" menu-icon="' + note.icon + '" href="' + href +
+						'" title="' + L(note.title) + '"><i class="' + note.icon + '"></i><span>' + L(note.title) + '</span></a>';
 				}
 				// 加 载 子 项 目 录
 				content += loadchild(note);
