@@ -27,7 +27,6 @@ layui.use(["laytp"], function () {
                 , method: "GET"
                 , cellMinWidth: 120
                 , skin: 'line'
-                , height: 'full-30'
                 , loading: false
                 , page: layui.laytpTable.pageFormatShow(page)
                 , height: 'full-30'

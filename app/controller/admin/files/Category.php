@@ -31,20 +31,33 @@ class Category extends Backend
     {
         $where      = $this->buildSearchParams();
         $order      = $this->buildOrder();
-        $sourceData = $this->model->order($order)->where($where);
-        $isTree     = $this->request->param('is_tree');
-        if ($isTree) {
-            $menuTreeObj = Tree::instance();
-            $menuTreeObj->init($sourceData->select()->toArray());
-            $data = $menuTreeObj->getRootTrees();
-        } else {
-            $paging = $this->request->param('paging', false);
-            if ($paging) {
-                $limit        = $this->request->param('limit', Config::get('paginate.limit'));
-                $data         = $sourceData->paginate($limit)->toArray();
-                $data['data'] = $this->getSelectedData($data['data']);
+        $laytpTreeSearchForm = $this->request->param('laytp_search_tree');
+        $data = [];
+        if($laytpTreeSearchForm){
+            $ids = $this->model->where($where)->column('id');
+            if($ids){
+                $sourceData = $this->model->order($order)->select()->toArray();
+                $menuTreeObj = Tree::instance();
+                $menuTreeObj->init($sourceData);
+                $data = $menuTreeObj->getTopSubtrees($ids);
+            }
+        }else{
+            $where      = $this->buildSearchParams();
+            $sourceData = $this->model->where($where)->order($order);
+            $isTree     = $this->request->param('is_tree');
+            if ($isTree) {
+                $menuTreeObj = Tree::instance();
+                $menuTreeObj->init($sourceData->select()->toArray());
+                $data = $menuTreeObj->getRootTrees();
             } else {
-                $data = $sourceData->select()->toArray();
+                $paging = $this->request->param('paging', false);
+                if ($paging) {
+                    $limit        = $this->request->param('limit', Config::get('paginate.limit'));
+                    $data         = $sourceData->paginate($limit)->toArray();
+                    $data['data'] = $this->getSelectedData($data['data']);
+                } else {
+                    $data = $sourceData->select()->toArray();
+                }
             }
         }
         return $this->success(L('数据获取成功'), $data);

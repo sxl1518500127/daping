@@ -646,10 +646,10 @@ layui.define([
                 }
             }
             if(!options.width){
-                options.width = facade.isMobile()?'100%':'70%';
+                options.width = facade.isMobile()?'100%':'90%';
             }
             if(!options.height){
-                options.height = facade.isMobile()?'100%':'100%';
+                options.height = facade.isMobile()?'100%':'90%';
             }
             if (options.shade === undefined) options.shade = 0.03;
             if(options.path){
@@ -663,10 +663,10 @@ layui.define([
                 options.closeBtn = 1;
             }
             if(options.anim == null){
-                options.anim = 'slideLeft';
+                // options.anim = 'slideLeft';
             }
             if(options.offset == null){
-                options.offset = 'r';
+                options.offset = 'auto';
             }
             if(options.success == null){
                 options.success = function(){
@@ -916,6 +916,11 @@ layui.define([
                     link.target = "_blank";// 可选，如果希望在新窗口中下载文件，请取消注释此行
                     link.click();
                 });
+        },
+
+        // 封装一个方法，用于在控制台打印带有颜色的信息，目前用于打印版本信息
+        capsule: function(t, e){
+            console.log(`%c ${t} %c ${e} %c`, "background:#35495E; padding: 1px; border-radius: 3px 0 0 3px; color: #fff;", `background:#2d8cf0; padding: 1px; border-radius: 0 3px 3px 0;  color: #fff;`, "background:transparent")
         }
     };
 

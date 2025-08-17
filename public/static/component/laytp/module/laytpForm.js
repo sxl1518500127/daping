@@ -1353,7 +1353,6 @@ layui.define([
             let shortcuts = obj.data('shortcuts');
             if(isRange){
                 $('#' + obj.attr('id')).css('width','292px');
-                $('#' + obj.attr('id')).parent().removeClass('layui-input-inline').addClass('layui-input-block');
             }
             $('#' + obj.attr('id')).attr('autocomplete','off');
             layui.laydate.render({

@@ -9,122 +9,121 @@
 <div id="app"></div>
 
 <script type="text/html" id="appTemplate">
-    <div id="search-form" style="display:none;">
-        <div class="layui-layer-title">{{L('搜索')}}</div>
-        <form class="layui-form search-form-body" lay-filter="layui-form" style="margin-top:20px;">
-            <div class="layui-form-item layui-inline">
-                <label class="layui-form-label" title="ID">ID</label>
-                <div class="layui-input-inline">
-                    <input autoComplete="off" type="text" id="id" name="search_param[id][value]" placeholder="{{L('请输入ID')}}"
-                           class="layui-input"/>
-                    <input type="hidden" name="search_param[id][condition]" value="="/>
+    <div class="layui-card" id="search-form">
+        <div class="layui-card-body">
+            <form class="layui-form" lay-filter="layui-form">
+                <div class="layui-form-item layui-inline">
+                    <label class="layui-form-label" title="ID">ID</label>
+                    <div class="layui-input-inline">
+                        <input autoComplete="off" type="text" id="id" name="search_param[id][value]" placeholder="{{L('请输入ID')}}"
+                               class="layui-input"/>
+                        <input type="hidden" name="search_param[id][condition]" value="="/>
+                    </div>
                 </div>
-            </div>
 
-            <div class="layui-form-item layui-inline">
-                <label class="layui-form-label" title="{{L('邮箱')}}">{{L('邮箱')}}</label>
-                <div class="layui-input-inline">
-                    <input autoComplete="off" type="text" id="email" name="search_param[email][value]"
-                           placeholder="{{L('请输入邮箱')}}" class="layui-input"/>
-                    <input type="hidden" name="search_param[email][condition]" value="LIKE"/>
+                <div class="layui-form-item layui-inline">
+                    <label class="layui-form-label" title="{{L('邮箱')}}">{{L('邮箱')}}</label>
+                    <div class="layui-input-inline">
+                        <input autoComplete="off" type="text" id="email" name="search_param[email][value]"
+                               placeholder="{{L('请输入邮箱')}}" class="layui-input"/>
+                        <input type="hidden" name="search_param[email][condition]" value="LIKE"/>
+                    </div>
                 </div>
-            </div>
 
-            <div class="layui-form-item layui-inline">
-                <label class="layui-form-label" title="{{L('昵称')}}">{{L('昵称')}}</label>
-                <div class="layui-input-inline">
-                    <input autoComplete="off" type="text" id="nickname" name="search_param[nickname][value]"
-                           placeholder="{{L('请输入昵称')}}" class="layui-input"/>
-                    <input type="hidden" name="search_param[nickname][condition]" value="LIKE"/>
+                <div class="layui-form-item layui-inline">
+                    <label class="layui-form-label" title="{{L('昵称')}}">{{L('昵称')}}</label>
+                    <div class="layui-input-inline">
+                        <input autoComplete="off" type="text" id="nickname" name="search_param[nickname][value]"
+                               placeholder="{{L('请输入昵称')}}" class="layui-input"/>
+                        <input type="hidden" name="search_param[nickname][condition]" value="LIKE"/>
+                    </div>
                 </div>
-            </div>
 
-            <div class="layui-form-item layui-inline">
-                <label class="layui-form-label" title="{{L('性别')}}">{{L('性别')}}</label>
-                <div class="layui-input-inline">
-                    <select id="sex" name="search_param[sex][value]">
-                        <option value="">{{L('请选择性别')}}</option>
-                        <option value=""></option>
-                        <option value="1">{{L('男')}}</option>
-                        <option value="2">{{L('女')}}</option>
-                    </select>
-                    <input type="hidden" name="search_param[sex][condition]" value="="/>
+                <div class="layui-form-item layui-inline">
+                    <label class="layui-form-label" title="{{L('性别')}}">{{L('性别')}}</label>
+                    <div class="layui-input-inline">
+                        <select id="sex" name="search_param[sex][value]">
+                            <option value="">{{L('请选择性别')}}</option>
+                            <option value=""></option>
+                            <option value="1">{{L('男')}}</option>
+                            <option value="2">{{L('女')}}</option>
+                        </select>
+                        <input type="hidden" name="search_param[sex][condition]" value="="/>
+                    </div>
                 </div>
-            </div>
 
-            <div class="layui-form-item layui-inline">
-                <label class="layui-form-label" title="{{L('vip到期时间')}}">{{L('vip到期时间')}}</label>
-                <div class="layui-input-inline">
-                    <input type="text" class="layui-input laydate" id="vip_time"
-                           name="search_param[vip_time][value]"
-                           data-type="datetime"
-                           data-isRange="true"
-                           placeholder="{{L('请选择vip到期时间')}}"/>
-                    <input type="hidden" name="search_param[vip_time][condition]" value="BETWEEN_STRTOTIME"/>
+                <div class="layui-form-item layui-inline">
+                    <label class="layui-form-label" title="{{L('登录IP')}}">{{L('登录IP')}}</label>
+                    <div class="layui-input-inline">
+                        <input autoComplete="off" type="text" id="login_ip" name="search_param[login_ip][value]"
+                               placeholder="{{L('请输入登录IP')}}" class="layui-input"/>
+                        <input type="hidden" name="search_param[login_ip][condition]" value="LIKE"/>
+                    </div>
                 </div>
-            </div>
 
-            <div class="layui-form-item layui-inline">
-                <label class="layui-form-label" title="{{L('注册时间')}}">{{L('注册时间')}}</label>
-                <div class="layui-input-inline">
-                    <input type="text" class="layui-input laydate" id="login_time"
-                           name="search_param[login_time][value]"
-                           data-type="datetime"
-                           data-isRange="true"
-                           placeholder="{{L('请选择注册时间')}}"/>
-                    <input type="hidden" name="search_param[login_time][condition]" value="BETWEEN"/>
+                <div class="layui-form-item layui-inline">
+                    <label class="layui-form-label" title="{{L('账号状态')}}">{{L('账号状态')}}</label>
+                    <div class="layui-input-inline">
+                        <select id="status" name="search_param[status][value]">
+                            <option value="">{{L('请选择账号状态')}}</option>
+                            <option value="2">{{L('锁定')}}</option>
+                            <option value="1">{{L('正常')}}</option>
+                        </select>
+                        <input type="hidden" name="search_param[status][condition]" value="="/>
+                    </div>
                 </div>
-            </div>
 
-            <div class="layui-form-item layui-inline">
-                <label class="layui-form-label" title="{{L('登录IP')}}">{{L('登录IP')}}</label>
-                <div class="layui-input-inline">
-                    <input autoComplete="off" type="text" id="login_ip" name="search_param[login_ip][value]"
-                           placeholder="{{L('请输入登录IP')}}" class="layui-input"/>
-                    <input type="hidden" name="search_param[login_ip][condition]" value="LIKE"/>
+                <div class="layui-form-item layui-inline">
+                    <label class="layui-form-label" title="{{L('vip到期时间')}}">{{L('vip到期时间')}}</label>
+                    <div class="layui-input-inline">
+                        <input type="text" class="layui-input laydate" id="vip_time"
+                               name="search_param[vip_time][value]"
+                               data-type="datetime"
+                               data-isRange="true"
+                               placeholder="{{L('请选择vip到期时间')}}"/>
+                        <input type="hidden" name="search_param[vip_time][condition]" value="BETWEEN_STRTOTIME"/>
+                    </div>
                 </div>
-            </div>
 
-            <div class="layui-form-item layui-inline">
-                <label class="layui-form-label" title="{{L('账号状态')}}">{{L('账号状态')}}</label>
-                <div class="layui-input-inline">
-                    <select id="status" name="search_param[status][value]">
-                        <option value="">{{L('请选择账号状态')}}</option>
-                        <option value="2">{{L('锁定')}}</option>
-                        <option value="1">{{L('正常')}}</option>
-                    </select>
-                    <input type="hidden" name="search_param[status][condition]" value="="/>
+                <div class="layui-form-item layui-inline">
+                    <label class="layui-form-label" title="{{L('注册时间')}}">{{L('注册时间')}}</label>
+                    <div class="layui-input-inline">
+                        <input type="text" class="layui-input laydate" id="login_time"
+                               name="search_param[login_time][value]"
+                               data-type="datetime"
+                               data-isRange="true"
+                               placeholder="{{L('请选择注册时间')}}"/>
+                        <input type="hidden" name="search_param[login_time][condition]" value="BETWEEN"/>
+                    </div>
                 </div>
-            </div>
 
-            <div class="layui-form-item layui-inline">
-                <label class="layui-form-label" title="{{L('创建时间')}}">{{L('创建时间')}}</label>
-                <div class="layui-input-inline">
-                    <input type="text" class="layui-input laydate" id="create_time"
-                           name="search_param[create_time][value]"
-                           data-type="datetime"
-                           data-isRange="true"
-                           placeholder="{{L('请选择创建时间')}}"/>
-                    <input type="hidden" name="search_param[create_time][condition]" value="BETWEEN"/>
+                <div class="layui-form-item layui-inline">
+                    <label class="layui-form-label" title="{{L('创建时间')}}">{{L('创建时间')}}</label>
+                    <div class="layui-input-inline">
+                        <input type="text" class="layui-input laydate" id="create_time"
+                               name="search_param[create_time][value]"
+                               data-type="datetime"
+                               data-isRange="true"
+                               placeholder="{{L('请选择创建时间')}}"/>
+                        <input type="hidden" name="search_param[create_time][condition]" value="BETWEEN"/>
+                    </div>
                 </div>
-            </div>
 
-            <div class="bottom">
-                <div class="button-container">
-                    <button class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit=""
+                <div class="layui-form-item layui-inline">
+                    <button class="laytp-btn laytp-btn-primary laytp-btn-md" lay-submit=""
                             lay-filter="laytp-search-form">
                         <i class="layui-icon layui-icon-ok"></i>
-                        {{L('提交')}}
+                        {{L('搜索')}}
                     </button>
-                    <button type="button" class="laytp-btn laytp-btn-sm laytp-search-form-reset">
+                    <button type="button" class="laytp-btn laytp-btn-md laytp-search-form-reset">
                         <i class="layui-icon layui-icon-refresh"></i>
                         {{L('重置')}}
                     </button>
                 </div>
-            </div>
-        </form>
+            </form>
+        </div>
     </div>
-    <div class="layui-card">
+    <div class="layui-card" style="margin-top: 10px;">
         <div class="layui-card-body">
             <table id="laytp-table" lay-filter="laytp-table"></table>
         </div>

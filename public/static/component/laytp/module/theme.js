@@ -92,8 +92,8 @@ layui.define(["jquery","layer"], function (exports) {
 		style += '.light-theme .laytp-nav-tree .layui-this a:hover,.light-theme .laytp-nav-tree .layui-this,.light-theme .laytp-nav-tree .layui-this a {background-color:'+second+'!important;color:'+color+'!important;}'
 		style += '.light-theme .laytp-nav-tree .layui-this{ border-right: 3px solid '+color+'!important}'
 		style += '.loader:after {background:'+color+'}'
-		// style += 'body .layui-table-cell {white-space:normal;}'
-		// style += 'body .layui-table-cell {white-space:normal;height:72px;}'
+		style += 'body .layui-form-item .layui-input-inline {width:292px;}'
+		style += '#search-form .layui-card-body .layui-form {margin-top:0px;}'
 		if(this.autoHead === true || this.autoHead === "true"){
 			style += '.laytp-admin.banner-layout .layui-header .layui-logo,.laytp-admin .layui-header{border:none;background-color:' + color + '!important;}.laytp-admin.banner-layout .layui-header .layui-logo .title,.laytp-admin .layui-header .layui-nav .layui-nav-item>a{color:whitesmoke!important;}';
 			style += '.laytp-admin.banner-layout .layui-header{ box-shadow: 2px 0 6px rgb(0 21 41 / 35%) }'

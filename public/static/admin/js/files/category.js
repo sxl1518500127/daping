@@ -16,24 +16,26 @@ layui.use(["laytp"], function () {
         funController.tableRender = function (where) {
             //treeTable必须赋值，批量操作需要使用这个值获取复选框选中的数据
             laytpTreeTable = layui.treeTable.render({
-                id: "#laytp-tree-table"
+                id: "laytp-tree-table"
                 , elem: "#laytp-tree-table"
                 , headers: layui.context.get('ajaxHeaders')
                 , url: facade.url("/admin.files.category/index",{is_tree:1})
                 , where: where
                 , method: "GET"
                 , toolbar: "#default-toolbar"
-                , defaultToolbar: [{
-                    title: L('刷新'),
-                    layEvent: 'refresh',
-                    icon: 'layui-icon-refresh',
-                }, 'filter', 'print', 'exports']
+                , defaultToolbar: layui.laytpTable.defaultToolbar()
                 , skin: 'line'
                 , parseData: function (res) {
                     return facade.parseTableData(res, false);
                 }
                 , done: function(res, curr, count, origin){
-                    layui.laytpTable.treeDone();
+                    // 树形表格渲染完成后，展开第一行
+                    layui.treeTable.expandNode('laytp-tree-table', {
+                        index: 0, // 第一行
+                        expandFlag: true // 展开
+                    });
+
+                    layui.laytpTable.done(res, curr, count, origin, 'laytp-tree-table', 0, true);
                 }
                 , cols: [[
                     {type:'checkbox',fixed:'left'}

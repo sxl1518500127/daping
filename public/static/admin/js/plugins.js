@@ -28,7 +28,6 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
                 , method: "GET"
                 , cellMinWidth: 80
                 , skin: 'line'
-                , height: 'full-30'
                 , loading: false
                 , page: layui.laytpTable.pageFormatShow(page)
                 , parseData: function (res) { //res 即为原始返回的数据

@@ -350,7 +350,8 @@ layui.define([
         ajaxSet: function () {
             let commonHeaders = {
                 "LayTp-Admin-Token": facade.getCookie("laytpAdminToken"),
-                "Cache-Control": "no-cache"
+                "Cache-Control": "no-cache",
+                "Accept-Language": layui.laytpLang.getLangType()
             };
             $.ajaxSetup({
                 timeout: 30000,
@@ -558,6 +559,19 @@ layui.define([
                     });
                 });
             });
+        },
+
+        //打印版本信息
+        printVersion: function () {
+            var hasPrint = layui.context.get('has_print_laytp_info');
+            if(!hasPrint){
+                layui.context.put('has_print_laytp_info', 1);
+                facade.capsule("LayTp", `v4.0.0 release`);
+                console.log("LayTp 官网  https://www.laytp.com");
+                console.log("LayTp 文档  https://www.laytp.com/doc.html");
+                console.log("LayTp Gitee https://gitee.com/junstar/laytp");
+                console.log("请不要吝啬您的 star，谢谢 ~ 🤩🤩🤩");
+            }
         },
     };
 

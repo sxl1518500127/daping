@@ -19,24 +19,38 @@ layui.define([
          * @param curr int 当前页码
          * @param count int 数据数量
          * @param origin any 回调函数所执行的来源
+         * @param tableId
+         * @param reduceHeight
+         * @param isTreeTable
          */
-        done : function(res, curr, count, origin, tableId){
+        done : function(res, curr, count, origin, tableId, reduceHeight, isTreeTable){
             layui.laytpTable.setLineHeight(res, curr, count, origin, tableId);
+            layui.laytpTable.calcHeight(reduceHeight, tableId, isTreeTable);
         },
 
         /**
          * 主要工作，让layui-table-body的最大高度最多就是当前可见屏幕，超过了当前可见高度，就出现滚动条
-         * 此方法在laytp4版本后弃用，layui2.9.1+，表格组件新增了一个参数height，可以实现自动计算表格高度，使用layui表格的height属性替换
+         * layui2.9.1+，表格组件新增了一个参数height，可以实现自动计算表格高度，但是他不能自动计算搜索区域的高度，所以还是用这个方法
          * @param reduceHeight int 减少的高度，单位px
          * @param tableId string 表格的ID
+         * @param isTreeTable 是否使用的树形表格，不是树形表格的，有分页要展示，但是又没计算到页面上，所以设置的高度不一样
          */
-        calcHeight: function(reduceHeight, tableId){
+        calcHeight: function(reduceHeight, tableId, isTreeTable){
             if(!reduceHeight){
                 reduceHeight = 0;
             }
             // 获取屏幕可见高度
             var windowHeight = $(window).height();
-            var maxHeight = parseInt(windowHeight) - (172 + reduceHeight);
+            console.log(windowHeight);
+            // 获取搜索表单的高度
+            var searchFormHeight = $("#search-form").height() ?? 0;
+            var maxHeight = 0;
+            // 138和182是因为使用了padding，计算不到高度，反正也是写死的，这里就集中计算出来直接减掉就行
+            if(isTreeTable){
+                maxHeight = parseInt(windowHeight) - (138 + reduceHeight + searchFormHeight);
+            }else{
+                maxHeight = parseInt(windowHeight) - (182 + reduceHeight + searchFormHeight);
+            }
             // 设置.layui-table-body的最大高度和y轴滚动条自动出现
             // 为了防止fixed="left" 固定层也出现滚动条，增加上.layui-table-main类的限制
             if(!tableId){
@@ -44,9 +58,11 @@ layui.define([
                 $(".layui-table-body.layui-table-main").css("max-height", maxHeight + 'px');
                 $(".layui-table-body.layui-table-main").css("overflow-y", "auto");
             }else{
-                $("div[lay-id='"+tableId+"'] .layui-table-body.layui-table-main").css("height", maxHeight + 'px');
-                $("div[lay-id='"+tableId+"'] .layui-table-body.layui-table-main").css("max-height", maxHeight + 'px');
-                $("div[lay-id='"+tableId+"'] .layui-table-body.layui-table-main").css("overflow-y", "auto");
+                console.log(maxHeight)
+                console.log(tableId)
+                $("div[lay-table-id='"+tableId+"'] .layui-table-body.layui-table-main").css("height", maxHeight + 'px');
+                $("div[lay-table-id='"+tableId+"'] .layui-table-body.layui-table-main").css("max-height", maxHeight + 'px');
+                $("div[lay-table-id='"+tableId+"'] .layui-table-body.layui-table-main").css("overflow-y", "auto");
             }
         },
 
@@ -108,9 +124,9 @@ layui.define([
                 $(".layui-table-body.layui-table-main").css("max-height", maxHeight + 'px');
                 $(".layui-table-body.layui-table-main").css("overflow-y", "auto");
             }else{
-                $("div[lay-id="+tableId+"] .layui-table-body.layui-table-main").css("height", maxHeight + 'px');
-                $("div[lay-id="+tableId+"] .layui-table-body.layui-table-main").css("max-height", maxHeight + 'px');
-                $("div[lay-id="+tableId+"] .layui-table-body.layui-table-main").css("overflow-y", "auto");
+                $("div[lay-table-id="+tableId+"] .layui-table-body.layui-table-main").css("height", maxHeight + 'px');
+                $("div[lay-table-id="+tableId+"] .layui-table-body.layui-table-main").css("max-height", maxHeight + 'px');
+                $("div[lay-table-id="+tableId+"] .layui-table-body.layui-table-main").css("overflow-y", "auto");
             }
         },
 

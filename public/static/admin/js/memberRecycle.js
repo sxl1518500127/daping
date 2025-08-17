@@ -26,7 +26,6 @@ layui.use(['laytp'], function () {
                 , method: "GET"
                 , cellMinWidth: 120
                 , skin: 'line'
-                , height: 'full-30'
                 , loading: false
                 , page: layui.laytpTable.pageFormatShow(page)
                 , parseData: function (res) { //res 即为原始返回的数据
@@ -59,7 +58,7 @@ layui.use(['laytp'], function () {
                     ,{field:'create_time',title:L('创建时间'),width:160,align:'center'}
                     ,{field:'update_time',title:L('更新时间'),width:160,align:'center'}
                     ,{field:'delete_time',title:L('删除时间'),width:160,align:'center'}
-                    ,{field:'operation',title:L('操作'),align:'center',toolbar:'#recycle-default-bar',width:180,fixed:'right'}
+                    ,{field:'operation',title:L('操作'),align:'center',toolbar:'#recycle-default-bar',width:160,fixed:'right'}
                 ]]
             });
 

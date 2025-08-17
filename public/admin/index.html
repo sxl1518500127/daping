@@ -38,7 +38,7 @@
 
 		</div>
 		<!-- 移 动 端 便 捷 操 作 -->
-		<div class="laytp-collasped-pe collaspe" style="display:none;">
+		<div class="laytp-collapsed-pe collapse">
 			<a href="javascript:void(0);" class="layui-icon layui-icon-shrink-right"></a>
 		</div>
 		<!-- 布局模板 记住：这些模板不要放到body元素外面，同时也不要使用$('body').html('')修改整个body元素的内容，否则这些模板元素会找不到 -->
@@ -156,7 +156,8 @@
 	</script>
 	<!-- 框 架 初 始 化 -->
 	<script>
-		window.ltVersion = '4.0.1';
+		window.ltVersion = '4.0.0';
+		localStorage.removeItem('has_print_laytp_info');
 		layui.use(['laytp','admin','popup','context', 'laytpLang'], function() {
 			// 第一步模板渲染是为了实现多语言
 			layui.laytpl($("#layoutTemplate").html()).render({},function(string){

@@ -7,9 +7,9 @@
 <body class="laytp-container">
 <div id="app"></div>
 <script type="text/html" id="appTemplate">
-    <div id="search-form" style="display:none;">
-        <div class="layui-layer-title">{{L('搜索')}}</div>
-        <form class="layui-form search-form-body" lay-filter="layui-form" style="margin-top:20px;">
+    <div class="layui-card" id="search-form">
+        <div class="layui-card-body">
+            <form class="layui-form" lay-filter="layui-form">
             <div class="layui-form-item layui-inline">
                 <label class="layui-form-label" title="{{L('ID')}}">{{L('ID')}}</label>
                 <div class="layui-input-inline">
@@ -76,21 +76,21 @@
                 </div>
             </div>
 
-            <div class="bottom">
-                <div class="button-container">
-                    <button class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="laytp-search-form">
+            <div class="layui-form-item layui-inline">
+                    <button class="laytp-btn laytp-btn-primary laytp-btn-md" lay-submit=""
+                            lay-filter="laytp-search-form">
                         <i class="layui-icon layui-icon-ok"></i>
-                        {{L('提交')}}
+                        {{L('搜索')}}
                     </button>
-                    <button type="button" class="laytp-btn laytp-btn-sm laytp-search-form-reset">
+                    <button type="button" class="laytp-btn laytp-btn-md laytp-search-form-reset">
                         <i class="layui-icon layui-icon-refresh"></i>
                         {{L('重置')}}
                     </button>
                 </div>
-            </div>
-        </form>
+            </form>
+        </div>
     </div>
-    <div class="layui-card">
+    <div class="layui-card" style="margin-top: 10px;">
         <div class="layui-card-body">
             <table id="laytp-table" lay-filter="laytp-table"></table>
         </div>

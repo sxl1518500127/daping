@@ -26,7 +26,6 @@ layui.use(['laytp'], function () {
                 , method: "GET"
                 , cellMinWidth: 100
                 , skin: 'line'
-                , height: 'full-30'
                 , loading: false
                 , page: layui.laytpTable.pageFormatShow(page)
                 , parseData: function (res) { //res 即为原始返回的数据
