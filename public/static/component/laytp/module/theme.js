@@ -101,7 +101,7 @@ layui.define(["jquery","layer"], function (exports) {
 		}
     	style += '.menu-search-list li:hover,.menu-search-list li.this{background-color:'+ color +'}';
 		style += '.layui-table-checked{background-color:' + tableChecked + '!important}';
-		style += 'body .layui-form-mid{padding:2px 0!important}';
+		style += 'body .layui-form-mid{padding:8px 0!important}';
         var colorPane = $("#laytp-admin-color");
 		if(colorPane.length>0){
 			colorPane.html(style);

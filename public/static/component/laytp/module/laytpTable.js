@@ -41,7 +41,6 @@ layui.define([
             }
             // 获取屏幕可见高度
             var windowHeight = $(window).height();
-            console.log(windowHeight);
             // 获取搜索表单的高度
             var searchFormHeight = $("#search-form").height() ?? 0;
             var maxHeight = 0;
@@ -58,8 +57,6 @@ layui.define([
                 $(".layui-table-body.layui-table-main").css("max-height", maxHeight + 'px');
                 $(".layui-table-body.layui-table-main").css("overflow-y", "auto");
             }else{
-                console.log(maxHeight)
-                console.log(tableId)
                 $("div[lay-table-id='"+tableId+"'] .layui-table-body.layui-table-main").css("height", maxHeight + 'px');
                 $("div[lay-table-id='"+tableId+"'] .layui-table-body.layui-table-main").css("max-height", maxHeight + 'px');
                 $("div[lay-table-id='"+tableId+"'] .layui-table-body.layui-table-main").css("overflow-y", "auto");

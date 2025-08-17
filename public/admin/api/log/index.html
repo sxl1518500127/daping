@@ -114,16 +114,16 @@
         </ul>
     </div>
     {{# } }}
+    <button class="laytp-btn laytp-btn-normal laytp-btn-md" lay-event="detail">
+        <i class="layui-icon layui-icon-eye"></i>
+        {{L('查看详情')}}
+    </button>
     {{# if(facade.hasAuth("/admin.api.log/add")){ }}
     <button class="laytp-btn laytp-btn-danger laytp-btn-md" lay-event="add">
         <i class="layui-icon layui-icon-add-1"></i>
         {{L('新增')}}
     </button>
     {{# } }}
-    <button class="laytp-btn laytp-btn-warming laytp-btn-md" lay-event="search">
-        <i class="layui-icon layui-icon-search"></i>
-        {{L('搜索')}}
-    </button>
     {{# if(facade.hasAuth("/admin.api.log/recycle")){ }}
     <button class="laytp-btn laytp-btn-success laytp-btn-md" lay-event="recycle">
         <i class="layui-icon layui-icon-delete"></i>

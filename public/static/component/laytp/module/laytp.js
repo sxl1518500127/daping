@@ -162,6 +162,29 @@ layui.define([
                     path: facade.compatibleHtmlPath(window.htmlPrefix) + "edit.html?id=" + checkData[key].id
                 }));
             }
+        } else if (obj.event === "detail") {
+            let checkData, checkStatus;
+            if (isTreeTable) {
+                checkStatus = layui.treeTable.checkStatus(obj.config.id);
+            } else {
+                checkStatus = layui.table.checkStatus(obj.config.id);
+            }
+            checkData = checkStatus.data;
+            if (checkData.length === 0) {
+                facade.error(L("请选择数据"));
+                return false;
+            }
+            if (checkData.length >= 30) {
+                facade.error(L("选择数据量过多，最多选择30条数据，总共选择了") + checkData.length + L("条数据"));
+                return false;
+            }
+            let key;
+            for (key in checkData) {
+                indexes.push(facade.popupDiv({
+                    title: L("查看详情"),
+                    path: facade.compatibleHtmlPath(window.htmlPrefix) + "info.html?id=" + checkData[key].id
+                }));
+            }
         } else if (obj.event === "del") {
             let checkData, checkStatus;
             if (isTreeTable) {
