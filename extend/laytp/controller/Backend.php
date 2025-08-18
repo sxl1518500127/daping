@@ -47,81 +47,81 @@ class Backend extends BaseController
     {
     }
 
-    //    /**
-    //     * 生成查询条件
-    //     *  post方式传递了search_param参数，就说明是进行筛选搜索
-    //     *  search_param格式：
-    //     *      search_param : {
-    //     *          数据库字段 : {
-    //     *              value : 值,
-    //     *              condition : 搜索条件
-    //     *          }
-    //     *      }
-    //     * @return array
-    //     */
-    //    public function buildSearchParams()
-    //    {
-    //        $where   = [];
-    //        $whereOr = [];
-    //        //传递了search_param就说明是进行搜索查询
-    //        $searchParam = $this->request->param('search_param');
-    //        if ($searchParam) {
-    //            foreach ($searchParam as $field => $valueCondition) {
-    //                if ($valueCondition['value'] !== '') {
-    //                    $condition = trim(strtoupper($valueCondition['condition']));
-    //                    switch ($condition) {
-    //                        case '=':
-    //                            $where[] = [$field, '=', $valueCondition['value']];
-    //                            break;
-    //                        case 'FIND_IN_SET':
-    //                            $values = explode(',', $valueCondition['value']);
-    //                            foreach ($values as $val) {
-    //                                $whereOr[] = [$field, 'find in set', $val];
-    //                            }
-    //                            if ($whereOr) {
-    //                                $where[] = function ($query) use ($whereOr) {
-    //                                    $query->whereOr($whereOr);
-    //                                };
-    //                            }
-    //                            break;
-    //                        case 'LIKE':
-    //                            $where[] = [$field, 'like', '%' . $valueCondition['value'] . '%'];
-    //                            break;
-    //                        case 'IN':
-    //                            $where[] = [$field, 'in', $valueCondition['value']];
-    //                            break;
-    //                        case 'BETWEEN':
-    //                            $arrBetween = explode(' - ', $valueCondition['value']);
-    //                            $where[]    = [$field, 'between', $arrBetween[0] . ',' . $arrBetween[1]];
-    //                            break;
-    //                        case 'BETWEEN_STRTOTIME':
-    //                            $arrBetween = explode(' - ', $valueCondition['value']);
-    //                            $begin_time = strtotime($arrBetween[0]);
-    //                            $end_time   = strtotime($arrBetween[1]);
-    //                            $where[]    = [$field, 'between', $begin_time . ',' . $end_time];
-    //                            break;
-    //                        case '>':
-    //                            $where[] = [$field, '>', $valueCondition['value']];
-    //                            break;
-    //                        case '>=':
-    //                            $where[] = [$field, '>=', $valueCondition['value']];
-    //                            break;
-    //                        case '<':
-    //                            $where[] = [$field, '<', $valueCondition['value']];
-    //                            break;
-    //                        case '<=':
-    //                            $where[] = [$field, '<=', $valueCondition['value']];
-    //                            break;
-    //                        case '<>':
-    //                        case '!=':
-    //                            $where[] = [$field, '<>', $valueCondition['value']];
-    //                            break;
-    //                    }
-    //                }
-    //            }
-    //        }
-    //        return $where;
-    //    }
+        /**
+         * 生成查询条件
+         *  post方式传递了search_param参数，就说明是进行筛选搜索
+         *  search_param格式：
+         *      search_param : {
+         *          数据库字段 : {
+         *              value : 值,
+         *              condition : 搜索条件
+         *          }
+         *      }
+         * @return array
+         */
+        public function buildSearchParams()
+        {
+            $where   = [];
+            $whereOr = [];
+            //传递了search_param就说明是进行搜索查询
+            $searchParam = $this->request->param('search_param');
+            if ($searchParam) {
+                foreach ($searchParam as $field => $valueCondition) {
+                    if ($valueCondition['value'] !== '') {
+                        $condition = trim(strtoupper($valueCondition['condition']));
+                        switch ($condition) {
+                            case '=':
+                                $where[] = [$field, '=', $valueCondition['value']];
+                                break;
+                            case 'FIND_IN_SET':
+                                $values = explode(',', $valueCondition['value']);
+                                foreach ($values as $val) {
+                                    $whereOr[] = [$field, 'find in set', $val];
+                                }
+                                if ($whereOr) {
+                                    $where[] = function ($query) use ($whereOr) {
+                                        $query->whereOr($whereOr);
+                                    };
+                                }
+                                break;
+                            case 'LIKE':
+                                $where[] = [$field, 'like', '%' . $valueCondition['value'] . '%'];
+                                break;
+                            case 'IN':
+                                $where[] = [$field, 'in', $valueCondition['value']];
+                                break;
+                            case 'BETWEEN':
+                                $arrBetween = explode(' - ', $valueCondition['value']);
+                                $where[]    = [$field, 'between', $arrBetween[0] . ',' . $arrBetween[1]];
+                                break;
+                            case 'BETWEEN_STRTOTIME':
+                                $arrBetween = explode(' - ', $valueCondition['value']);
+                                $begin_time = strtotime($arrBetween[0]);
+                                $end_time   = strtotime($arrBetween[1]);
+                                $where[]    = [$field, 'between', $begin_time . ',' . $end_time];
+                                break;
+                            case '>':
+                                $where[] = [$field, '>', $valueCondition['value']];
+                                break;
+                            case '>=':
+                                $where[] = [$field, '>=', $valueCondition['value']];
+                                break;
+                            case '<':
+                                $where[] = [$field, '<', $valueCondition['value']];
+                                break;
+                            case '<=':
+                                $where[] = [$field, '<=', $valueCondition['value']];
+                                break;
+                            case '<>':
+                            case '!=':
+                                $where[] = [$field, '<>', $valueCondition['value']];
+                                break;
+                        }
+                    }
+                }
+            }
+            return $where;
+        }
 
     /*
      * 生成查询条件（兼容旧格式 + 新 DSL，支持任意嵌套 AND/OR）
@@ -173,27 +173,27 @@ class Backend extends BaseController
 
      * @return array|Closure
      */
-    public function buildSearchParams(): array|Closure
-    {
-        // ThinkPHP 建议用 /a 强制为数组
-        $sp = $this->request->param('search_param/a', []);
-        if (empty($sp))
-            return [];
-
-        // （可选）字段白名单，避免列名注入；在控制器里定义：
-        // protected array $allowedSearchFields = ['id','username','status','created_at', ...];
-        $allowed = property_exists($this, 'allowedSearchFields') ? (array)$this->allowedSearchFields : [];
-
-        // 统一规范为 {logic, rules[]} 结构；自动兼容旧格式
-        $group = $this->normalizeGroup($sp);
-        if (!$group)
-            return [];
-
-        // 用闭包保证括号分组正确生成
-        return function ($query) use ($group, $allowed) {
-            $this->applyGroup($query, $group, $allowed);
-        };
-    }
+//    public function buildSearchParams(): array|Closure
+//    {
+//        // ThinkPHP 建议用 /a 强制为数组
+//        $sp = $this->request->param('search_param/a', []);
+//        if (empty($sp))
+//            return [];
+//
+//        // （可选）字段白名单，避免列名注入；在控制器里定义：
+//        // protected array $allowedSearchFields = ['id','username','status','created_at', ...];
+//        $allowed = property_exists($this, 'allowedSearchFields') ? (array)$this->allowedSearchFields : [];
+//
+//        // 统一规范为 {logic, rules[]} 结构；自动兼容旧格式
+//        $group = $this->normalizeGroup($sp);
+//        if (!$group)
+//            return [];
+//
+//        // 用闭包保证括号分组正确生成
+//        return function ($query) use ($group, $allowed) {
+//            $this->applyGroup($query, $group, $allowed);
+//        };
+//    }
 
     /**
      * 规范化为分组结构
