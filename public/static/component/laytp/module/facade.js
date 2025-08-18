@@ -15,17 +15,17 @@ layui.define([
     let $ = layui.$;
 
     let facade = {
-        arrayToUrlParams: function(paramsArray) {
+        arrayToUrlParams: function (paramsArray) {
             var urlParams = [];
-            for(let key in paramsArray){
-                urlParams.push( encodeURIComponent(key) + '=' + encodeURIComponent(paramsArray[key]));
+            for (let key in paramsArray) {
+                urlParams.push(encodeURIComponent(key) + '=' + encodeURIComponent(paramsArray[key]));
             }
             return urlParams.join('&');
         },
         /**
          * 当前是否为与移动端
          * */
-        isMobile: function(){
+        isMobile: function () {
             if ($(window).width() <= 768) {
                 return true;
             }
@@ -33,7 +33,7 @@ layui.define([
         },
 
         //获取是否为静态界面独立域名部署模式
-        isAdminDomainModel: function(){
+        isAdminDomainModel: function () {
             return (localStorage.getItem('adminDomainModel') === 'true');
         },
 
@@ -43,13 +43,13 @@ layui.define([
          * @param htmlPath
          * @returns {string}
          */
-        compatibleHtmlPath: function(htmlPath){
-            if(facade.isAdminDomainModel()){
-                if(htmlPath.substring(0,7) === '/admin/'){
+        compatibleHtmlPath: function (htmlPath) {
+            if (facade.isAdminDomainModel()) {
+                if (htmlPath.substring(0, 7) === '/admin/') {
                     htmlPath = '/' + htmlPath.substring(7);
                 }
-            }else{
-                if(htmlPath.substring(0,7) !== '/admin/'){
+            } else {
+                if (htmlPath.substring(0, 7) !== '/admin/') {
                     htmlPath = '/admin/' + facade.ltrim(htmlPath, '/');
                 }
             }
@@ -62,13 +62,13 @@ layui.define([
          * @param apiPath
          * @returns {string}
          */
-        compatibleApiRoute: function(apiRoute){
-            if(facade.getAdminApiDomain()){
-                if(apiRoute.substring(0,7) === '/admin.' && apiRoute.substring(0,8) !== '/plugin/'){
+        compatibleApiRoute: function (apiRoute) {
+            if (facade.getAdminApiDomain()) {
+                if (apiRoute.substring(0, 7) === '/admin.' && apiRoute.substring(0, 8) !== '/plugin/') {
                     apiRoute = '/' + apiRoute.substring(7);
                 }
-            }else{
-                if(apiRoute.substring(0,7) !== '/admin.' && apiRoute.substring(0,8) !== '/plugin/'){
+            } else {
+                if (apiRoute.substring(0, 7) !== '/admin.' && apiRoute.substring(0, 8) !== '/plugin/') {
                     apiRoute = '/admin.' + facade.ltrim(apiRoute, '/');
                 }
             }
@@ -81,23 +81,23 @@ layui.define([
          * @param apiRoute
          * @returns {string}
          */
-        getApiUrlByRoute: function(apiRoute){
+        getApiUrlByRoute: function (apiRoute) {
             return facade.getAdminApiDomain() + facade.compatibleApiRoute(apiRoute);
         },
 
         //获取静态资源访问域名
-        getStaticDomain: function(){
+        getStaticDomain: function () {
             return localStorage.getItem('staticDomain');
         },
 
         //获取后台接口访问域名
-        getAdminApiDomain: function(){
+        getAdminApiDomain: function () {
             return localStorage.getItem('adminApiDomain');
         },
 
         //获取文件后缀名
-        getFileExt: function(filename){
-            return filename.substring(filename.lastIndexOf('.')+1);
+        getFileExt: function (filename) {
+            return filename.substring(filename.lastIndexOf('.') + 1);
         },
 
         //判断是否为数组
@@ -106,13 +106,13 @@ layui.define([
         },
 
         //下划线转驼峰
-        underlineToCamel: function(str, firstUpper){
+        underlineToCamel: function (str, firstUpper) {
             let ret = str.toLowerCase();
-            ret = ret.replace( /_([\w+])/g, function( all, letter ) {
+            ret = ret.replace(/_([\w+])/g, function (all, letter) {
                 return letter.toUpperCase();
             });
-            if(firstUpper){
-                ret = ret.replace(/\b(\w)(\w*)/g, function($0, $1, $2) {
+            if (firstUpper) {
+                ret = ret.replace(/\b(\w)(\w*)/g, function ($0, $1, $2) {
                     return $1.toUpperCase() + $2;
                 });
             }
@@ -120,36 +120,36 @@ layui.define([
         },
 
         //驼峰转下划线
-        camelToUnderline: function(str, upper){
-            const ret = str.replace(/([A-Z])/g,"_$1");
-            if(upper){
+        camelToUnderline: function (str, upper) {
+            const ret = str.replace(/([A-Z])/g, "_$1");
+            if (upper) {
                 return ret.toUpperCase();
-            }else{
+            } else {
                 return ret.toLowerCase();
             }
         },
 
         //首字母大写
-        ucFirst: function(str){
+        ucFirst: function (str) {
             let ret = str.toLowerCase();
-            ret = ret.replace(/\b(\w)(\w*)/g, function($0, $1, $2) {
+            ret = ret.replace(/\b(\w)(\w*)/g, function ($0, $1, $2) {
                 return $1.toUpperCase() + $2;
             });
             return ret;
         },
 
         //获取表单中编辑器的内容设置到表单元素中
-        setEditorField: function(data){
+        setEditorField: function (data) {
             let obj = $(".editor");
-            if(obj.length>0){
+            if (obj.length > 0) {
                 layui.each(obj, function (key, item) {
                     let id = $(item).data('id');
                     let type = $(item).data('type');
                     let pluginConf = layui.context.get("pluginConf");
-                    if(facade.inArray("ueditor", pluginConf.installedEditor)){
-                        try{
+                    if (facade.inArray("ueditor", pluginConf.installedEditor)) {
+                        try {
                             data.field[id] = $(item)[0].contentWindow.getEditorContent();//这一句不能省略，否则第一次提交表单时会获取不到值
-                        }catch (e) {
+                        } catch (e) {
                             throw new Error(type + L('编辑器未初始化完成，请勿提交表单'));
                         }
                     }
@@ -157,11 +157,11 @@ layui.define([
                     // meditor编辑器有两个内容，
                     // 一个是Markdown语法的内容，一个是html标记的内容，
                     // Markdown语法的内容会存入字段，如果需要存储html的内容，自行在控制器中加入代码存储
-                    if(facade.inArray("meditor", pluginConf.installedEditor)){
-                        if(type === "meditor"){
-                            try{
-                                data.field[id+"_html"] = $(item)[0].contentWindow.getHtmlContent();//这一句不能省略，否则第一次提交表单时会获取不到值
-                            }catch (e) {
+                    if (facade.inArray("meditor", pluginConf.installedEditor)) {
+                        if (type === "meditor") {
+                            try {
+                                data.field[id + "_html"] = $(item)[0].contentWindow.getHtmlContent();//这一句不能省略，否则第一次提交表单时会获取不到值
+                            } catch (e) {
                                 throw new Error(type + L('编辑器未初始化完成，请勿提交表单'));
                             }
                         }
@@ -218,15 +218,16 @@ layui.define([
 
         // 清空所有缓存数据
         // 不清空与主题样式有关的数据缓存
-        clearCache: function(){
-            // var themeStorageKeys = ['theme-color','theme-menu','theme-color-context'];
-            var themeColor = localStorage.getItem('theme-color');
-            var themeMenu = localStorage.getItem('theme-menu');
-            var themeColorContext = localStorage.getItem('theme-color-context');
+        clearCache: function () {
+            var themeStorageKeys = ['theme-color', 'theme-menu', 'theme-color-context', 'langVersion', 'langType', 'langCode'];
+            var reserveStorage = {};
+            themeStorageKeys.forEach(function (item) {
+                reserveStorage[item] = localStorage.getItem(item);
+            });
             localStorage.clear();
-            localStorage.setItem('theme-color', themeColor);
-            localStorage.setItem('theme-menu', themeMenu);
-            localStorage.setItem('theme-color-context', themeColorContext);
+            themeStorageKeys.forEach(function (item) {
+                localStorage.setItem(item, reserveStorage[item]);
+            });
             sessionStorage.clear();
             var tokenKey = layui.context.get("tokenCookieKey") ? layui.context.get("tokenCookieKey") : "laytpAdminToken";
             facade.delCookie(tokenKey);
@@ -350,7 +351,7 @@ layui.define([
         },
 
         //设置请求头
-        setAjaxHeaders: function(key, value){
+        setAjaxHeaders: function (key, value) {
             var ajaxHeaders = layui.context.get("ajaxHeaders");
             ajaxHeaders[key] = value;
             layui.context.put("ajaxHeaders", ajaxHeaders);
@@ -378,10 +379,10 @@ layui.define([
              * 如果不加laytp.init.ajaxSet();的代码，登录后浏览器里面删除cookie，header里面依旧会传递token
              * 没有直接使用laytp.init.ajaxSet();是因为laytp的init对象中有使用到facade.ajax方法，在这里又调用laytp.init会报错
              */
-            if(!options.url && !options.route){
+            if (!options.url && !options.route) {
                 return facade.error("facade.ajax()未定义options.url和options.route");
             }
-            if(options.route){
+            if (options.route) {
                 options.url = facade.getAdminApiDomain() + facade.compatibleApiRoute(options.route);
             }
             if (options.showLoading == null) options.showLoading = false;
@@ -412,21 +413,21 @@ layui.define([
                     }
                 },
                 // ajax请求无需cookie，此处禁止携带cookie进行请求
-                xhrFields : {
-                    withCredentials : false
+                xhrFields: {
+                    withCredentials: false
                 },
-                url : options.url,
+                url: options.url,
                 async: options.async,
-                data : options.data,
+                data: options.data,
                 contentType: options.contentType,//此参数是指定ajax请求的参数格式为json字符串
                 type: options.type,
                 dataType: options.dataType,//此参数是指定将ajax请求返回的字符串结果转换为json对象
-                success: function(res, statusText, xhr){
+                success: function (res, statusText, xhr) {
                     if (xhr.status === 204) {
                         facade.error(L("后端接口没有返回结果"), L("异常提示"));
                     }
                     if (res.code === 10401) {
-                        layui.popup.failure(res["msg"],function(){
+                        layui.popup.failure(res["msg"], function () {
                             facade.redirect("/admin/login.html");
                         });
                     }
@@ -436,16 +437,16 @@ layui.define([
                     if (options.successAlert && res["code"] === 0) {
                         facade.success(res["msg"]);
                     }
-                    if( res.code > 10000 ){
+                    if (res.code > 10000) {
                         facade.error(res["msg"]);
                     }
                     // defer.resolve(res);
                 },
                 error: function (xhr) {
-                    if(options.exceptionAlert){
-                        if(xhr.status === 0){
-                            facade.error(L('Ajax请求')+'【' + options.url + '】'+L('时出现网络错误'));
-                        }else{
+                    if (options.exceptionAlert) {
+                        if (xhr.status === 0) {
+                            facade.error(L('Ajax请求') + '【' + options.url + '】' + L('时出现网络错误'));
+                        } else {
                             if (xhr["responseJSON"] === undefined) {
                                 facade.error(xhr["responseText"]);
                             } else {
@@ -629,48 +630,48 @@ layui.define([
                 facade.closeLoading(loading);
                 return false;
             }
-            if(options.type == null){
+            if (options.type == null) {
                 options.type = 2;
             }
-            if(options.type === 2){
+            if (options.type === 2) {
                 if (!options.url && !options.path) {
                     facade.error("title为" + options.title + "的facade.popupDiv()的url和path参数都没有设置");
                     facade.closeLoading(loading);
                     return false;
                 }
-            }else{
+            } else {
                 if (!options.content) {
                     facade.error("title为" + options.title + "的facade.popupDiv()的content参数没有设置");
                     facade.closeLoading(loading);
                     return false;
                 }
             }
-            if(!options.width){
-                options.width = facade.isMobile()?'100%':'90%';
+            if (!options.width) {
+                options.width = facade.isMobile() ? '100%' : '90%';
             }
-            if(!options.height){
-                options.height = facade.isMobile()?'100%':'90%';
+            if (!options.height) {
+                options.height = facade.isMobile() ? '100%' : '90%';
             }
             if (options.shade === undefined) options.shade = 0.03;
-            if(options.path){
-                if(options.path.indexOf("?") !== -1){
+            if (options.path) {
+                if (options.path.indexOf("?") !== -1) {
                     options.url = facade.compatibleHtmlPath(options.path) + "&f=" + Math.random();
-                }else{
+                } else {
                     options.url = facade.compatibleHtmlPath(options.path) + "?f=" + Math.random();
                 }
             }
-            if(options.closeBtn == null){
+            if (options.closeBtn == null) {
                 options.closeBtn = 1;
             }
-            if(options.anim == null){
+            if (options.anim == null) {
                 // options.anim = 'slideLeft';
             }
-            if(options.offset == null){
+            if (options.offset == null) {
                 options.offset = 'auto';
             }
-            if(options.success == null){
-                options.success = function(){
-                    if(options.type === 1){
+            if (options.success == null) {
+                options.success = function () {
+                    if (options.type === 1) {
                         layui.form.render();
                         layui.laytpForm.render();
                     }
@@ -688,8 +689,8 @@ layui.define([
                 , maxmin: true
                 , skin: "laytp"
                 , offset: options.offset
-                , closeBtn : options.closeBtn
-                , success : options.success
+                , closeBtn: options.closeBtn
+                , success: options.success
                 , yes: options.yes
                 , cancel: options.cancel
                 , end: options.end
@@ -706,7 +707,7 @@ layui.define([
          *     url : "必填,弹窗展示的静态文件url",
          * }
          */
-        openTabMenu: function(options){
+        openTabMenu: function (options) {
             if (parent.config.tab.muiltTab) {
                 parent.bodyTab.addTabOnly({
                     id: options.id,
@@ -740,8 +741,17 @@ layui.define([
             if (options.params === undefined) {
                 options.params = {};
             }
-            let layerConfirm = layui.layer.confirm(options.text, {title: L("确认继续"), skin: "laytp", btn: [L('确定'), L('取消')]}, function () {
-                facade.ajax({route: options.route, url: options.url, data: options.data, showLoading: true}).done(function (res) {
+            let layerConfirm = layui.layer.confirm(options.text, {
+                title: L("确认继续"),
+                skin: "laytp",
+                btn: [L('确定'), L('取消')]
+            }, function () {
+                facade.ajax({
+                    route: options.route,
+                    url: options.url,
+                    data: options.data,
+                    showLoading: true
+                }).done(function (res) {
                     if (res.code === 0) {
                         if (typeof callback === "function") {
                             callback(res);
@@ -786,13 +796,13 @@ layui.define([
         hasAuth: function (path) {
             var authList = layui.context.get('authList');
             var ruleList = [], key;
-            for(key in authList){
-                if(authList[key]['rule']){
+            for (key in authList) {
+                if (authList[key]['rule']) {
                     ruleList.push(authList[key]['rule']);
                 }
             }
-            if(facade.isAdminDomainModel()){
-                if(path.substring(0,7) === '/admin.'){
+            if (facade.isAdminDomainModel()) {
+                if (path.substring(0, 7) === '/admin.') {
                     path = '/' + path.substring(7);
                 }
             }
@@ -810,23 +820,23 @@ layui.define([
          * @returns {boolean | {code: *, msg: *, count: PaymentItem | number | p.fileLength, data: *}}
          */
         parseTableData: function (res, isPage) {
-            if(!res){
+            if (!res) {
                 facade.error(L('接口返回结果为空'));
                 return false;
             }
-            if(res.code === 10401){
-                layui.popup.failure(res["msg"],function(){
+            if (res.code === 10401) {
+                layui.popup.failure(res["msg"], function () {
                     facade.redirect("/admin/login.html");
                 });
             }
-            if(isPage !== false){
+            if (isPage !== false) {
                 return {
                     "code": res.code, //解析接口状态
                     "msg": res.msg, //解析提示文本
                     "count": res.data.total, //解析数据长度
                     "data": res.data.data //解析数据列表
                 };
-            }else{
+            } else {
                 return {
                     "code": res.code, //解析接口状态
                     "msg": res.msg, //解析提示文本
@@ -841,7 +851,7 @@ layui.define([
          * @param arr
          * @param delVal
          */
-        arrayRemoveItem: function(arr, delVal) {
+        arrayRemoveItem: function (arr, delVal) {
             if (arr instanceof Array) {
                 var index = arr.indexOf(delVal);
                 if (index > -1) {
@@ -851,29 +861,29 @@ layui.define([
         },
 
         // 获取对象属性，如果对象不存在此属性，就返回空字符串
-        getObjAttr: function(object, attr){
-            if(object.hasOwnProperty(attr)){
+        getObjAttr: function (object, attr) {
+            if (object.hasOwnProperty(attr)) {
                 return object[attr];
-            }else{
+            } else {
                 return '';
             }
         },
 
-        getLimit: function(key){
+        getLimit: function (key) {
             var allLimit = layui.context.get('allLimit');
-            if(!allLimit){
+            if (!allLimit) {
                 allLimit = {};
             }
-            if(!allLimit[key]){
+            if (!allLimit[key]) {
                 allLimit[key] = 20;
                 layui.context.put('allLimit', allLimit);
             }
             return allLimit[key];
         },
 
-        setLimit: function(key, limit){
+        setLimit: function (key, limit) {
             var allLimit = layui.context.get('allLimit');
-            if(!allLimit){
+            if (!allLimit) {
                 allLimit = {};
             }
             allLimit[key] = limit;
@@ -881,7 +891,7 @@ layui.define([
             return true;
         },
 
-        downloadImg: function(imgUrl, imgTitle){
+        downloadImg: function (imgUrl, imgTitle) {
             var img = new Image();
             img.src = imgUrl;
             // 必须设置，否则canvas中的内容无法转换为blob
@@ -906,7 +916,7 @@ layui.define([
             };
         },
 
-        downloadFile: function(url, fileName){
+        downloadFile: function (url, fileName) {
             fetch(url)
                 .then(response => response.blob())
                 .then(blob => {
@@ -919,7 +929,7 @@ layui.define([
         },
 
         // 封装一个方法，用于在控制台打印带有颜色的信息，目前用于打印版本信息
-        capsule: function(t, e){
+        capsule: function (t, e) {
             console.log(`%c ${t} %c ${e} %c`, "background:#35495E; padding: 1px; border-radius: 3px 0 0 3px; color: #fff;", `background:#2d8cf0; padding: 1px; border-radius: 0 3px 3px 0;  color: #fff;`, "background:transparent")
         }
     };
