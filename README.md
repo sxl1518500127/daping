@@ -1,5 +1,5 @@
 ## 前言
-> 基于ThinkPHP8+LayUI开发
+> LayTp4.X版本，基于ThinkPHP8+LayUI开发
 <div align="center">
 <img src="https://static.laytp.com/component/front/images/un28.png" width="126" height="66"/>
 </div>
@@ -54,6 +54,8 @@ Laytp开发的初衷是避免重复造轮子，提高开发效率！
 * `永久免费提供一键生成Api文档插件，Api文档可以使用MEditor和代码注解生成`
 
 * `代码安全质量高，修复大部分低危、高危代码漏洞`
+
+* `LayTp4.0.0版本开始，框架支持多语言，且多语言包能自动生成`
 
 ## 集成功能
 

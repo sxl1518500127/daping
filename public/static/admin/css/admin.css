@@ -43,7 +43,7 @@ body,
 }
 
 .laytp-admin.banner-layout .layui-header .layui-layout-left {
-	left: 230px;
+	left: 210px;
 }
 
 .laytp-admin.banner-layout .layui-header .layui-logo .title {
@@ -76,8 +76,8 @@ body,
 }
 
 .laytp-admin .layui-header {
-	left: 230px;
-	width: calc(100% - 230px);
+	left: 210px;
+	width: calc(100% - 210px);
 	background-color: white;
 	border-bottom: 1px solid whitesmoke;
 }
@@ -92,7 +92,7 @@ body,
 }
 
 .laytp-admin .layui-logo {
-	width: 230px;
+	width: 210px;
 	height: 59px;
 	line-height: 59px;
 	position: relative;
@@ -156,7 +156,7 @@ body,
 	position: absolute;
 	display: flex;
 	justify-content: space-between;
-	left: 230px;
+	left: 210px;
 	background: #fff;
 	border-top: 1px solid #F2F2F2;
 	box-shadow: none;
