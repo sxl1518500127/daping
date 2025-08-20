@@ -58,7 +58,7 @@ class Menu extends Backend
                 }
             }
         }
-        return $this->success(L('数据获取成功'), $data);
+        return $this->success('数据获取成功', $data);
     }
 
     //获取当前登录者的权限列表，返回树形数据，角色管理赋予权限时用到
@@ -79,7 +79,7 @@ class Menu extends Backend
         $menuTreeObj->init($sourceData);
         //由列表数据转化成树形结构数据
         $data = $menuTreeObj->getRootTrees();
-        return $this->success(L('数据获取成功'), $data);
+        return $this->success('数据获取成功', $data);
     }
 
     //获取当前登录者的菜单列表，返回树形数据，仅返回is_menu=1的列表，后台菜单列表展示使用
@@ -100,7 +100,7 @@ class Menu extends Backend
         $menuTreeObj->init($sourceData);
         //由列表数据转化成树形结构数据
         $data = $menuTreeObj->getRootTrees();
-        return $this->success(L('数据获取成功'), $data);
+        return $this->success('数据获取成功', $data);
     }
 
     //添加
@@ -113,7 +113,7 @@ class Menu extends Backend
         if ($this->model->create($post)) {
             return $this->success('添加成功', $post);
         } else {
-            return $this->error(L('操作失败'));
+            return $this->error('操作失败');
         }
     }
 
@@ -134,11 +134,11 @@ class Menu extends Backend
         }
         $update_res = $info->save();
         if ($update_res) {
-            return $this->success(L('操作成功'));
+            return $this->success('操作成功');
         } else if ($update_res === 0) {
             return $this->success('未做修改');
         } else {
-            return $this->error(L('操作失败'));
+            return $this->error('操作失败');
         }
     }
 
@@ -147,7 +147,7 @@ class Menu extends Backend
     {
         $ids = $this->request->post('ids');
         if (!$ids) {
-            return $this->error(L('参数ids不能为空'));
+            return $this->error('参数ids不能为空');
         }
 
         $sourceData = $this->model->select()->toArray();
@@ -158,7 +158,7 @@ class Menu extends Backend
         if ($this->model->destroy($childIds)) {
             return $this->success('数据删除成功', $childIds);
         } else {
-            return $this->error(L('数据删除失败'));
+            return $this->error('数据删除失败');
         }
     }
 
@@ -176,11 +176,11 @@ class Menu extends Backend
                 $updateRes = $this->model->where('id', '=', $id)->update($update);
             }
             if ($updateRes) {
-                return $this->success(L('操作成功'));
+                return $this->success('操作成功');
             } else if ($updateRes === 0) {
-                return $this->success(L('未作修改'));
+                return $this->success('未作修改');
             } else {
-                return $this->error(L('操作失败'));
+                return $this->error('操作失败');
             }
         } catch (\Exception $e) {
             return $this->exceptionError($e);
@@ -201,11 +201,11 @@ class Menu extends Backend
                 $updateRes = $this->model->where('id', '=', $id)->update($update);
             }
             if ($updateRes) {
-                return $this->success(L('操作成功'));
+                return $this->success('操作成功');
             } else if ($updateRes === 0) {
-                return $this->success(L('未作修改'));
+                return $this->success('未作修改');
             } else {
-                return $this->error(L('操作失败'));
+                return $this->error('操作失败');
             }
         } catch (\Exception $e) {
             return $this->exceptionError($e);
@@ -226,11 +226,11 @@ class Menu extends Backend
                 $updateRes = $this->model->where('id', '=', $id)->update($update);
             }
             if ($updateRes) {
-                return $this->success(L('操作成功'));
+                return $this->success('操作成功');
             } else if ($updateRes === 0) {
-                return $this->success(L('未作修改'));
+                return $this->success('未作修改');
             } else {
-                return $this->error(L('操作失败'));
+                return $this->error('操作失败');
             }
         } catch (\Exception $e) {
             return $this->exceptionError($e);
@@ -243,7 +243,7 @@ class Menu extends Backend
         $pid = (int)$this->request->post('pid');
         $ids = $this->request->post('ids');
         if (!$ids) {
-            return $this->error(L('参数ids不能为空'));
+            return $this->error('参数ids不能为空');
         }
 
         $data = AdminMenu::where('id', 'in', $ids)
@@ -266,7 +266,7 @@ class Menu extends Backend
         $pid = (int)$this->request->post('pid');
         $ids = $this->request->post('ids');
         if (!$ids) {
-            return $this->error(L('参数ids不能为空'));
+            return $this->error('参数ids不能为空');
         }
 
         $save = AdminMenu::where('id', 'in', $ids)->save(['pid' => $pid]);

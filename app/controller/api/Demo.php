@@ -42,7 +42,7 @@ class Demo extends Api
     /*@formatter:on*/
     public function test()
     {
-        return $this->success(L('返回成功'), $this->request->param());
+        return $this->success('返回成功', $this->request->param());
     }
 
     /*@formatter:off*/
@@ -69,7 +69,7 @@ class Demo extends Api
     /*@formatter:on*/
     public function test1()
     {
-        return $this->success(L('返回成功'), ['action' => 'test1']);
+        return $this->success('返回成功', ['action' => 'test1']);
     }
 
     /*@formatter:off*/
@@ -99,6 +99,6 @@ class Demo extends Api
     /*@formatter:on*/
     public function arrayParam()
     {
-        return $this->success(L('返回成功'), $this->request->param());
+        return $this->success('返回成功', $this->request->param());
     }
 }

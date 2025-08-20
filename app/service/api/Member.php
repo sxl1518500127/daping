@@ -32,13 +32,13 @@ class Member
     public function init($token)
     {
         if (!$token) {
-            $this->setError(L('token不能为空，请重新登录'));
+            $this->setError('token不能为空，请重新登录');
             return false;
         }
 
         $data = Token::get($token);
         if (!$data) {
-            $this->setError(L('token无效，请重新登录'));
+            $this->setError('token无效，请重新登录');
             return false;
         }
 
@@ -46,12 +46,12 @@ class Member
         if ($userId > 0) {
             $user = \app\model\Member::find($userId);
             if (!$user) {
-                $this->setError(L('账号不存在，请重新登录'));
+                $this->setError('账号不存在，请重新登录');
                 return false;
             }
             //用户状态 1正常 2锁定
             if ($user['status'] != 1) {
-                $this->setError(L('账号被锁定，请联系管理员'));
+                $this->setError('账号被锁定，请联系管理员');
                 return false;
             }
             $this->_user    = $user;
@@ -59,7 +59,7 @@ class Member
             $this->_token   = $token;
             return true;
         } else {
-            $this->setError(L('账号不存在，请重新登录'));
+            $this->setError('账号不存在，请重新登录');
             return false;
         }
     }
@@ -93,7 +93,7 @@ class Member
             Token::set($this->_token, $user->id, $this->tokenKeepTime);
             return true;
         } catch (\Exception $e) {
-            $this->setError(L('操作异常'));
+            $this->setError('操作异常');
             return false;
         }
     }
@@ -104,7 +104,7 @@ class Member
     public function logout()
     {
         if (!$this->_isLogin) {
-            $this->setError(L('你没有登录'));
+            $this->setError('你没有登录');
             return false;
         }
         //设置登录标识

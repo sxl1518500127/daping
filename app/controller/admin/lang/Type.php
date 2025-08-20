@@ -41,7 +41,7 @@ class Type extends Backend
         } else {
             $data = $data->select()->toArray();
         }
-        return $this->success(L('数据获取成功'), $data);
+        return $this->success('数据获取成功', $data);
     }
 
     
@@ -52,7 +52,7 @@ class Type extends Backend
     {
         $id   = $this->request->param('id');
         $info = $this->model->find($id);
-        return $this->success(L('数据获取成功'), $info);
+        return $this->success('数据获取成功', $info);
     }
 
     
@@ -74,14 +74,14 @@ class Type extends Backend
                 $updateRes = $this->model->where('id', '=', $id)->update($update);
             }
             if ($updateRes) {
-                return $this->success(L('操作成功'));
+                return $this->success('操作成功');
             } else if ($updateRes === 0) {
-                return $this->success(L('未作修改'));
+                return $this->success('未作修改');
             } else {
-                return $this->error(L('操作失败'));
+                return $this->error('操作失败');
             }
         } catch (\Exception $e) {
-            return $this->error(L('数据库异常，操作失败'));
+            return $this->error('数据库异常，操作失败');
         }
     }
 		
@@ -99,14 +99,14 @@ class Type extends Backend
                 $updateRes = $this->model->where('id', '=', $id)->update($update);
             }
             if ($updateRes) {
-                return $this->success(L('操作成功'));
+                return $this->success('操作成功');
             } else if ($updateRes === 0) {
-                return $this->success(L('未作修改'));
+                return $this->success('未作修改');
             } else {
-                return $this->error(L('操作失败'));
+                return $this->error('操作失败');
             }
         } catch (\Exception $e) {
-            return $this->error(L('数据库异常，操作失败'));
+            return $this->error('数据库异常，操作失败');
         }
     }
 }

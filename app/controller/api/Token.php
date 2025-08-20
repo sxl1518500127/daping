@@ -42,7 +42,7 @@ class Token extends Api
     {
         $token     = MemberServiceFacade::getToken();
         $tokenInfo = \laytp\library\Token::get($token);
-        $this->success(L('Token有效'), ['token' => $tokenInfo['token'], 'expires_in' => $tokenInfo['expires_in']]);
+        $this->success('Token有效', ['token' => $tokenInfo['token'], 'expires_in' => $tokenInfo['expires_in']]);
     }
 
     /*@formatter:off*/
@@ -78,6 +78,6 @@ class Token extends Api
         //创建新Token
         $token = Random::uuid();
         \laytp\library\Token::set($token, MemberServiceFacade::getUser()->id, MemberServiceFacade::getTokenKeepTime());
-        $this->success(L('成功刷新Token'), ['token' => $token, 'expires_in' => MemberServiceFacade::getTokenKeepTime()]);
+        $this->success('成功刷新Token', ['token' => $token, 'expires_in' => MemberServiceFacade::getTokenKeepTime()]);
     }
 }

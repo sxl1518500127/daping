@@ -41,7 +41,7 @@ class Country extends Backend
         } else {
             $data = $data->select()->toArray();
         }
-        return $this->success(L('数据获取成功'), $data);
+        return $this->success('数据获取成功', $data);
     }
 
     
@@ -52,7 +52,7 @@ class Country extends Backend
     {
         $id   = $this->request->param('id');
         $info = $this->model->find($id);
-        return $this->success(L('数据获取成功'), $info);
+        return $this->success('数据获取成功', $info);
     }
 
     
@@ -66,7 +66,7 @@ class Country extends Backend
         $data  = $this->model->onlyTrashed()
                  ->with(['type'])
                  ->order($order)->where($where)->paginate($limit)->toArray();
-        return $this->success(L('数据获取成功'), $data);
+        return $this->success('数据获取成功', $data);
     }
 
     

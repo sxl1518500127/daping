@@ -48,7 +48,7 @@ class Code extends Backend
         } else {
             $data = $data->select()->toArray();
         }
-        return $this->success(L('数据获取成功'), $data);
+        return $this->success('数据获取成功', $data);
     }
 
     // 翻译，本接口无需鉴权，只要登录即可请求
@@ -62,7 +62,7 @@ class Code extends Backend
         ])->select()->toArray();
 
         if(!$langList){
-            return $this->error(L('没有需要翻译的语言，请到语言列表中启用语言'));
+            return $this->error('没有需要翻译的语言，请到语言列表中启用语言');
         }
 
         $res = [];
@@ -128,7 +128,7 @@ class Code extends Backend
     {
         $id   = $this->request->param('id');
         $info = $this->model->find($id);
-        return $this->success(L('数据获取成功'), $info);
+        return $this->success('数据获取成功', $info);
     }
 
     // 编辑获取数据
@@ -139,7 +139,7 @@ class Code extends Backend
         $langCodeList = $this->model->where([
             ['key_code', '=', $codeInfo['key_code']]
         ])->with(['type'])->select()->toArray();
-        return $this->success(L('数据获取成功'), [
+        return $this->success('数据获取成功', [
             'key_code' => $codeInfo['key_code'],
             'app_tag' => $codeInfo['app_tag'],
             'langCodeList' => $langCodeList,
@@ -190,7 +190,7 @@ class Code extends Backend
             // 修改语言包版本号
             Cache::set('laytp_lang_version', Random::uuid(), 0);
             Db::commit();
-            return $this->success(L('添加成功'));
+            return $this->success('添加成功');
         }catch (\Exception $e){
             Db::rollback();
             return $this->exceptionError($e);
@@ -206,13 +206,13 @@ class Code extends Backend
         }
         $langCodeCache = Cache::get('laytp_lang_code_1');
         if($langCodeCache){
-            return $this->success(L('数据获取成功'), $langCodeCache);
+            return $this->success('数据获取成功', $langCodeCache);
         }else{
             $langCodeList[$params['lang']] = $this->model->where([
                 ['type_id', '=', $validate->data['langTypeId']],
                 ['app_tag', '=', 1],
             ])->column('explain', 'key_code');
-            return $this->success(L('数据获取成功'), $langCodeList);
+            return $this->success('数据获取成功', $langCodeList);
         }
     }
 
@@ -235,6 +235,6 @@ class Code extends Backend
         $data  = $this->model->onlyTrashed()
                  ->with(['type'])
                  ->order($order)->where($where)->paginate($limit)->toArray();
-        return $this->success(L('数据获取成功'), $data);
+        return $this->success('数据获取成功', $data);
     }
 }

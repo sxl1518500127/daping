@@ -59,7 +59,7 @@ class UploadDomain
         $typeDict = ['b' => 0, 'k' => 1, 'kb' => 1, 'm' => 2, 'mb' => 2, 'gb' => 3, 'g' => 3];
         $maxSize = (int)$maxSize * pow(1024, isset($typeDict[$type]) ? $typeDict[$type] : 0);
         if ($fileSize > $maxSize) {
-            $this->setError(L('上传失败，文件大小超过 ') . $allowSize);
+            $this->setError('上传失败，文件大小超过 ' . $allowSize);
             return false;
         }
         return true;
@@ -77,18 +77,18 @@ class UploadDomain
         $allowExtArr = explode(',', strtolower($allowExt));
         //禁止上传PHP和HTML文件
         if (in_array($fileExt, ['php', 'html', 'htm'])) {
-            $this->setError(L('上传失败，禁止上传php和html文件'));
+            $this->setError('上传失败，禁止上传php和html文件');
             return false;
         }
         //验证文件后缀
         $allowExtConf = ConfServiceFacade::get('system.upload.mime');
         // 没有配置，也没有传入上传文件大小限制参数，即程序上不限制上传文件大小
         if (!$allowExtConf && !$allowExt) {
-            $this->setError(L('上传失败，允许上传的文件后缀为空，请到系统配置 - 上传配置进行设置'));
+            $this->setError('上传失败，允许上传的文件后缀为空，请到系统配置 - 上传配置进行设置');
             return false;
         }
         if ($allowExt !== '*' && (!in_array($fileExt, $allowExtArr))) {
-            $this->setError(L('上传失败，允许上传的文件后缀为') . $allowExt . L('，实际上传文件[ ' . $fileName . ' ]的后缀为') . $fileExt);
+            $this->setError('上传失败，允许上传的文件后缀为' . $allowExt . '，实际上传文件[ ' . $fileName . ' ]的后缀为' . $fileExt);
             return false;
         }
         return true;
@@ -103,7 +103,7 @@ class UploadDomain
     {
         //禁止上传PHP和HTML文件
         if (in_array($fileMime, ['text/x-php', 'text/html'])) {
-            $this->setError(L('上传失败，禁止上传php和html文件'));
+            $this->setError('上传失败，禁止上传php和html文件');
             return false;
         }
         return true;

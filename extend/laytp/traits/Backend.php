@@ -25,7 +25,7 @@ trait Backend
         } else {
             $data = $data->select()->toArray();
         }
-        return $this->success(L('数据获取成功'), $data);
+        return $this->success('数据获取成功', $data);
     }
 
     //查看详情
@@ -33,7 +33,7 @@ trait Backend
     {
         $id   = $this->request->param('id');
         $info = $this->model->find($id);
-        return $this->success(L('数据获取成功'), $info);
+        return $this->success('数据获取成功', $info);
     }
 
     //添加
@@ -42,9 +42,9 @@ trait Backend
         $post = CommonFun::filterPostData($this->request->post());
         try {
             if ($this->model->create($post)) {
-                return $this->success(L('添加成功'), $post);
+                return $this->success('添加成功', $post);
             } else {
-                return $this->error(L('操作失败'));
+                return $this->error('操作失败');
             }
         } catch (\Exception $e) {
             return $this->exceptionError($e);
@@ -57,7 +57,7 @@ trait Backend
         $id   = $this->request->param('id');
         $info = $this->model->find($id);
         if (!$info) {
-            return $this->error(L('ID参数错误'));
+            return $this->error('ID参数错误');
         }
         $post = CommonFun::filterPostData($this->request->post());
         foreach ($post as $k => $v) {
@@ -70,7 +70,7 @@ trait Backend
             } else if ($updateRes === 0) {
                 return $this->success('未做修改');
             } else if ($updateRes === null) {
-                return $this->error(L('操作失败'));
+                return $this->error('操作失败');
             }
         } catch (\Exception $e) {
             return $this->exceptionError($e);
@@ -82,13 +82,13 @@ trait Backend
     {
         $ids = array_filter($this->request->post('ids'));
         if (!$ids) {
-            return $this->error(L('参数ids不能为空'));
+            return $this->error('参数ids不能为空');
         }
         try {
             if ($this->model->destroy($ids)) {
-                return $this->success(L('数据删除成功'));
+                return $this->success('数据删除成功');
             } else {
-                return $this->error(L('数据删除失败'));
+                return $this->error('数据删除失败');
             }
         } catch (\Exception $e) {
             return $this->exceptionError($e);
@@ -104,7 +104,7 @@ trait Backend
         $limit        = $this->request->param('limit', Config::get('paginate.limit'));
         $data         = $data->paginate($limit)->toArray();
         $data['data'] = $this->getSelectedData($data['data']);
-        return $this->success(L('数据获取成功'), $data);
+        return $this->success('数据获取成功', $data);
     }
 
     //还原
@@ -112,9 +112,9 @@ trait Backend
     {
         $where[] = ['id', 'in', $this->request->post('ids')];
         if ($this->model->restore($where)) {
-            return $this->success(L('数据成功还原'));
+            return $this->success('数据成功还原');
         } else {
-            return $this->error(L('操作失败'));
+            return $this->error('操作失败');
         }
     }
 
@@ -127,14 +127,14 @@ trait Backend
             $res = $this->model->onlyTrashed()->where('id', 'in', $ids)->select();
             foreach ($res as $key => $item) {
                 $delRes = $item->force()->delete();
-                if (!$delRes) throw new \Exception(L('删除失败'));
+                if (!$delRes) throw new \Exception('删除失败');
             }
 
             Db::commit();
-            return $this->success(L('数据已经彻底删除'));
+            return $this->success('数据已经彻底删除');
         } catch (\Exception $e) {
             Db::rollback();
-            return $this->error(L('数据库异常，操作失败'));
+            return $this->error('数据库异常，操作失败');
         }
     }
 }

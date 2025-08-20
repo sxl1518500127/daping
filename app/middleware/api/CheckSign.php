@@ -38,14 +38,14 @@ class CheckSign extends BaseMiddleware
                     return $next($request);
                 } else {
                     if(env('APP_DEBUG')){
-                        return $this->error(L('签名验证失败'),0, [
-                            L('签名验证的规则描述') => L('1. 后台系统配置->基础配置，Api签名开关需要打开，Api签名的Key需要设置（允许为空）;2. 客户端在请求Api接口时，需要在header里面传递两个参数，request-time和sign，sign的值要等于strtoupper(md5(md5(header:request-time).md5(conf:signKey)))'),
-                            L('注意点') => L('如果是使用的生成Api文档在线测试接口，请点击右上角Api请求配置将签名验证开关打开'),
-                            L('生成签名的规则') => 'strtoupper(md5(md5(header:request-time).md5(conf:signKey)))',
-                            L('系统配置的生成签名的Key') => ConfServiceFacade::get('system.basic.signKey'),
-                            L('header部分传递的request-time值') => $request->header('request-time'),
-                            L('header部分传递的sign值') => $request->header('sign'),
-                            L('后端计算的sign值') => CheckSignServiceFacade::getError()
+                        return $this->error('签名验证失败',0, [
+                            '签名验证的规则描述' => '1. 后台系统配置->基础配置，Api签名开关需要打开，Api签名的Key需要设置（允许为空）;2. 客户端在请求Api接口时，需要在header里面传递两个参数，request-time和sign，sign的值要等于strtoupper(md5(md5(header:request-time).md5(conf:signKey)))',
+                            '注意点' => '如果是使用的生成Api文档在线测试接口，请点击右上角Api请求配置将签名验证开关打开',
+                            '生成签名的规则' => 'strtoupper(md5(md5(header:request-time).md5(conf:signKey)))',
+                            '系统配置的生成签名的Key' => ConfServiceFacade::get('system.basic.signKey'),
+                            'header部分传递的request-time值' => $request->header('request-time'),
+                            'header部分传递的sign值' => $request->header('sign'),
+                            '后端计算的sign值' => CheckSignServiceFacade::getError()
                         ]);
                     }
                     return $this->error(CheckSignServiceFacade::getError());

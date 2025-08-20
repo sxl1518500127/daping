@@ -43,7 +43,7 @@ class Files extends Backend
         } else {
             $data = $data->select()->toArray();
         }
-        return $this->success(L('数据获取成功'), $data);
+        return $this->success('数据获取成功', $data);
     }
 
     //添加
@@ -55,9 +55,9 @@ class Files extends Backend
         $post['update_admin_user_id'] = UserServiceFacade::getUser()->id;
         $post['path']                 = UploadDomain::singleDelUploadDomain($post['path']);
         if ($this->model->create($post)) {
-            return $this->success(L('添加成功'), $post);
+            return $this->success('添加成功', $post);
         } else {
-            return $this->error(L('操作失败'));
+            return $this->error('操作失败');
         }
     }
 
@@ -73,7 +73,7 @@ class Files extends Backend
         if ($post['id']) {
             return $this->success('添加成功', $post);
         } else {
-            return $this->error(L('操作失败'));
+            return $this->error('操作失败');
         }
     }
 
@@ -96,7 +96,7 @@ class Files extends Backend
             } else if ($updateRes === 0) {
                 return $this->success('未做修改');
             } else if ($updateRes === null) {
-                return $this->error(L('操作失败'));
+                return $this->error('操作失败');
             }
         } catch (\Exception $e) {
             return $this->exceptionError($e);
@@ -108,13 +108,13 @@ class Files extends Backend
     {
         $ids = array_filter($this->request->post('ids'));
         if (!$ids) {
-            return $this->error(L('参数ids不能为空'));
+            return $this->error('参数ids不能为空');
         }
         try {
             if ($this->model->destroy($ids)) {
-                return $this->success(L('数据删除成功'));
+                return $this->success('数据删除成功');
             } else {
-                return $this->error(L('数据删除失败'));
+                return $this->error('数据删除失败');
             }
         } catch (\Exception $e) {
             return $this->exceptionError($e);
@@ -130,6 +130,6 @@ class Files extends Backend
         $data  = $this->model->onlyTrashed()
             ->with(['category', 'createAdminUser', 'updateAdminUser'])
             ->order($order)->where($where)->paginate($limit)->toArray();
-        return $this->success(L('数据获取成功'), $data);
+        return $this->success('数据获取成功', $data);
     }
 }

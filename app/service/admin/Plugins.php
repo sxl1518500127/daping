@@ -25,19 +25,19 @@ class Plugins
     public function offLineInstall()
     {
         if (!class_exists('ZipArchive')) {
-            $this->setError(L('PHP扩展ZipArchive没有正确安装'));
+            $this->setError('PHP扩展ZipArchive没有正确安装');
             return false;
         }
 
         $file = request()->file('laytpUploadFile'); // 获取上传的文件
         if (!$file) {
-            $this->setError(L('上传失败，请选择需要上传的文件'));
+            $this->setError('上传失败，请选择需要上传的文件');
             return false;
         }
 
         $fileExt = strtolower($file->getOriginalExtension());
         if($fileExt != 'zip'){
-            $this->setError(L('仅允许上传zip文件'));
+            $this->setError('仅允许上传zip文件');
             return false;
         }
 
@@ -60,7 +60,7 @@ class Plugins
     public function install($plugin, $laytpGwToken)
     {
         if (!class_exists('ZipArchive')) {
-            $this->setError(L('PHP扩展ZipArchive没有正确安装'));
+            $this->setError('PHP扩展ZipArchive没有正确安装');
             return false;
         }
 
@@ -199,7 +199,7 @@ class Plugins
         $zip = new \ZipArchive;
         if ($zip->open($file) !== TRUE) {
             @unlink($file);
-            throw new \Exception(L('不能打开zip文件'));
+            throw new \Exception('不能打开zip文件');
         }
         if(strtolower(trim($zip->getNameIndex(0),'/')) == strtolower($plugin)){
             $dir = root_path() . 'plugin' . DS;
@@ -209,7 +209,7 @@ class Plugins
         if (!$zip->extractTo($dir)) {
             $zip->close();
             @unlink($file);
-            throw new \Exception(L('不能提取zip文件'));
+            throw new \Exception('不能提取zip文件');
         }
         $zip->close();
         @unlink($file);
@@ -268,7 +268,7 @@ class Plugins
         $pluginPath = $this->getPluginPath($plugin);
         $file = $pluginPath . DS . 'info.ini';
         if (!isset($array['name'])) {
-            $this->setError(L("插件配置写入失败"));
+            $this->setError("插件配置写入失败");
             return false;
         }
         $res = array();
@@ -284,7 +284,7 @@ class Plugins
             fwrite($handle, implode("\n", $res) . "\n");
             fclose($handle);
         } else {
-            $this->setError(L("文件没有写入权限"));
+            $this->setError("文件没有写入权限");
             return false;
         }
         return true;

@@ -45,7 +45,7 @@ class Role extends Backend
         } else {
             $data = $data->select()->toArray();
         }
-        return $this->success(L('数据获取成功'), $data);
+        return $this->success('数据获取成功', $data);
     }
 
     /**
@@ -58,12 +58,12 @@ class Role extends Backend
         try {
             $post     = CommonFun::filterPostData($this->request->post());
             $roleInfo = $this->model->getByName($post['name']);
-            if ($roleInfo) throw new \Exception(L('角色名已存在'));
+            if ($roleInfo) throw new \Exception('角色名已存在');
 
             $menuIds = explode(',', $post['menu_ids']);
             unset($post['menu_ids']);
             $saveMenu = $this->model->save($post);
-            if (!$saveMenu) throw new \Exception(L('保存角色基本信息失败'));
+            if (!$saveMenu) throw new \Exception('保存角色基本信息失败');
 
             $saveAllData = [];
             foreach ($menuIds as $menu_id) {
@@ -74,13 +74,13 @@ class Role extends Backend
             }
             $menu        = new AdminMenuRole();
             $saveAllMenu = $menu->saveAll($saveAllData);
-            if (!$saveAllMenu) throw new \Exception(L('保存角色权限失败'));
+            if (!$saveAllMenu) throw new \Exception('保存角色权限失败');
 
             Db::commit();
-            return $this->success(L('操作成功'));
+            return $this->success('操作成功');
         } catch (\Exception $e) {
             Db::rollback();
-            return $this->error(L('数据库异常，操作失败'));
+            return $this->error('数据库异常，操作失败');
         }
     }
 
@@ -97,7 +97,7 @@ class Role extends Backend
 
         $roleInfo = $this->model->getByName($post['name']);
         if ($roleInfo && ($roleInfo['id'] != $id)) {
-            return $this->error(L('角色名已存在'));
+            return $this->error('角色名已存在');
         }
 
         Db::startTrans();
@@ -105,10 +105,10 @@ class Role extends Backend
             $menuIds = explode(',', $post['menu_ids']);
             unset($post['menu_ids']);
             $updateRes = $this->model->where('id', '=', $id)->update($post);
-            if (!is_numeric($updateRes)) throw new \Exception(L('保存角色基本信息失败'));
+            if (!is_numeric($updateRes)) throw new \Exception('保存角色基本信息失败');
 
             $delRes = AdminMenuRole::where('admin_role_id', '=', $id)->delete();
-            if (!is_numeric($delRes)) throw new \Exception(L('删除角色权限失败'));
+            if (!is_numeric($delRes)) throw new \Exception('删除角色权限失败');
 
             $saveAllData = [];
             foreach ($menuIds as $menu_id) {
@@ -121,10 +121,10 @@ class Role extends Backend
             $menu->saveAll($saveAllData);
 
             Db::commit();
-            return $this->success(L('操作成功'));
+            return $this->success('操作成功');
         } catch (\Exception $e) {
             Db::rollback();
-            return $this->error(L('数据库异常，操作失败'));
+            return $this->error('数据库异常，操作失败');
         }
     }
 
@@ -141,16 +141,16 @@ class Role extends Backend
             $roles = $this->model->onlyTrashed()->where('id', 'in', $ids)->select();
             foreach ($roles as $key => $item) {
                 $delRes = $item->force()->delete();
-                if (!$delRes) throw new \Exception(L('角色删除失败'));
+                if (!$delRes) throw new \Exception('角色删除失败');
             }
             $delRes = AdminMenuRole::where('admin_role_id', 'in', $ids)->delete();
-            if (!is_numeric($delRes)) throw new \Exception(L('角色权限删除失败'));
+            if (!is_numeric($delRes)) throw new \Exception('角色权限删除失败');
 
             $delRes = AdminRoleUser::where('admin_role_id', 'in', $ids)->delete();
-            if (!is_numeric($delRes)) throw new \Exception(L('角色用户删除失败'));
+            if (!is_numeric($delRes)) throw new \Exception('角色用户删除失败');
 
             Db::commit();
-            return $this->success(L('操作成功'));
+            return $this->success('操作成功');
         } catch (\Exception $e) {
             Db::rollback();
             return $this->exceptionError($e);
@@ -170,6 +170,6 @@ class Role extends Backend
     {
         $id   = $this->request->param('id');
         $auth = AdminMenuRole::where('admin_role_id', '=', $id)->column('admin_menu_id');
-        return $this->success(L('数据获取成功'), $auth);
+        return $this->success('数据获取成功', $auth);
     }
 }

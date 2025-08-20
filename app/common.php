@@ -14,7 +14,6 @@ if(!function_exists('L')){
             return $langCodeCache[$langType][$langCode];
         }else{
             $langTypeId = \app\model\lang\LangType::where('file_name', '=', $langType)->value('id');
-            // 缓存没有，重建所有的缓存
             $langExplain = \app\model\lang\LangCode::where([
                 ['type_id', '=', $langTypeId],
                 ['app_tag', '=', $appTag],

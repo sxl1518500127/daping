@@ -437,7 +437,7 @@ layui.define([
                     if (options.successAlert && res["code"] === 0) {
                         facade.success(res["msg"]);
                     }
-                    if (res.code > 10000) {
+                    if (options.errorAlert && res.code > 10000) {
                         facade.error(res["msg"]);
                     }
                     // defer.resolve(res);

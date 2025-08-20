@@ -182,7 +182,7 @@ class Email
                 break;
             default:
                 //邮件功能已关闭
-                $this->setError(L('邮件功能已关闭'));
+                $this->setError('邮件功能已关闭');
                 break;
         }
         return $result;

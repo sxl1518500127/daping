@@ -45,7 +45,7 @@ class Member extends Backend
         } else {
             $data = $data->select()->toArray();
         }
-        return $this->success(L('数据获取成功'), $data);
+        return $this->success('数据获取成功', $data);
     }
 
     
@@ -61,9 +61,9 @@ class Member extends Backend
 		if(isset($post['password']) && $post['password']) $post['password'] = Str::createPassword($post['password']);
         try {
             if ($this->model->create($post)) {
-                return $this->success(L('添加成功'), $post);
+                return $this->success('添加成功', $post);
             } else {
-                return $this->error(L('操作失败'));
+                return $this->error('操作失败');
             }
         } catch (\Exception $e) {
             return $this->exceptionError($e);
@@ -76,7 +76,7 @@ class Member extends Backend
     {
         $id   = $this->request->param('id');
         $info = $this->model->with(['avatar_pic_file'])->find($id);
-        return $this->success(L('数据获取成功'), $info);
+        return $this->success('数据获取成功', $info);
     }
 
     
@@ -100,11 +100,11 @@ class Member extends Backend
         try {
             $updateRes = $info->save();
             if ($updateRes) {
-                return $this->success(L('编辑成功'));
+                return $this->success('编辑成功');
             } elseif ($updateRes === 0) {
-                return $this->success(L('未做修改'));
+                return $this->success('未做修改');
             } elseif ($updateRes === false) {
-                return $this->error(L('编辑失败'));
+                return $this->error('编辑失败');
             }
         } catch (\Exception $e) {
             return $this->exceptionError($e);
@@ -128,14 +128,14 @@ class Member extends Backend
                 $updateRes = $this->model->where('id', '=', $id)->update($update);
             }
             if ($updateRes) {
-                return $this->success(L('操作成功'));
+                return $this->success('操作成功');
             } else if ($updateRes === 0) {
-                return $this->success(L('未作修改'));
+                return $this->success('未作修改');
             } else {
-                return $this->error(L('操作失败'));
+                return $this->error('操作失败');
             }
         } catch (\Exception $e) {
-            return $this->error(L('数据库异常，操作失败'));
+            return $this->error('数据库异常，操作失败');
         }
     }
 }

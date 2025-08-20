@@ -205,7 +205,7 @@ class Conf
     {
         $arr = explode('.', $wholeKey);
         if(!$arr || count($arr) == 1){
-            $this->setError(L('请输入一个完整的key，一个完整的key必须包含至少一个.号'));
+            $this->setError('请输入一个完整的key，一个完整的key必须包含至少一个.号');
             return false;
         }
         $key = $arr[count($arr) - 1];

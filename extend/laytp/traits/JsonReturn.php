@@ -14,13 +14,14 @@ trait JsonReturn
      * 操作成功返回数据
      * @param string $msg
      * @param null $data
+     * @param boolean $translate
      * @return false|string|\think\response\Json
      */
-    public function success($msg = '', $data = null)
+    public function success($msg = '', $data = null, $translate = true)
     {
         $result = [
             'code' => 0,
-            'msg'  => $msg,
+            'msg'  => $translate ? L($msg) : $msg,
             'time' => time(),
             'data' => $data ?? new \stdClass(),
         ];
@@ -60,13 +61,14 @@ trait JsonReturn
      * @param string $msg
      * @param int $code 错误码，为0表示没有错误，为1表示常规错误，前端仅需提示msg，其他值有具体含义，比如10401为未登录，前端需要跳转至登录界面
      * @param array $data
+     * @param boolean $translate
      * @return \think\response\Json
      */
-    public function error($msg = '', $code = 1, $data = null)
+    public function error($msg = '', $code = 1, $data = null, $translate = true)
     {
         $result = [
             'code' => $code,
-            'msg'  => $msg,
+            'msg'  => $translate ? L($msg) : $msg,
             'time' => time(),
             'data' => $data ?? new \stdClass(),
         ];

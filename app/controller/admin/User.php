@@ -44,7 +44,7 @@ class User extends Backend
         //防止密码爆破
         $fail = Cache::get('laytp-admin-login-num-' . $param['username'], 1);
         if ($fail >= 5)
-            return $this->error(L('失败次数过多，请三分钟后再试'));
+            return $this->error('失败次数过多，请三分钟后再试');
         //验证表单提交
         $validate = new Login();
         if (!$validate->check($param)) {
@@ -85,7 +85,7 @@ class User extends Backend
         ]);
 
         $authList = AuthServiceFacade::getAuthList($userId);
-        return $this->success(L('登录成功'), [
+        return $this->success('登录成功', [
             'user'       => $loginUserInfo,
             'authList'   => $authList,
             'pluginConf' => Config::get('plugin'),
@@ -99,7 +99,7 @@ class User extends Backend
         $authList      = AuthServiceFacade::getAuthList($loginUserInfo['id']);
         $langList      = LangType::where('status', 1)->select()->toArray();
 
-        return $this->success(L('数据获取成功'), [
+        return $this->success('数据获取成功', [
             'user'       => $loginUserInfo,
             'authList'   => $authList,
             'pluginConf' => Config::get('plugin'),
@@ -115,7 +115,7 @@ class User extends Backend
     {
         $token = $this->request->header('laytp-admin-token', $this->request->cookie('laytpAdminToken'));
         Token::delete($token);
-        return $this->success(L('退出成功'));
+        return $this->success('退出成功');
     }
 
     //查看
@@ -132,7 +132,7 @@ class User extends Backend
         } else {
             $data = $data->select()->toArray();
         }
-        return $this->success(L('数据获取成功'), $data);
+        return $this->success('数据获取成功', $data);
     }
 
     //添加
@@ -148,7 +148,7 @@ class User extends Backend
             $post['password'] = Str::createPassword($post['password']);
             $saveRes          = $this->model->save($post);
             if (!$saveRes)
-                throw new \Exception(L('保存基础信息失败'));
+                throw new \Exception('保存基础信息失败');
 
             if ($post['role_ids']) {
                 $roleIds = explode(',', $post['role_ids']);
@@ -159,14 +159,14 @@ class User extends Backend
                 $roleUser   = new AdminRoleUser();
                 $saveAllRes = $roleUser->saveAll($data);
                 if (!$saveAllRes)
-                    throw new \Exception(L('保存角色信息失败'));
+                    throw new \Exception('保存角色信息失败');
             }
 
             Db::commit();
-            return $this->success(L('操作成功'));
+            return $this->success('操作成功');
         } catch (\Exception $e) {
             Db::rollback();
-            return $this->error(L('数据库异常，操作失败'));
+            return $this->error('数据库异常，操作失败');
         }
     }
 
@@ -176,7 +176,7 @@ class User extends Backend
         $id   = $this->request->param('id');
         $info = $this->model->with(['role_ids', 'avatar_file'])->findOrEmpty($id)->toArray();
         $data = \app\resource\admin\User::info($info);
-        return $this->success(L('数据获取成功'), $data);
+        return $this->success('数据获取成功', $data);
     }
 
     //编辑
@@ -200,12 +200,12 @@ class User extends Backend
             }
             $updateRes = $user->update($post);
             if (!$updateRes)
-                throw new \Exception(L('保存基本信息失败'));
+                throw new \Exception('保存基本信息失败');
 
             $userRole  = new AdminRoleUser();
             $deleteRes = $userRole->where('admin_user_id', '=', $post['id'])->delete();
             if (!is_numeric($deleteRes))
-                throw new \Exception(L('删除用户角色失败'));
+                throw new \Exception('删除用户角色失败');
 
             if ($post['role_ids']) {
                 $roleIds = explode(',', $post['role_ids']);
@@ -216,11 +216,11 @@ class User extends Backend
 
                 $saveAllRes = $userRole->saveAll($data);
                 if (!$saveAllRes)
-                    throw new \Exception(L('保存用户角色失败'));
+                    throw new \Exception('保存用户角色失败');
             }
 
             Db::commit();
-            return $this->success(L('操作成功'));
+            return $this->success('操作成功');
         } catch (\Exception $e) {
             Db::rollback();
             return $this->exceptionError($e);
@@ -242,13 +242,13 @@ class User extends Backend
         }
         $user = $this->model->with(['avatar_file'])->find($post['id']);
         if (!$user) {
-            return $this->error(L('ID参数错误'));
+            return $this->error('ID参数错误');
         }
         $res = $user->update($post);
         if ($res) {
-            return $this->success(L('操作成功'));
+            return $this->success('操作成功');
         } else {
-            return $this->error(L('操作失败'));
+            return $this->error('操作失败');
         }
     }
 
@@ -257,16 +257,16 @@ class User extends Backend
     {
         $ids = array_filter($this->request->param('ids'));
         if (!$ids) {
-            return $this->error(L('参数ids不能为空'));
+            return $this->error('参数ids不能为空');
         }
         if (in_array(1, $ids)) {
-            return $this->error(L('不允许删除初始化用户'));
+            return $this->error('不允许删除初始化用户');
         }
         try {
             if ($this->model->destroy($ids)) {
-                return $this->success(L('数据删除成功'));
+                return $this->success('数据删除成功');
             } else {
-                return $this->error(L('数据删除失败'));
+                return $this->error('数据删除失败');
             }
         } catch (\Exception $e) {
             return $this->exceptionError($e);
@@ -287,14 +287,14 @@ class User extends Backend
                 $updateRes = $this->model->where('id', '=', $id)->update($update);
             }
             if ($updateRes) {
-                return $this->success(L('操作成功'));
+                return $this->success('操作成功');
             } else if ($updateRes === 0) {
-                return $this->success(L('未作修改'));
+                return $this->success('未作修改');
             } else {
-                return $this->error(L('操作失败'));
+                return $this->error('操作失败');
             }
         } catch (\Exception $e) {
-            return $this->error(L('数据库异常，操作失败'));
+            return $this->error('数据库异常，操作失败');
         }
     }
 
@@ -312,14 +312,14 @@ class User extends Backend
                 $updateRes = $this->model->where('id', '=', $id)->update($update);
             }
             if ($updateRes) {
-                return $this->success(L('操作成功'));
+                return $this->success('操作成功');
             } else if ($updateRes === 0) {
-                return $this->success(L('未作修改'));
+                return $this->success('未作修改');
             } else {
-                return $this->error(L('操作失败'));
+                return $this->error('操作失败');
             }
         } catch (\Exception $e) {
-            return $this->error(L('数据库异常，操作失败'));
+            return $this->error('数据库异常，操作失败');
         }
     }
 
@@ -332,6 +332,6 @@ class User extends Backend
         $limit        = $this->request->param('limit', Config::get('paginate.limit'));
         $data         = $data->paginate($limit)->toArray();
         $data['data'] = $this->getSelectedData($data['data']);
-        return $this->success(L('数据获取成功'), $data);
+        return $this->success('数据获取成功', $data);
     }
 }

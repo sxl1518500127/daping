@@ -56,7 +56,7 @@ class Common extends Api
             }
             $file = $this->request->file('laytpUploadFile'); // 获取上传的文件
             if (!$file) {
-                return $this->error(L('上传失败，请选择需要上传的文件'));
+                return $this->error('上传失败，请选择需要上传的文件');
             }
             $fileExt = strtolower($file->getOriginalExtension());
             $uploadDomain = new UploadDomain();
@@ -80,7 +80,7 @@ class Common extends Api
                 if ($width || $height) {
                     $imageInfo = getimagesize($file->getFileInfo());
                     if (($width && $imageInfo[0] > $width) || ($height && $imageInfo[1] > $height)) {
-                        return $this->error(L('上传失败，图片尺寸要求宽：') . $width . 'px，高：' . $height . L('px，实际上传文件[ ') . $file->getOriginalName() . L(' ]的尺寸为宽') . $imageInfo[0] . L('px，高：') . $imageInfo[1] . 'px');
+                        return $this->error('上传失败，图片尺寸要求宽：' . $width . 'px，高：' . $height . 'px，实际上传文件[ ' . $file->getOriginalName() . ' ]的尺寸为宽' . $imageInfo[0] . 'px，高：' . $imageInfo[1] . 'px');
                     }
                 }
             }
@@ -89,7 +89,7 @@ class Common extends Api
             //上传至七牛云
             if ($uploadType == 'qiniu-kodo') {
                 if(ConfServiceFacade::get('plugin.qiniu_kodo.switch') != 1){
-                    return $this->error(L('未开启七牛云KODO存储，请到七牛云KODO配置中开启'));
+                    return $this->error('未开启七牛云KODO存储，请到七牛云KODO配置中开启');
                 }
                 $kodoConf = [
                     'accessKey' => ConfServiceFacade::get('plugin.qiniu_kodo.accessKey'),
@@ -109,7 +109,7 @@ class Common extends Api
             //上传至阿里云
             if ($uploadType == 'ali-oss') {
                 if(ConfServiceFacade::get('plugin.ali_oss.switch') != 1){
-                    return $this->error(L('未开启阿里云OSS存储，请到阿里云OSS配置中开启'));
+                    return $this->error('未开启阿里云OSS存储，请到阿里云OSS配置中开启');
                 }
                 $ossConf = [
                     'accessKeyID' => ConfServiceFacade::get('plugin.ali_oss.accessKeyID'),
@@ -156,7 +156,7 @@ class Common extends Api
                 'update_time' => date('Y-m-d H:i:s'),
             ]);
 
-            return $this->success(L('上传成功'), [
+            return $this->success('上传成功', [
                 'id' => $fileId,
                 'path' => $inputValue,
                 'name' => $file->getOriginalName(),
@@ -190,7 +190,7 @@ class Common extends Api
     public function sendEmailCode(){
         $emailStatus = ConfServiceFacade::get('plugin.email.status');
         if($emailStatus !== 'open'){
-            return $this->error(L('邮件功能未开启，请先到插件市场安装邮件插件，并在[邮件配置]中开启'));
+            return $this->error('邮件功能未开启，请先到插件市场安装邮件插件，并在[邮件配置]中开启');
         }
 
         $params['email'] = $this->request->param('email');
@@ -200,9 +200,9 @@ class Common extends Api
         if(!$validate->check($params)) return $this->error('发送失败,'.$validate->getError());
 
         if(EmailServiceFacade::send($params['email'], $params['event'], ['code'=>Random::numeric()])){
-            return $this->success(L('发送成功'));
+            return $this->success('发送成功');
         }else{
-            return $this->error(L('发送失败,').EmailServiceFacade::getError());
+            return $this->error('发送失败,'.EmailServiceFacade::getError());
         }
     }
 
@@ -239,9 +239,9 @@ class Common extends Api
         $params['code'] = $this->request->param('code');
 
         if(EmailServiceFacade::checkCode($params['email'],$params['event'],$params['code'])){
-            return $this->success(L('验证成功'));
+            return $this->success('验证成功');
         }else{
-            return $this->error(L('验证失败,').EmailServiceFacade::getError());
+            return $this->error('验证失败,'.EmailServiceFacade::getError());
         }
     }
 
@@ -277,12 +277,12 @@ class Common extends Api
         $params['event'] = $this->request->param('event');
 
         $validate = new \plugin\ali_sms\validate\Send();
-        if(!$validate->check($params)) return $this->error(L('发送失败,').$validate->getError());
+        if(!$validate->check($params)) return $this->error('发送失败,'.$validate->getError());
 
         if(AliSmsServiceFacade::send($params['mobile'],$params['event'],['code'=>Random::numeric()])){
-            return $this->success(L('发送成功'));
+            return $this->success('发送成功');
         }else{
-            return $this->error(L('发送失败,').AliSmsServiceFacade::getError());
+            return $this->error('发送失败,'.AliSmsServiceFacade::getError());
         }
     }
 }

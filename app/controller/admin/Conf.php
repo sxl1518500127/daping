@@ -30,7 +30,7 @@ class Conf extends Backend
     {
         $group  = $this->request->param('group');
         $return = ConfServiceFacade::groupGet($group, true);
-        return $this->success(L('获取成功'), $return);
+        return $this->success('获取成功', $return);
     }
 
     /**

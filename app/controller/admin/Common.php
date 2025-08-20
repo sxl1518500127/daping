@@ -38,7 +38,7 @@ class Common extends Backend
             }
             $file = $this->request->file('laytpUploadFile'); // 获取上传的文件
             if (!$file) {
-                return $this->error(L('上传失败，请选择需要上传的文件'));
+                return $this->error('上传失败，请选择需要上传的文件');
             }
             $fileExt      = strtolower($file->getOriginalExtension());
             $uploadDomain = new UploadDomain();
