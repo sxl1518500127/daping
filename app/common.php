@@ -19,7 +19,13 @@ if(!function_exists('L')){
                 ['app_tag', '=', $appTag],
                 ['key_code', '=', $langCode],
             ])->value('explain');
-            return $langExplain ?? $langCode;
+            //如果数据库有语言包，则返回数据库中的语言包
+            if($langExplain){
+                return $langExplain;
+            }else{
+                //如果数据库没有语言包，则通过配置信息自动生成语言包
+                return $langExplain ?? $langCode;
+            }
         }
     }
 }

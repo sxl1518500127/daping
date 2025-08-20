@@ -38,6 +38,27 @@
         <tbody>
         <tr>
             <td style="text-align:right;">
+                {{L('自动生成接口语言包')}}
+            </td>
+            <td>
+                <!-- 隐藏域设置开关未选中时需要传递的参数值 -->
+                <input type="hidden" name="autoCreateApiLanguagePack" value="2"/>
+                <input type="checkbox" name="autoCreateApiLanguagePack" lay-skin="switch"
+                       lay-text="{{L('打开')}}|{{L('关闭')}}"
+                       value="1" {{# if(d.switch == 1){ }}checked="checked"{{# } }}
+                />
+                <input type="hidden" name="form_type[autoCreateApiLanguagePack]" value="switch" />
+            </td>
+            <td>
+                <div class="conf-des layui-form-mid layui-word-aux">
+                    <label title="{{L('自动生成接口语言包')}}">{{L('自动生成接口语言包')}}</label>
+                    <br/>
+                    <code title="{{=d.group}}.autoCreateApiLanguagePack">{{=d.group}}.autoCreateApiLanguagePack</code>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align:right;">
                 AccessKey
             </td>
             <td>

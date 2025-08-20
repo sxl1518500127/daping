@@ -79,6 +79,17 @@ body::-webkit-scrollbar-corner {
 	border-top: 1px solid #eee;
 }
 
+.bottom-conf {
+	width: 100%;
+	position: absolute;
+	bottom: -50px;
+	left: 0px;
+	height: 50px;
+	line-height: 50px;
+	background-color: #F8F8F8;
+	border-top: 1px solid #eee;
+}
+
 .button-container {
 	position: absolute;
 	right: 15px;
