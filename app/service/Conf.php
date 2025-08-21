@@ -140,6 +140,70 @@ class Conf
     }
 
     /**
+     * 通过配置模块名称，获取整个模块的信息
+     * @param $module
+     * @param $onlyMysql boolean 是否仅从数据库取配置
+     * @return array
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\DbException
+     * @throws \think\db\exception\ModelNotFoundException
+     */
+    public function moduleGet($module, $onlyMysql=false)
+    {
+        $return = [];
+        $items = [];
+
+        if(!$onlyMysql){
+            if($this->hasRedis()){
+                $redis = Cache::store('redis')->handler();
+                $keys = $redis->keys($module.'.*');
+                foreach($keys as $key){
+                    $items[$key] = $redis->hGetAll($key);
+                }
+                if(!$items){
+                    $items = \app\model\Conf::where(['module'=>$module])->select()->toArray();
+                    // 设置缓存
+                    foreach ($items as $item) {
+                        $hashKey = $item['group'] . '.' . $item['key'];
+                        $redis->hset($hashKey, 'group', $item['group']);
+                        $redis->hset($hashKey, 'key', $item['key']);
+                        $redis->hset($hashKey, 'value', $item['value']);
+                        $redis->hset($hashKey, 'form_type', $item['form_type']);
+                    }
+                }
+            }else{
+                $items = \app\model\Conf::where(['module'=>$module])->select()->toArray();
+            }
+        }else{
+            $items = \app\model\Conf::where(['module'=>$module])->select()->toArray();
+        }
+        foreach ($items as $k => $v) {
+            if ($v['form_type'] === 'array') {
+                $array = json_decode($v['value'], true);
+                if(!$array){
+                    $return[$v['group']][$v['key']] = [""=>""];
+                }else{
+                    $return[$v['group']][$v['key']] =$array;
+                }
+            } elseif($v['form_type'] === 'upload') {
+                $fileInfo = UploadDomain::multiJoin($v['value']);
+                if($fileInfo){
+                    $return[$v['group']][$v['key']] = $fileInfo['id'];
+                    $return[$v['group']][$v['key'].'_path'] = $fileInfo['path'];
+                    $return[$v['group']][$v['key'].'_filename'] = $fileInfo['filename'];
+                }else{
+                    $return[$v['group']][$v['key']] = '';
+                    $return[$v['group']][$v['key'].'_path'] = '';
+                    $return[$v['group']][$v['key'].'_filename'] = '';
+                }
+            } else {
+                $return[$v['group']][$v['key']] = $v['value'];
+            }
+        }
+        return $return;
+    }
+
+    /**
      * 通过配置分组名称，获取整个分组的信息
      * @param $group
      * @param $onlyMysql boolean 是否仅从数据库取配置
@@ -156,12 +220,20 @@ class Conf
         if(!$onlyMysql){
             if($this->hasRedis()){
                 $redis = Cache::store('redis')->handler();
-                $keys = $redis->keys($group.'*');
+                $keys = $redis->keys($group.'.*');
                 foreach($keys as $key){
                     $items[$key] = $redis->hGetAll($key);
                 }
                 if(!$items){
                     $items = \app\model\Conf::where(['group'=>$group])->select()->toArray();
+                    // 设置缓存
+                    foreach ($items as $item) {
+                        $hashKey = $item['group'] . '.' . $item['key'];
+                        $redis->hset($hashKey, 'group', $item['group']);
+                        $redis->hset($hashKey, 'key', $item['key']);
+                        $redis->hset($hashKey, 'value', $item['value']);
+                        $redis->hset($hashKey, 'form_type', $item['form_type']);
+                    }
                 }
             }else{
                 $items = \app\model\Conf::where(['group'=>$group])->select()->toArray();

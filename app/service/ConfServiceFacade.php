@@ -12,6 +12,7 @@ use think\Facade;
  * @method static mixed del($group, $key) 删除某个分组下某个key的配置
  * @method static mixed groupGet($group, $onlyMysql=false) 通过分组名称，获取整个分组的配置信息
  * @method static mixed groupSet($array) 通过hash数组，设置整个分组的配置信息
+ * @method static mixed moduleGet($module, $onlyMysql=false) 通过模块名称，获取整个模块的配置信息
  */
 class ConfServiceFacade extends Facade
 {

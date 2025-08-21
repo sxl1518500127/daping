@@ -11,249 +11,188 @@
 <div id="app"></div>
 <script type="text/html" id="appTemplate">
     <div class="layui-tabs" style="margin: 20px 30px;">
-        <ul class="layui-tabs-header">
-            <li lay-id="1">功能配置</li>
-            <li lay-id="2">接口配置</li>
+        <ul class="layui-tabs-header" id="tabsHeader">
+            <li lay-id="system.basic">基础配置</li>
+            <li lay-id="system.upload">上传配置</li>
         </ul>
-        <div class="layui-tabs-body">
-            <div class="layui-tabs-item" lay-id="1">
-                <form class="layui-form" lay-filter="layui-form">
-                    <input type="hidden" name="group" id="group" value="{{=d.group}}"/>
-                    <table class="layui-table" style="margin: 0;" lay-skin="nob">
-                        <colgroup>
-                            <col width="10%">
-                            <col width="80%">
-                            <col width="10%">
-                        </colgroup>
-                        <tbody>
-                        <tr>
-                            <td style="text-align:right;margin-top: 0px;vertical-align: top;" title="{{L('单行文本输入框')}}">
-                                <div style="margin-top: 10px;">{{L('单行文本输入框')}}</div>
-                            </td>
-                            <td>
-                                <input autocomplete="off" type="text" name="input" id="input" value="{{=d.input}}" placeholder="{{L('请输入单行文本输入框')}}" class="layui-input" lay-verify="required">
-                                <input type="hidden" name="form_type[input]" value="input" />
-                                <div class="layui-form-mid layui-text-em">{{L('请输入单行文本输入框')}}</div>
-                            </td>
-                            <td style="vertical-align: top;">
-                                <div class="conf-des layui-word-aux">
-                                    <code title="{{=d.group}}.input">{{=d.group}}.input</code>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="text-align:right;vertical-align: top;">
-                                <div style="margin-top: 10px;">{{L('文本域')}}</div>
-                            </td>
-                            <td>
-                                <textarea name="textarea" class="layui-textarea">{{=d.textarea}}</textarea>
-                                <input type="hidden" name="form_type[textarea]" value="textarea" />
-                                <div class="layui-form-mid layui-text-em">{{L('这是一个文本域')}}</div>
-                            </td>
-                            <td style="vertical-align: top;">
-                                <div class="conf-des layui-word-aux">
-                                    <code title="{{=d.group}}.textarea">{{=d.group}}.textarea</code>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="text-align:right;vertical-align: top;">
-                                <div style="margin-top: 10px;">{{L('单选下拉框')}}</div>
-                            </td>
-                            <td>
-                                <div class="xmSelect"
-                                     data-name="singleSelect"
-                                     data-sourceType="data"
-                                     data-radio="true"
-                                     data-source='[{"id":"1","name":"唱歌"},{"id":"2","name":"跳舞"},{"id":"3","name":"朗诵"},{"id":"4","name":"武术"}]'
-                                     data-selected="{{=d.singleSelect}}"
-                                ></div>
-                                <input type="hidden" name="form_type[singleSelect]" value="xmSelect" />
-                                <div class="layui-form-mid layui-text-em">{{L('这是一个单选下拉框')}}</div>
-                            </td>
-                            <td style="vertical-align: top;">
-                                <div class="conf-des layui-word-aux">
-                                    <code title="{{=d.group}}.singleSelect')">{{=d.group}}.singleSelect</code>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="text-align:right;vertical-align: top;">
-                                <div style="margin-top: 10px;">{{L('多选下拉框')}}</div>
-                            </td>
-                            <td>
-                                <div class="xmSelect"
-                                     data-name="multiSelect"
-                                     data-sourceType="data"
-                                     data-source='[{"id":"1","name":"唱歌"},{"id":"2","name":"跳舞"},{"id":"3","name":"朗诵"},{"id":"4","name":"武术"}]'
-                                     data-selected="{{=d.multiSelect}}"
-                                ></div>
-                                <input type="hidden" name="form_type[multiSelect]" value="xmSelect" />
-                            </td>
-                            <td style="vertical-align: top;">
-                                <div class="conf-des layui-word-aux">
-                                    <code title="{{=d.group}}.multiSelect">{{=d.group}}.multiSelect</code>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="text-align:right;vertical-align: top;">
-                                <div style="margin-top: 10px;">{{L('开关')}}</div>
-                            </td>
-                            <td>
-                                <!-- 隐藏域设置开关未选中时需要传递的参数值 -->
-                                <input type="hidden" name="switch" value="2"/>
-                                <input type="checkbox" name="switch" lay-skin="switch"
-                                       lay-text="{{L('打开')}}|{{L('关闭')}}"
-                                       value="1" {{# if(d.switch == 1){ }}checked="checked"{{# } }}
-                                />
-                                <input type="hidden" name="form_type[switch]" value="switch" />
-                            </td>
-                            <td style="vertical-align: top;">
-                                <div class="conf-des layui-word-aux">
-                                    <code title="{{=d.group}}.switch">{{=d.group}}.switch</code>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="text-align:right;vertical-align: top;">
-                                <div style="margin-top: 10px;">{{L('数组')}}</div>
-                            </td>
-                            <td>
-                                <input type="hidden" name="form_type[array]" value="array" />
-                                <table class="layui-table" style="margin: 0;" lay-skin="line">
-                                    <colgroup>
-                                        <col width="25%">
-                                        <col width="70%">
-                                        <col>
-                                    </colgroup>
-                                    <thead>
-                                    <tr>
-                                        <th>Key</th>
-                                        <th>Value</th>
-                                        <th></th>
-                                    </tr>
-                                    </thead>
-                                    <tbody class="tableDnd">
-                                    {{# if(d.array){ }}
-                                    {{# var key; for(key in d.array){ }}
-                                    <tr>
-                                        <td style="padding: 4px 15px;"><input class="layui-input" type="text" name="array[key][]" value="{{=key}}" /></td>
-                                        <td style="padding: 4px 15px;"><input class="layui-input" type="text" name="array[value][]" value="{{=d.array[key]}}" /></td>
-                                        <td style="padding: 4px 15px;">
-                                            <a href="javascript:void(0);" class="layui-btn layui-btn-primary layui-btn-sm layui-icon layui-icon-delete delArrayItem" layer-tips="删除" title="删除"></a>
-                                        </td>
-                                    </tr>
-                                    {{# } }}
-                                    {{# }else{ }}
-                                    <tr>
-                                        <td style="padding: 4px 15px;"><input class="layui-input" type="text" name="array[key][]" value="" /></td>
-                                        <td style="padding: 4px 15px;"><input class="layui-input" type="text" name="array[value][]" value="" /></td>
-                                        <td style="padding: 4px 15px;">
-                                            <a href="javascript:void(0);" class="layui-btn layui-btn-primary layui-btn-sm layui-icon layui-icon-delete delArrayItem" layer-tips="删除" title="删除"></a>
-                                        </td>
-                                    </tr>
-                                    {{# } }}
-                                    <tr class='nodrop nodrag'>
-                                        <td colspan="3" style="padding: 4px 15px;">
-                                            <a href="javascript:void(0);" class="layui-btn layui-btn-primary layui-btn-sm layui-icon layui-icon-add-1 addArrayItem" title="追加">追加</a>
-                                        </td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                                <div class="layui-form-mid layui-text-em">{{L('配置说明')}}</div>
-                            </td>
-                            <td style="vertical-align: top;">
-                                <div class="conf-des layui-word-aux">
-                                    <code title="{{=d.group}}.array">{{=d.group}}.array</code>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="text-align:right;vertical-align: top;">
-                                <div style="margin-top: 10px;">{{L('多个图片')}}</div>
-                            </td>
-                            <td>
-                                <div class="laytpUpload"
-                                     data-name="imgs"
-                                     data-accept="image"
-                                     data-multi="true"
-                                     data-uploadedId="{{d.imgs}}"
-                                     data-uploaded="{{d.imgs_path}}"
-                                     data-uploadedFilename="{{d.imgs_filename}}"
-                                ></div>
-                                <input type="hidden" name="form_type[imgs]" value="upload" />
-                            </td>
-                            <td style="vertical-align: top;">
-                                <div class="conf-des layui-word-aux">
-                                    <code title="{{=d.group}}.imgs">{{=d.group}}.imgs</code>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="text-align:right;vertical-align: top;">
-                                <div style="margin-top: 10px;">{{L('单个图片')}}</div>
-                            </td>
-                            <td>
-                                <div class="laytpUpload"
-                                     data-name="img"
-                                     data-accept="image"
-                                     data-uploadedId="{{d.imgs}}"
-                                     data-uploaded="{{d.imgs_path}}"
-                                     data-uploadedFilename="{{d.imgs_filename}}"
-                                ></div>
-                                <input type="hidden" name="form_type[img]" value="upload" />
-                            </td>
-                            <td style="vertical-align: top;">
-                                <div class="conf-des layui-word-aux">
-                                    <code title="{{=d.group}}.img">{{=d.group}}.img</code>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="text-align:right;vertical-align: top;">
-                                <div style="margin-top: 10px;">{{L('编辑器')}}</div>
-                            </td>
-                            <td>
-                                <iframe src="/admin/ueditor.html?id=ueditor" class="editor" data-type="ueditor" data-id="ueditor" style="width:100%;height:530px;border: 0"></iframe>
-                                <textarea class="editorContent" data-id="ueditor" style="display:none;">{{=d.ueditor}}</textarea>
-                            </td>
-                            <td style="vertical-align: top;">
-                                <div class="conf-des layui-word-aux">
-                                    <code title="{{=d.group}}.ueditor">{{=d.group}}.ueditor</code>
-                                </div>
-                            </td>
-                            <input type="hidden" name="form_type[ueditor]" value="ueditor" />
-                        </tr>
-                        </tbody>
-                    </table>
-                </form>
-            </div>
-            <div class="layui-tabs-item" lay-id="2">
-                <form class="layui-form" lay-filter="layui-form">
-                    <div class="layui-form-item">
-                        <label class="layui-form-label" title="{{L('邮箱')}}">{{L('邮箱')}}</label>
-                        <div class="layui-input-block">
-                            <input autocomplete="off" type="text" name="email" id="email" placeholder="{{L('请输入邮箱')}}" class="layui-input" lay-verify="email">
-                        </div>
-                    </div>
-
-                    <div class="bottom-conf">
-                        <div class="button-container">
-                            <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="add">
-                                <i class="layui-icon layui-icon-ok"></i>
-                                {{L('提交')}}
-                            </button>
-                            <button type="reset" class="laytp-btn laytp-btn-sm">
-                                <i class="layui-icon layui-icon-refresh"></i>
-                                {{L('重置')}}
-                            </button>
-                        </div>
-                    </div>
-                </form>
-            </div>
+        <div class="layui-tabs-body" id="tabsBody">
+            <div class="layui-tabs-item" lay-id="system.basic"></div>
+            <div class="layui-tabs-item" lay-id="system.upload"></div>
         </div>
     </div>
+</script>
+<!-- 基础配置 -->
+<script type="text/html" id="tabsBodyTemplateSystemBasic">
+    <form class="layui-form" lay-filter="layui-form">
+        <input type="hidden" name="group" id="group" value="{{=d.group}}"/>
+        <table class="layui-table" style="margin: 0;" lay-skin="nob">
+            <colgroup>
+                <col width="15%">
+                <col width="70%">
+                <col width="15%">
+            </colgroup>
+            <tbody>
+            <tr>
+                <td style="text-align:right;">
+                    {{L('登录验证码')}}
+                </td>
+                <td>
+                    <!-- 隐藏域设置开关未选中时需要传递的参数值 -->
+                    <input type="hidden" name="loginNeedCaptcha" value="2"/>
+                    <input type="checkbox" name="loginNeedCaptcha" lay-skin="switch"
+                           lay-text="{{L('需要')}}|{{L('不需要')}}"
+                           value="1" {{# if(d.loginNeedCaptcha == 1){ }}checked="checked"{{# } }}
+                    />
+                    <input type="hidden" name="form_type[loginNeedCaptcha]" value="switch" />
+                </td>
+                <td>
+                    <div class="conf-des layui-form-mid layui-word-aux">
+                        <label title="{{L('后台登录是否需要输入验证码')}}">{{L('后台登录是否需要输入验证码')}}</label>
+                        <br/>
+                        <code title="{{=d.group}}.loginNeedCaptcha">{{=d.group}}.loginNeedCaptcha</code>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align:right;">
+                    {{L('Api签名开关')}}
+                </td>
+                <td>
+                    <!-- 隐藏域设置开关未选中时需要传递的参数值 -->
+                    <input type="hidden" name="checkSign" value="2"/>
+                    <input type="checkbox" name="checkSign" lay-skin="switch"
+                           lay-text="{{L('需要')}}|{{L('不需要')}}"
+                           value="1" {{# if(d.checkSign == 1){ }}checked="checked"{{# } }}
+                    />
+                    <input type="hidden" name="form_type[checkSign]" value="switch" />
+                </td>
+                <td>
+                    <div class="conf-des layui-form-mid layui-word-aux">
+                        <label title="{{L('请求api接口时，是否需要进行签名验证')}}">{{L('请求api接口时，是否需要进行签名验证')}}</label>
+                        <br/>
+                        <code title="{{=d.group}}.checkSign">{{=d.group}}.checkSign</code>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align:right;">
+                    {{L('Api签名的Key')}}
+                </td>
+                <td>
+                    <input autocomplete="off" type="text" name="signKey" id="signKey" value="{{=d.signKey}}" placeholder="{{L('请输入Api签名的Key')}}" class="layui-input" >
+                    <input type="hidden" name="form_type[signKey]" value="input" />
+                </td>
+                <td>
+                    <div class="conf-des layui-form-mid layui-word-aux">
+                        <label title="{{L('Api签名算法中定义的Key')}}">{{L('Api签名算法中定义的Key')}}</label>
+                        <br/>
+                        <code title="{{=d.group}}.signKey">{{=d.group}}.signKey</code>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div class="bottom-conf">
+            <div class="button-container">
+                <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="addSystemBasic">
+                    <i class="layui-icon layui-icon-ok"></i>
+                    {{L('保存配置')}}
+                </button>
+                <button type="reset" class="laytp-btn laytp-btn-sm">
+                    <i class="layui-icon layui-icon-refresh"></i>
+                    {{L('重置')}}
+                </button>
+            </div>
+        </div>
+    </form>
+</script>
+<!-- 上传配置 -->
+<script type="text/html" id="tabsBodyTemplateSystemUpload">
+    <form class="layui-form" lay-filter="layui-form">
+        <input type="hidden" name="group" id="group" value="{{=d.group}}"/>
+        <table class="layui-table" style="margin: 0;" lay-skin="nob">
+            <colgroup>
+                <col width="15%">
+                <col width="70%">
+                <col width="15%">
+            </colgroup>
+            <tbody>
+            <tr>
+                <td style="text-align:right;">
+                    {{L('默认上传方式')}} <span style="color: red;" title="{{L('必填项')}}">*</span>
+                </td>
+                <td>
+                    <div class="xmSelect"
+                         data-name="defaultType"
+                         data-sourceType="data"
+                         data-source='[{"name":"本地上传","value":"local"},{"name":"阿里云OSS","value":"ali-oss"},{"name":"七牛云KODO","value":"qiniu-kodo"}]'
+                         data-valueField="value"
+                         data-radio="true"
+                         data-layVerify="required"
+                         data-selected="{{# if(!d.defaultType){ d.defaultType = 'local'; } }}{{d.defaultType}}"
+                    ></div>
+                    <input type="hidden" name="form_type[defaultType]" value="xmSelect" />
+                    <div class="layui-form-mid layui-text-em">{{L('所有上传组件，不定义上传方式时，使用的默认上传方式')}}</div>
+                </td>
+                <td>
+                    <div class="conf-des layui-form-mid layui-word-aux">
+                        <label title="{{L('所有上传组件，不定义上传方式时，使用的默认上传方式')}}">{{L('所有上传组件，不定义上传方式时，使用的默认上传方式')}}</label>
+                        <br/>
+                        <code title="{{=d.group}}.defaultType">{{=d.group}}.defaultType</code>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align:right;">
+                    {{L('最大上传文件大小')}} <span style="color: red;" title="{{L('必填项')}}">*</span>
+                </td>
+                <td>
+                    <input autocomplete="off" type="text" name="size" id="size" value="{{=d.size}}" placeholder="{{L('请输入最大上传文件大小')}}" class="layui-input" lay-verify="required">
+                    <!-- 这个隐藏的input用来标记当前表单元素 -->
+                    <input type="hidden" name="form_type[size]" value="input" />
+                    <div class="layui-form-mid layui-text-em">{{L('最大上传文件大小，单位自行输入KB,MB,GB')}}</div>
+                </td>
+                <td>
+                    <div class="conf-des layui-form-mid layui-word-aux">
+                        <label title="{{L('最大上传文件大小，单位自行输入KB,MB,GB')}}">{{L('最大上传文件大小，单位自行输入KB,MB,GB')}}</label>
+                        <br/>
+                        <code title="{{=d.group}}.size">{{=d.group}}.size</code>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align:right;">
+                    {{L('允许上传的文件后缀')}} <span style="color: red;" title="{{L('必填项')}}">*</span>
+                </td>
+                <td>
+                    <input autocomplete="off" type="text" name="mime" id="mime" value="{{=d.mime}}" placeholder="{{L('请输入文件后缀，多个以英文逗号隔开')}}" class="layui-input" lay-verify="required">
+                    <!-- 这个隐藏的input用来标记当前表单元素 -->
+                    <input type="hidden" name="form_type[mime]" value="input" />
+                    <div class="layui-form-mid layui-text-em">{{L('允许上传的文件后缀，多个以英文逗号隔开')}}</div>
+                </td>
+                <td>
+                    <div class="conf-des layui-form-mid layui-word-aux">
+                        <label title="{{L('允许上传的文件后缀，多个以英文逗号隔开')}}">{{L('允许上传的文件后缀，多个以英文逗号隔开')}}</label>
+                        <br/>
+                        <code title="{{=d.group}}.mime">{{=d.group}}.mime</code>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div class="bottom-conf">
+            <div class="button-container">
+                <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="addSystemUpload">
+                    <i class="layui-icon layui-icon-ok"></i>
+                    {{L('保存配置')}}
+                </button>
+                <button type="reset" class="laytp-btn laytp-btn-sm">
+                    <i class="layui-icon layui-icon-refresh"></i>
+                    {{L('重置')}}
+                </button>
+            </div>
+        </div>
+    </form>
 </script>
 <script>
     if(localStorage.getItem("staticDomain")){
@@ -268,40 +207,63 @@
 </script>
 <script>
     layui.use(['laytp'],function(){
-        // 先渲染一遍模板引擎，实现多语言
-        layui.laytpl($("#appTemplate").html()).render({},function(string) {
-            // 实现多语言
-            $("#app").html(string);
-            // 渲染表单元素
-            layui.form.render();
-            layui.laytpForm.render();
-            layui.tabs.render();
+        var module = "system";
+        var groups = ["basic", "upload"];
+        var renderData = {};
+        var indexData = '';
+        var templateIdData = '';
+        facade.ajax({
+            route: "/admin.conf/getModuleConf",
+            data: {"module" : module},
+            successAlert: false,
+            showLoading: true
+        }).done(function(res){
+            // 先渲染一遍模板引擎，实现多语言
+            layui.laytpl($("#appTemplate").html()).render({},function(string) {
+                // 实现多语言
+                $("#app").html(string);
+                if(res.code === 0){
+                    for(key in groups){
+                        renderData = {};
+                        indexData = module + '.' + groups[key];
+                        templateIdData = facade.ucFirst(module) + facade.ucFirst(groups[key]);
+                        if(res.data.hasOwnProperty(indexData)){
+                            renderData = res.data[indexData];
+                        }
+                        renderData.group = indexData;
+                        layui.laytpl($("#tabsBodyTemplate" +templateIdData).html()).render(renderData,function(string){
+                            $("div[lay-id='" + indexData + "']").html(string);
 
-            var height = $(window).height() - 150;
-            $('.layui-tabs-item').css('height', height);
-            $('.layui-tabs-item').css('overflow-y', 'auto');
-
-            layui.form.on('submit(add)', function(data){
-                var btnAnim = layui.button.load({elem:$(this)});
-                try{
-                    data = facade.setEditorField(data);
-                }catch (e) {
-                    facade.error(e);
-                    return false;
-                }
-                facade.ajax({
-                    route:'/admin.member/add',
-                    data : data.field
-                }).done(function(res){
-                    if(res.code === 0){
-                        parent.layui.layer.close(parent.layui.layer.getFrameIndex(window.name));//关闭当前页
-                        parent.layui.table.reloadData("laytp-table");
+                            layui.form.on('submit(add'+templateIdData+')', function(data){
+                                console.log(data);
+                                var btnAnim = layui.button.load({elem:$(this)});
+                                try{
+                                    data = facade.setEditorField(data);
+                                }catch (e) {
+                                    facade.error(e);
+                                    return false;
+                                }
+                                data.field.group = indexData;
+                                facade.ajax({
+                                    route:'/admin.conf/saveGroupConf',
+                                    data : data.field
+                                }).done(function(res){
+                                    btnAnim.stop();
+                                }).fail(function(){
+                                    btnAnim.stop();
+                                });
+                                return false;
+                            });
+                        });
                     }
-                    btnAnim.stop();
-                }).fail(function(){
-                    btnAnim.stop();
-                });
-                return false;
+                    layui.form.render();
+                    layui.laytpForm.render();
+                    layui.tabs.render();
+
+                    var height = $(window).height() - 150;
+                    $('.layui-tabs-item').css('height', height);
+                    $('.layui-tabs-item').css('overflow-y', 'auto');
+                }
             });
         });
     })

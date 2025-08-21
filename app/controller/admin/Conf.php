@@ -23,6 +23,13 @@ class Conf extends Backend
         $this->model = new \app\model\Conf();
     }
 
+    public function getModuleConf()
+    {
+        $module = $this->request->param('module');
+        $return = ConfServiceFacade::moduleGet($module);
+        return $this->success('获取成功', $return);
+    }
+
     /**
      * 获取某个分组下所有的配置项
      */
@@ -57,6 +64,7 @@ class Conf extends Backend
                 }
                 $value = $temp;
             }
+            $conf['module']    = explode('.', $group)[0] ?? '';
             $conf['group']     = $group;
             $conf['key']       = $key;
             $conf['value']     = $value;

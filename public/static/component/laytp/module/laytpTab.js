@@ -149,7 +149,7 @@ layui.define(['jquery', 'element'], function(exports) {
 	laytpTab.prototype.addTab = function(opt) {
 		var title = '';
 		if (opt.close) {
-			title += '<span class="laytp-tab-active"></span><span class="able-close title">' + opt.title +
+			title += '<span class="laytp-tab-active"></span><span class="able-close">' + opt.title +
 				'</span><i class="layui-icon layui-unselect layui-tab-close">ဆ</i>';
 		} else {
 			title += '<span class="laytp-tab-active"></span><span class="disable-close">' + opt.title +
@@ -226,7 +226,7 @@ layui.define(['jquery', 'element'], function(exports) {
 	laytpTab.prototype.addTabOnlyByElem = function(elem, opt, time) {
 		var title = '';
 		if (opt.close) {
-			title += '<span class="laytp-tab-active"></span><span class="able-close title">' + opt.title +
+			title += '<span class="laytp-tab-active"></span><span class="able-close">' + opt.title +
 				'</span><i class="layui-icon layui-unselect layui-tab-close">ဆ</i>'
 		} else {
 			title += '<span class="laytp-tab-active"></span><span class="disable-close">' + opt.title +
@@ -310,7 +310,7 @@ layui.define(['jquery', 'element'], function(exports) {
 	laytpTab.prototype.addTabOnly = function(opt, time) {
 		var title = '';
 		if (opt.close) {
-			title += '<span class="laytp-tab-active"></span><span class="able-close title">' + opt.title +
+			title += '<span class="laytp-tab-active"></span><span class="able-close">' + opt.title +
 				'</span><i class="layui-icon layui-unselect layui-tab-close">ဆ</i>';
 		} else {
 			title += '<span class="laytp-tab-active"></span><span class="disable-close">' + opt.title +
@@ -516,7 +516,7 @@ layui.define(['jquery', 'element'], function(exports) {
 
 			if (item.close) {
 				// 当 前 选 项 卡 可 以 关 闭
-				TitleItem += '<span class="able-close title">' + item.title + '</span>';
+				TitleItem += '<span class="able-close">' + item.title + '</span>';
 			} else {
 				// 当 前 选 项 卡 不 允 许 关 闭
 				TitleItem += '<span class="disable-close">' + item.title + '</span>';
