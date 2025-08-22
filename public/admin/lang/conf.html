@@ -1,122 +1,156 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <title>系统配置样例</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demo</title>
+    <!-- 请勿在项目正式环境中引用该 layui.css 地址 -->
+    <link href="//unpkg.com/layui@2.11.5/dist/css/layui.css" rel="stylesheet">
 </head>
-<body class="laytp-container">
+<body>
 <div id="app"></div>
 <script type="text/html" id="appTemplate">
-    <div class="layui-card">
-        <div class="layui-card-body">
-            <form class="layui-form" lay-filter="layui-form">
-                <div class="table-container"></div>
-                <div class="bottom">
-                    <div class="button-container">
-                        <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="add">
-                            <i class="layui-icon layui-icon-ok"></i>
-                            {{L('保存配置')}}
-                        </button>
-                        <button type="reset" class="laytp-btn laytp-btn-sm">
-                            <i class="layui-icon layui-icon-refresh"></i>
-                            {{L('重置')}}
-                        </button>
-                    </div>
-                </div>
-            </form>
+    <div class="layui-tabs" style="margin: 20px 30px;">
+        <ul class="layui-tabs-header" id="tabsHeader">
+            <li lay-id="lang.ability">功能配置</li>
+            <li lay-id="lang.volcengine">翻译配置</li>
+        </ul>
+        <div class="layui-tabs-body" id="tabsBody">
+            <div class="layui-tabs-item" lay-id="lang.ability"></div>
+            <div class="layui-tabs-item" lay-id="lang.volcengine"></div>
         </div>
     </div>
 </script>
-<script id="confTableHtml" type="text/html">
-    <input type="hidden" name="group" id="group" value="{{=d.group}}"/>
-    <table class="layui-table" style="margin: 0;" lay-skin="nob">
-        <colgroup>
-            <col width="15%">
-            <col width="70%">
-            <col width="15%">
-        </colgroup>
-        <tbody>
-        <tr>
-            <td style="text-align:right;">
-                {{L('自动生成接口语言包')}}
-            </td>
-            <td>
-                <!-- 隐藏域设置开关未选中时需要传递的参数值 -->
-                <input type="hidden" name="autoCreateApiLanguagePack" value="2"/>
-                <input type="checkbox" name="autoCreateApiLanguagePack" lay-skin="switch"
-                       lay-text="{{L('打开')}}|{{L('关闭')}}"
-                       value="1" {{# if(d.switch == 1){ }}checked="checked"{{# } }}
-                />
-                <input type="hidden" name="form_type[autoCreateApiLanguagePack]" value="switch" />
-            </td>
-            <td>
-                <div class="conf-des layui-form-mid layui-word-aux">
-                    <label title="{{L('自动生成接口语言包')}}">{{L('自动生成接口语言包')}}</label>
-                    <br/>
-                    <code title="{{=d.group}}.autoCreateApiLanguagePack">{{=d.group}}.autoCreateApiLanguagePack</code>
-                </div>
-            </td>
-        </tr>
-        <tr>
-            <td style="text-align:right;">
-                AccessKey
-            </td>
-            <td>
-                <input autocomplete="off" type="text" name="accessKey" id="accessKey" value="{{=d.accessKey}}" placeholder="{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}" class="layui-input">
-                <input type="hidden" name="form_type[accessKey]" value="input" />
-                <div class="layui-form-mid layui-text-em">{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}</div>
-            </td>
-            <td>
-                <div class="conf-des layui-form-mid layui-word-aux">
-                    <label title="{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}">{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}</label>
-                    <br/>
-                    <code title="{{=d.group}}.accessKey">{{=d.group}}.accessKey</code>
-                </div>
-            </td>
-        </tr>
-        <tr>
-            <td style="text-align:right;">
-                SecretKey
-            </td>
-            <td>
-                <input autocomplete="off" type="text" name="secretKey" id="secretKey" value="{{=d.secretKey}}" placeholder="{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}" class="layui-input">
-                <input type="hidden" name="form_type[secretKey]" value="input" />
-                <div class="layui-form-mid layui-text-em">{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}</div>
-            </td>
-            <td>
-                <div class="conf-des layui-form-mid layui-word-aux">
-                    <label title="{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}">{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}</label>
-                    <br/>
-                    <code title="{{=d.group}}.secretKey">{{=d.group}}.secretKey</code>
-                </div>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+<!-- 基础配置 -->
+<script type="text/html" id="tabsBodyTemplateLangAbility">
+    <form class="layui-form" lay-filter="addLangAbility">
+        <input type="hidden" name="group" value="{{=d.group}}"/>
+        <table class="layui-table" style="margin: 0;" lay-skin="nob">
+            <colgroup>
+                <col width="15%">
+                <col width="70%">
+                <col width="15%">
+            </colgroup>
+            <tbody>
+            <tr>
+                <td style="text-align:right;">
+                    {{L('自动生成接口语言包')}}
+                </td>
+                <td>
+                    <!-- 隐藏域设置开关未选中时需要传递的参数值 -->
+                    <input type="hidden" name="autoCreateApiLanguagePack" value="2"/>
+                    <input type="checkbox" name="autoCreateApiLanguagePack" lay-skin="switch"
+                           lay-text="{{L('打开')}}|{{L('关闭')}}"
+                           value="1" {{# if(d.switch == 1){ }}checked="checked"{{# } }}
+                    />
+                    <input type="hidden" name="form_type[autoCreateApiLanguagePack]" value="switch" />
+                </td>
+                <td>
+                    <div class="conf-des layui-form-mid layui-word-aux">
+                        <label title="{{L('自动生成接口语言包')}}">{{L('自动生成接口语言包')}}</label>
+                        <br/>
+                        <code title="{{=d.group}}.autoCreateApiLanguagePack">{{=d.group}}.autoCreateApiLanguagePack</code>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div class="bottom-conf">
+            <div class="button-container">
+                <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="">
+                    <i class="layui-icon layui-icon-ok"></i>
+                    {{L('保存配置')}}
+                </button>
+                <button type="reset" class="laytp-btn laytp-btn-sm">
+                    <i class="layui-icon layui-icon-refresh"></i>
+                    {{L('重置')}}
+                </button>
+            </div>
+        </div>
+    </form>
 </script>
-<script type="application/javascript">
+<!-- 上传配置 -->
+<script type="text/html" id="tabsBodyTemplateLangVolcengine">
+    <form class="layui-form" lay-filter="addLangVolcengine">
+        <input type="hidden" name="group" value="{{=d.group}}"/>
+        <table class="layui-table" style="margin: 0;" lay-skin="nob">
+            <colgroup>
+                <col width="15%">
+                <col width="70%">
+                <col width="15%">
+            </colgroup>
+            <tbody>
+            <tr>
+                <td style="text-align:right;">
+                    AccessKey
+                </td>
+                <td>
+                    <input autocomplete="off" type="text" name="accessKey" id="accessKey" value="{{=d.accessKey}}" placeholder="{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}" class="layui-input">
+                    <input type="hidden" name="form_type[accessKey]" value="input" />
+                    <div class="layui-form-mid layui-text-em">{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}</div>
+                </td>
+                <td>
+                    <div class="conf-des layui-form-mid layui-word-aux">
+                        <label title="{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}">{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}</label>
+                        <br/>
+                        <code title="{{=d.group}}.accessKey">{{=d.group}}.accessKey</code>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align:right;">
+                    SecretKey
+                </td>
+                <td>
+                    <input autocomplete="off" type="text" name="secretKey" id="secretKey" value="{{=d.secretKey}}" placeholder="{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}" class="layui-input">
+                    <input type="hidden" name="form_type[secretKey]" value="input" />
+                    <div class="layui-form-mid layui-text-em">{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}</div>
+                </td>
+                <td>
+                    <div class="conf-des layui-form-mid layui-word-aux">
+                        <label title="{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}">{{L('机器翻译仅支持火山翻译，注册地址https://console.volcengine.com，在访问控制里面新建api密钥')}}</label>
+                        <br/>
+                        <code title="{{=d.group}}.secretKey">{{=d.group}}.secretKey</code>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div class="bottom-conf">
+            <div class="button-container">
+                <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="">
+                    <i class="layui-icon layui-icon-ok"></i>
+                    {{L('保存配置')}}
+                </button>
+                <button type="reset" class="laytp-btn laytp-btn-sm">
+                    <i class="layui-icon layui-icon-refresh"></i>
+                    {{L('重置')}}
+                </button>
+            </div>
+        </div>
+    </form>
+</script>
+<script>
     if(localStorage.getItem("staticDomain")){
         document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
         document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
         document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
-        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/jquery_3.3.1.js?v="+localStorage.getItem("version")+"'><\/script>");
-        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/jquery.tablednd.js?v="+localStorage.getItem("version")+"'><\/script>");
     }else{
         document.write("<link rel='stylesheet' href='/static/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
         document.write("<script src='/static/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
         document.write("<script src='/static/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
-        document.write("<script src='/static/component/jquery_3.3.1.js?v="+localStorage.getItem("version")+"'><\/script>");
-        document.write("<script src='/static/component/jquery.tablednd.js?v="+localStorage.getItem("version")+"'><\/script>");
     }
 </script>
 <script>
     layui.use(['laytp'],function(){
-        var group = "lang.volcengine";
-        // 先获取数据，渲染表单
-        // 渲染完表单之后，设置滚动条
+        var module = "lang";
+        var groups = ["ability", "volcengine"];
+        var renderData = {};
+        var indexData = '';
+        var templateIdData = '';
         facade.ajax({
-            route: "/admin.conf/getGroupConf",
-            data: {"group" : group},
+            route: "/admin.conf/getModuleConf",
+            data: {"module" : module},
             successAlert: false,
             showLoading: true
         }).done(function(res){
@@ -125,44 +159,48 @@
                 // 实现多语言
                 $("#app").html(string);
                 if(res.code === 0){
-                    res.data.group = group;
-                    layui.laytpl($("#confTableHtml").html()).render(res.data,function(string){
-                        $(".table-container").html(string);
-                        layui.laytpForm.render();
-                        layui.form.render();
-                        var windowHeight = $(window).height();
-                        var maxHeight = parseInt(windowHeight) - 86;
-                        var minHeight = parseInt(windowHeight) - 86;
-                        // 设置table-container的最大高度和超过高度后展示滚动条
-                        $(".table-container").css("margin-bottom", '40px');
-                        $(".table-container").css("max-height", maxHeight + 'px');
-                        $(".table-container").css("min-height", minHeight + 'px');
-                        $(".table-container").css("overflow-y", "auto");
+                    for(key in groups){
+                        renderData = {};
+                        indexData = module + '.' + groups[key];
+                        templateIdData = facade.ucFirst(module) + facade.ucFirst(groups[key]);
+                        if(res.data.hasOwnProperty(indexData)){
+                            renderData = res.data[indexData];
+                        }
+                        renderData.group = indexData;
+                        console.log(renderData);
+                        layui.laytpl($("#tabsBodyTemplate" +templateIdData).html()).render(renderData,function(string){
+                            $("div[lay-id='" + indexData + "']").html(string);
 
-                        $('.bottom').css("background-color", "#f6f6f6");
-                    });
+                            layui.form.on('submit(add'+templateIdData+')', function(data){
+                                console.log(data);
+                                var btnAnim = layui.button.load({elem:$(this)});
+                                try{
+                                    data = facade.setEditorField(data);
+                                }catch (e) {
+                                    facade.error(e);
+                                    return false;
+                                }
+                                facade.ajax({
+                                    route:'/admin.conf/saveGroupConf',
+                                    data : data.field
+                                }).done(function(res){
+                                    btnAnim.stop();
+                                }).fail(function(){
+                                    btnAnim.stop();
+                                });
+                                return false;
+                            });
+                        });
+                    }
+                    layui.form.render();
+                    layui.laytpForm.render();
+                    layui.tabs.render();
+
+                    var height = $(window).height() - 150;
+                    $('.layui-tabs-item').css('height', height);
+                    $('.layui-tabs-item').css('overflow-y', 'auto');
                 }
             });
-        });
-
-        layui.form.on('submit(add)', function(data){
-            var btnAnim = layui.button.load({elem:$(this)});
-            try{
-                data = facade.setEditorField(data);
-            }catch (e) {
-                facade.error(e);
-                return false;
-            }
-            data.field.group = group;
-            facade.ajax({
-                route:'/admin.conf/saveGroupConf',
-                data : data.field
-            }).done(function(res){
-                btnAnim.stop();
-            }).fail(function(){
-                btnAnim.stop();
-            });
-            return false;
         });
     })
 </script>

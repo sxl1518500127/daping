@@ -24,7 +24,7 @@
 <!-- 基础配置 -->
 <script type="text/html" id="tabsBodyTemplateSystemBasic">
     <form class="layui-form" lay-filter="layui-form">
-        <input type="hidden" name="group" id="group" value="{{=d.group}}"/>
+        <input type="hidden" name="group" value="{{=d.group}}"/>
         <table class="layui-table" style="margin: 0;" lay-skin="nob">
             <colgroup>
                 <col width="15%">
@@ -109,7 +109,7 @@
 <!-- 上传配置 -->
 <script type="text/html" id="tabsBodyTemplateSystemUpload">
     <form class="layui-form" lay-filter="layui-form">
-        <input type="hidden" name="group" id="group" value="{{=d.group}}"/>
+        <input type="hidden" name="group" value="{{=d.group}}"/>
         <table class="layui-table" style="margin: 0;" lay-skin="nob">
             <colgroup>
                 <col width="15%">
@@ -243,7 +243,6 @@
                                     facade.error(e);
                                     return false;
                                 }
-                                data.field.group = indexData;
                                 facade.ajax({
                                     route:'/admin.conf/saveGroupConf',
                                     data : data.field
