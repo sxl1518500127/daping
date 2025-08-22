@@ -41,7 +41,7 @@
                     <input type="hidden" name="autoCreateApiLanguagePack" value="2"/>
                     <input type="checkbox" name="autoCreateApiLanguagePack" lay-skin="switch"
                            lay-text="{{L('打开')}}|{{L('关闭')}}"
-                           value="1" {{# if(d.switch == 1){ }}checked="checked"{{# } }}
+                           value="1" {{# if(d.autoCreateApiLanguagePack == 1){ }}checked="checked"{{# } }}
                     />
                     <input type="hidden" name="form_type[autoCreateApiLanguagePack]" value="switch" />
                 </td>
@@ -57,7 +57,7 @@
         </table>
         <div class="bottom-conf">
             <div class="button-container">
-                <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="">
+                <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="addLangAbility">
                     <i class="layui-icon layui-icon-ok"></i>
                     {{L('保存配置')}}
                 </button>
@@ -118,7 +118,7 @@
         </table>
         <div class="bottom-conf">
             <div class="button-container">
-                <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="">
+                <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="addLangVolcengine">
                     <i class="layui-icon layui-icon-ok"></i>
                     {{L('保存配置')}}
                 </button>

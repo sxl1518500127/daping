@@ -149,10 +149,10 @@ layui.define(['jquery', 'element'], function(exports) {
 	laytpTab.prototype.addTab = function(opt) {
 		var title = '';
 		if (opt.close) {
-			title += '<span class="laytp-tab-active"></span><span class="able-close">' + opt.title +
+			title += '<span class="laytp-tab-active"></span><span class="able-close">' + L(opt.title) +
 				'</span><i class="layui-icon layui-unselect layui-tab-close">ဆ</i>';
 		} else {
-			title += '<span class="laytp-tab-active"></span><span class="disable-close">' + opt.title +
+			title += '<span class="laytp-tab-active"></span><span class="disable-close">' + L(opt.title) +
 				'</span><i class="layui-icon layui-unselect layui-tab-close">ဆ</i>';
 		}
 
@@ -226,10 +226,10 @@ layui.define(['jquery', 'element'], function(exports) {
 	laytpTab.prototype.addTabOnlyByElem = function(elem, opt, time) {
 		var title = '';
 		if (opt.close) {
-			title += '<span class="laytp-tab-active"></span><span class="able-close">' + opt.title +
+			title += '<span class="laytp-tab-active"></span><span class="able-close">' + L(opt.title) +
 				'</span><i class="layui-icon layui-unselect layui-tab-close">ဆ</i>'
 		} else {
-			title += '<span class="laytp-tab-active"></span><span class="disable-close">' + opt.title +
+			title += '<span class="laytp-tab-active"></span><span class="disable-close">' + L(opt.title) +
 				'</span><i class="layui-icon layui-unselect layui-tab-close">ဆ</i>'
 		}
 		if ($(".layui-tab[lay-filter='" + elem + "'] .layui-tab-title li[lay-id]").length <= 0) {
@@ -310,10 +310,10 @@ layui.define(['jquery', 'element'], function(exports) {
 	laytpTab.prototype.addTabOnly = function(opt, time) {
 		var title = '';
 		if (opt.close) {
-			title += '<span class="laytp-tab-active"></span><span class="able-close">' + opt.title +
+			title += '<span class="laytp-tab-active"></span><span class="able-close">' + L(opt.title) +
 				'</span><i class="layui-icon layui-unselect layui-tab-close">ဆ</i>';
 		} else {
-			title += '<span class="laytp-tab-active"></span><span class="disable-close">' + opt.title +
+			title += '<span class="laytp-tab-active"></span><span class="disable-close">' + L(opt.title) +
 				'</span><i class="layui-icon layui-unselect layui-tab-close">ဆ</i>';
 		}
 		if ($(".layui-tab[lay-filter='" + this.option.elem + "'] .layui-tab-title li[lay-id]").length <= 0) {
@@ -516,10 +516,10 @@ layui.define(['jquery', 'element'], function(exports) {
 
 			if (item.close) {
 				// 当 前 选 项 卡 可 以 关 闭
-				TitleItem += '<span class="able-close">' + item.title + '</span>';
+				TitleItem += '<span class="able-close">' + L(item.title) + '</span>';
 			} else {
 				// 当 前 选 项 卡 不 允 许 关 闭
-				TitleItem += '<span class="disable-close">' + item.title + '</span>';
+				TitleItem += '<span class="disable-close">' + L(item.title) + '</span>';
 			}
 			TitleItem += '<i class="layui-icon layui-unselect layui-tab-close">ဆ</i></li>';
 			title += TitleItem;
