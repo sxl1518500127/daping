@@ -156,7 +156,7 @@ layui.define([
 
                     // meditor编辑器有两个内容，
                     // 一个是Markdown语法的内容，一个是html标记的内容，
-                    // Markdown语法的内容会存入字段，如果需要存储html的内容，自行在控制器中加入代码存储
+                    // html标记的内容会存入字段，如果需要存储Markdown语法的内容，自行在控制器中加入代码存储
                     if (facade.inArray("meditor", pluginConf.installedEditor)) {
                         if (type === "meditor") {
                             try {
@@ -372,6 +372,7 @@ layui.define([
          *  options.exceptionAlert 请求异常是否弹窗提示，默认true
          *  options.showLoading    是否显示加载层，默认false，不显示加载层
          *  options.headers        ajax请求时，需要传递的headers，默认值使用ajaxHeaders全局变量进行定义
+         *  options.btnAnim        ajax请求是点击一个按钮触发的。在调用ajax方法之前初始化按钮的动画效果，然后在调用ajax的时候将此动画效果传入，ajax方法后续会自动处理这个动画效果的还原
          * @returns {PromiseLike<T | never> | Promise<T | never> | *}
          */
         ajax: function (options) {
@@ -440,6 +441,9 @@ layui.define([
                     if (options.errorAlert && res.code > 10000) {
                         facade.error(res["msg"]);
                     }
+                    if(options.btnAnim){
+                        options.btnAnim.stop();
+                    }
                     // defer.resolve(res);
                 },
                 error: function (xhr) {
@@ -453,6 +457,9 @@ layui.define([
                                 facade.error("[Message:]" + xhr["responseJSON"]["message"] + "<br /><br />[File:]" + xhr["responseJSON"]["traces"][0]["file"] + "<br /><br />[Line:]" + xhr["responseJSON"]["traces"][0]["line"], L("异常提示"));
                             }
                         }
+                    }
+                    if(options.btnAnim){
+                        options.btnAnim.stop();
                     }
                 }
             });

@@ -606,6 +606,10 @@ layui.define([
 
     layui.laytpForm.render();
 
+    $(document).ready(function(){
+        console.log(layui.laytpLang.getLangKeyCodeArr());
+    });
+
     //输出模块
     exports(MOD_NAME, laytp);
 

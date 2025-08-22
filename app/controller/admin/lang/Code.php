@@ -27,7 +27,7 @@ class Code extends Backend
 	protected $hasSoftDel=1;//是否拥有软删除功能
 
     protected $noNeedLogin = ['version', 'getLangCode']; // 无需登录即可请求的方法
-    protected $noNeedAuth = ['index', 'info', 'translate']; // 无需鉴权即可请求的方法
+    protected $noNeedAuth = ['index', 'info', 'translate', 'version', 'getLangCode', 'batchGenerateLang']; // 无需鉴权即可请求的方法
 
     public function _initialize()
     {
@@ -216,7 +216,6 @@ class Code extends Backend
         }
     }
 
-
     /**
      * 获取语言包版本号，提供给后台界面调用
      * @return false|string|\think\response\Json
@@ -236,5 +235,10 @@ class Code extends Backend
                  ->with(['type'])
                  ->order($order)->where($where)->paginate($limit)->toArray();
         return $this->success('数据获取成功', $data);
+    }
+
+    //批量生成语言包接口
+    public function batchGenerateLang(){
+        $params = $this->request->param();
     }
 }

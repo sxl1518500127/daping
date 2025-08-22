@@ -167,12 +167,10 @@
                             renderData = res.data[indexData];
                         }
                         renderData.group = indexData;
-                        console.log(renderData);
                         layui.laytpl($("#tabsBodyTemplate" +templateIdData).html()).render(renderData,function(string){
                             $("div[lay-id='" + indexData + "']").html(string);
 
                             layui.form.on('submit(add'+templateIdData+')', function(data){
-                                console.log(data);
                                 var btnAnim = layui.button.load({elem:$(this)});
                                 try{
                                     data = facade.setEditorField(data);
@@ -182,12 +180,9 @@
                                 }
                                 facade.ajax({
                                     route:'/admin.conf/saveGroupConf',
-                                    data : data.field
-                                }).done(function(res){
-                                    btnAnim.stop();
-                                }).fail(function(){
-                                    btnAnim.stop();
-                                });
+                                    data : data.field,
+                                    btnAnim: btnAnim
+                                })
                                 return false;
                             });
                         });

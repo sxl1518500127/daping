@@ -10,8 +10,13 @@ layui.define([
     "facade",           // 助手函数
     "context",
 ],function (exports) {
+    let langKeyCodeArr = []; // 定义一个数组，用于存储当前页面调用过L函数的语言包key，最终一次性请求后端生成语言包接口
     // 语言包对象
-    var laytpLang = {
+    let laytpLang = {
+        // 获取语言包key
+        getLangKeyCodeArr: function(){
+            return langKeyCodeArr;
+        },
         // 获取语言包版本
         getLangVersion: function(){
             return layui.context.get("langVersion") ?? "";
@@ -107,6 +112,7 @@ layui.define([
 
     // 扩充语言包函数，提供给模板和JS调用语言包
     window.L = function(langKeyCode){
+        langKeyCodeArr.push(langKeyCode);
         const langCodeObj = layui.laytpLang.getLangCode();
         const langType = layui.laytpLang.getLangType();
         if(langCodeObj.hasOwnProperty(langType)){
