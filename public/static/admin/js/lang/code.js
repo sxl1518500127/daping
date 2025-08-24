@@ -53,18 +53,43 @@ layui.use(["laytp"], function () {
 
             //监听数据表格顶部左侧按钮点击事件
             layui.table.on("toolbar(laytp-table)", function (obj) {
-                //默认按钮点击事件，包括添加按钮和回收站按钮
-                var defaultTableToolbar = layui.context.get("defaultTableToolbar");
-                if (defaultTableToolbar.indexOf(obj.event) !== -1) {
-                    laytp.tableToolbar(obj);
-                } else {
-                    // //自定义按钮点击事件
-                    // switch(obj.event){
-                    // //自定义按钮点击事件
-                    // case "":
-                    //
-                    //     break;
-                    // }
+                if (obj.event === "del") {
+                    let checkData, checkStatus;
+                    checkStatus = layui.table.checkStatus(obj.config.id);
+                    checkData = checkStatus.data;
+                    if (checkData.length === 0) {
+                        facade.error(L("请选择数据"));
+                        return false;
+                    }
+                    let ids = [];
+                    let key;
+                    for (key in checkData) {
+                        ids.push(checkData[key].id);
+                    }
+                    facade.popupConfirm({
+                        text: L("确定删除么") + "?",
+                        route: window.apiPrefix + "del",
+                        data: {ids: ids}
+                    }, function (res) {
+                        if (res.code === 0) {
+                            layui.laytpLang.editLang();
+                            layui.table.reloadData('laytp-table');
+                        }
+                    });
+                }else{
+                    //默认按钮点击事件，包括添加按钮和回收站按钮
+                    var defaultTableToolbar = layui.context.get("defaultTableToolbar");
+                    if (defaultTableToolbar.indexOf(obj.event) !== -1) {
+                        laytp.tableToolbar(obj);
+                    } else {
+                        // //自定义按钮点击事件
+                        // switch(obj.event){
+                        // //自定义按钮点击事件
+                        // case "":
+                        //
+                        //     break;
+                        // }
+                    }
                 }
             });
 

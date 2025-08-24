@@ -51,18 +51,44 @@ layui.use(['laytp'], function () {
 
             //监听数据表格顶部左侧按钮点击事件
             layui.table.on("toolbar(laytp-recycle-table)", function (obj) {
-                var defaultTableToolbar = layui.context.get("defaultTableToolbar");
-                if (defaultTableToolbar.indexOf(obj.event) !== -1) {
-                    //默认按钮点击事件
-                    laytp.tableToolbar(obj);
-                } else {
-                    // //自定义按钮点击事件
-                    // switch(obj.event){
-                    // //自定义按钮点击事件
-                    // case "":
-                    //
-                    //     break;
-                    // }
+                if (obj.event === "restore") {
+                    let checkData, checkStatus;
+                    checkStatus = layui.table.checkStatus(obj.config.id);
+                    checkData = checkStatus.data;
+                    if (checkData.length === 0) {
+                        facade.error(L("请选择数据"));
+                        return false;
+                    }
+                    let key;
+                    let ids = [];
+                    for (key in checkData) {
+                        ids.push(checkData[key].id);
+                    }
+                    facade.ajax({
+                        route: window.apiPrefix + "restore",
+                        data: { ids: ids },
+                        showLoading: true
+                    }).done(function (res) {
+                        if (res.code === 0) {
+                            layui.laytpLang.editLang();
+                            parent.funController.tableRender();
+                            layui.table.reloadData('laytp-recycle-table');
+                        }
+                    });
+                }else{
+                    var defaultTableToolbar = layui.context.get("defaultTableToolbar");
+                    if (defaultTableToolbar.indexOf(obj.event) !== -1) {
+                        //默认按钮点击事件
+                        laytp.tableToolbar(obj);
+                    } else {
+                        // //自定义按钮点击事件
+                        // switch(obj.event){
+                        // //自定义按钮点击事件
+                        // case "":
+                        //
+                        //     break;
+                        // }
+                    }
                 }
             });
 

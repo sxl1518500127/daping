@@ -152,7 +152,7 @@
                         <td style="padding: 4px 15px;"><input class="layui-input" type="text" name="array[key][]" value="{{=key}}" /></td>
                         <td style="padding: 4px 15px;"><input class="layui-input" type="text" name="array[value][]" value="{{=d.array[key]}}" /></td>
                         <td style="padding: 4px 15px;">
-                            <a href="javascript:void(0);" class="layui-btn layui-btn-primary layui-btn-sm layui-icon layui-icon-delete delArrayItem" layer-tips="删除" title="删除"></a>
+                            <a href="javascript:void(0);" class="layui-btn layui-btn-primary layui-btn-sm layui-icon layui-icon-delete delArrayItem" layer-tips="{{L('删除')}}" title="{{L('删除')}}"></a>
                         </td>
                     </tr>
                     {{# } }}
@@ -161,13 +161,13 @@
                         <td style="padding: 4px 15px;"><input class="layui-input" type="text" name="array[key][]" value="" /></td>
                         <td style="padding: 4px 15px;"><input class="layui-input" type="text" name="array[value][]" value="" /></td>
                         <td style="padding: 4px 15px;">
-                            <a href="javascript:void(0);" class="layui-btn layui-btn-primary layui-btn-sm layui-icon layui-icon-delete delArrayItem" layer-tips="删除" title="删除"></a>
+                            <a href="javascript:void(0);" class="layui-btn layui-btn-primary layui-btn-sm layui-icon layui-icon-delete delArrayItem" layer-tips="{{L('删除')}}" title="{{L('删除')}}"></a>
                         </td>
                     </tr>
                     {{# } }}
                     <tr class='nodrop nodrag'>
                         <td colspan="3" style="padding: 4px 15px;">
-                            <a href="javascript:void(0);" class="layui-btn layui-btn-primary layui-btn-sm layui-icon layui-icon-add-1 addArrayItem" title="追加">追加</a>
+                            <a href="javascript:void(0);" class="layui-btn layui-btn-primary layui-btn-sm layui-icon layui-icon-add-1 addArrayItem" title="{{L('追加')}}">{{L('追加')}}</a>
                         </td>
                     </tr>
                     </tbody>

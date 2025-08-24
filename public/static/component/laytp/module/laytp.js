@@ -15,6 +15,9 @@ layui.define([
     "drawer",           // 抽屉组件
     "react",            // 模拟react的响应式组件，允许注册一些数据，方法，钩子并提供简单的响应式
     "laytpLang",        // laytp多语言前端部分实现
+    "laytpI18nOnce",    // laytp对使用过L函数的字符串进行收集，并一次性请求多语言生成接口
+    "context",          // 简单封装浏览器的sessionStorage和localStorage
+    "popup",            // 弹窗组件
 ], function (exports) {
     const MOD_NAME = "laytp";
 
@@ -605,10 +608,6 @@ layui.define([
     });
 
     layui.laytpForm.render();
-
-    $(document).ready(function(){
-        console.log(layui.laytpLang.getLangKeyCodeArr());
-    });
 
     //输出模块
     exports(MOD_NAME, laytp);

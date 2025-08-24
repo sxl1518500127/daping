@@ -13,7 +13,6 @@ layui.define([
     let langKeyCodeArr = []; // 定义一个数组，用于存储当前页面调用过L函数的语言包key，最终一次性请求后端生成语言包接口
     // 语言包对象
     let laytpLang = {
-        // 获取语言包key
         getLangKeyCodeArr: function(){
             return langKeyCodeArr;
         },
@@ -89,7 +88,6 @@ layui.define([
                 successAlert:false,
             }).done(function(resVersion){
                 if(resVersion.data.version !== laytpLang.getLangVersion()){
-                    layui.context.put("langVersion", resVersion.data.version);
                     layui.facade.ajax({
                         route: "lang.code/getLangCode",
                         data: {
@@ -99,29 +97,67 @@ layui.define([
                     }).done(function(resLangCode){
                         layui.context.put("langType", langType);
                         layui.context.put("langCode", resLangCode.data);
-                        console.log(langType);
+                        layui.context.put("langVersion", resVersion.data.version);
                         // TODO 为了不刷新整个页面，这里可能要做修改，重新刷新菜单和当前活动的Tab窗口
                         location.reload();
                     });
                 }
             });
         },
+        // 批量生成语言包
+        batchGenerateLang: function(){
+            console.log(langKeyCodeArr);
+            console.log(layui.laytpLang.getLangKeyCodeArr());
+            if(langKeyCodeArr.length > 0){
+                layui.facade.ajax({
+                    route: "lang.code/batchGenerateLang",
+                    data: {
+                        langKeyCodeArr: layui.laytpLang.getLangKeyCodeArr()
+                    },
+                    successAlert:false,
+                    errorAlert:false,
+                }).done(function(res){
+                    if(res.code === 0){
+                        layui.context.del('langCode');
+                        layui.context.del('langVersion');
+                        layui.facade.ajax({
+                            route: "lang.code/version",
+                            successAlert:false,
+                        }).done(function(resVersion){
+                            if(resVersion.data.version !== laytpLang.getLangVersion()){
+                                layui.facade.ajax({
+                                    route: "lang.code/getLangCode",
+                                    data: {
+                                        lang: laytpLang.getLangType()
+                                    },
+                                    successAlert:false,
+                                }).done(function(resLangCode){
+                                    layui.context.put("langVersion", resVersion.data.version);
+                                    layui.context.put("langCode", resLangCode.data);
+                                });
+                            }
+                        });
+                    }
+                });
+            }
+        }
     }
 
     exports("laytpLang", laytpLang);
 
     // 扩充语言包函数，提供给模板和JS调用语言包
     window.L = function(langKeyCode){
-        langKeyCodeArr.push(langKeyCode);
         const langCodeObj = layui.laytpLang.getLangCode();
         const langType = layui.laytpLang.getLangType();
         if(langCodeObj.hasOwnProperty(langType)){
             if(langCodeObj[langType].hasOwnProperty(langKeyCode)){
                 return langCodeObj[langType][langKeyCode];
             }else{
+                langKeyCodeArr.push(langKeyCode);
                 return langKeyCode;
             }
         }else{
+            langKeyCodeArr.push(langKeyCode);
             return langKeyCode;
         }
     }

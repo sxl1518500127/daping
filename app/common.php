@@ -12,7 +12,10 @@ use think\facade\Cache;
 if(!function_exists('L')){
     function L($langCode, $appTag = 2): string
     {
-        $langType = \think\facade\Request::header('accept-language');
+        $langType = \think\facade\Request::header('accept-language'); // zh-CN,zh;q=0.9
+        $langTypeArr = explode(';', $langType);
+        $langTypeArrTemp = explode(',', $langTypeArr[0]);
+        $langType = $langTypeArrTemp[0];
         $langCodeCache = Cache::get('laytp_lang_code_' . $appTag);
         if($langCodeCache && isset($langCodeCache[$langType][$langCode])){
             return $langCodeCache[$langType][$langCode];
@@ -40,7 +43,7 @@ if(!function_exists('L')){
                         $langArr = explode('-', $lang['file_name']);
                         $tempTranslateRes = TranslateServiceFacade::translateText("", $langArr[0], [$langCode]);
                         $explain = $tempTranslateRes[0]['Translation'];
-                        if($langType == $lang['file_name']){
+                        if(str_contains($langType, $lang['file_name'])){
                             $returnExplain = $explain;
                         }
                         // 查询一下是否已经有了

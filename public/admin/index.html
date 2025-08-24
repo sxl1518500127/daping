@@ -2,6 +2,8 @@
 <html>
 	<head>
 		<meta charset="utf-8">
+		<!-- 禁止搜索引擎来爬取 -->
+		<meta name="robots" content="noindex, nofollow">
 		<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 		<meta http-equiv="Cache" content="no-cache">
 		<meta http-equiv="Pragma" content="no-cache" />
@@ -14,7 +16,7 @@
 		<script src="https://cdn.staticfile.org/respond.js/1.4.2/respond.min.js"></script>
 		<![endif]-->
 		<script>
-			localStorage.setItem("version","4.0.1.Release");//静态资源版本号
+			localStorage.setItem("version","4.0.0.Release");//静态资源版本号
 			// localStorage.setItem("adminDomainModel","true");// /public/admin目录是否独立绑定域名模式
 			// localStorage.setItem("adminApiDomain","http://localadminapi.laytp.com");// 请求后台接口的域名
 			// localStorage.setItem("staticDomain","http://localstatic.laytp.com");// 请求静态资源的域名
@@ -158,7 +160,7 @@
 	<script>
 		window.ltVersion = '4.0.0';
 		localStorage.removeItem('has_print_laytp_info');
-		layui.use(['laytp','admin','popup','context', 'laytpLang'], function() {
+		layui.use(['laytp','admin'], function() {
 			// 第一步模板渲染是为了实现多语言
 			layui.laytpl($("#layoutTemplate").html()).render({},function(string){
 				$("#layout").html(string);
