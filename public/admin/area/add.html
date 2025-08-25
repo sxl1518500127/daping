@@ -141,6 +141,7 @@
 			//渲染表单元素
 			layui.form.render();
 			layui.laytpForm.render();
+			facade.batchGenerateLang();
 
 			layui.form.on('submit(add)', function(data){
 				var btnAnim = layui.button.load({elem:$(this)});

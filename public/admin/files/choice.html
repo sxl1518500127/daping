@@ -190,24 +190,19 @@
                     , id: "laytp-table"
                     , url: facade.url("/admin.files/index",{paging:1})
                     , toolbar: "#default-toolbar"
-                    , defaultToolbar: [{
-                        title: '刷新',
-                        layEvent: 'refresh',
-                        icon: 'layui-icon-refresh',
-                    }, 'filter', 'print', 'exports']
+                    , defaultToolbar: layui.laytpTable.defaultToolbar()
                     , where: where
                     , method: "GET"
                     , cellMinWidth: 120
                     , skin: 'line'
                     , loading: false
-                    , page: {
-                        curr: page
-                    }
+                    , page: layui.laytpTable.pageFormatShow(page)
                     , parseData: function (res) { //res 即为原始返回的数据
+                        layui.laytpTable.setLimit('/admin.files/index/', res.data.per_page);
                         return facade.parseTableData(res, true);
                     }
-                    , done: function(res){
-                        layui.laytpTable.done();
+                    , done: function(res, curr, count, origin){
+                        layui.laytpTable.done(res, curr, count, origin, 'laytp-tree-table', 0, true);
                         var checkedIdsArr = checkedIds.split(", ");
                         // 已经选中的数据，设置选中复选框或者单选框
                         for(let k in res.data){

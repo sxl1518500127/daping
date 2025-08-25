@@ -133,6 +133,7 @@
                     layui.laytpl($("#confTableHtml").html()).render(res.data,function(string){
                         $(".table-container").html(string);
                         layui.laytpForm.render();
+                        facade.batchGenerateLang();
                         var windowHeight = $(window).height();
                         var maxHeight = parseInt(windowHeight) - 86;
                         var minHeight = parseInt(windowHeight) - 86;

@@ -53,7 +53,7 @@
 
     // 验证upload_type的值，目前仅允许设置成local ali-oss qiniu-kodo三种中的一种
     if(uploadType !== 'local' && uploadType !== 'ali-oss' && uploadType !== 'qiniu-kodo'){
-        console.log('编辑器的文件上传方式错误');
+        console.log(L('编辑器的文件上传方式错误'));
     }
 
     // 根据上传方式和是否多域名配置的不同，设置编辑器的配置 imageUploadURL

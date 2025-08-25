@@ -235,7 +235,6 @@
                             $("div[lay-id='" + indexData + "']").html(string);
 
                             layui.form.on('submit(add'+templateIdData+')', function(data){
-                                console.log(data);
                                 var btnAnim = layui.button.load({elem:$(this)});
                                 try{
                                     data = facade.setEditorField(data);
@@ -258,7 +257,7 @@
                     layui.form.render();
                     layui.laytpForm.render();
                     layui.tabs.render();
-
+                    facade.batchGenerateLang();
                     var height = $(window).height() - 150;
                     $('.layui-tabs-item').css('height', height);
                     $('.layui-tabs-item').css('overflow-y', 'auto');

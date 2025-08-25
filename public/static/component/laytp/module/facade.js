@@ -944,7 +944,7 @@ layui.define([
 
         // 批量生成语言包脚手架函数
         batchGenerateLang: function () {
-            layui.laytpLang.batchGenerateLang();
+            return layui.laytpLang.batchGenerateLang();
         }
     };
 

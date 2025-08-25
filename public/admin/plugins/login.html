@@ -13,20 +13,20 @@
         <div class="main-container">
             <div class="main-container">
                 <blockquote class="layui-elem-quote">
-                    此处登录laytp官网账号
-                    如果没有laytp官网账号
-                    请先 <a style="color:#2d8cf0;" href="https://www.laytp.com" target="_blank">注册</a>
+                    {{L('此处登录laytp官网账号')}}
+                    {{L('如果没有laytp官网账号')}}
+                    {{L('请先')}} <a style="color:#2d8cf0;" href="https://www.laytp.com" target="_blank">{{L('注册')}}</a>
                 </blockquote>
 
                 <div class="layui-form-item">
-                    <label class="layui-form-label" title="用户名"> <text title="必填项" style="color:red;">*</text> 用户名</label>
+                    <label class="layui-form-label" title="{{L('用户名')}}">{{L('用户名')}} <text title="{{L('必填项')}}" style="color:red;">*</text></label>
                     <div class="layui-input-block">
-                        <input autocomplete="off" type="text" name="username" id="username" placeholder="用户名" class="layui-input" lay-verify="required">
+                        <input autocomplete="off" type="text" name="username" id="username" placeholder="{{L('用户名')}}" class="layui-input" lay-verify="required">
                     </div>
                 </div>
 
                 <div class="layui-form-item">
-                    <label class="layui-form-label" title="密码"> <text title="必填项" style="color:red;">*</text> 密码</label>
+                    <label class="layui-form-label" title="{{L('密码')}}">{{L('密码')}} <text title="{{L('必填项')}}" style="color:red;">*</text></label>
                     <div class="layui-input-block">
                         <input autocomplete="off" type="password" name="password" id="password" placeholder="密码" class="layui-input" lay-verify="required">
                     </div>
@@ -38,11 +38,11 @@
         <div class="button-container">
             <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm addBtn" lay-submit="" lay-filter="add">
                 <i class="layui-icon layui-icon-ok"></i>
-                提交
+                {{L('提交')}}
             </button>
             <button type="reset" class="laytp-btn laytp-btn-sm">
                 <i class="layui-icon layui-icon-refresh"></i>
-                重置
+                {{L('重置')}}
             </button>
         </div>
     </div>
@@ -52,9 +52,9 @@
         <div class="main-container">
             <div class="main-container">
                 <blockquote class="layui-elem-quote">
-                    您已经登录<br />
-                    用户名：{{d.username}}<br />
-                    可以 <a style="color:#2d8cf0;" href="javascript:void(0);" class="logout">退出</a> 后切换账号
+                    {{L('您已经登录')}}<br />
+                    {{L('用户名')}}：{{d.username}}<br />
+                    {{L('可以')}} <a style="color:#2d8cf0;" href="javascript:void(0);" class="logout">{{L('退出')}}</a> {{L('后切换账号')}}
                 </blockquote>
             </div>
         </div>
@@ -82,10 +82,12 @@
                 if(res.data){
                     layui.laytpl($("#userTemplate").html()).render(res.data, function(string){
                         $("#htmlNode").html(string);
+                        facade.batchGenerateLang();
                     });
                 }else{
                     layui.laytpl($("#loginTemplate").html()).render({}, function(string){
                         $("#htmlNode").html(string);
+                        facade.batchGenerateLang();
                     });
                 }
             }
@@ -115,7 +117,7 @@
                 if(res.code === 0){
                     layui.context.put('laytpGwToken', res.data);
                     parent.layui.layer.close(parent.layui.layer.getFrameIndex(window.name));//关闭当前页
-                    parent.layui.facade.success("登录成功");
+                    parent.layui.facade.success(L("登录成功"));
                 }
                 btnAnim.stop();
             }).fail(function(){
