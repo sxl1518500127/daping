@@ -64,21 +64,21 @@ class Lang
         foreach($param['type_id'] as $id=>$langType){
             // 查询一下是否已经有了
             $existId = LangCode::where([
-                ['type_id', '=', $id],
+                ['type_id', '=', $langType],
                 ['key_code', '=', $param['key_code']],
                 ['app_tag', '=', $param['app_tag']],
             ])->value('id');
             if($existId){
                 LangCode::update([
-                    'remarks' => $param['remarks'][$id],
-                    'explain' => $param['explain'][$id],
+                    'remarks' => $param['remarks'][$langType],
+                    'explain' => $param['explain'][$langType],
                 ],['id' => $existId]);
             }else{
                 LangCode::create([
-                    'type_id' => $id,
+                    'type_id' => $langType,
                     'key_code' => $param['key_code'],
-                    'remarks' => $param['remarks'][$id],
-                    'explain' => $param['explain'][$id],
+                    'remarks' => $param['remarks'][$langType],
+                    'explain' => $param['explain'][$langType],
                     'app_tag' => $param['app_tag'],
                 ]);
             }

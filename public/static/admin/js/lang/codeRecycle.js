@@ -32,6 +32,9 @@ layui.use(['laytp'], function () {
                     layui.laytpTable.setLimit('/admin/lang/code/recycle', res.data.per_page);
                     return facade.parseTableData(res, true);
                 }
+                , done: function(res, curr, count, origin){
+                    layui.laytpTable.done(res, curr, count, origin, 'laytp-recycle-table');
+                }
                 , cols: [[ //表头
                     {type:'checkbox',fixed:'left'}
                     ,{field:'id',title:L('ID'),align:'center',width:80,fixed:'left'}

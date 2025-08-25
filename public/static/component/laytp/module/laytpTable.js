@@ -100,33 +100,33 @@ layui.define([
             });
         },
 
-        /**
-         * 树形数据表格渲染完成调用的方法
-         *  主要工作，让layui-table-body的最大高度最多就是当前可见屏幕，超过了当前可见高度，就出现滚动条
-         *  增加参数reduceHeight的设置，是当底部有浮动的层时，需要把底部浮动层的高度也减去
-         *  弹窗展示数据表格时，底部可能需要加上操作按钮，reduceHeight的值设置上浮动层高度即可
-         * @param reduceHeight int 减少的高度，单位px
-         * @param tableId string 表格的ID
-         */
-        treeDone : function(reduceHeight, tableId){
-            if(!reduceHeight){
-                reduceHeight = 0;
-            }
-            // 获取屏幕可见高度
-            var windowHeight = $(window).height();
-            var maxHeight = parseInt(windowHeight) - (130 + reduceHeight);
-            // 设置.layui-table-body的最大高度和y轴滚动条自动出现
-            // 为了防止fixed="left" 固定层也出现滚动条，增加上.layui-table-main类的限制
-            if(!tableId){
-                $(".layui-table-body.layui-table-main").css("height", maxHeight + 'px');
-                $(".layui-table-body.layui-table-main").css("max-height", maxHeight + 'px');
-                $(".layui-table-body.layui-table-main").css("overflow-y", "auto");
-            }else{
-                $("div[lay-table-id="+tableId+"] .layui-table-body.layui-table-main").css("height", maxHeight + 'px');
-                $("div[lay-table-id="+tableId+"] .layui-table-body.layui-table-main").css("max-height", maxHeight + 'px');
-                $("div[lay-table-id="+tableId+"] .layui-table-body.layui-table-main").css("overflow-y", "auto");
-            }
-        },
+        // /**
+        //  * 树形数据表格渲染完成调用的方法
+        //  *  主要工作，让layui-table-body的最大高度最多就是当前可见屏幕，超过了当前可见高度，就出现滚动条
+        //  *  增加参数reduceHeight的设置，是当底部有浮动的层时，需要把底部浮动层的高度也减去
+        //  *  弹窗展示数据表格时，底部可能需要加上操作按钮，reduceHeight的值设置上浮动层高度即可
+        //  * @param reduceHeight int 减少的高度，单位px
+        //  * @param tableId string 表格的ID
+        //  */
+        // treeDone : function(reduceHeight, tableId){
+        //     if(!reduceHeight){
+        //         reduceHeight = 0;
+        //     }
+        //     // 获取屏幕可见高度
+        //     var windowHeight = $(window).height();
+        //     var maxHeight = parseInt(windowHeight) - (130 + reduceHeight);
+        //     // 设置.layui-table-body的最大高度和y轴滚动条自动出现
+        //     // 为了防止fixed="left" 固定层也出现滚动条，增加上.layui-table-main类的限制
+        //     if(!tableId){
+        //         $(".layui-table-body.layui-table-main").css("height", maxHeight + 'px');
+        //         $(".layui-table-body.layui-table-main").css("max-height", maxHeight + 'px');
+        //         $(".layui-table-body.layui-table-main").css("overflow-y", "auto");
+        //     }else{
+        //         $("div[lay-table-id="+tableId+"] .layui-table-body.layui-table-main").css("height", maxHeight + 'px');
+        //         $("div[lay-table-id="+tableId+"] .layui-table-body.layui-table-main").css("max-height", maxHeight + 'px');
+        //         $("div[lay-table-id="+tableId+"] .layui-table-body.layui-table-main").css("overflow-y", "auto");
+        //     }
+        // },
 
         // 表格分页，记住用户选择的每页数量
         setLimit: function(key, limit){

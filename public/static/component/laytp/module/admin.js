@@ -136,6 +136,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 						sideMenu.isCollapse = param.menu.collapse;
 						sideMenu.selectItem(param.menu.select);
 						laytpAdmin.collapse(param);
+						facade.batchGenerateLang();
 					}
 				});
 			}
