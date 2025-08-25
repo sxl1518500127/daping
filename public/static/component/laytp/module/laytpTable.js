@@ -26,6 +26,7 @@ layui.define([
         done : function(res, curr, count, origin, tableId, reduceHeight, isTreeTable){
             layui.laytpTable.setLineHeight(res, curr, count, origin, tableId);
             layui.laytpTable.calcHeight(reduceHeight, tableId, isTreeTable);
+            facade.batchGenerateLang();
         },
 
         /**

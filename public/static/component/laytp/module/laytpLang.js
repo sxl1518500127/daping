@@ -110,7 +110,7 @@ layui.define([
                         layui.context.put("langCode", resLangCode.data);
                         layui.context.put("langVersion", resVersion.data.version);
                         // TODO 为了不刷新整个页面，这里可能要做修改，重新刷新菜单和当前活动的Tab窗口
-                        // location.reload();
+                        location.reload();
                     });
                 }
             });
