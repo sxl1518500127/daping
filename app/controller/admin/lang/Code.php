@@ -233,4 +233,19 @@ class Code extends Backend
             return $this->exceptionError($e);
         }
     }
+
+    //还原
+    public function restore()
+    {
+        $where[] = ['id', 'in', $this->request->post('ids')];
+        if ($this->model->restore($where)) {
+            // 更新所有语言包的缓存信息
+            LangServiceFacade::updateAllCache();
+            // 修改语言包版本号
+            LangServiceFacade::setVersion();
+            return $this->success('数据成功还原');
+        } else {
+            return $this->error('操作失败');
+        }
+    }
 }

@@ -106,7 +106,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 				sideMenu = laytpMenu.render({
 					elem: 'sideMenu',
 					async: param.menu.async !== undefined ? param.menu.async : true,
-					theme: "dark-theme",
+					theme: param.theme.defaultMenu,
 					height: '100%',
 					method: param.menu.method,
 					control: isControl(param) === 'true' || isControl(param) === true ? 'control' : false, // control
@@ -251,16 +251,18 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 				laytpTheme.changeTheme(window, isAutoHead(config));
 
 				let menu = localStorage.getItem("theme-menu");
-				if (menu === null) {
+				if (menu === null || menu === "null") {
+					console.log(option.theme);
 					menu = option.theme.defaultMenu;
 				} else {
 					if (option.theme.allowCustom === false) {
 						menu = option.theme.defaultMenu;
 					}
 				}
+				// console.log(menu);
 
 				let header = localStorage.getItem("theme-header");
-				if (header === null) {
+				if (header === null || header === "null") {
 					header = option.theme.defaultHeader;
 				} else {
 					if (option.theme.allowCustom === false) {
@@ -269,7 +271,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 				}
 
 				let banner = localStorage.getItem("theme-banner");
-				if (banner === null) {
+				if (banner === null || banner === "null") {
 					banner = option.theme.banner;
 				} else {
 					if (option.theme.allowCustom === false) {
@@ -278,7 +280,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 				}
 
 				let autoHead = localStorage.getItem("auto-head");
-				if (autoHead === null) {
+				if (autoHead === null || autoHead === "null") {
 					autoHead = option.other.autoHead;
 				} else {
 					if (option.theme.allowCustom === false) {
@@ -287,7 +289,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 				}
 
 				let muiltTab = localStorage.getItem("muilt-tab");
-				if (muiltTab === null) {
+				if (muiltTab === null || muiltTab === "null") {
 					muiltTab = option.tab.enable;
 				} else {
 					if (option.theme.allowCustom === false) {
@@ -296,7 +298,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 				}
 
 				let control = localStorage.getItem("control");
-				if (control === null) {
+				if (control === null || control === "null") {
 					control = option.menu.control;
 				} else {
 					if (option.theme.allowCustom === false) {
@@ -305,7 +307,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 				}
 
 				let footer = localStorage.getItem("footer");
-				if (footer === null) {
+				if (footer === null || footer === "null") {
 					footer = option.other.footer;
 				} else {
 					if (option.theme.allowCustom === false) {

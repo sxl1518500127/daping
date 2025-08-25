@@ -426,6 +426,10 @@ body,
 	margin-bottom: 4px;
 }
 
+body .laytpone-color .layui-form-item .layui-input-inline {
+	width: 190px;
+}
+
 .laytpone-color .color-content {
 	padding: 15px 10px 0 20px;
 }

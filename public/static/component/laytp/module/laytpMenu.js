@@ -10,7 +10,6 @@ layui.define(['table', 'jquery', 'element', 'facade'], function (exports) {
 	};
 
 	laytpMenu.prototype.render = function (opt) {
-
 		var option = {
 			elem: opt.elem,
 			async: opt.async,

@@ -67,7 +67,7 @@
 	"other": {
 		"keepLoad": "1200",
 		"autoHead": false,
-		"footer": false
+		"footer": true
 	},
 	"header": {
 		"message": "admin/data/message.json"
