@@ -226,7 +226,9 @@ layui.define([
             });
             localStorage.clear();
             themeStorageKeys.forEach(function (item) {
-                localStorage.setItem(item, reserveStorage[item]);
+                if(reserveStorage[item] != null && reserveStorage[item] !== undefined && reserveStorage[item] !== "null" && reserveStorage[item] !== "undefined"){
+                    localStorage.setItem(item, reserveStorage[item]);
+                }
             });
             sessionStorage.clear();
             var tokenKey = layui.context.get("tokenCookieKey") ? layui.context.get("tokenCookieKey") : "laytpAdminToken";
@@ -938,6 +940,11 @@ layui.define([
         // 封装一个方法，用于在控制台打印带有颜色的信息，目前用于打印版本信息
         capsule: function (t, e) {
             console.log(`%c ${t} %c ${e} %c`, "background:#35495E; padding: 1px; border-radius: 3px 0 0 3px; color: #fff;", `background:#2d8cf0; padding: 1px; border-radius: 0 3px 3px 0;  color: #fff;`, "background:transparent")
+        },
+
+        // 批量生成语言包脚手架函数
+        batchGenerateLang: function () {
+            layui.laytpLang.batchGenerateLang();
         }
     };
 

@@ -22,10 +22,18 @@ layui.define([
         },
         // 获取语言包类型
         getLangType: function(){
-            return layui.context.get("langType") ?? "zh-CN";
+            var langType = layui.context.get("langType");
+            if(langType === null || langType === "null" || langType === "undefined" || langType === undefined){
+                langType = "zh-CN";
+            }
+            layui.context.put("langType", langType);
+            return langType;
         },
         // 设置语言包类型
         setLangType: function(langType){
+            if(langType === null || langType === "null"){
+                langType = "zh-CN";
+            }
             layui.context.put("langType", langType);
         },
         // 获取语言包列表
@@ -34,25 +42,29 @@ layui.define([
         },
         // 语言包初始化
         init: function(){
+            var dfd = $.Deferred();
             // ajax请求语言包版本，对比本地版本，不一致则更新
             layui.facade.ajax({
                 route: "lang.code/version",
-                successAlert:false,
-            }).done(function(resVersion){
-                if(resVersion.data.version !== laytpLang.getLangVersion()){
+                successAlert: false,
+            }).done(function (resVersion) {
+                if (resVersion.data.version !== laytpLang.getLangVersion()) {
                     layui.context.put("langVersion", resVersion.data.version);
-                    layui.context.put("langType", laytpLang.getLangType());
                     layui.facade.ajax({
                         route: "lang.code/getLangCode",
                         data: {
                             lang: laytpLang.getLangType()
                         },
-                        successAlert:false,
-                    }).done(function(resLangCode){
+                        successAlert: false,
+                    }).done(function (resLangCode) {
                         layui.context.put("langCode", resLangCode.data);
+                        dfd.resolve(resVersion); // 成功
                     });
+                }else{
+                    dfd.resolve(resVersion);
                 }
             });
+            return dfd.promise();
         },
         // 编辑语言包
         editLang: function(){
@@ -63,7 +75,6 @@ layui.define([
             }).done(function(resVersion){
                 if(resVersion.data.version !== laytpLang.getLangVersion()){
                     layui.context.put("langVersion", resVersion.data.version);
-                    layui.context.put("langType", laytpLang.getLangType());
                     layui.facade.ajax({
                         route: "lang.code/getLangCode",
                         data: {
@@ -91,15 +102,15 @@ layui.define([
                     layui.facade.ajax({
                         route: "lang.code/getLangCode",
                         data: {
-                            lang: laytpLang.getLangType()
+                            lang: langType
                         },
                         successAlert:false,
                     }).done(function(resLangCode){
-                        layui.context.put("langType", langType);
+                        laytpLang.setLangType(langType);
                         layui.context.put("langCode", resLangCode.data);
                         layui.context.put("langVersion", resVersion.data.version);
                         // TODO 为了不刷新整个页面，这里可能要做修改，重新刷新菜单和当前活动的Tab窗口
-                        location.reload();
+                        // location.reload();
                     });
                 }
             });
@@ -130,7 +141,7 @@ layui.define([
                             if (newVer && newVer !== curVer) {
                                 layui.facade.ajax({
                                     route: "lang.code/getLangCode",
-                                    data: { lang: laytpLang.getLangType && laytpLang.getLangType() },
+                                    data: { lang: laytpLang.getLangType() },
                                     successAlert: false
                                 }).done(function (resLangCode) {
                                     if (resLangCode && resLangCode.data) {

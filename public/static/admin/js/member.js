@@ -108,6 +108,7 @@ layui.use(["laytp"], function () {
             });
         };
 
+        facade.batchGenerateLang();
         funController.tableRender();
 
         window.funController = funController;
