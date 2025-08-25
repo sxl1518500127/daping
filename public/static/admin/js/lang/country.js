@@ -95,6 +95,7 @@ layui.use(["laytp"], function () {
         };
 
         funController.tableRender();
+        layui.laytpLang.batchGenerateLang();
 
         window.funController = funController;
     });

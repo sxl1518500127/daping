@@ -7,14 +7,14 @@ namespace laytp\traits;
 
 trait Error
 {
-    protected $_error = null;
+    protected mixed $_error = null;
 
     public function getError()
     {
         return $this->_error;
     }
 
-    public function setError($error)
+    public function setError($error): bool
     {
         $this->_error = $error;
         return false;

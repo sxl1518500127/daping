@@ -105,35 +105,38 @@ layui.define([
             });
         },
         // 批量生成语言包
-        batchGenerateLang: function(){
-            console.log(langKeyCodeArr);
-            console.log(layui.laytpLang.getLangKeyCodeArr());
+        batchGenerateLang: function (keys) {
             if(langKeyCodeArr.length > 0){
                 layui.facade.ajax({
                     route: "lang.code/batchGenerateLang",
-                    data: {
-                        langKeyCodeArr: layui.laytpLang.getLangKeyCodeArr()
-                    },
-                    successAlert:false,
-                    errorAlert:false,
-                }).done(function(res){
-                    if(res.code === 0){
+                    data: { langKeyCodeArr: langKeyCodeArr },
+                    successAlert: false,
+                    errorAlert: false
+                }).done(function (res) {
+                    if (res && res.code === 0) {
+                        // 清旧缓存（让版本和词典都按新值来）
                         layui.context.del('langCode');
                         layui.context.del('langVersion');
+
+                        // 5) 取最新版本号
                         layui.facade.ajax({
                             route: "lang.code/version",
-                            successAlert:false,
-                        }).done(function(resVersion){
-                            if(resVersion.data.version !== laytpLang.getLangVersion()){
+                            successAlert: false
+                        }).done(function (resVersion) {
+                            var newVer = resVersion && resVersion.data && resVersion.data.version;
+                            var curVer = laytpLang.getLangVersion && laytpLang.getLangVersion();
+
+                            // 6) 只有当版本变化时才拉取全量语言包，减少一次 IO
+                            if (newVer && newVer !== curVer) {
                                 layui.facade.ajax({
                                     route: "lang.code/getLangCode",
-                                    data: {
-                                        lang: laytpLang.getLangType()
-                                    },
-                                    successAlert:false,
-                                }).done(function(resLangCode){
-                                    layui.context.put("langVersion", resVersion.data.version);
-                                    layui.context.put("langCode", resLangCode.data);
+                                    data: { lang: laytpLang.getLangType && laytpLang.getLangType() },
+                                    successAlert: false
+                                }).done(function (resLangCode) {
+                                    if (resLangCode && resLangCode.data) {
+                                        layui.context.put("langVersion", newVer);
+                                        layui.context.put("langCode", resLangCode.data);
+                                    }
                                 });
                             }
                         });
@@ -153,11 +156,15 @@ layui.define([
             if(langCodeObj[langType].hasOwnProperty(langKeyCode)){
                 return langCodeObj[langType][langKeyCode];
             }else{
-                langKeyCodeArr.push(langKeyCode);
+                if(langKeyCodeArr.indexOf(langKeyCode) === -1){
+                    langKeyCodeArr.push(langKeyCode);
+                }
                 return langKeyCode;
             }
         }else{
-            langKeyCodeArr.push(langKeyCode);
+            if(langKeyCodeArr.indexOf(langKeyCode) === -1){
+                langKeyCodeArr.push(langKeyCode);
+            }
             return langKeyCode;
         }
     }

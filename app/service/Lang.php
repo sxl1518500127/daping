@@ -141,6 +141,11 @@ class Lang
 
     }
 
+    /**
+     * 获取指定$appTag语言包的缓存
+     * @param $appTag
+     * @return array|bool|mixed
+     */
     public function getAppTagCache($appTag)
     {
         $langCodeCache = Cache::get('laytp_lang_code_1');
@@ -148,6 +153,53 @@ class Lang
             return $langCodeCache;
         }else{
             return $this->updateAppTagCache(1, true);
+        }
+    }
+
+    /**
+     * @param $params
+     * @return false
+     */
+    public function batchGenerate($params, $appTag = 1): bool
+    {
+        $langAbility = ConfServiceFacade::get('lang.ability.autoCreateApiLanguagePack');
+        if($langAbility != 1){
+            return $this->setError('自动生成语言包已关闭');
+        }
+        if($params['langKeyCodeArr']){
+            foreach($this->langTypeList as $id=>$langType){
+                $langArr = explode('-', $langType['file_name']);
+                $tempTranslateRes = TranslateServiceFacade::translateText("", $langArr[0], $params['langKeyCodeArr']);
+                foreach($tempTranslateRes as $key => $trans){
+                    // 查询一下是否已经有了
+                    $langCodeInfo = LangCode::where([
+                        ['type_id', '=', $id],
+                        ['key_code', '=', $params['langKeyCodeArr'][$key]],
+                        ['app_tag', '=', $appTag],
+                    ])->findOrEmpty()->toArray();
+                    if(isset($langCodeInfo['id']) && $langCodeInfo['id'] > 0){
+                        if(!trim($langCodeInfo['explain'])){
+                            LangCode::update([
+                                'explain' => $trans['Translation'],
+                            ],['id' => $langCodeInfo['id']]);
+                        }
+                    }else{
+                        LangCode::create([
+                            'type_id' => $id,
+                            'key_code' => $params['langKeyCodeArr'][$key],
+                            'explain' => $trans['Translation'],
+                            'app_tag' => $appTag,
+                        ]);
+                    }
+                }
+            }
+            // 更新缓存
+            $this->updateAppTagCache($appTag);
+            // 修改语言包版本号
+            $this->setVersion();
+            return true;
+        }else{
+            return $this->setError('没有需要生成的语言包');
         }
     }
 }

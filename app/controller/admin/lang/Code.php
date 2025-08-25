@@ -198,15 +198,14 @@ class Code extends Backend
         $langAbility = ConfServiceFacade::get('lang.ability.autoCreateApiLanguagePack');
         if($langAbility == 1){
             $params = $this->request->param();
-            if($params['langKeyCodeArr']){
-                foreach($params['langKeyCodeArr'] as $langCode){
-                    L($langCode, 1);
-                }
-                // 修改语言包版本号
-                Cache::set('laytp_lang_version', Random::uuid(), 0);
+            if(!isset($params['langKeyCodeArr'])){
+                return $this->error('没有要生成的语言包');
+            }
+            $res = LangServiceFacade::batchGenerate($params);
+            if($res){
                 return $this->success('语言包已自动生成', $params);
             }else{
-                return $this->error('没有需要生成的语言包');
+                return $this->error(LangServiceFacade::getError());
             }
         }else{
             return $this->error('自动生成语言包已关闭');
