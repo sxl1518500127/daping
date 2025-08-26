@@ -139,10 +139,10 @@
         <ul class="dropdown-menu-nav layui-anim-upbit dropdown-bottom-left layui-anim">
             <div class="dropdown-anchor"></div>
             {{# if(facade.hasAuth("/admin.member/edit")){ }}
-            <li><a lay-event="edit"><i class="layui-icon layui-icon-edit"></i>{{L('编辑')}}</a></li>
+            <li><a lay-event="edit"><i class="layui-icon layui-icon-edit"></i> {{L('编辑')}}</a></li>
             {{# } }}
             {{# if(facade.hasAuth("/admin.member/del")){ }}
-            <li><a lay-event="del"><i class="layui-icon layui-icon-delete"></i>{{L('删除')}}</a></li>
+            <li><a lay-event="del"><i class="layui-icon layui-icon-delete"></i> {{L('删除')}}</a></li>
             {{# } }}
         </ul>
     </div>
@@ -163,10 +163,10 @@
 
 <script type="text/html" id="default-bar">
     {{# if(facade.hasAuth("/admin.member/edit")){ }}
-    <button class="laytp-btn laytp-btn-primary laytp-btn-xs" lay-event="edit"><i class="layui-icon layui-icon-edit"></i>{{L('编辑')}}</button>
+    <button class="laytp-btn laytp-btn-primary laytp-btn-xs" lay-event="edit"><i class="layui-icon layui-icon-edit"></i> {{L('编辑')}}</button>
     {{# } }}
     {{# if(facade.hasAuth("/admin.member/del")){ }}
-    <button class="laytp-btn laytp-btn-danger laytp-btn-xs" lay-event="del"><i class="layui-icon layui-icon-delete"></i>{{L('删除')}}</button>
+    <button class="laytp-btn laytp-btn-danger laytp-btn-xs" lay-event="del"><i class="layui-icon layui-icon-delete"></i> {{L('删除')}}</button>
     {{# } }}
 </script>
 
