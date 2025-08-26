@@ -114,7 +114,7 @@
 				layui.laytpl($("#appTemplate").html()).render(res.data,function(string){
 					$("#app").html(string);
 					form.render();
-					laytpForm.render();
+					layui.laytpForm.render();
 					facade.batchGenerateLang();
 				});
 			}

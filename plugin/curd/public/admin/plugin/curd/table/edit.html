@@ -5,7 +5,9 @@
     <title>编辑用户</title>
 </head>
 <body>
-<script type="text/html" id="form">
+<div id="app"></div>
+<script type="text/html" id="appTemplate">
+    <form class="layui-form" lay-filter="layui-form">
     <input type="hidden" name="id" value="{{ d.id }}" />
     <div class="mainBox">
         <div class="main-container">
@@ -90,8 +92,8 @@
             </button>
         </div>
     </div>
+    </form>
 </script>
-<form class="layui-form" lay-filter="layui-form"></form>
 <script>
     if(localStorage.getItem("staticDomain")){
         document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
@@ -122,10 +124,11 @@
             showLoading: true
         }).done(function(res){
             if(res.code === 0){
-                layui.laytpl($("#form").html()).render(res.data,function(string){
-                    $("form").html(string);
+                layui.laytpl($("#appTemplate").html()).render(res.data,function(string){
+                    $("#app").html(string);
                     layui.laytpForm.render();
                     form.render();
+                    facade.batchGenerateLang();
                 });
             }
         });

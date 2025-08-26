@@ -64,8 +64,8 @@ layui.define([
             }
         },
 
-        // 根据设置的值，给表格的具体行设置高度，还需要兼容一个页面有多个表格的情况
         /**
+         * 根据操作列设置行数值，给表格的具体行设置高度，根据传入的tableId兼容一个页面多个表格的情况，下面是操作列的一个DEMO，主要用于操作列有多个按钮的情况，想换行展示操作列的按钮
          * <script type="text/html" id="default-bar">
          *     {{# var row = 0; }}
          *     {{# if(facade.hasAuth("/admin.lang.code/edit")){ }}
@@ -78,6 +78,7 @@ layui.define([
          *     <button class="laytp-btn laytp-btn-danger laytp-btn-xs" lay-event="del"><i class="layui-icon layui-icon-delete"></i> {{L('删除')}}</button>
          *     {{# } }}
          *     {{# } }}
+         *     <!-- 下面的data-row的值就是说明这一行数据的操作列要有多少个行高>
          *     <div class="operationRow" data-row="{{row}}"></div>
          * </script>
          */
@@ -101,7 +102,7 @@ layui.define([
         },
 
         // /**
-        //  * 树形数据表格渲染完成调用的方法
+        //  * 树形数据表格渲染完成调用的方法 这个方法弃用了，统一使用calcHeight方法
         //  *  主要工作，让layui-table-body的最大高度最多就是当前可见屏幕，超过了当前可见高度，就出现滚动条
         //  *  增加参数reduceHeight的设置，是当底部有浮动的层时，需要把底部浮动层的高度也减去
         //  *  弹窗展示数据表格时，底部可能需要加上操作按钮，reduceHeight的值设置上浮动层高度即可
