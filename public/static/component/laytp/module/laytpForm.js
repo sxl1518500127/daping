@@ -181,7 +181,7 @@ layui.define([
          *      data-source='{1:"唱歌",2:"跳舞",3:"朗诵",4:"武术"}'//这种，对应的data-sourceType="data"，key就是表单提交的值，value就是展示的文本
          *      data-source="plugin/core/auth.menu/getTreeList" //这种，对应的data-sourceType="route"，这里是一个Api接口地址，返回的数据结构是数组或者对象，具体请参考当data-sourceType="data"时，data-source的说明
          *      data-param='{"name":{"value":1,"condition":"LIKE"}}'//非必填，2.1.0修改，请求后台接口地址时，需要传递的参数，json字符串，会拼接到search_param参数中进行请求
-         *      data-customParam='{"name":"name的值"}'//非必填，2.1.0新增，自定义参数，原样在ajax请求中作为参数进行请求
+         *      data-customParam='{"name":"name的值"}'//非必设，2.1.0新增，自定义参数，原样在ajax请求中作为参数进行请求
          *      data-search="true"//非必设，2.1.0新增，是否开启自定义搜索，true=开启，false=不开启，默认true
          *      data-searchParam=''//非必设，2.1.0新增，进行自定义搜索时，数据源查询条件，json数据格式，会拼接到search_param参数中进行请求
          *          数据范例：{"字段名1":{"condition":"搜索条件"},"字段名2":{"condition":"搜索条件"}...}
@@ -192,6 +192,7 @@ layui.define([
          *                  3.当data-search为true，此值设置为空时，会默认使用{"data-textField的值":{"condition":"LIKE"}}作为此配置的值；
          *      data-searchCustomParam=''//非必设，2.1.0新增，进行自定义搜索时，数据源查询条件，json数据格式，原样在ajax请求中作为参数进行请求
          *      data-sourceTree="true"//非必设，是否展示成树形结构，与data-source连用，当为true时，需要展示data-source的值是树形结构的数据
+         *      data-sourceWithTrashed="true"//非必设，4.0.0新增，查询数据时，是否包含被删除的数据
          *      data-strict="false"//树形结构是否严格父子级
          *      data-treeType="tree"//非必设，树形结构展示方式，默认tree，可选项tree、tree-group和cascader，cascader为级联模式
          *      data-textField="name"//非必设，默认为name，当数据源的数据结构是一个数组时，显示的文本字段名称，当数据源数据结构是一个对象时，此设置无意义
@@ -273,6 +274,7 @@ layui.define([
                 valueField: obj.data("valuefield") ? obj.data("valuefield") : "id",
                 iconField: obj.data("iconfield") ? obj.data("iconfield") : "",
                 sourceTree: obj.data("sourcetree") === true,
+                sourceWithTrashed: obj.data("sourcewithtrashed") === true,
                 treeType: (obj.data("treetype") === 'cascader') ? 'cascader' : 'tree',
                 onchange: obj.data("onchange") ? obj.data("onchange") : "",
                 paging: obj.data("paging") ? obj.data("paging") : false,
@@ -486,6 +488,9 @@ layui.define([
                     for (key in customParam) {
                         ajaxParams[key] = customParam[key];
                     }
+                }
+                if (window.xmSelectData[id].sourceWithTrashed) {
+                    ajaxParams.with_trashed = 1;
                 }
 
                 // 如果是树形结构的数据，是先进行ajax请求，然后渲染组件
