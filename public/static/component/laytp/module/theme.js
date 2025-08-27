@@ -101,7 +101,9 @@ layui.define(["jquery","layer"], function (exports) {
 		style += 'body .layui-tabs-header .layui-this:after{border-bottom:3px solid '+ color +'}';
 		style += 'body .title{color: '+ color +'}';
 		style += 'body .layui-form-checked[lay-skin=primary]>i{border-color: '+ color +'!important}';
-		style += 'body .layui-table-header{border-top-width: 1px}';
+		style += 'body .layui-table-header{border-top-width: 1px;border-right-width:0px;}';
+		style += 'body .layui-table-view:after{width: 0}';
+		// style += 'body .layui-table-fixed-r{right: -1px;!important}';
 		if(this.autoHead === true || this.autoHead === "true"){
 			style += '.laytp-admin.banner-layout .layui-header .layui-logo,.laytp-admin .layui-header{border:none;background-color:' + color + '!important;}.laytp-admin.banner-layout .layui-header .layui-logo .title,.laytp-admin .layui-header .layui-nav .layui-nav-item>a{color:whitesmoke!important;}';
 			style += '.laytp-admin.banner-layout .layui-header{ box-shadow: 2px 0 6px rgb(0 21 41 / 35%) }'

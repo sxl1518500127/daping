@@ -191,7 +191,7 @@ class Tree
         }
 
         // 去重并返回（保持插入顺序）
-        return array_values(array_unique($result));
+        return array_values(array_unique($result)) ?: $ids;
     }
 
     /**

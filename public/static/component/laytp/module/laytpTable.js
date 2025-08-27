@@ -26,6 +26,10 @@ layui.define([
         done : function(res, curr, count, origin, tableId, reduceHeight, isTreeTable){
             layui.laytpTable.setLineHeight(res, curr, count, origin, tableId);
             layui.laytpTable.calcHeight(reduceHeight, tableId, isTreeTable);
+            setTimeout(function(){
+                console.log('laytpTableDone');
+                $('.layui-table-fixed-r').css('right', '-1px');
+            }, 100);
             facade.batchGenerateLang();
         },
 
