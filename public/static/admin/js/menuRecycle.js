@@ -33,7 +33,7 @@ layui.use(['laytp'], function () {
                     return facade.parseTableData(res, true);
                 }
                 , done: function(res, curr, count, origin){
-                    layui.laytpTable.done(res, curr, count, origin, 'laytp-recycle-table', 0, true);
+                    layui.laytpTable.done(res, curr, count, origin, 'laytp-recycle-table', 10, true);
                 }
                 , cols: [[ //表头
                     {type: 'checkbox'}
