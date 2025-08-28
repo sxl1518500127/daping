@@ -103,6 +103,7 @@ layui.define(["jquery","layer"], function (exports) {
 		style += 'body .layui-form-checked[lay-skin=primary]>i{border-color: '+ color +'!important}';
 		style += 'body .layui-table-header{border-top-width: 1px;border-right-width:0px;}';
 		style += 'body .layui-table-view:after{width: 0}';
+		style += 'body .xm-tips{width:90%;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;}';
 		// style += 'body .layui-table-fixed-r{right: -1px;!important}';
 		if(this.autoHead === true || this.autoHead === "true"){
 			style += '.laytp-admin.banner-layout .layui-header .layui-logo,.laytp-admin .layui-header{border:none;background-color:' + color + '!important;}.laytp-admin.banner-layout .layui-header .layui-logo .title,.laytp-admin .layui-header .layui-nav .layui-nav-item>a{color:whitesmoke!important;}';

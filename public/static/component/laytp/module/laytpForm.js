@@ -193,7 +193,7 @@ layui.define([
          *      data-searchCustomParam=''//非必设，2.1.0新增，进行自定义搜索时，数据源查询条件，json数据格式，原样在ajax请求中作为参数进行请求
          *      data-sourceTree="true"//非必设，是否展示成树形结构，与data-source连用，当为true时，需要展示data-source的值是树形结构的数据
          *      data-sourceWithTrashed="true"//非必设，4.0.0新增，查询数据时，是否包含被删除的数据
-         *      data-strict="false"//树形结构是否严格父子级
+         *      data-strict="false"//树形结构是否严格父子级，4.0.0参数修正，radio参数为true时，永远为false,radio参数为false时，取strict参数自己的值
          *      data-treeType="tree"//非必设，树形结构展示方式，默认tree，可选项tree、tree-group和cascader，cascader为级联模式
          *      data-textField="name"//非必设，默认为name，当数据源的数据结构是一个数组时，显示的文本字段名称，当数据源数据结构是一个对象时，此设置无意义
          *      data-subTextField="value"//非必设，附属的文本字段名称，仅在下拉框列表中展示，如果返回的数据结果中有对象，比如后台是使用with关联得到的数据，支持使用.号取对象的数据
@@ -280,7 +280,7 @@ layui.define([
                 paging: obj.data("paging") ? obj.data("paging") : false,
                 pageSize: obj.data("pagesize") ? obj.data("pagesize") : 10,
                 radio: obj.data("radio") === true,
-                strict: (typeof obj.data("strict") !== "undefined") ? obj.data("strict") : !(obj.data("radio") === true),
+                strict: obj.data("strict") === true,
                 selected: obj.data("selected") ? obj.data("selected").toString() : '',
                 max: obj.data("max") ? obj.data("max") : 0,
                 direction: obj.data("direction") ? obj.data("direction") : "auto",
@@ -325,7 +325,7 @@ layui.define([
                         //默认展开节点的数组, 为 true 时, 展开所有节点
                         expandedKeys: true,
                         //是否严格遵守父子模式
-                        strict: window.xmSelectData[id].strict,
+                        strict: window.xmSelectData[id].radio === true ? false : window.xmSelectData[id].strict,
                         //是否开启极简模式
                         simple: true,
                         clickExpand: false,
@@ -344,7 +344,7 @@ layui.define([
                         //默认展开节点的数组, 为 true 时, 展开所有节点
                         expandedKeys: true,
                         //是否严格遵守父子模式
-                        strict: window.xmSelectData[id].strict,
+                        strict: window.xmSelectData[id].radio === true ? false : window.xmSelectData[id].strict,
                         //是否开启极简模式
                         simple: true,
                         clickExpand: false,
@@ -355,7 +355,7 @@ layui.define([
                         show: true,
                         indent: 200,
                         //是否严格遵守父子模式
-                        strict: window.xmSelectData[id].strict,
+                        strict: window.xmSelectData[id].radio === true ? false : window.xmSelectData[id].strict,
                     };
                 }
             }
@@ -1516,7 +1516,8 @@ layui.define([
             paging: options.hasOwnProperty('paging') ? options.paging : window.xmSelectData[id].paging,
             pageSize: options.hasOwnProperty('pageSize') ? options.pageSize : window.xmSelectData[id].pageSize,
             radio: options.hasOwnProperty('radio') ? options.radio : window.xmSelectData[id].radio,
-            strict: options.hasOwnProperty('strict') ? options.strict : (options.hasOwnProperty('radio') ? !(options.radio === true) : window.xmSelectData[id].strict),
+            // strict: options.hasOwnProperty('strict') ? options.strict : (options.hasOwnProperty('radio') ? !(options.radio === true) : window.xmSelectData[id].strict),
+            strict: options.radio === true ? false : options.strict,
             selected: options.hasOwnProperty('selected') ? options.selected : window.xmSelectData[id].selected,
             max: options.hasOwnProperty('max') ? options.max : window.xmSelectData[id].max,
             direction: options.hasOwnProperty('direction') ? options.direction : window.xmSelectData[id].direction,
@@ -1563,7 +1564,7 @@ layui.define([
                     //默认展开节点的数组, 为 true 时, 展开所有节点
                     expandedKeys: true,
                     //是否严格遵守父子模式
-                    strict: window.xmSelectData[id].strict,
+                    strict: window.xmSelectData[id].radio === true ? false : window.xmSelectData[id].strict,
                     //是否开启极简模式
                     simple: true,
                     clickExpand: false,
@@ -1582,7 +1583,7 @@ layui.define([
                     //默认展开节点的数组, 为 true 时, 展开所有节点
                     expandedKeys: true,
                     //是否严格遵守父子模式
-                    strict: window.xmSelectData[id].strict,
+                    strict: window.xmSelectData[id].radio === true ? false : window.xmSelectData[id].strict,
                     //是否开启极简模式
                     simple: true,
                     clickExpand: false,
@@ -1593,7 +1594,7 @@ layui.define([
                     show: true,
                     indent: 200,
                     //是否严格遵守父子模式
-                    strict: window.xmSelectData[id].strict,
+                    strict: window.xmSelectData[id].radio === true ? false : window.xmSelectData[id].strict,
                 };
             }
         }

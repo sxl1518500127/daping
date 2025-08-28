@@ -149,101 +149,86 @@ class Tree
      * @param bool $withSelf
      * @return array
      */
-    public function getChildIds($ids, bool $withSelf = true): array
-    {
-        $startIds = is_array($ids) ? $ids : array_filter(array_map('trim', explode(',', (string)$ids)), 'strlen');
-        if (!$startIds) return [];
-
-        // 建邻接表（父->子列表）
-        $adj = [];
-        foreach ($this->map as $node) {
-            $pid = $node[$this->pidName] ?? null;
-            $id  = $node[$this->mapName] ?? null;
-            if ($id === null) continue;
-            $adj[$pid ?? $this->rootPid][] = $id;
+    public function getChildIds($ids, $withSelf=true){
+        $map = $this->map;
+        $res = [];//最终结果
+        if(!is_array($ids)){
+            $ids = explode(',', $ids);
+            $sourceIds = $ids;
+        }else{
+            $sourceIds = $ids;
         }
 
-        $visited = [];
-        $queue = [];
-
-        foreach ($startIds as $sid) {
-            if (!isset($this->map[$sid])) continue; // 起点不存在直接跳过
-            if ($withSelf) $visited[(string)$sid] = true;
-            $queue[] = $sid;
-        }
-
-        $result = [];
-        $guard  = 0;
-        $limit  = max(1, count($this->map) * 2); // 简单防环
-
-        while ($queue) {
-            $curr = array_shift($queue);
-            $children = $adj[$curr] ?? [];
-            foreach ($children as $cid) {
-                $key = (string)$cid;
-                if (!isset($visited[$key])) {
-                    $visited[$key] = true;
-                    $result[] = $cid;
-                    $queue[]  = $cid;
+        $state = true;
+        while($state){
+            $otherIds = [];
+            foreach ($ids as $id) {
+                foreach ($map as $key => $value) {
+                    if($value[$this->pidName] == $id){
+                        $res[] = $value[$this->mapName];//找到我的下级立即添加到最终结果中
+                        $otherIds[] = $value[$this->mapName];//将我的下级id保存起来用来下轮循环他的下级
+                    }
                 }
             }
-            if (++$guard > $limit) break; // 防止环或异常数据死循环
+
+            if(!$otherIds){
+                $state = false;
+            }else{
+                $ids = $otherIds;//foreach中找到的我的下级集合,用来下次循环
+            }
         }
 
-        // 去重并返回（保持插入顺序）
-        return array_values(array_unique($result)) ?: $ids;
+        if($withSelf){
+            foreach($sourceIds as $sId){
+                $res[] = intval($sId);
+            }
+        }
+
+        return $res;
     }
 
     /**
-     * 获取某ID的所有父级ID（从近到远）
-     * @param string|array $ids
-     * @param bool $withSelf
+     * 获取某ID的所有父级ID
+     * @param $ids string|array 要查询父级的ID
+     * @param bool $withSelf 返回的结果是否包含$id
      * @return array
      */
-    public function getParentIds($ids, bool $withSelf = true): array
-    {
-        $startIds = is_array($ids) ? $ids : array_filter(array_map('trim', explode(',', (string)$ids)), 'strlen');
-        if (!$startIds) return [];
-
-        // 建父指针表（子->父）
-        $parentOf = [];
-        foreach ($this->map as $node) {
-            $id  = $node[$this->mapName] ?? null;
-            $pid = $node[$this->pidName] ?? null;
-            if ($id === null) continue;
-            $parentOf[$id] = $pid;
+    public function getParentIds($ids, $withSelf=true){
+        $map = $this->map;
+        $res = [];//最终结果
+        if(!is_array($ids)){
+            $ids = explode(',', $ids);
+            $sourceIds = $ids;
+        }else{
+            $sourceIds = $ids;
         }
 
-        $visited = [];
-        $result  = [];
-
-        foreach ($startIds as $sid) {
-            if (!isset($this->map[$sid])) continue; // 起点不存在跳过
-            if ($withSelf && !isset($visited[(string)$sid])) {
-                $visited[(string)$sid] = true;
-                $result[] = (is_numeric($sid) ? (int)$sid : $sid);
-            }
-
-            $guard = 0;
-            $limit = max(1, count($this->map) * 2);
-
-            $curr = $sid;
-            while (isset($parentOf[$curr])) {
-                $p = $parentOf[$curr];
-                if ($p === null || $p === $curr) break; // 无父或指向自身
-                $key = (string)$p;
-                if (!isset($visited[$key])) {
-                    $visited[$key] = true;
-                    $result[] = $p;
-                    $curr = $p;
-                } else {
-                    break; // 出现环
+        $state = true;
+        while($state){
+            $otherIds = [];
+            foreach ($ids as $id) {
+                foreach ($map as $key => $value) {
+                    if($value[$this->mapName] == $map[$id][$this->pidName]){
+                        $res[] = $value[$this->mapName];//找到我的上级立即添加到最终结果中
+                        $otherIds[] = $value[$this->mapName];//将我的上级id保存起来用来下次轮循环他的下级
+                    }
                 }
-                if (++$guard > $limit) break; // 防环保护
+            }
+
+            if(!$otherIds){
+                $state = false;
+            }else{
+                $ids = $otherIds;//foreach中找到的我的上级集合,用来下次循环
             }
         }
 
-        return $result;
+        if($withSelf){
+            foreach($sourceIds as $sId){
+                $res[] = intval($sId);
+            }
+        }
+
+        return $res;
     }
 
     /**
