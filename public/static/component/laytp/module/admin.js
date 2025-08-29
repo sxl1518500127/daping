@@ -106,7 +106,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 				sideMenu = laytpMenu.render({
 					elem: 'sideMenu',
 					async: param.menu.async !== undefined ? param.menu.async : true,
-					theme: param.theme.defaultMenu,
+					theme: localStorage.getItem('theme-menu') ? localStorage.getItem('theme-menu') : param.theme.defaultMenu,
 					height: '100%',
 					method: param.menu.method,
 					control: isControl(param) === 'true' || isControl(param) === true ? 'control' : false, // control
