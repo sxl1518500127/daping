@@ -705,7 +705,6 @@ layui.define([
                 , cancel: options.cancel
                 , end: options.end
             };
-            return top.layui.layer.open(layerDivConfig);
             if(options.window === 'top'){
                 return top.layui.layer.open(layerDivConfig);
             }else{
