@@ -12,16 +12,17 @@ trait JsonReturn
 {
     /**
      * 操作成功返回数据
-     * @param string $msg
+     * @param string|array $msg 为了支持多语言翻译携带参数的形式，允许传入一个数组，数组的第一个元素为翻译模板，第二个元素为一个数组，key是模板中的变量，value是变量的值
+     *  比如：[':test请输入用户名', ['test' => '测试']] 翻译结果为：测试请输入用户名
      * @param null $data
      * @param boolean $translate
      * @return false|string|\think\response\Json
      */
-    public function success($msg = '', $data = null, $translate = true)
+    public function success($msg = '', $data = null): bool|\think\response\Json|string
     {
         $result = [
             'code' => 0,
-            'msg'  => $translate ? L($msg) : $msg,
+            'msg'  => L($msg),
             'time' => time(),
             'data' => $data ?? new \stdClass(),
         ];
@@ -58,17 +59,17 @@ trait JsonReturn
 
     /**
      * 操作失败返回数据
-     * @param string $msg
+     * @param string|array $msg
      * @param int $code 错误码，为0表示没有错误，为1表示常规错误，前端仅需提示msg，其他值有具体含义，比如10401为未登录，前端需要跳转至登录界面
      * @param array $data
      * @param boolean $translate
-     * @return \think\response\Json
+     * @return false|string|\think\response\Json
      */
-    public function error($msg = '', $code = 1, $data = null, $translate = true)
+    public function error($msg = '', $code = 1, $data = null, $translate = true): bool|\think\response\Json|string
     {
         $result = [
             'code' => $code,
-            'msg'  => $translate ? L($msg) : $msg,
+            'msg'  => L($msg),
             'time' => time(),
             'data' => $data ?? new \stdClass(),
         ];
@@ -98,7 +99,8 @@ trait JsonReturn
      * @param $e \Exception
      * @return \think\response\Json
      */
-    public function exceptionError($e){
+    public function exceptionError($e): \think\response\Json
+    {
         $data = [];
         if(env('APP_DEBUG')){
             $data = [
