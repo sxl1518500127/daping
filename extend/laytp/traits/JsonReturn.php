@@ -13,7 +13,7 @@ trait JsonReturn
     /**
      * 操作成功返回数据
      * @param string|array $msg 为了支持多语言翻译携带参数的形式，允许传入一个数组，数组的第一个元素为翻译模板，第二个元素为一个数组，key是模板中的变量，value是变量的值
-     *  比如：[':test请输入用户名', ['test' => '测试']] 翻译结果为：测试请输入用户名
+     *  比如：[':a请输入用户名', ['a' => '测试']] 翻译结果为：测试请输入用户名
      * @param null $data
      * @param boolean $translate
      * @return false|string|\think\response\Json
@@ -59,7 +59,8 @@ trait JsonReturn
 
     /**
      * 操作失败返回数据
-     * @param string|array $msg
+     * @param string|array $msg 为了支持多语言翻译携带参数的形式，允许传入一个数组，数组的第一个元素为翻译模板，第二个元素为一个数组，key是模板中的变量，value是变量的值
+     *   比如：[':a请输入用户名', ['a' => '测试']] 翻译结果为：测试请输入用户名
      * @param int $code 错误码，为0表示没有错误，为1表示常规错误，前端仅需提示msg，其他值有具体含义，比如10401为未登录，前端需要跳转至登录界面
      * @param array $data
      * @param boolean $translate
