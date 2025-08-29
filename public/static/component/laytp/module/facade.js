@@ -614,7 +614,7 @@ layui.define([
         /**
          * 封装弹出层
          * @param options
-         * {
+         * //{
          *  title  必设，弹出层标题
          *  type   非必设，弹出层类型，1=页面层，2=iframe层，默认2
          *  path   当type=2时有效，url和path二选一，优先使用path，请求的静态文件path，例:plugin/core/auth.menu/add.html，函数内部会自动兼容单域名和多域名部署模式
@@ -630,6 +630,7 @@ layui.define([
          *  yes 确定按钮回调
          *  cancel 右上角关闭按钮触发的回调
          *  end 层销毁后触发的回调
+         *  window 只有top和其他值，当window=top时，弹窗会已整个页面为基础来弹出，按照offset参数设置的位置的值进行弹窗
          * }
          */
         popupDiv: function (options) {
@@ -704,7 +705,12 @@ layui.define([
                 , cancel: options.cancel
                 , end: options.end
             };
-            return layui.layer.open(layerDivConfig);
+            return top.layui.layer.open(layerDivConfig);
+            if(options.window === 'top'){
+                return top.layui.layer.open(layerDivConfig);
+            }else{
+                return layui.layer.open(layerDivConfig);
+            }
         },
 
         /**
