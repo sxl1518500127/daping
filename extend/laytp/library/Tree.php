@@ -124,12 +124,34 @@ class Tree
     }
 
     /**
+     * 提供给外部调用的静态方法
+     * @param array $arr
+     * @param string|null $mapName
+     * @return array
+     */
+    public static function getRootTreesByData(array $arr, ?string $mapName = null): array
+    {
+        return self::instance()->init($arr, $mapName)->getRootTrees();
+    }
+
+    /**
      * 获取所有树（包含“父不存在”的孤儿节点作为一层根返回）
      * @return array
      */
     public function getTrees(): array
     {
         return $this->buildForest();
+    }
+
+    /**
+     * 提供给外部调用的静态方法
+     * @param array $arr
+     * @param string|null $mapName
+     * @return array
+     */
+    public static function getTreesByData(array $arr, ?string $mapName = null): array
+    {
+        return self::instance()->init($arr, $mapName)->getTrees();
     }
 
     /**
