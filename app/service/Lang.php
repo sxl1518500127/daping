@@ -169,30 +169,38 @@ class Lang
         if($params['langKeyCodeArr']){
             foreach($this->langTypeList as $id=>$langType){
                 $langArr = explode('-', $langType['file_name']);
-                $tempTranslateRes = TranslateServiceFacade::translateText("", $langArr[0], $params['langKeyCodeArr']);
-                foreach($tempTranslateRes as $key => $trans){
-                    if($langArr[0] == 'en' && ConfServiceFacade::get('lang.ability.ucfirstEn') == 1){
-                        $trans['Translation'] = ucfirst($trans['Translation']);
-                    }
-                    // 查询一下是否已经有了
-                    $langCodeInfo = LangCode::where([
-                        ['type_id', '=', $id],
-                        ['key_code', '=', $params['langKeyCodeArr'][$key]],
-                        ['app_tag', '=', $appTag],
-                    ])->findOrEmpty()->toArray();
-                    if(isset($langCodeInfo['id']) && $langCodeInfo['id'] > 0){
-                        if(!trim($langCodeInfo['explain'])){
-                            LangCode::update([
-                                'explain' => $trans['Translation'],
-                            ],['id' => $langCodeInfo['id']]);
+                // $params['langKeyCodeArr']这个东西数据有可能很多，所以这里要分批次处理
+                $tempLangKeyCodeArr = array_chunk($params['langKeyCodeArr'], 100);
+                foreach($tempLangKeyCodeArr as $tempLangKeyCodeArrChunk){
+                    $tempTranslateRes = TranslateServiceFacade::translateText("", $langArr[0], $tempLangKeyCodeArrChunk);
+                    if($tempTranslateRes){
+                        foreach($tempTranslateRes as $key => $trans){
+                            if($langArr[0] == 'en' && ConfServiceFacade::get('lang.ability.ucfirstEn') == 1){
+                                $trans['Translation'] = ucfirst($trans['Translation']);
+                            }
+                            // 查询一下是否已经有了
+                            $langCodeInfo = LangCode::where([
+                                ['type_id', '=', $id],
+                                ['key_code', '=', $params['langKeyCodeArr'][$key]],
+                                ['app_tag', '=', $appTag],
+                            ])->findOrEmpty()->toArray();
+                            if(isset($langCodeInfo['id']) && $langCodeInfo['id'] > 0){
+                                if(!trim($langCodeInfo['explain'])){
+                                    LangCode::update([
+                                        'explain' => $trans['Translation'],
+                                    ],['id' => $langCodeInfo['id']]);
+                                }
+                            }else{
+                                LangCode::create([
+                                    'type_id' => $id,
+                                    'key_code' => $params['langKeyCodeArr'][$key],
+                                    'explain' => $trans['Translation'],
+                                    'app_tag' => $appTag,
+                                ]);
+                            }
                         }
                     }else{
-                        LangCode::create([
-                            'type_id' => $id,
-                            'key_code' => $params['langKeyCodeArr'][$key],
-                            'explain' => $trans['Translation'],
-                            'app_tag' => $appTag,
-                        ]);
+                        return $this->setError('翻译接口异常');
                     }
                 }
             }
