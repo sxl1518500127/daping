@@ -10,66 +10,64 @@
 	<form class="layui-form" lay-filter="layui-form">
 		<div class="mainBox">
 			<div class="main-container">
-				<div class="main-container">
-					<div class="layui-form-item">
-						<label class="layui-form-label" title="{{L('操作者')}}">{{L('操作者')}}</label>
-						<div class="layui-input-block">
-							<div class="xmSelect"
-								 data-name="admin_id"
-								 data-sourceType="route"
-								 data-source="/admin.user/index"
-								 data-sourceTree="false"
-								 data-paging="true"
-								 data-radio="true"
-								 data-valueField="id"
-								 data-textField="nickname"
-								 data-placeholder="{{L('请选择操作者')}}"
-							></div>
-						</div>
+				<div class="layui-form-item">
+					<label class="layui-form-label" title="{{L('操作者')}}">{{L('操作者')}}</label>
+					<div class="layui-input-block">
+						<div class="xmSelect"
+							 data-name="admin_id"
+							 data-sourceType="route"
+							 data-source="/admin.user/index"
+							 data-sourceTree="false"
+							 data-paging="true"
+							 data-radio="true"
+							 data-valueField="id"
+							 data-textField="nickname"
+							 data-placeholder="{{L('请选择操作者')}}"
+						></div>
 					</div>
+				</div>
 
-					<div class="layui-form-item">
-						<label class="layui-form-label" title="{{L('路由规则')}}">{{L('路由规则')}}</label>
-						<div class="layui-input-block">
-							<input autocomplete="off" type="text" name="rule" id="rule" placeholder="{{L('请输入路由规则')}}" class="layui-input" lay-verify="">
-						</div>
+				<div class="layui-form-item">
+					<label class="layui-form-label" title="{{L('路由规则')}}">{{L('路由规则')}}</label>
+					<div class="layui-input-block">
+						<input autocomplete="off" type="text" name="rule" id="rule" placeholder="{{L('请输入路由规则')}}" class="layui-input" lay-verify="">
 					</div>
+				</div>
 
-					<div class="layui-form-item">
-						<label class="layui-form-label" title="{{L('操作菜单')}}">{{L('操作菜单')}}</label>
-						<div class="layui-input-block">
-							<input autocomplete="off" type="text" name="menu" id="menu" placeholder="{{L('请输入操作菜单')}}" class="layui-input" lay-verify="">
-						</div>
+				<div class="layui-form-item">
+					<label class="layui-form-label" title="{{L('操作菜单')}}">{{L('操作菜单')}}</label>
+					<div class="layui-input-block">
+						<input autocomplete="off" type="text" name="menu" id="menu" placeholder="{{L('请输入操作菜单')}}" class="layui-input" lay-verify="">
 					</div>
+				</div>
 
-					<div class="layui-form-item">
-						<label class="layui-form-label" title="{{L('body参数')}}">{{L('body参数')}}</label>
-						<div class="layui-input-block">
-							<textarea name="request_body" id="request_body" placeholder="{{L('请输入body参数')}}" class="layui-textarea" lay-verify=""></textarea>
-						</div>
+				<div class="layui-form-item">
+					<label class="layui-form-label" title="{{L('body参数')}}">{{L('body参数')}}</label>
+					<div class="layui-input-block">
+						<textarea name="request_body" id="request_body" placeholder="{{L('请输入body参数')}}" class="layui-textarea" lay-verify=""></textarea>
 					</div>
+				</div>
 
-					<div class="layui-form-item">
-						<label class="layui-form-label" title="{{L('header参数')}}">{{L('header参数')}}</label>
-						<div class="layui-input-block">
-							<textarea name="request_header" id="request_header" placeholder="{{L('请输入header参数')}}" class="layui-textarea" lay-verify=""></textarea>
-						</div>
+				<div class="layui-form-item">
+					<label class="layui-form-label" title="{{L('header参数')}}">{{L('header参数')}}</label>
+					<div class="layui-input-block">
+						<textarea name="request_header" id="request_header" placeholder="{{L('请输入header参数')}}" class="layui-textarea" lay-verify=""></textarea>
 					</div>
+				</div>
 
-					<div class="layui-form-item">
-						<label class="layui-form-label" title="{{L('IP')}}">{{L('IP')}}</label>
-						<div class="layui-input-block">
-							<input autocomplete="off" type="text" name="ip" id="ip" placeholder="{{L('请输入IP')}}" class="layui-input" lay-verify="">
-						</div>
+				<div class="layui-form-item">
+					<label class="layui-form-label" title="{{L('IP')}}">{{L('IP')}}</label>
+					<div class="layui-input-block">
+						<input autocomplete="off" type="text" name="ip" id="ip" placeholder="{{L('请输入IP')}}" class="layui-input" lay-verify="">
 					</div>
+				</div>
 
-					<div class="layui-form-item">
-						<label class="layui-form-label" title="{{L('创建时间')}}">{{L('创建时间')}}</label>
-						<div class="layui-input-block">
-							<input type="text" class="layui-input laydate"
-								   name="create_time" id="create_time" data-type="datetime"
-								   autocomplete="off" placeholder="{{L('请选择创建时间')}}" lay-verify="" />
-						</div>
+				<div class="layui-form-item">
+					<label class="layui-form-label" title="{{L('创建时间')}}">{{L('创建时间')}}</label>
+					<div class="layui-input-block">
+						<input type="text" class="layui-input laydate"
+							   name="create_time" id="create_time" data-type="datetime"
+							   autocomplete="off" placeholder="{{L('请选择创建时间')}}" lay-verify="" />
 					</div>
 				</div>
 			</div>

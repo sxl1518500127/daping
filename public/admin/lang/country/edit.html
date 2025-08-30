@@ -11,38 +11,36 @@
         <input type="hidden" name="id" value="{{= d.id }}" />
         <div class="mainBox">
             <div class="main-container">
-                <div class="main-container">
-                    <div class="layui-form-item">
-                        <label class="layui-form-label" title="{{L('对应语言')}}">{{L('对应语言')}}</label>
-                        <div class="layui-input-block">
-                            <div class="xmSelect"
-                                 data-name="type_id"
-                                 data-sourceType="route"
-                                 data-source="/admin.lang.type/index"
-                                 data-sourceTree="false"
-                                 data-paging="true"
-                                 data-radio="true"
-                                 data-valueField="id"
-                                 data-selected="{{=d.type_id}}"
-                                 data-textField="name"
-                                 data-subTextField="file_name"
-                                 data-placeholder="{{L('请选择对应语言')}}"
-                            ></div>
-                        </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label" title="{{L('对应语言')}}">{{L('对应语言')}}</label>
+                    <div class="layui-input-block">
+                        <div class="xmSelect"
+                             data-name="type_id"
+                             data-sourceType="route"
+                             data-source="/admin.lang.type/index"
+                             data-sourceTree="false"
+                             data-paging="true"
+                             data-radio="true"
+                             data-valueField="id"
+                             data-selected="{{=d.type_id}}"
+                             data-textField="name"
+                             data-subTextField="file_name"
+                             data-placeholder="{{L('请选择对应语言')}}"
+                        ></div>
                     </div>
+                </div>
 
-                    <div class="layui-form-item">
-                        <label class="layui-form-label" title="{{L('国家标识')}}">{{L('国家标识')}}</label>
-                        <div class="layui-input-block">
-                            <input autocomplete="off" type="text" name="code" id="code" placeholder="{{L('请输入国家标识')}}" value="{{=d.code}}" class="layui-input" lay-verify="">
-                        </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label" title="{{L('国家标识')}}">{{L('国家标识')}}</label>
+                    <div class="layui-input-block">
+                        <input autocomplete="off" type="text" name="code" id="code" placeholder="{{L('请输入国家标识')}}" value="{{=d.code}}" class="layui-input" lay-verify="">
                     </div>
+                </div>
 
-                    <div class="layui-form-item">
-                        <label class="layui-form-label" title="{{L('国家名称')}}">{{L('国家名称')}}</label>
-                        <div class="layui-input-block">
-                            <input autocomplete="off" type="text" name="name" id="name" placeholder="{{L('请输入国家名称')}}" value="{{=d.name}}" class="layui-input" lay-verify="">
-                        </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label" title="{{L('国家名称')}}">{{L('国家名称')}}</label>
+                    <div class="layui-input-block">
+                        <input autocomplete="off" type="text" name="name" id="name" placeholder="{{L('请输入国家名称')}}" value="{{=d.name}}" class="layui-input" lay-verify="">
                     </div>
                 </div>
             </div>

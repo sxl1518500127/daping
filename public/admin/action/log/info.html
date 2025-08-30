@@ -7,68 +7,65 @@
 <body>
 <div id="app"></div>
 <script type="text/html" id="appTemplate">
-    <form class="layui-form" lay-filter="layui-form">
-        <input type="hidden" name="id" value="{{= d.id }}" />
-        <div class="mainBox">
-            <div class="main-container">
-                <div class="layui-form-item">
-                    <label class="layui-form-label" title="{{L('ID')}}">{{L('ID')}}</label>
-                    <div class="layui-input-block">
-                        <div class="layui-form-mid layui-text">{{d.id}}</div>
-                    </div>
+    <div class="mainBox">
+        <div class="main-container">
+            <div class="layui-form-item">
+                <label class="layui-form-label" title="{{L('ID')}}">{{L('ID')}}</label>
+                <div class="layui-input-block">
+                    <div class="layui-form-mid layui-text">{{d.id}}</div>
                 </div>
+            </div>
 
-                <div class="layui-form-item">
-                    <label class="layui-form-label" title="{{L('操作者')}}">{{L('操作者')}}</label>
-                    <div class="layui-input-block">
-                        <div class="layui-form-mid layui-text">{{d.admin_id}}</div>
-                    </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label" title="{{L('操作者')}}">{{L('操作者')}}</label>
+                <div class="layui-input-block">
+                    <div class="layui-form-mid layui-text">{{d.admin_id}}</div>
                 </div>
+            </div>
 
-                <div class="layui-form-item">
-                    <label class="layui-form-label" title="{{L('路由规则')}}">{{L('路由规则')}}</label>
-                    <div class="layui-input-block">
-                        <div class="layui-form-mid layui-text">{{d.rule}}</div>
-                    </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label" title="{{L('路由规则')}}">{{L('路由规则')}}</label>
+                <div class="layui-input-block">
+                    <div class="layui-form-mid layui-text">{{d.rule}}</div>
                 </div>
+            </div>
 
-                <div class="layui-form-item">
-                    <label class="layui-form-label" title="{{L('操作菜单')}}">{{L('操作菜单')}}</label>
-                    <div class="layui-input-block">
-                        <div class="layui-form-mid layui-text">{{d.menu}}</div>
-                    </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label" title="{{L('操作菜单')}}">{{L('操作菜单')}}</label>
+                <div class="layui-input-block">
+                    <div class="layui-form-mid layui-text">{{d.menu}}</div>
                 </div>
+            </div>
 
-                <div class="layui-form-item">
-                    <label class="layui-form-label" title="{{L('body参数')}}">{{L('body参数')}}</label>
-                    <div class="layui-input-block">
-                        <textarea name="request_header" class="layui-textarea" rows="10">{{d.request_body}}</textarea>
-                    </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label" title="{{L('body参数')}}">{{L('body参数')}}</label>
+                <div class="layui-input-block">
+                    <textarea name="request_header" class="layui-textarea" rows="10">{{d.request_body}}</textarea>
                 </div>
+            </div>
 
-                <div class="layui-form-item">
-                    <label class="layui-form-label" title="{{L('header参数')}}">{{L('header参数')}}</label>
-                    <div class="layui-input-block">
-                        <textarea name="request_header" class="layui-textarea" rows="10">{{d.request_header}}</textarea>
-                    </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label" title="{{L('header参数')}}">{{L('header参数')}}</label>
+                <div class="layui-input-block">
+                    <textarea name="request_header" class="layui-textarea" rows="10">{{d.request_header}}</textarea>
                 </div>
+            </div>
 
-                <div class="layui-form-item">
-                    <label class="layui-form-label" title="{{L('IP')}}">{{L('IP')}}</label>
-                    <div class="layui-input-block">
-                        <div class="layui-form-mid layui-text">{{d.ip}}</div>
-                    </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label" title="{{L('IP')}}">{{L('IP')}}</label>
+                <div class="layui-input-block">
+                    <div class="layui-form-mid layui-text">{{d.ip}}</div>
                 </div>
+            </div>
 
-                <div class="layui-form-item">
-                    <label class="layui-form-label" title="{{L('创建时间')}}">{{L('创建时间')}}</label>
-                    <div class="layui-input-block">
-                        <div class="layui-form-mid layui-text">{{d.create_time}}</div>
-                    </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label" title="{{L('创建时间')}}">{{L('创建时间')}}</label>
+                <div class="layui-input-block">
+                    <div class="layui-form-mid layui-text">{{d.create_time}}</div>
                 </div>
             </div>
         </div>
-    </form>
+    </div>
 </script>
 <script>
     if(localStorage.getItem("staticDomain")){

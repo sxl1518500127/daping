@@ -11,75 +11,73 @@
     <input type="hidden" name="id" value="{{= d.id }}" />
     <div class="mainBox">
         <div class="main-container">
-            <div class="main-container">
-				<div class="layui-form-item">
-    				<label class="layui-form-label" title="{{L('邮箱')}}">{{L('邮箱')}}</label>
-    				<div class="layui-input-block">
-            			<input autocomplete="off" type="text" name="email" id="email" placeholder="{{L('请输入邮箱')}}" value="{{=d.email}}" class="layui-input" lay-verify="email">
-    				</div>
+			<div class="layui-form-item">
+				<label class="layui-form-label" title="{{L('邮箱')}}">{{L('邮箱')}}</label>
+				<div class="layui-input-block">
+					<input autocomplete="off" type="text" name="email" id="email" placeholder="{{L('请输入邮箱')}}" value="{{=d.email}}" class="layui-input" lay-verify="email">
 				</div>
+			</div>
 
-				<div class="layui-form-item">
-    				<label class="layui-form-label" title="{{L('密码')}}">{{L('密码')}}</label>
-    				<div class="layui-input-block">
-            			<input autocomplete="off" type="password" name="password" id="password" placeholder="{{L('请输入密码')}}，{{L('留空表示不修改')}}" class="layui-input" lay-verify="">
-    				</div>
+			<div class="layui-form-item">
+				<label class="layui-form-label" title="{{L('密码')}}">{{L('密码')}}</label>
+				<div class="layui-input-block">
+					<input autocomplete="off" type="password" name="password" id="password" placeholder="{{L('请输入密码')}}，{{L('留空表示不修改')}}" class="layui-input" lay-verify="">
 				</div>
+			</div>
 
-				<div class="layui-form-item">
-    				<label class="layui-form-label" title="{{L('重复密码')}}">{{L('重复密码')}}</label>
-    				<div class="layui-input-block">
-            			<input autocomplete="off" type="password" name="re_password" id="re_password" placeholder="{{L('请输入密码')}}，{{L('留空表示不修改')}}" class="layui-input" lay-verify="">
-    				</div>
+			<div class="layui-form-item">
+				<label class="layui-form-label" title="{{L('重复密码')}}">{{L('重复密码')}}</label>
+				<div class="layui-input-block">
+					<input autocomplete="off" type="password" name="re_password" id="re_password" placeholder="{{L('请输入密码')}}，{{L('留空表示不修改')}}" class="layui-input" lay-verify="">
 				</div>
+			</div>
 
-				<div class="layui-form-item">
-    				<label class="layui-form-label" title="{{L('昵称')}}">{{L('昵称')}}</label>
-    				<div class="layui-input-block">
-            			<input autocomplete="off" type="text" name="nickname" id="nickname" placeholder="{{L('请输入昵称')}}" value="{{=d.nickname}}" class="layui-input" lay-verify="">
-    				</div>
+			<div class="layui-form-item">
+				<label class="layui-form-label" title="{{L('昵称')}}">{{L('昵称')}}</label>
+				<div class="layui-input-block">
+					<input autocomplete="off" type="text" name="nickname" id="nickname" placeholder="{{L('请输入昵称')}}" value="{{=d.nickname}}" class="layui-input" lay-verify="">
 				</div>
+			</div>
 
-				<div class="layui-form-item">
-    				<label class="layui-form-label" title="{{L('性别')}}">{{L('性别')}}</label>
-    				<div class="layui-input-block">
-            			<input type="radio" name="sex" id="sex-1" value="1" title="{{L('男')}}" {{#if (d.sex == '1'){ }}checked="checked"{{# } }} />
-						<input type="radio" name="sex" id="sex-2" value="2" title="{{L('女')}}" {{#if (d.sex == '2'){ }}checked="checked"{{# } }} />
-    				</div>
+			<div class="layui-form-item">
+				<label class="layui-form-label" title="{{L('性别')}}">{{L('性别')}}</label>
+				<div class="layui-input-block">
+					<input type="radio" name="sex" id="sex-1" value="1" title="{{L('男')}}" {{#if (d.sex == '1'){ }}checked="checked"{{# } }} />
+					<input type="radio" name="sex" id="sex-2" value="2" title="{{L('女')}}" {{#if (d.sex == '2'){ }}checked="checked"{{# } }} />
 				</div>
+			</div>
 
-				<div class="layui-form-item">
-    				<label class="layui-form-label" title="{{L('vip到期时间')}}">{{L('vip到期时间')}}</label>
-    				<div class="layui-input-block">
-            			<input type="text" class="layui-input laydate"
-            name="vip_time" id="vip_time" data-type="datetime"
-            autocomplete="off" placeholder="{{L('请选择vip到期时间')}}" value="{{=d.vip_time}}" lay-verify="" />
-    				</div>
+			<div class="layui-form-item">
+				<label class="layui-form-label" title="{{L('vip到期时间')}}">{{L('vip到期时间')}}</label>
+				<div class="layui-input-block">
+					<input type="text" class="layui-input laydate"
+		name="vip_time" id="vip_time" data-type="datetime"
+		autocomplete="off" placeholder="{{L('请选择vip到期时间')}}" value="{{=d.vip_time}}" lay-verify="" />
 				</div>
+			</div>
 
-				<div class="layui-form-item">
-    				<label class="layui-form-label" title="{{L('头像')}}">{{L('头像')}}</label>
-    				<div class="layui-input-block">
-            			<div class="laytpUpload"
-                             data-name="avatar_pic"
-                             data-accept="image"
-                             data-multi="false"
-                             data-uploaded="{{# if(d.avatar_pic_file){ }}{{=d.avatar_pic_file.path}}{{# } }}"
-                             data-uploadedId="{{=d.avatar_pic}}"
-                             data-uploadedFilename="{{# if(d.avatar_pic_file){ }}{{=d.avatar_pic_file.name}}{{# } }}"
-                        ></div>
-    				</div>
+			<div class="layui-form-item">
+				<label class="layui-form-label" title="{{L('头像')}}">{{L('头像')}}</label>
+				<div class="layui-input-block">
+					<div class="laytpUpload"
+						 data-name="avatar_pic"
+						 data-accept="image"
+						 data-multi="false"
+						 data-uploaded="{{# if(d.avatar_pic_file){ }}{{=d.avatar_pic_file.path}}{{# } }}"
+						 data-uploadedId="{{=d.avatar_pic}}"
+						 data-uploadedFilename="{{# if(d.avatar_pic_file){ }}{{=d.avatar_pic_file.name}}{{# } }}"
+					></div>
 				</div>
+			</div>
 
-				<div class="layui-form-item">
-    				<label class="layui-form-label" title="{{L('账号状态')}}">{{L('账号状态')}}</label>
-    				<div class="layui-input-block">
-            			<!-- 隐藏域设置开关未选中时需要传递的参数值 -->
-                        <input type="hidden" name="status" id="status-2" value="2" />
-                        <input type="checkbox" name="status" id="status-1" lay-skin="switch" lay-text="{{L('正常')}}|{{L('锁定')}}" value="1" {{# if(1 == d.status){ }}checked="checked"{{# } }} />
-    				</div>
+			<div class="layui-form-item">
+				<label class="layui-form-label" title="{{L('账号状态')}}">{{L('账号状态')}}</label>
+				<div class="layui-input-block">
+					<!-- 隐藏域设置开关未选中时需要传递的参数值 -->
+					<input type="hidden" name="status" id="status-2" value="2" />
+					<input type="checkbox" name="status" id="status-1" lay-skin="switch" lay-text="{{L('正常')}}|{{L('锁定')}}" value="1" {{# if(1 == d.status){ }}checked="checked"{{# } }} />
 				</div>
-            </div>
+			</div>
         </div>
     </div>
     <div class="bottom">

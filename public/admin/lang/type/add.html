@@ -10,37 +10,35 @@
     <form class="layui-form" lay-filter="layui-form">
         <div class="mainBox">
             <div class="main-container">
-                <div class="main-container">
-                    <div class="layui-form-item">
-                        <label class="layui-form-label" title="{{L('语言名')}}">{{L('语言名')}}</label>
-                        <div class="layui-input-block">
-                            <input autocomplete="off" type="text" name="name" id="name" placeholder="{{L('请输入语言名')}}" class="layui-input" lay-verify="">
-                        </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label" title="{{L('语言名')}}">{{L('语言名')}}</label>
+                    <div class="layui-input-block">
+                        <input autocomplete="off" type="text" name="name" id="name" placeholder="{{L('请输入语言名')}}" class="layui-input" lay-verify="">
                     </div>
+                </div>
 
-                    <div class="layui-form-item">
-                        <label class="layui-form-label" title="{{L('语言标识')}}">{{L('语言标识')}}</label>
-                        <div class="layui-input-block">
-                            <input autocomplete="off" type="text" name="file_name" id="file_name" placeholder="{{L('请输入语言标识')}}" class="layui-input" lay-verify="">
-                        </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label" title="{{L('语言标识')}}">{{L('语言标识')}}</label>
+                    <div class="layui-input-block">
+                        <input autocomplete="off" type="text" name="file_name" id="file_name" placeholder="{{L('请输入语言标识')}}" class="layui-input" lay-verify="">
                     </div>
+                </div>
 
-                    <div class="layui-form-item">
-                        <label class="layui-form-label" title="{{L('启用状态')}}">{{L('启用状态')}}</label>
-                        <div class="layui-input-block">
-                            <!-- 隐藏域设置开关未选中时需要传递的参数值 -->
-                            <input type="hidden" name="status" id="status-2" value="2" />
-                            <input type="checkbox" name="status" id="status-1" lay-skin="switch" lay-text="{{L('启用')}}|{{L('禁用')}}" value="1" checked="checked" />
-                        </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label" title="{{L('启用状态')}}">{{L('启用状态')}}</label>
+                    <div class="layui-input-block">
+                        <!-- 隐藏域设置开关未选中时需要传递的参数值 -->
+                        <input type="hidden" name="status" id="status-2" value="2" />
+                        <input type="checkbox" name="status" id="status-1" lay-skin="switch" lay-text="{{L('启用')}}|{{L('禁用')}}" value="1" checked="checked" />
                     </div>
+                </div>
 
-                    <div class="layui-form-item">
-                        <label class="layui-form-label" title="{{L('是否默认')}}">{{L('是否默认')}}</label>
-                        <div class="layui-input-block">
-                            <!-- 隐藏域设置开关未选中时需要传递的参数值 -->
-                            <input type="hidden" name="is_default" id="is_default-2" value="2" />
-                            <input type="checkbox" name="is_default" id="is_default-1" lay-skin="switch" lay-text="{{L('默认')}}|{{L('非默认')}}" value="1"  />
-                        </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label" title="{{L('是否默认')}}">{{L('是否默认')}}</label>
+                    <div class="layui-input-block">
+                        <!-- 隐藏域设置开关未选中时需要传递的参数值 -->
+                        <input type="hidden" name="is_default" id="is_default-2" value="2" />
+                        <input type="checkbox" name="is_default" id="is_default-1" lay-skin="switch" lay-text="{{L('默认')}}|{{L('非默认')}}" value="1"  />
                     </div>
                 </div>
             </div>
