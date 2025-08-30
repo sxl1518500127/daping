@@ -13,6 +13,20 @@ layui.define([
     let langKeyCodeArr = []; // 定义一个数组，用于存储当前页面调用过L函数的语言包key，最终一次性请求后端生成语言包接口
     // 语言包对象
     let laytpLang = {
+        //清空多语言缓存
+        clearCache: function(){
+            layui.$(document).off('click', '.clearLangCache').on('click', '.clearLangCache', function (e) {
+                facade.popupConfirm({
+                    text: L('本次操作将会重新生成服务器的多语言包缓存，并更新服务器的多语言包版本。确定继续吗？'),
+                    route: "lang.code/clearCache",
+                },function(res){
+                    if (res && res.code === 0) {
+                        top.location.reload();
+                    }
+                });
+            });
+        },
+        //获取当前页面调用过L函数的语言包key
         getLangKeyCodeArr: function(){
             return langKeyCodeArr;
         },
@@ -157,6 +171,7 @@ layui.define([
         }
     }
 
+    laytpLang.clearCache();
     exports("laytpLang", laytpLang);
 
     // 扩充语言包函数，提供给模板和JS调用语言包

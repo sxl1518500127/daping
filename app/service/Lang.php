@@ -170,10 +170,10 @@ class Lang
             foreach($this->langTypeList as $id=>$langType){
                 $langArr = explode('-', $langType['file_name']);
                 $tempTranslateRes = TranslateServiceFacade::translateText("", $langArr[0], $params['langKeyCodeArr']);
-                if($langArr[0] == 'en' && ConfServiceFacade::get('lang.ability.ucfirstEn') == 1){
-                    $trans['Translation'] = ucfirst($trans['Translation']);
-                }
                 foreach($tempTranslateRes as $key => $trans){
+                    if($langArr[0] == 'en' && ConfServiceFacade::get('lang.ability.ucfirstEn') == 1){
+                        $trans['Translation'] = ucfirst($trans['Translation']);
+                    }
                     // 查询一下是否已经有了
                     $langCodeInfo = LangCode::where([
                         ['type_id', '=', $id],

@@ -29,14 +29,23 @@ class Code extends Backend
 	protected $hasSoftDel=1;//是否拥有软删除功能
 
     protected $noNeedLogin = ['version', 'getLangCode']; // 无需登录即可请求的方法
-    protected $noNeedAuth = ['index', 'info', 'translate', 'version', 'getLangCode', 'batchGenerateLang']; // 无需鉴权即可请求的方法
+    protected $noNeedAuth = ['index', 'info', 'translate', 'version', 'getLangCode', 'batchGenerateLang', 'clearCache']; // 无需鉴权即可请求的方法
 
     public function _initialize()
     {
         $this->model = new \app\model\lang\LangCode();
     }
 
-    
+    // 清空多语言的缓存
+    public function clearCache()
+    {
+        // 重新设置语言包的缓存信息
+        LangServiceFacade::updateAllCache();
+        // 修改语言包版本号
+        LangServiceFacade::setVersion();
+        return $this->success('清除成功');
+    }
+
     //查看和搜索列表
     public function index(){
         $where  = $this->buildSearchParams();
