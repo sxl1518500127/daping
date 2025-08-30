@@ -96,7 +96,7 @@ git clone https://gitee.com/junstar/laytp
 2、先设置mysql的sql_mode=NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION 然后创建一个数据库
 ```
 数据库字符集 utf8mb4 -- UTF-8 Unicode
-排序规则 utf8mb4_general_ci
+排序规则 utf8mb4_bin
 ```
 3、复制根目录下的.example.env文件成.env文件，修改.env文件的数据库连接部分
 ```
