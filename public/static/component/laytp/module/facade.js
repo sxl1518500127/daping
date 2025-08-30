@@ -630,7 +630,6 @@ layui.define([
          *  yes 确定按钮回调
          *  cancel 右上角关闭按钮触发的回调
          *  end 层销毁后触发的回调
-         *  window 只有top和其他值，当window=top时，弹窗会已整个页面为基础来弹出，按照offset参数设置的位置的值进行弹窗
          * }
          */
         popupDiv: function (options) {
@@ -705,11 +704,7 @@ layui.define([
                 , cancel: options.cancel
                 , end: options.end
             };
-            if(options.window === 'top'){
-                return top.layui.layer.open(layerDivConfig);
-            }else{
-                return layui.layer.open(layerDivConfig);
-            }
+            return layui.layer.open(layerDivConfig);
         },
 
         /**

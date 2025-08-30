@@ -207,13 +207,13 @@ layui.define([
             if (isTreeTable) {
                 facade.popupConfirm({ text: L("确定删除么") + "?", route: window.apiPrefix + "del", data: { ids: ids } }, function (res) {
                     if (res.code === 0) {
-                        layui.treeTable.reloadData('laytp-tree-table');
+                        layui.treeTable.reloadData(obj.config.id);
                     }
                 });
             } else {
                 facade.popupConfirm({ text: L("确定删除么") + "?", route: window.apiPrefix + "del", data: { ids: ids } }, function (res) {
                     if (res.code === 0) {
-                        layui.table.reloadData('laytp-table');
+                        layui.table.reloadData(obj.config.id);
                     }
                 });
             }
@@ -276,7 +276,7 @@ layui.define([
             }).done(function (res) {
                 if (res.code === 0) {
                     parent.funController.tableRender();
-                    layui.table.reloadData('laytp-recycle-table');
+                    layui.table.reloadData(obj.config.id);
                 }
             });
         } else if (obj.event === "true-del") {
@@ -326,13 +326,13 @@ layui.define([
             if (isTreeTable) {
                 facade.popupConfirm({ text: L("真的删除么?"), route: window.apiPrefix + "del", data: { ids: [obj.data.id] } }, function (res) {
                     if (res.code === 0) {
-                        layui.treeTable.reloadData('laytp-tree-table');
+                        layui.treeTable.reloadData(obj.config.id);
                     }
                 });
             } else {
                 facade.popupConfirm({ text: L("真的删除么?"), route: window.apiPrefix + "del", data: { ids: [obj.data.id] } }, function (res) {
                     if (res.code === 0) {
-                        layui.table.reloadData('laytp-table');
+                        layui.table.reloadData(obj.config.id);
                     }
                 });
             }
@@ -350,7 +350,7 @@ layui.define([
             facade.ajax({ route: window.apiPrefix + "restore", data: { ids: [obj.data.id] } }).done(function (res) {
                 if (res.code === 0) {
                     parent.funController.tableRender();
-                    layui.table.reloadData('laytp-recycle-table');
+                    layui.table.reloadData(obj.config.id);
                 }
             });
         } else if (obj.event === "true-del") {
@@ -591,7 +591,7 @@ layui.define([
             var hasPrint = layui.context.get('has_print_laytp_info');
             if(!hasPrint){
                 layui.context.put('has_print_laytp_info', 1);
-                facade.capsule("LayTp", `v4.0.0 release`);
+                facade.capsule("LayTp", `v${window.ltVersion} release`);
                 console.log("LayTp 官网  https://www.laytp.com");
                 console.log("LayTp 文档  https://www.laytp.com/doc.html");
                 console.log("LayTp Gitee https://gitee.com/junstar/laytp");
