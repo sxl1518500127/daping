@@ -29,35 +29,22 @@ class Category extends Backend
     //查看
     public function index()
     {
-        $where      = $this->buildSearchParams();
-        $order      = $this->buildOrder();
-        $laytpTreeSearchForm = $this->request->param('laytp_search_tree');
-        $data = [];
-        if($laytpTreeSearchForm){
-            $ids = $this->model->where($where)->column('id');
-            if($ids){
-                $sourceData = $this->model->order($order)->select()->toArray();
-                $menuTreeObj = Tree::instance();
-                $menuTreeObj->init($sourceData);
-                $data = $menuTreeObj->getTopSubtrees($ids);
-            }
+        $where = $this->buildSearchParams();
+        $order = $this->buildOrder();
+        $withTrashed = $this->request->param('with_trashed', 0);
+        $sourceData = $withTrashed ? $this->model->withTrashed() : $this->model;
+        $sourceData = $sourceData->where($where)->order($order)->with(['parent']);
+        $isTree = $this->request->param('is_tree');
+        if($isTree){
+            $data = Tree::getTreesByData($sourceData->select()->toArray());
         }else{
-            $where      = $this->buildSearchParams();
-            $sourceData = $this->model->where($where)->order($order);
-            $isTree     = $this->request->param('is_tree');
-            if ($isTree) {
-                $menuTreeObj = Tree::instance();
-                $menuTreeObj->init($sourceData->select()->toArray());
-                $data = $menuTreeObj->getRootTrees();
+            $paging = $this->request->param('paging', false);
+            if ($paging) {
+                $limit        = $this->request->param('limit', Config::get('paginate.limit'));
+                $data         = $sourceData->paginate($limit)->toArray();
+                $data['data'] = $this->getSelectedData($data['data']);
             } else {
-                $paging = $this->request->param('paging', false);
-                if ($paging) {
-                    $limit        = $this->request->param('limit', Config::get('paginate.limit'));
-                    $data         = $sourceData->paginate($limit)->toArray();
-                    $data['data'] = $this->getSelectedData($data['data']);
-                } else {
-                    $data = $sourceData->select()->toArray();
-                }
+                $data = $sourceData->select()->toArray();
             }
         }
         return $this->success('数据获取成功', $data);
