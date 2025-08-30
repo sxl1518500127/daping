@@ -77,7 +77,7 @@ layui.define([
         showImage: function (url) {
             layui.facade.popupDiv({
                 title: L('查看图片'),
-                path: "/admin/showImage.html?img_url=" + window.btoa(url)
+                path: "/admin/showImage.html?img_url=" + encodeURIComponent(url)
             });
         },
         video: function (value) {
@@ -95,7 +95,7 @@ layui.define([
         showVideo: function (url) {
             layui.facade.popupDiv({
                 title: L('查看视频'),
-                path: "/admin/showVideo.html?video_url=" + window.btoa(url)
+                path: "/admin/showVideo.html?video_url=" + encodeURIComponent(url)
             });
         },
         audio: function (value) {
@@ -113,7 +113,7 @@ layui.define([
         showAudio: function (url) {
             layui.facade.popupDiv({
                 title: L('查看音频'),
-                path: "/admin/showAudio.html?audio_url=" + window.btoa(url)
+                path: "/admin/showAudio.html?audio_url=" + encodeURIComponent(url)
             });
         },
         file: function (value) {

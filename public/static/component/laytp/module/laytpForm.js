@@ -305,6 +305,7 @@ layui.define([
                     return false;
                 }
             }
+            console.log(window.xmSelectData[id].strict)
 
             // 定义树形结构渲染参数
             let renderTreeOptions = {};

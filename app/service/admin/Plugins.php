@@ -21,6 +21,20 @@ class Plugins
 
     protected $ids=[];
 
+    public string $apiUrl = 'https://api.laytp.com';
+
+    public function getApiUrl(): string
+    {
+        return $this->apiUrl;
+    }
+
+    public function initPluginConf()
+    {
+        if(!file_exists(root_path() . 'config' . DS . 'plugin.php')){
+            file_put_contents(root_path() . 'config' . DS . 'plugin.php', "<?php\nreturn [\n];");
+        }
+    }
+
     // 离线安装
     public function offLineInstall()
     {
@@ -123,7 +137,7 @@ class Plugins
     {
         $ltVersion = request()->param('ltVersion');
         $pluginVersion = request()->param('pluginVersion');
-        $res = Http::post(Config::get('plugin.apiUrl') . "/plugins/install", [
+        $res = Http::post($this->apiUrl . "/plugins/install", [
             'plugin'=>$plugin,
             'ltVersion'=>$ltVersion,
             'pluginVersion'=>$pluginVersion,

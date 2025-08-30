@@ -13,6 +13,8 @@ use think\Facade;
  * @method static mixed getPluginPath($plugin) 获取插件目录
  * @method static mixed getPluginInfo($plugin) 获取插件信息
  * @method static mixed install($plugin, $laytpGwToken) 安装插件
+ * @method static mixed getApiUrl() 获取插件安装接口地址
+ * @method static mixed initPluginConf() 初始化插件配置文件
  */
 class PluginsServiceFacade extends Facade
 {

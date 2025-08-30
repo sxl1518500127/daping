@@ -22,7 +22,7 @@ class Plugins extends Backend
     // 获取laytp官网定义的插件分类列表
     public function category()
     {
-        $url  = Config::get('plugin.apiUrl') . '/plugins/category';
+        $url  = PluginsServiceFacade::getApiUrl() . '/plugins/category';
         $data = json_decode(Http::get($url), true)['data'];
         return $this->success('数据获取成功', $data);
     }
@@ -30,10 +30,11 @@ class Plugins extends Backend
     // 查看
     public function index()
     {
+        PluginsServiceFacade::initPluginConf();
         $params['page']        = $this->request->param('page', 1);
         $params['limit']       = $this->request->param('limit', 10);
         $params['category_id'] = $this->request->param('category_id', 0);
-        $url                   = Config::get('plugin.apiUrl') . '/plugins/index';
+        $url                   = PluginsServiceFacade::getApiUrl() . '/plugins/index';
         $data                  = json_decode(Http::get($url, $params), true)['data'];
         $installed             = Config::get('plugin.installed');
         foreach ($data['data'] as $k => $datum) {

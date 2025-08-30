@@ -11,14 +11,6 @@
     <div style="display: grid;place-items: center" id="parentDiv">
         <audio id="audio" width="100%" height="50%" controls="controls"></audio>
     </div>
-    <div class="bottom">
-        <div class="button-container">
-            <button type="submit" class="laytp-btn laytp-btn-primary laytp-btn-sm" onclick="parent.layui.layer.close(parent.layui.layer.getFrameIndex(window.name));">
-                <i class="layui-icon layui-icon-close"></i>
-                {{L('关闭')}}
-            </button>
-        </div>
-    </div>
 </script>
 
 <script>
@@ -28,13 +20,13 @@
 <script>
     layui.use(['laytp'],function(){
         layui.laytpl($("#appTemplate").html()).render({},function(string){
-            $("app").html(string);
+            $("#app").html(string);
             layui.laytpForm.render();
             layui.form.render();
             facade.batchGenerateLang();
 
             var audioUrl = facade.getUrlParam('audio_url');
-            layui.$("#audio").attr('src',window.atob(audioUrl));
+            layui.$("#audio").attr('src',decodeURIComponent(audioUrl));
             var iframeIndex = parent.layui.layer.getFrameIndex(window.name);
             var iframeHeight = parent.$("#layui-layer-iframe" + iframeIndex).css('height');
             var audioHeight = parseInt(facade.rtrim(iframeHeight, 'px')) - 100;
