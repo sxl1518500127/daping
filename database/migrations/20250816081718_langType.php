@@ -133,26 +133,6 @@ class LangType extends Migrator
 				'update_time' => '1755219983',
 				'delete_time' => '0',
             ],
-			[
-    			'id' => '11',
-				'name' => '1',
-				'file_name' => '23',
-				'status' => '1',
-				'is_default' => '2',
-				'create_time' => '1755220014',
-				'update_time' => '1755220260',
-				'delete_time' => '1755220260',
-            ],
-			[
-    			'id' => '12',
-				'name' => 'test',
-				'file_name' => 'test',
-				'status' => '1',
-				'is_default' => '2',
-				'create_time' => '1755220178',
-				'update_time' => '1755220258',
-				'delete_time' => '1755220258',
-            ],
         ];
 
         $table->setData($data)->create();
