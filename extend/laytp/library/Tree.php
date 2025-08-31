@@ -126,12 +126,13 @@ class Tree
     /**
      * 提供给外部调用的静态方法
      * @param array $arr
+     * @param string $pidName
      * @param string|null $mapName
      * @return array
      */
-    public static function getRootTreesByData(array $arr, ?string $mapName = null): array
+    public static function getRootTreesByData(array $arr, string $pidName = 'pid', ?string $mapName = null): array
     {
-        return self::instance()->init($arr, $mapName)->getRootTrees();
+        return self::instance()->setPidName($pidName)->init($arr, $mapName)->getRootTrees();
     }
 
     /**
@@ -143,15 +144,22 @@ class Tree
         return $this->buildForest();
     }
 
+    public function setPidName(string $pidName)
+    {
+        $this->pidName = $pidName;
+        return $this;
+    }
+
     /**
      * 提供给外部调用的静态方法
      * @param array $arr
+     * @param string $pidName
      * @param string|null $mapName
      * @return array
      */
-    public static function getTreesByData(array $arr, ?string $mapName = null): array
+    public static function getTreesByData(array $arr, string $pidName = 'pid', ?string $mapName = null): array
     {
-        return self::instance()->init($arr, $mapName)->getTrees();
+        return self::instance()->setPidName($pidName)->init($arr, $mapName)->getTrees();
     }
 
     /**
