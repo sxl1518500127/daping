@@ -3,6 +3,7 @@ declare (strict_types=1);
 
 namespace laytp\traits;
 
+use app\model\admin\action\AdminActionLog;
 use app\model\api\ApiLog;
 
 /**
@@ -97,7 +98,7 @@ trait JsonReturn
 
     /**
      * 捕获异常后返回数据
-     * @param $e \Exception
+     * @param $e \Throwable
      * @return \think\response\Json
      */
     public function exceptionError($e): \think\response\Json
@@ -111,6 +112,40 @@ trait JsonReturn
                 'trace' => $e->getTrace()
             ];
         }
+
+        $apiData = [
+            'message' => $e->getMessage(),
+            'file' => $e->getFile(),
+            'line' => $e->getLine(),
+            'trace' => $e->getTrace()
+        ];
+
+        //记录Api请求日志
+        if (str_starts_with(request()->pathinfo(), 'api.')) {
+            ApiLog::create([
+                'rule'           => request()->url(),
+                'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
+                'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
+                'ip'             => request()->ip(),
+                'status_code'    => 200,
+                'response_body'  => json_encode($apiData, JSON_UNESCAPED_UNICODE),
+                'create_time'    => date('Y-m-d H:i:s'),
+            ]);
+        }
+
+        //记录adminapi请求日志
+        if (str_starts_with(request()->pathinfo(), 'admin.')) {
+            AdminActionLog::create([
+                'rule'           => request()->url(),
+                'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
+                'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
+                'ip'             => request()->ip(),
+                'status_code'    => 200,
+                'response_body'  => json_encode($apiData, JSON_UNESCAPED_UNICODE),
+                'create_time'    => date('Y-m-d H:i:s'),
+            ]);
+        }
+
         return $this->error($e->getMessage(), 1, $data);
     }
 }

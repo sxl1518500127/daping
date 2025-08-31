@@ -830,12 +830,12 @@ layui.define([
          */
         parseTableData: function (res, isPage) {
             if (!res) {
-                facade.error(L('接口返回结果为空'));
+                top.facade.error(L('接口返回结果为空'));
                 return false;
             }
             if (res.code === 10401) {
                 layui.popup.failure(res["msg"], function () {
-                    facade.redirect("/admin/login.html");
+                    top.facade.redirect("/admin/login.html");
                 });
             }
             if (isPage !== false) {
