@@ -117,7 +117,6 @@
                 if(res.code === 0){
                     layui.context.put('laytpGwToken', res.data);
                     parent.layui.layer.close(parent.layui.layer.getFrameIndex(window.name));//关闭当前页
-                    parent.layui.facade.success(L("登录成功"));
                 }
                 btnAnim.stop();
             }).fail(function(){
