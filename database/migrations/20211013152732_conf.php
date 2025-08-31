@@ -9,7 +9,7 @@ class Conf extends Migrator
         $table = $this->table('conf', [
             'engine'    => 'InnoDB',
             'comment'   => '系统配置',
-            'collation' => 'utf8mb4_general_ci',
+            'collation' => 'utf8mb4_bin',
         ]);
 
         //删除表

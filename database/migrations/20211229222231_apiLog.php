@@ -9,7 +9,7 @@ class ApiLog extends Migrator
         $table = $this->table('api_log', [
             'engine'    => 'InnoDB',
             'comment'   => 'Api请求日志管理',
-            'collation' => 'utf8mb4_general_ci',
+            'collation' => 'utf8mb4_bin',
         ]);
 
         //删除表

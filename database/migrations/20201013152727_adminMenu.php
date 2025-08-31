@@ -30,7 +30,7 @@ class AdminMenu extends Migrator
         $table = $this->table('admin_menu', [
             'engine'    => 'InnoDB',
             'comment'   => '后台菜单',
-            'collation' => 'utf8mb4_general_ci',
+            'collation' => 'utf8mb4_bin',
         ]);
 
         if ($table->exists()) {

@@ -10,7 +10,7 @@ class LangCode extends Migrator
         $table = $this->table('lang_code', [
             'engine' => 'InnoDB',
             'comment' => '语言详情',
-            'collation' => 'utf8mb4_general_ci'
+            'collation' => 'utf8mb4_bin'
         ]);
 
         //删除表

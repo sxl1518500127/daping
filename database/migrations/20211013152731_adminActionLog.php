@@ -9,7 +9,7 @@ class AdminActionLog extends Migrator
         $table = $this->table('admin_action_log', [
             'engine'    => 'InnoDB',
             'comment'   => '后台操作日志管理',
-            'collation' => 'utf8mb4_general_ci',
+            'collation' => 'utf8mb4_bin',
         ]);
 
         //删除表

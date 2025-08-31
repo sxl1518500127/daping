@@ -10,7 +10,7 @@ class LangCountry extends Migrator
         $table = $this->table('lang_country', [
             'engine' => 'InnoDB',
             'comment' => '浏览器语言类型表',
-            'collation' => 'utf8mb3_general_ci'
+            'collation' => 'utf8mb4_bin'
         ]);
 
         //删除表

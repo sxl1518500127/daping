@@ -10,7 +10,7 @@ class LangType extends Migrator
         $table = $this->table('lang_type', [
             'engine' => 'InnoDB',
             'comment' => '语言类型',
-            'collation' => 'utf8mb3_general_ci'
+            'collation' => 'utf8mb4_bin'
         ]);
 
         //删除表
