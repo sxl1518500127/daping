@@ -21,8 +21,9 @@ class AdminActionLog extends Migrator
             ->addColumn('admin_id', 'integer', ['limit' => 11, 'default' => '0', 'comment' => '登录者'])
             ->addColumn('rule', 'string', ['limit' => 255, 'default' => '', 'comment' => '路由规则'])
             ->addColumn('menu', 'string', ['limit' => 255, 'default' => '', 'comment' => '操作菜单'])
-            ->addColumn('request_body', 'text', ['comment' => 'body参数'])
-            ->addColumn('request_header', 'text', ['comment' => 'header参数'])
+            ->addColumn('request_body', 'text', ['limit' => '4294967295','comment' => 'body参数'])
+            ->addColumn('request_header', 'text', ['limit' => '4294967295','comment' => 'header参数'])
+            ->addColumn('response_body', 'text', ['limit' => '4294967295','comment' => '返回内容'])
             ->addColumn('ip', 'string', ['limit' => 255, 'default' => '', 'comment' => 'ip'])
             ->addColumn('create_time', 'datetime', ['null' => 1, 'comment' => '创建时间'])
         ;
