@@ -30,7 +30,7 @@ class AdminRole extends Migrator
         $table = $this->table('admin_role', [
             'engine'    => 'InnoDB',
             'comment'   => '后台角色',
-            'collation' => 'utf8mb4_general_ci',
+            'collation' => 'utf8mb4_bin',
         ]);
 
         if ($table->exists()) {

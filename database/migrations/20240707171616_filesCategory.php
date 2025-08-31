@@ -10,7 +10,7 @@ class FilesCategory extends Migrator
         $table = $this->table('files_category', [
             'engine' => 'InnoDB',
             'comment' => '附件分类管理',
-            'collation' => 'utf8mb4_general_ci'
+            'collation' => 'utf8mb4_bin'
         ]);
 
         //删除表
@@ -39,7 +39,7 @@ class FilesCategory extends Migrator
 				'sort' => '0',
 				'create_time' => '2024-07-07 17:15:55',
 				'update_time' => '2024-07-07 17:15:55',
-				'delete_time' => '',
+				'delete_time' => null,
             ],
         ];
 

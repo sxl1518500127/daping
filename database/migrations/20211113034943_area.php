@@ -9,7 +9,7 @@ class Area extends Migrator
         $table = $this->table('area', [
             'engine' => 'InnoDB',
             'comment' => '地区管理',
-            'collation' => 'utf8mb4_general_ci'
+            'collation' => 'utf8mb4_bin'
         ]);
 
         //删除表

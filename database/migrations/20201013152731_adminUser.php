@@ -30,7 +30,7 @@ class AdminUser extends Migrator
         $table = $this->table('admin_user', [
             'engine'    => 'InnoDB',
             'comment'   => '后台管理员',
-            'collation' => 'utf8mb4_general_ci',
+            'collation' => 'utf8mb4_bin',
         ]);
 
         if ($table->exists()) {

@@ -10,7 +10,7 @@ class LangCode extends Migrator
         $table = $this->table('lang_code', [
             'engine' => 'InnoDB',
             'comment' => '语言详情',
-            'collation' => 'utf8mb4_general_ci'
+            'collation' => 'utf8mb4_bin'
         ]);
 
         //删除表
@@ -26,7 +26,7 @@ class LangCode extends Migrator
 			->addColumn('key_code', 'text', ['null' => 1, 'comment' => '语言标识'])
 			->addColumn('remarks', 'text', ['null' => 1, 'comment' => '备注说明'])
 			->addColumn('explain', 'text', ['null' => 1, 'comment' => '翻译结果'])
-			->addColumn('is_admin', 'boolean', ['limit' => 4, 'null' => 1, 'default' => '1','comment' => '后台/前台.1=后台,2=前台,默认:1'])
+			->addColumn('app_tag', 'boolean', ['limit' => 4, 'null' => 1, 'default' => '1','comment' => '后台/前台.1=后台,2=前台,默认:1'])
 			->addColumn('create_time', 'integer', ['limit' => 11, 'null' => 1, 'default' => '0','comment' => '创建时间'])
 			->addColumn('update_time', 'integer', ['limit' => 11, 'null' => 1, 'default' => '0','comment' => '更新时间'])
 			->addColumn('delete_time', 'integer', ['limit' => 11, 'null' => 1, 'default' => '0','comment' => '删除时间'])

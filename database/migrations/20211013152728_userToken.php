@@ -9,7 +9,7 @@ class UserToken extends Migrator
         $table = $this->table('user_token', [
             'engine'    => 'InnoDB',
             'comment'   => '会员token管理',
-            'collation' => 'utf8mb4_general_ci',
+            'collation' => 'utf8mb4_bin',
         ]);
 
         //删除表

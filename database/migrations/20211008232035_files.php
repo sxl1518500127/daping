@@ -9,7 +9,7 @@ class Files extends Migrator
         $table = $this->table('files', [
             'engine' => 'InnoDB',
             'comment' => '附件管理',
-            'collation' => 'utf8mb4_general_ci'
+            'collation' => 'utf8mb4_bin'
         ]);
 
         //删除表

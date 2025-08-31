@@ -30,7 +30,7 @@ class AdminMenuRole extends Migrator
         $table = $this->table('admin_menu_role', [
             'engine'    => 'InnoDB',
             'comment'   => '角色与菜单关系',
-            'collation' => 'utf8mb4_general_ci',
+            'collation' => 'utf8mb4_bin',
         ]);
 
         if ($table->exists()) {
