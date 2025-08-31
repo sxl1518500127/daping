@@ -33,59 +33,62 @@
             </colgroup>
             <tbody>
             <tr>
-                <td style="text-align:right;">
-                    {{L('登录验证码')}}
+                <td style="text-align:right;margin-top: 0px;vertical-align: top;">
+                    <div style="margin-top: 10px;">{{L('登录验证码')}}</div>
                 </td>
                 <td>
-                    <!-- 隐藏域设置开关未选中时需要传递的参数值 -->
-                    <input type="hidden" name="loginNeedCaptcha" value="2"/>
-                    <input type="checkbox" name="loginNeedCaptcha" lay-skin="switch"
-                           lay-text="{{L('需要')}}|{{L('不需要')}}"
-                           value="1" {{# if(d.loginNeedCaptcha == 1){ }}checked="checked"{{# } }}
-                    />
-                    <input type="hidden" name="form_type[loginNeedCaptcha]" value="switch" />
+                    <div style="width: 100%">
+                        <!-- 隐藏域设置开关未选中时需要传递的参数值 -->
+                        <input type="hidden" name="loginNeedCaptcha" value="2"/>
+                        <input type="checkbox" name="loginNeedCaptcha" lay-skin="switch"
+                               lay-text="{{L('需要')}}|{{L('不需要')}}"
+                               value="1" {{# if(d.loginNeedCaptcha == 1){ }}checked="checked"{{# } }}
+                        />
+                        <input type="hidden" name="form_type[loginNeedCaptcha]" value="switch" />
+                    </div>
+                    <div class="layui-form-mid layui-text-em">{{L('后台登录是否需要输入验证码')}}</div>
                 </td>
-                <td>
-                    <div class="conf-des layui-form-mid layui-word-aux">
-                        <label title="{{L('后台登录是否需要输入验证码')}}">{{L('后台登录是否需要输入验证码')}}</label>
-                        <br/>
+                <td style="text-align:left;margin-top: 0px;vertical-align: top;">
+                    <div class="conf-des layui-word-aux">
                         <code title="{{=d.group}}.loginNeedCaptcha">{{=d.group}}.loginNeedCaptcha</code>
                     </div>
                 </td>
             </tr>
             <tr>
-                <td style="text-align:right;">
-                    {{L('Api签名开关')}}
+                <td style="text-align:right;margin-top: 0px;vertical-align: top;">
+                    <div style="margin-top: 10px;">{{L('Api签名开关')}}</div>
                 </td>
                 <td>
-                    <!-- 隐藏域设置开关未选中时需要传递的参数值 -->
-                    <input type="hidden" name="checkSign" value="2"/>
-                    <input type="checkbox" name="checkSign" lay-skin="switch"
-                           lay-text="{{L('需要')}}|{{L('不需要')}}"
-                           value="1" {{# if(d.checkSign == 1){ }}checked="checked"{{# } }}
-                    />
-                    <input type="hidden" name="form_type[checkSign]" value="switch" />
+                    <div style="width: 100%">
+                        <!-- 隐藏域设置开关未选中时需要传递的参数值 -->
+                        <input type="hidden" name="checkSign" value="2"/>
+                        <input type="checkbox" name="checkSign" lay-skin="switch"
+                               lay-text="{{L('需要')}}|{{L('不需要')}}"
+                               value="1" {{# if(d.checkSign == 1){ }}checked="checked"{{# } }}
+                        />
+                        <input type="hidden" name="form_type[checkSign]" value="switch" />
+                    </div>
+                    <div class="layui-form-mid layui-text-em">{{L('请求api接口时，是否需要进行签名验证')}}</div>
                 </td>
-                <td>
-                    <div class="conf-des layui-form-mid layui-word-aux">
-                        <label title="{{L('请求api接口时，是否需要进行签名验证')}}">{{L('请求api接口时，是否需要进行签名验证')}}</label>
-                        <br/>
+                <td style="text-align:left;margin-top: 0px;vertical-align: top;">
+                    <div class="conf-des layui-word-aux">
                         <code title="{{=d.group}}.checkSign">{{=d.group}}.checkSign</code>
                     </div>
                 </td>
             </tr>
             <tr>
-                <td style="text-align:right;">
-                    {{L('Api签名的Key')}}
+                <td style="text-align:right;margin-top: 0px;vertical-align: top;">
+                    <div style="margin-top: 10px;">{{L('Api签名的Key')}}</div>
                 </td>
                 <td>
-                    <input autocomplete="off" type="text" name="signKey" id="signKey" value="{{=d.signKey}}" placeholder="{{L('请输入Api签名的Key')}}" class="layui-input" >
-                    <input type="hidden" name="form_type[signKey]" value="input" />
+                    <div style="width: 100%">
+                        <input autocomplete="off" type="text" name="signKey" id="signKey" value="{{=d.signKey}}" placeholder="{{L('请输入Api签名的Key')}}" class="layui-input" >
+                        <input type="hidden" name="form_type[signKey]" value="input" />
+                    </div>
+                    <div class="layui-form-mid layui-text-em">{{L('Api签名算法中定义的Key')}}</div>
                 </td>
-                <td>
-                    <div class="conf-des layui-form-mid layui-word-aux">
-                        <label title="{{L('Api签名算法中定义的Key')}}">{{L('Api签名算法中定义的Key')}}</label>
-                        <br/>
+                <td style="text-align:left;margin-top: 0px;vertical-align: top;">
+                    <div class="conf-des layui-word-aux">
                         <code title="{{=d.group}}.signKey">{{=d.group}}.signKey</code>
                     </div>
                 </td>
@@ -118,62 +121,62 @@
             </colgroup>
             <tbody>
             <tr>
-                <td style="text-align:right;">
-                    {{L('默认上传方式')}} <span style="color: red;" title="{{L('必填项')}}">*</span>
+                <td style="text-align:right;margin-top: 0px;vertical-align: top;">
+                    <div style="margin-top: 10px;">{{L('默认上传方式')}} <span style="color: red;" title="{{L('必填项')}}">*</span></div>
                 </td>
                 <td>
-                    <div class="xmSelect"
-                         data-name="defaultType"
-                         data-sourceType="data"
-                         data-source='[{"name":"本地上传","value":"local"},{"name":"阿里云OSS","value":"ali-oss"},{"name":"七牛云KODO","value":"qiniu-kodo"}]'
-                         data-valueField="value"
-                         data-radio="true"
-                         data-layVerify="required"
-                         data-selected="{{# if(!d.defaultType){ d.defaultType = 'local'; } }}{{d.defaultType}}"
-                    ></div>
-                    <input type="hidden" name="form_type[defaultType]" value="xmSelect" />
+                    <div style="width: 100%">
+                        <div class="xmSelect"
+                             data-name="defaultType"
+                             data-sourceType="data"
+                             data-source='[{"name":"本地上传","value":"local"},{"name":"阿里云OSS","value":"ali-oss"},{"name":"七牛云KODO","value":"qiniu-kodo"}]'
+                             data-valueField="value"
+                             data-radio="true"
+                             data-layVerify="required"
+                             data-selected="{{# if(!d.defaultType){ d.defaultType = 'local'; } }}{{d.defaultType}}"
+                        ></div>
+                        <input type="hidden" name="form_type[defaultType]" value="xmSelect" />
+                    </div>
                     <div class="layui-form-mid layui-text-em">{{L('所有上传组件，不定义上传方式时，使用的默认上传方式')}}</div>
                 </td>
-                <td>
-                    <div class="conf-des layui-form-mid layui-word-aux">
-                        <label title="{{L('所有上传组件，不定义上传方式时，使用的默认上传方式')}}">{{L('所有上传组件，不定义上传方式时，使用的默认上传方式')}}</label>
-                        <br/>
+                <td style="text-align:left;margin-top: 0px;vertical-align: top;">
+                    <div class="conf-des layui-word-aux">
                         <code title="{{=d.group}}.defaultType">{{=d.group}}.defaultType</code>
                     </div>
                 </td>
             </tr>
             <tr>
-                <td style="text-align:right;">
-                    {{L('最大上传文件大小')}} <span style="color: red;" title="{{L('必填项')}}">*</span>
+                <td style="text-align:right;margin-top: 0px;vertical-align: top;">
+                    <div style="margin-top: 10px;">{{L('最大上传文件大小')}} <span style="color: red;" title="{{L('必填项')}}">*</span></div>
                 </td>
                 <td>
-                    <input autocomplete="off" type="text" name="size" id="size" value="{{=d.size}}" placeholder="{{L('请输入最大上传文件大小')}}" class="layui-input" lay-verify="required">
-                    <!-- 这个隐藏的input用来标记当前表单元素 -->
-                    <input type="hidden" name="form_type[size]" value="input" />
+                    <div style="width: 100%">
+                        <input autocomplete="off" type="text" name="size" id="size" value="{{=d.size}}" placeholder="{{L('请输入最大上传文件大小')}}" class="layui-input" lay-verify="required">
+                        <!-- 这个隐藏的input用来标记当前表单元素 -->
+                        <input type="hidden" name="form_type[size]" value="input" />
+                    </div>
                     <div class="layui-form-mid layui-text-em">{{L('最大上传文件大小，单位自行输入KB,MB,GB')}}</div>
                 </td>
-                <td>
-                    <div class="conf-des layui-form-mid layui-word-aux">
-                        <label title="{{L('最大上传文件大小，单位自行输入KB,MB,GB')}}">{{L('最大上传文件大小，单位自行输入KB,MB,GB')}}</label>
-                        <br/>
+                <td style="text-align:left;margin-top: 0px;vertical-align: top;">
+                    <div class="conf-des layui-word-aux">
                         <code title="{{=d.group}}.size">{{=d.group}}.size</code>
                     </div>
                 </td>
             </tr>
             <tr>
-                <td style="text-align:right;">
-                    {{L('允许上传的文件后缀')}} <span style="color: red;" title="{{L('必填项')}}">*</span>
+                <td style="text-align:right;margin-top: 0px;vertical-align: top;">
+                    <div style="margin-top: 10px;">{{L('允许上传的文件后缀')}} <span style="color: red;" title="{{L('必填项')}}">*</span></div>
                 </td>
                 <td>
-                    <input autocomplete="off" type="text" name="mime" id="mime" value="{{=d.mime}}" placeholder="{{L('请输入文件后缀，多个以英文逗号隔开')}}" class="layui-input" lay-verify="required">
-                    <!-- 这个隐藏的input用来标记当前表单元素 -->
-                    <input type="hidden" name="form_type[mime]" value="input" />
+                    <div style="width: 100%">
+                        <input autocomplete="off" type="text" name="mime" id="mime" value="{{=d.mime}}" placeholder="{{L('请输入文件后缀，多个以英文逗号隔开')}}" class="layui-input" lay-verify="required">
+                        <!-- 这个隐藏的input用来标记当前表单元素 -->
+                        <input type="hidden" name="form_type[mime]" value="input" />
+                    </div>
                     <div class="layui-form-mid layui-text-em">{{L('允许上传的文件后缀，多个以英文逗号隔开')}}</div>
                 </td>
-                <td>
-                    <div class="conf-des layui-form-mid layui-word-aux">
-                        <label title="{{L('允许上传的文件后缀，多个以英文逗号隔开')}}">{{L('允许上传的文件后缀，多个以英文逗号隔开')}}</label>
-                        <br/>
+                <td style="text-align:left;margin-top: 0px;vertical-align: top;">
+                    <div class="conf-des layui-word-aux">
                         <code title="{{=d.group}}.mime">{{=d.group}}.mime</code>
                     </div>
                 </td>
