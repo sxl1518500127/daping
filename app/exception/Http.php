@@ -104,15 +104,6 @@ class Http extends Handle
      */
     public function render(Request $request, Throwable $e): Response
     {
-        if ($e instanceof HttpResponseException) {
-//            return $e->getResponse();
-            return $this->exceptionError($e);
-        } elseif ($e instanceof HttpException) {
-//            return $this->renderHttpException($request, $e);
-            return $this->exceptionError($e);
-        } else {
-//            return $this->convertExceptionToResponse($request, $e);
-            return $this->exceptionError($e);
-        }
+        return $this->exceptionError($e);
     }
 }
