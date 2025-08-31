@@ -5,7 +5,6 @@ namespace laytp\controller;
 use app\middleware\admin\ActionLog;
 use app\middleware\admin\Auth;
 use app\service\admin\AuthServiceFacade;
-use Closure;
 use laytp\BaseController;
 
 /**
@@ -122,46 +121,6 @@ class Backend extends BaseController
         }
         return $where;
     }
-
-    /**
-     * 兼容式应用 NULL 条件
-     * @param \think\db\Query|\think\Model $query
-     * @param string $method 'where' | 'whereOr'
-     * @param string $field
-     * @param bool $not true=IS NOT NULL, false=IS NULL
-     */
-    protected function applyNull($query, string $method, string $field, bool $not = false): void
-    {
-        $useOr = ($method === 'whereOr');
-
-        // TP6：优先使用 whereNull / whereNotNull
-        if (method_exists($query, 'whereNull') && method_exists($query, 'whereNotNull')) {
-            if ($useOr) {
-                $query->whereOr(function ($q) use ($field, $not) {
-                    $not ? $q->whereNotNull($field) : $q->whereNull($field);
-                });
-            } else {
-                $not ? $query->whereNotNull($field) : $query->whereNull($field);
-            }
-            return;
-        }
-
-        // 兼容：whereExp
-        if (method_exists($query, 'whereExp')) {
-            $expr = $not ? 'IS NOT NULL' : 'IS NULL';
-            $query->$method(function ($q) use ($field, $expr) {
-                $q->whereExp($field, $expr);
-            });
-            return;
-        }
-
-        // 最兜底（更老版本）：用 exp 写法
-        $expr = $not ? 'IS NOT NULL' : 'IS NULL';
-        $query->$method(function ($q) use ($field, $expr) {
-            $q->where($field, 'exp', $expr);
-        });
-    }
-
 
     /**
      * 生成排序条件
