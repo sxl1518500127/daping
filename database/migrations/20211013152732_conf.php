@@ -18,6 +18,7 @@ class Conf extends Migrator
         }
 
         $table
+            ->addColumn('module', 'string', ['limit' => 255, 'default' => '', 'comment' => '模块'])
             ->addColumn('group', 'string', ['limit' => 255, 'default' => '', 'comment' => '配置分组'])
             ->addColumn('key', 'string', ['limit' => 255, 'default' => '', 'comment' => '配置key'])
             ->addColumn('value', 'text', ['comment' => '配置值'])
@@ -25,19 +26,22 @@ class Conf extends Migrator
         ;
 
         $data = [
-            '1'  => [
+            '1' => [
+                'module'    => 'system',
                 'group'     => 'system.upload',
                 'key'       => 'defaultType',
                 'value'     => 'local',
                 'form_type' => 'xmSelect',
             ],
-            '2'  => [
+            '2' => [
+                'module'    => 'system',
                 'group'     => 'system.upload',
                 'key'       => 'size',
                 'value'     => '200MB',
                 'form_type' => 'input',
             ],
-            '3'  => [
+            '3' => [
+                'module'    => 'system',
                 'group'     => 'system.upload',
                 'key'       => 'mime',
                 'value'     => 'png,jpg,gif,jpeg,doc,xls,pdf',
