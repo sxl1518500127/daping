@@ -146,6 +146,6 @@ trait JsonReturn
             ]);
         }
 
-        return $this->error($e->getMessage(), 1, $data);
+        return $this->error(L($e->getMessage()), 1, $data);
     }
 }

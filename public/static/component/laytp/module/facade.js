@@ -465,57 +465,97 @@ layui.define([
                     }
                 }
             });
+        },
 
-            // return $.ajax({
-            //     timeout: 30000,
-            //     headers: options.headers,
-            //     complete: function () {
-            //         if (options.showLoading) {
-            //             facade.closeLoading(loading);
-            //         }
-            //     },
-            //     url: options.url,
-            //     async: options.async,
-            //     // data: options.data,
-            //     // TP6已经完全兼容application/json和application/x-www-form-urlencoded方式传递参数
-            //     // 使用如下方式传递参数，后端使用$this->request->param();依旧能得到想要的参数
-            //     data : options.data,
-            //     contentType: options.contentType,//此参数是指定ajax请求的参数格式为json字符串
-            //     type: options.type,
-            //     dataType: "json",//此参数是指定将ajax请求返回的字符串结果转换为json对象
-            //     success: function (res, statusText, xhr) {
-            //         if (xhr.status === 204) {
-            //             facade.error("后端接口没有返回结果", "异常提示");
-            //             return;
-            //         }
-            //         if (res.code === 10401) {
-            //             layui.popup.failure(res["msg"],function(){
-            //                 facade.clearCache();
-            //                 facade.redirect("/admin/login.html");
-            //             });
-            //             return;
-            //         }
-            //         if (options.errorAlert && res.code === 1) {
-            //             facade.error(res["msg"]);
-            //             return;
-            //         }
-            //         if (options.successAlert && res["code"] === 0) {
-            //             facade.success(res["msg"]);
-            //             return;
-            //         }
-            //         return res;
-            //     },
-            //     error: function (xhr) {
-            //         if (xhr["responseJSON"] === undefined) {
-            //             facade.error(xhr["responseText"], "异常提示");
-            //         } else {
-            //             facade.error("[Message:]" + xhr["responseJSON"]["message"] + "<br /><br />[File:]" + xhr["responseJSON"]["traces"][0]["file"] + "<br /><br />[Line:]" + xhr["responseJSON"]["traces"][0]["line"], "异常提示");
-            //         }
-            //         $("[class='laytp-hidden-submitBtn']").attr("disabled", false);
-            //     }
-            // }).then(function (res) {
-            //     return res;
-            // });
+        // 追加到 facade 上（精简版，无 layui 依赖）
+        fetchDownload: async function ({ url, route, method='POST', data=null, fileName, onProgress, timeout=600000, btnAnimElem =  null}) {
+            if(btnAnimElem){
+                var btnAnim = layui.button.load({elem: btnAnimElem});
+            }
+
+            const finalUrl = route ? (facade.getAdminApiDomain() + facade.compatibleApiRoute(route)) : url;
+
+            // body
+            let body;
+            let hdrs = Object.assign({}, layui.context.get('ajaxHeaders'));
+            if (data instanceof FormData) {
+                body = data;
+            } else if (typeof data === 'object' && data !== null) {
+                hdrs['Content-Type'] = hdrs['Content-Type'] || 'application/x-www-form-urlencoded;charset=UTF-8';
+                const sp = new URLSearchParams();
+                Object.keys(data).forEach(k => {
+                    const v = data[k];
+                    if (Array.isArray(v)) v.forEach(x => sp.append(k, x));
+                    else if (v != null) sp.append(k, v);
+                });
+                body = sp;
+            } else if (typeof data === 'string') {
+                body = data; // 外部自定 content-type
+            }
+
+            const controller = new AbortController();
+            const t = setTimeout(() => controller.abort(), timeout);
+
+            try {
+                const res = await fetch(finalUrl, {
+                    method: method.toUpperCase(),
+                    headers: hdrs,
+                    body: method.toUpperCase()==='GET'?undefined:body,
+                    credentials: 'omit',
+                    signal: controller.signal
+                });
+
+                const ct = (res.headers.get('Content-Type') || '').toLowerCase();
+                const total = Number(res.headers.get('Content-Length') || 0);
+
+                // 进度（可选）
+                if (onProgress && res.body && total > 0 && 'getReader' in res.body) {
+                    const reader = res.body.getReader();
+                    let loaded = 0, chunks = [];
+                    while (true) {
+                        const { done, value } = await reader.read();
+                        if (done) break;
+                        chunks.push(value);
+                        loaded += value.byteLength;
+                        try { onProgress(loaded, total); } catch(_) {}
+                    }
+                    await save(new Blob(chunks));
+                } else {
+                    await save(await res.blob());
+                }
+
+                async function save(blob) {
+                    // 若后端返回 JSON/文本，先提示错误
+                    if (/application\/json|text\/plain|text\/html/.test(ct)) {
+                        const text = await blob.text();
+                        try {
+                            const obj = JSON.parse(text);
+                            return alert(obj.msg || obj.message || text || '下载失败');
+                        } catch { return alert(text || '下载失败'); }
+                    }
+                    // 文件名
+                    let name = fileName || 'download_' + Date.now();
+                    const cd = res.headers.get('Content-Disposition') || '';
+                    let m = /filename\*\s*=\s*(?:UTF-8'')?([^;]+)/i.exec(cd);
+                    if (m) name = decodeURIComponent(m[1].replace(/["']/g, ''));
+                    else { m = /filename\s*=\s*([^;]+)/i.exec(cd); if (m) name = decodeURIComponent(m[1].replace(/["']/g, '')); }
+                    if (!/\.[a-z0-9]{2,8}$/i.test(name)) {
+                        if (ct.includes('spreadsheetml') || ct.includes('excel')) name += '.xlsx';
+                        else if (ct.includes('csv')) name += '.csv';
+                        else if (ct.includes('ods')) name += '.ods';
+                    }
+                    const blobUrl = (window.URL||window.webkitURL).createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = blobUrl; a.download = name;
+                    document.body.appendChild(a); a.click(); a.remove();
+                    (window.URL||window.webkitURL).revokeObjectURL(blobUrl);
+                }
+            } finally {
+                clearTimeout(t);
+                if(btnAnimElem && btnAnim){
+                    btnAnim.stop();
+                }
+            }
         },
 
         /**

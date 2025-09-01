@@ -3,6 +3,7 @@
 namespace laytp\traits;
 
 use laytp\library\CommonFun;
+use laytp\library\Excel;
 use think\facade\Config;
 use think\facade\Db;
 
@@ -136,5 +137,16 @@ trait Backend
             Db::rollback();
             return $this->error('数据库异常，操作失败');
         }
+    }
+
+    /**
+     * 导出
+     * 封装的Excel服务，基于OpenSpout v4.31.0，导出方法是流式返回的，无需手动return，Excel::export()方法支持很多参数，具体请查看Excel服务类
+     * 前端调用时，要使用单独封装的facade.fetchDownload方法，避免使用facade.ajax方法，因为要独立使用浏览器原生的fetch方法，不能使用JQuery的ajax方法
+     * @return void
+     */
+    public function export()
+    {
+        Excel::export($this->model::class);
     }
 }

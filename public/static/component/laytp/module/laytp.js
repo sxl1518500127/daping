@@ -136,7 +136,18 @@ layui.define([
     laytp.tableToolbar = function (obj, isTreeTable) {
         // 窗口句柄
         let indexes = [];
-        if (obj.event === "add") {
+        if (obj.event === "export") {
+            facade.fetchDownload({
+                route: window.apiPrefix + 'export',      // 或 url: '/export/users'
+                method: 'POST',
+                data: { status: 1 },
+                btnAnimElem: '#exportBtn',
+                onProgress: function (loaded, total) {
+                    // 可选：显示下载进度
+                    console.log(Math.round(loaded / total * 100) + '%');
+                }
+            });
+        } else if (obj.event === "add") {
             let options = {};
             options.title = L("添加");
             options.path = facade.compatibleHtmlPath(window.htmlPrefix) + "add.html";
