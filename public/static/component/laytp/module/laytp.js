@@ -140,12 +140,18 @@ layui.define([
             facade.fetchDownload({
                 route: window.apiPrefix + 'export',      // 或 url: '/export/users'
                 method: 'POST',
-                data: { status: 1 },
                 btnAnimElem: '#exportBtn',
                 onProgress: function (loaded, total) {
                     // 可选：显示下载进度
                     console.log(Math.round(loaded / total * 100) + '%');
                 }
+            });
+        } else if (obj.event === "import") {
+            facade.popupDiv({
+                title: L("导入"),
+                path: facade.compatibleHtmlPath('/admin/import.html'),
+                width: '60%',
+                height: '70%',
             });
         } else if (obj.event === "add") {
             let options = {};
