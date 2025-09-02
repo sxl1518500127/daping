@@ -44,7 +44,7 @@ class Conf extends Migrator
                 'module'    => 'system',
                 'group'     => 'system.upload',
                 'key'       => 'mime',
-                'value'     => 'png,jpg,gif,jpeg,doc,xls,pdf',
+                'value'     => 'png,jpg,gif,jpeg,doc,xls,xlsx,cvs,pdf,docx,mp4,mp3,zip,zipx,rarrarx,7z,7zx,txt,md,ppt,pptx,svg,psd,ai,eps,ps,ttf,woff,woff2,eot,ico,webp,apk,apkx,dmg,jar,apkx,ipa,deb,rpm,,tar,gz,bz2,tgz',
                 'form_type' => 'input',
             ],
         ];
