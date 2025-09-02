@@ -30,12 +30,46 @@ layui.define([
     //数据表格，格式化展示数据
     laytp.tableFormatter = {
         custom: ["#FF5722", "#009688", "#FFB800", "#2F4056", "#1E9FFF", "#393D49", "#999999", "#0b1bf8", "#7a0bf8", "#f00bf8", "#5FB878", "#1E9FFF", "#2F4056"],
-        status: function (field, value, json, isTreeTable) {
+        /**
+         * 动态修改调用过status方法的内容
+         * @param options object
+         *  options.tableId  layui.table.render() 的 id属性
+         *  options.id  数据中的id值
+         *  options.field  字段名
+         *  options.htmlContent  要改成的html内容
+         */
+        setStatus:function(options){
+            console.log(options);
+            const tableId = options.tableId ? options.tableId : 'laytp-table';
+            const cache   = layui.table.cache[tableId] || [];
+            const idx     = cache.findIndex(r => r.id === options.id);
+            if (idx === -1) return;
+
+            // 1) 更新缓存（很重要：保持数据与界面一致）
+            cache[idx].upload_status = options.val;
+
+            const $table = $('div[lay-table-id="'+ tableId +'"]');
+            // 主体 + 左固定 + 右固定 三处都更新
+            [
+                '.layui-table-body',
+                '.layui-table-fixed-l .layui-table-body',
+                '.layui-table-fixed-r .layui-table-body'
+            ].forEach(function(scope){
+                $table.find(
+                    scope + ' table tbody tr[data-index="'+ idx +'"] td[data-field="'+ options.field +'"] > .layui-table-cell'
+                ).html(options.htmlContent);
+            });
+
+            // 同步 data-content，便于排序/导出等内部逻辑读取
+            $table.find('tr[data-index="'+ idx +'"] td[data-field="'+ options.field +'"]')
+                .attr('data-content', String($(options.htmlContent).text() || options.htmlContent));
+        },
+        status: function (field, value, json, unClickSearch) {
             let customIndex = 0, key;
             if (value) {
                 for (key in json['value']) {
                     if (value.toString() === json['value'][key].toString()) {
-                        if (isTreeTable) {
+                        if (unClickSearch) {
                             return '<span class="layui-icon layui-icon-circle-dot" style="color:' + laytp.tableFormatter.custom[customIndex] + ';font-size:14px;">' + json['text'][key] + '</span>';
                         } else {
                             return '<a href="javascript:void(0);" class="laytpClickSearch layerTips layui-icon layui-icon-circle-dot" data-field="' + field + '" data-val="' + value + '" data-text="' + L('点击搜索') + ' ' + json['text'][key] + '" data-tipsColor="#393D49" style="color:' + laytp.tableFormatter.custom[customIndex] + ';font-size:14px;">' + json['text'][key] + '</a>';
