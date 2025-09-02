@@ -364,7 +364,7 @@ layui.define([
          * @param options
          *  options.route          route和url二选一，优先使用route，请求接口的路由，函数内部会自行兼容单域名和多域名部署模式
          *  options.url            route和url二选一，请求接口的完整url地址，如果仅设置了url参数，那么url的值是什么，ajax请求的地址就是什么
-         *  options.data           请求参数,调用时允许设置成对象，封装函数会判断为对象时，自动转换成json字符串
+         *  options.data           请求参数,调用时允许设置成对象，封装函数会判断为对象时，自动转换成json字符串，支持FormData对象，封装函数会判断为FormData对象时，自动进行文件上传
          *  options.type           请求方式,默认为POST
          *  options.async          是否异步请求，默认为true，是异步请求
          *  options.contentType    参数传递的格式，默认application/json
@@ -375,13 +375,10 @@ layui.define([
          *  options.showLoading    是否显示加载层，默认false，不显示加载层
          *  options.headers        ajax请求时，需要传递的headers，默认值使用ajaxHeaders全局变量进行定义
          *  options.btnAnim        ajax请求是点击一个按钮触发的。在调用ajax方法之前初始化按钮的动画效果，然后在调用ajax的时候将此动画效果传入，ajax方法后续会自动处理这个动画效果的还原
+         *  options.onProgress     function (percent) {} 更新行进度，仅文件上传时有效
          * @returns {PromiseLike<T | never> | Promise<T | never> | *}
          */
         ajax: function (options) {
-            /**
-             * 如果不加laytp.init.ajaxSet();的代码，登录后浏览器里面删除cookie，header里面依旧会传递token
-             * 没有直接使用laytp.init.ajaxSet();是因为laytp的init对象中有使用到facade.ajax方法，在这里又调用laytp.init会报错
-             */
             if (!options.url && !options.route) {
                 return facade.error("facade.ajax()未定义options.url和options.route");
             }
@@ -398,14 +395,26 @@ layui.define([
             if (options.exceptionAlert == null) options.exceptionAlert = true;
             if (options.async == null) options.async = true;
             if (options.type == null) options.type = "POST";
-            // TP6已经完全兼容application/json和application/x-www-form-urlencoded方式传递参数
-            // 两种方式传递参数，后端使用$this->request->param();都能得到想要的参数
-            // 只是为了html的name="sign[]"这种方式方便传递数组类型的参数，所以此处默认使用application/x-www-form-urlencoded方式
-            if (options.contentType == null) options.contentType = "application/x-www-form-urlencoded";
             if (options.dataType == null) options.dataType = "json";
             if (options.data == null) options.data = {};
-            if (typeof options.data === "object" && options.contentType === "application/json") options.data = JSON.stringify(options.data);
             if (options.headers == null) options.headers = layui.context.get("ajaxHeaders");
+
+            // ========= 新增：识别 FormData，自动配置上传所需参数 =========
+            const isFormData = (typeof FormData !== 'undefined') && (options.data instanceof FormData);
+            if (options.contentType == null) {
+                // 默认还是 x-www-form-urlencoded，但若是 FormData 就自动 false
+                options.contentType = isFormData ? false : "application/x-www-form-urlencoded";
+            }
+            if (options.processData == null) {
+                // 非 FormData 场景保持 jQuery 默认（true）；FormData 必须 false
+                options.processData = !isFormData;
+            }
+
+            // 仅当是“对象 + application/json”时才 stringify，避免误处理 FormData
+            if (!isFormData && typeof options.data === "object" && options.contentType === "application/json") {
+                options.data = JSON.stringify(options.data);
+            }
+            // ========= 新增结束 =========
 
             return $.ajax({
                 timeout: 30000,
@@ -415,16 +424,17 @@ layui.define([
                         facade.closeLoading(loading);
                     }
                 },
-                // ajax请求无需cookie，此处禁止携带cookie进行请求
-                xhrFields: {
-                    withCredentials: false
-                },
+                xhrFields: { withCredentials: false },
                 url: options.url,
                 async: options.async,
                 data: options.data,
-                contentType: options.contentType,//此参数是指定ajax请求的参数格式为json字符串
+
+                // 透传两项关键参数（新增）
+                contentType: options.contentType,
+                processData: options.processData,
+
                 type: options.type,
-                dataType: options.dataType,//此参数是指定将ajax请求返回的字符串结果转换为json对象
+                dataType: options.dataType,
                 success: function (res, statusText, xhr) {
                     if (xhr.status === 204) {
                         facade.error(L("后端接口没有返回结果"), L("异常提示"));
@@ -446,7 +456,6 @@ layui.define([
                     if(options.btnAnim){
                         options.btnAnim.stop();
                     }
-                    // defer.resolve(res);
                 },
                 error: function (xhr) {
                     if (options.exceptionAlert) {
@@ -463,11 +472,22 @@ layui.define([
                     if(options.btnAnim){
                         options.btnAnim.stop();
                     }
-                }
+                },
+                xhr: function () {
+                    const xhr = $.ajaxSettings.xhr();
+                    if (xhr.upload && typeof options.onProgress === 'function') {
+                        xhr.upload.onprogress = function (e) {
+                            if (e.lengthComputable) {
+                                options.onProgress(Math.round(e.loaded / e.total * 100), e);
+                            }
+                        };
+                    }
+                    return xhr;
+                },
             });
         },
 
-        // 追加到 facade 上（精简版，无 layui 依赖）
+        // fetch原生方式，文件下载，支持流式下载
         fetchDownload: async function ({ url, route, method='POST', data=null, fileName, onProgress, timeout=600000, btnAnimElem =  null}) {
             if(btnAnimElem){
                 var btnAnim = layui.button.load({elem: btnAnimElem});
@@ -985,7 +1005,11 @@ layui.define([
         // 批量生成语言包脚手架函数
         batchGenerateLang: function () {
             return layui.laytpLang.batchGenerateLang();
-        }
+        },
+
+        isString: function(param){
+            return Object.prototype.toString.call(param) === '[object String]';
+        },
     };
 
     //输出模块
