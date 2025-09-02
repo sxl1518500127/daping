@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>导入页面</title>
+    <style>
+        /* 表格区域包裹容器 */
+        .table-drop-wrap { position: relative; }
+
+        /* 拖拽高亮：给容器加 .dragover 时出现虚线+淡绿遮罩+提示文案 */
+        .table-drop-wrap.dragover::after {
+            content: ' ';
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            border: 2px dashed #5FB878; border-radius: 6px;
+            background: rgba(95,184,120,0.06);
+            color: #5FB878; font-size: 16px; text-align: center;
+            pointer-events: none; z-index: 1;
+        }
+
+        /* 无数据提示文字居中放大 */
+        .layui-table-body .layui-none{
+            display:flex; align-items:center; justify-content:center;
+            height:100%; font-size:18px; color:#666; text-align:center;
+        }
+    </style>
+</head>
+<body class="laytp-container">
+<div id="app"></div>
+
+<script type="text/html" id="appTemplate">
+    <div class="layui-card" style="margin-top: 10px;">
+        <div class="layui-card-body">
+            <div class="table-drop-wrap" id="tableDropWrap">
+                <table id="laytp-table" lay-filter="laytp-table"></table>
+            </div>
+        </div>
+    </div>
+</script>
+
+<script type="text/html" id="default-toolbar">
+    <button class="laytp-btn laytp-btn-normal laytp-btn-md" id="selectFile">
+        <i class="layui-icon layui-icon-file"></i>{{L('选择文件')}}
+    </button>
+    <button class="laytp-btn laytp-btn-normal laytp-btn-md" id="cleanList" lay-event="cleanList">
+        <i class="layui-icon layui-icon-clear"></i>{{L('清空列表')}}
+    </button>
+</script>
+
+<script type="text/html" id="default-bar">
+    <button class="laytp-btn laytp-btn-xs" lay-event="cancel"><i class="layui-icon layui-icon-close-fill"></i> {{L('取消')}}</button>
+    {{# if(d.upload_status == 1){ }}
+    <button class="laytp-btn laytp-btn-xs" lay-event="import"><i class="fa fa-mail-reply"></i> {{L('导入')}}</button>
+    {{# } }}
+    {{# if(d.upload_status == 2 || d.upload_status == 4){ }}
+    <button class="laytp-btn laytp-btn-xs" lay-event="upload" id="uploadBtn_{{d.id}}"><i class="layui-icon layui-icon-upload"></i> {{L('开始上传')}}</button>
+    {{# } }}
+</script>
+
+<!-- 资源加载（你的原逻辑保持不变） -->
+<script>
+    if (localStorage.getItem("staticDomain")) {
+        document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/layui/layui.js?v=" + localStorage.getItem("version") + "'><\/script>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/laytp/layuiConfig.js?v=" + localStorage.getItem("version") + "'><\/script>");
+    } else {
+        document.write("<link rel='stylesheet' href='/static/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
+        document.write("<script src='/static/component/layui/layui.js?v=" + localStorage.getItem("version") + "'><\/script>");
+        document.write("<script src='/static/component/laytp/layuiConfig.js?v=" + localStorage.getItem("version") + "'><\/script>");
+    }
+</script>
+
+<script>
+    layui.use(['table','upload','form','laytpl','layer','laytp'], function () {
+        // 先渲染模板(多语言)
+        layui.laytpl(document.getElementById("appTemplate").innerHTML).render({}, function(html) {
+            document.getElementById("app").innerHTML = html;
+            layui.form.render();
+            layui.laytpForm.render();
+            facade.batchGenerateLang();
+
+            var tableData = [];
+            let fileIdSeed = 1; // 全局自增id
+
+            const filesBucket = new Map();              // id => File
+            const uploadApi = facade.compatibleApiRoute('/admin.common/upload');   // TODO: 换成你的上传接口
+
+            function handleFiles(files){
+                Array.from(files).forEach(function(f){
+                    if (!/\.(csv|xlsx|ods)$/i.test(f.name)) return; // 可选：扩展名过滤
+                    var id = fileIdSeed++;
+                    tableData.push({
+                        id: id,   // 唯一id
+                        file_name: f.name,
+                        size: f.size,
+                        upload_status: 2
+                    });
+                    filesBucket.set(id, f);
+                });
+                layui.table.reload('laytp-table', { data: tableData });
+            }
+
+            //选择文件按钮绑定点击事件
+            function bindSelectButtonUpload(){
+                layui.upload.render({
+                    elem: '#selectFile',
+                    url: '',                     // 仅做选择，不自动上传
+                    accept: 'file',
+                    exts: 'csv|xlsx|ods',
+                    multiple: true,
+                    auto: false,
+                    choose: function(obj){
+                        const files = obj.pushFile();
+                        handleFiles(Object.values(files));
+                    }
+                });
+            }
+
+            // ★ 仅拖拽，不点选：bindTableDragOnly
+            function bindTableDragOnly(){
+                const $wrap = $('#tableDropWrap');
+
+                // 防重复绑定
+                $(document).off('.globalDragBlock');
+                $wrap.off('.tableDragOnly');
+
+                // 全局阻止浏览器默认“打开文件”
+                $(document).on('dragover.globalDragBlock drop.globalDragBlock', function(e){ e.preventDefault(); });
+
+                // 拖拽高亮 & 接收文件
+                $wrap.on('dragenter.tableDragOnly dragover.tableDragOnly', function(e){
+                    e.preventDefault(); e.stopPropagation();
+                    $wrap.addClass('dragover');
+                    const dt = e.originalEvent && e.originalEvent.dataTransfer;
+                    if (dt) dt.dropEffect = 'copy';
+                }).on('dragleave.tableDragOnly', function(e){
+                    e.preventDefault(); e.stopPropagation();
+                    $wrap.removeClass('dragover');
+                }).on('drop.tableDragOnly', function(e){
+                    e.preventDefault(); e.stopPropagation();
+                    $wrap.removeClass('dragover');
+                    const dt = e.originalEvent && e.originalEvent.dataTransfer;
+                    if (dt && dt.files && dt.files.length) {
+                        handleFiles(dt.files);  // 直接处理
+                    }
+                });
+
+                // 白名单放行：让工具栏/按钮点击不被拦
+                $wrap.on('click.tableDragOnly', function(e){
+                    if ($(e.target).closest('#selectFile,.layui-table-tool,.layui-table-tool-panel').length) {
+                        return; // 放行工具栏和选择按钮点击
+                    }
+                    // 平时不拦表格点击；如需彻底禁用表格点击，取消注释下面三行
+                    // e.preventDefault();
+                    // e.stopImmediatePropagation();
+                    // return false;
+                });
+            }
+
+            function uploadOneRow(rowData){
+                const id = rowData.id;
+                const f = filesBucket.get(id);
+                if (!f) {
+                    layer.msg(L('未找到待上传的文件'), {icon: 2});
+                    return;
+                }
+
+                // 先把状态改为“上传中”
+                tableData = tableData.map(it => it.id === id ? {...it, upload_status: 3} : it);
+                layui.table.reload('laytp-table', { data: tableData });
+
+                // 用 XMLHttpRequest 支持进度（如不需要可用 fetch）
+                const fd = new FormData();
+                fd.append('file', f, f.name);
+
+                const xhr = new XMLHttpRequest();
+                xhr.open('POST', uploadApi, true);
+                // 如果需要携带认证头，在这里设置：
+                // xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+
+                // 进度（可选）：你也可以把百分比写进表格的某一列
+                xhr.upload.onprogress = function(ev){
+                    if (ev.lengthComputable) {
+                        // const percent = Math.round(ev.loaded / ev.total * 100);
+                        // console.log('progress', percent + '%');
+                    }
+                };
+
+                xhr.onload = function(){
+                    // 2xx 认为成功，可按你后端标准调整
+                    const ok = (xhr.status >= 200 && xhr.status < 300);
+                    tableData = tableData.map(it => {
+                        if (it.id !== id) return it;
+                        return {...it, upload_status: ok ? 1 : 4};  // 1=已上传, 4=失败
+                    });
+                    if (ok) {
+                        // 成功后可选择：从 filesBucket 删除，避免重复上传
+                        // filesBucket.delete(id);
+                        layer.msg(L('上传成功'), {icon: 1});
+                    } else {
+                        layer.msg(L('上传失败') + ' (' + xhr.status + ')', {icon: 2});
+                    }
+                    layui.table.reload('laytp-table', { data: tableData });
+                };
+
+                xhr.onerror = function(){
+                    tableData = tableData.map(it => it.id === id ? {...it, upload_status: 4} : it);
+                    layui.table.reload('laytp-table', { data: tableData });
+                    layer.msg(L('网络错误，上传失败'), {icon: 2});
+                };
+
+                xhr.send(fd);
+            }
+
+            function renderUploadStatusHTML(val){
+                return laytp.tableFormatter.status('upload_status', val, {
+                    "value":["1","2","3","4"],
+                    "text":[L("已上传"), L("等待上传"), L("上传中"), L("上传失败")]
+                }, true);
+            }
+
+            // 渲染表格并在 done 后绑定上传/拖拽
+            layui.table.render({
+                elem: "#laytp-table",
+                id: "laytp-table",
+                text: { none: L('将需要导入的文件拖拽到此处，或点击“选择文件”（支持 csv/xlsx/ods）') },
+                headers: layui.context.get('ajaxHeaders'),
+                limit: facade.getLimit('/admin/member/'),
+                toolbar: "#default-toolbar",
+                defaultToolbar: [],
+                method: "GET",
+                cellMinWidth: 120,
+                skin: 'line',
+                loading: false,
+                data: [],
+                cols: [[
+                    {field:'file_name', title:L('文件名'), align:'left'},
+                    {field:'size', title:L('文件大小'), align:'center'},
+                    {field:'upload_status', title:L('上传状态'), align:'center', templet:function(d){ return renderUploadStatusHTML(d.upload_status); }},
+                    {field:'operation', title:L('操作'), align:'center', toolbar:'#default-bar', width:180, fixed:'right'}
+                ]],
+                done: function(res, curr, count, origin){
+                    layui.laytpTable.done(res, curr, count, origin, 'laytp-table', -40);
+                    bindSelectButtonUpload();   // 仅按钮可点选
+                    bindTableDragOnly();        // 表格区域仅拖拽
+                }
+            });
+
+            //监听数据表格顶部左侧按钮点击事件
+            //选择文件按钮不能放这里来处理，因为选择按钮将重新绑定一个渲染，放这里点击一次就会绑定一次选择文件的操作
+            layui.table.on("toolbar(laytp-table)", function (obj) {
+                //自定义按钮点击事件
+                switch(obj.event){
+                    case "cleanList":
+                        tableData = []; layui.table.reload('laytp-table', { data: tableData });
+                        break;
+                }
+            });
+
+            //监听数据表格[操作列]按钮点击事件
+            layui.table.on("tool(laytp-table)", function (obj) {
+                //自定义按钮点击事件
+                switch(obj.event){
+                    case "cancel":
+                        // 根据唯一 id 删除
+                        tableData = tableData.filter(item => item.id !== obj.data.id);
+                        // 重新渲染表格
+                        layui.table.reload('laytp-table', { data: tableData });
+                        break;
+                    case "upload":
+                        const f = filesBucket.get(obj.data.id);
+                        if (!f) {
+                            facade.error(L('未找到待上传的文件'));
+                            return false;
+                        }
+                        tableData = tableData.map(it => it.id === obj.data.id ? {...it, upload_status: 3} : it);
+                        laytp.tableFormatter.setStatus({
+                            tableId: 'laytp-table',
+                            id: obj.data.id,
+                            field: 'upload_status',
+                            htmlContent: renderUploadStatusHTML(3)
+                        });
+                        const fd = new FormData();
+                        fd.append('laytpUploadFile', f, f.name);
+                        facade.ajax({
+                            route: facade.compatibleApiRoute('/admin.common/upload'),
+                            type: 'POST',
+                            data: fd,
+                            successAlert: false,
+                            btnAnim: layui.button.load('#uploadBtn_' + obj.data.id),
+                        }).done(function(res){
+                            if(res.code === 0){
+                                tableData = tableData.map(it => it.id === obj.data.id ? {...it, upload_status: 1} : it);
+                                layui.table.reloadData('laytp-table', {data: tableData});
+                            }
+                        }).fail(function(res){
+                            tableData = tableData.map(it => it.id === obj.data.id ? {...it, upload_status: 4} : it);
+                            layui.table.reloadData('laytp-table', {data: tableData});
+                        });
+                        break;
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>
