@@ -226,7 +226,34 @@ layui.define([
                     return item + ' / ' + L('页');
                 }
             }
-        }
+        },
+
+        //顶部 toolbar 根据点击的对象，获取到点击的按钮
+        getToolbarBtn: function(obj) {
+            const tableId = obj.config.id;                   // 如 'laytp-table'
+            const $root   = $('div[lay-table-id="'+ tableId +'"]');
+            // 工具区或下拉面板里，和 obj.event 同名的按钮
+            return $root.find(
+                '.layui-table-tool [lay-event="'+ obj.event +'"],' +
+                '.layui-table-tool-panel [lay-event="'+ obj.event +'"]'
+            ).last();                                        // 取可见的那一个
+        },
+
+        //操作列，获取点击的按钮
+        getRowToolBtn: function(obj, field = 'operation') {
+            const tableId  = obj.config.id;
+            const rowIndex = $(obj.tr).data('index');
+            const $root    = $('div[lay-table-id="'+ tableId +'"]');
+            const scopes   = [
+                '.layui-table-body',                           // 主体
+                '.layui-table-fixed-l .layui-table-body',      // 左固定
+                '.layui-table-fixed-r .layui-table-body'       // 右固定
+            ];
+            const sel = scopes.map(s =>
+                `${s} table tbody tr[data-index="${rowIndex}"] td[data-field="${field}"] [lay-event="${obj.event}"]`
+            ).join(',');
+            return $root.find(sel).last();
+        },
     };
 
     //输出模块

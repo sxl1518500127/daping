@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>导入页面</title>
+    <title>导入弹窗页面</title>
     <style>
         /* 表格区域包裹容器 */
         .table-drop-wrap { position: relative; }
@@ -19,9 +19,22 @@
         }
 
         /* 无数据提示文字居中放大 */
-        .layui-table-body .layui-none{
-            display:flex; align-items:center; justify-content:center;
-            height:100%; font-size:18px; color:#666; text-align:center;
+        /*.layui-table-body .layui-none{*/
+        /*    display:flex; align-items:center; justify-content:center;*/
+        /*    height:100%; font-size:18px; color:#666; text-align:center;*/
+        /*}*/
+
+        /* 让自定义工具栏撑满并使用 flex 布局 */
+        .layui-table-tool .layui-table-tool-temp{
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding-right: 0 !important;   /* 去掉为默认工具区预留的右内边距 */
+            gap: 8px;                      /* 按钮间距，可按需 */
+        }
+        /* 右侧按钮推到最右 */
+        .layui-table-tool .toolbar-right {
+            margin-left: auto;
         }
     </style>
 </head>
@@ -39,21 +52,18 @@
 </script>
 
 <script type="text/html" id="default-toolbar">
-    <button class="laytp-btn laytp-btn-normal laytp-btn-md" id="selectFile">
-        <i class="layui-icon layui-icon-file"></i>{{L('选择文件')}}
+    <button class="laytp-btn laytp-btn-md" id="selectFile">
+        <i class="layui-icon layui-icon-file"></i> {{L('选择文件')}}
     </button>
-    <button class="laytp-btn laytp-btn-normal laytp-btn-md" id="cleanList" lay-event="cleanList">
-        <i class="layui-icon layui-icon-clear"></i>{{L('清空列表')}}
+    <button class="laytp-btn laytp-btn-md toolbar-right" id="cleanList" lay-event="cleanList">
+        <i class="layui-icon layui-icon-clear"></i> {{L('清空列表')}}
     </button>
 </script>
 
 <script type="text/html" id="default-bar">
-    <button class="laytp-btn laytp-btn-xs" lay-event="cancel"><i class="layui-icon layui-icon-close-fill"></i> {{L('取消')}}</button>
-    {{# if(d.upload_status == 1){ }}
-    <button class="laytp-btn laytp-btn-xs" lay-event="import"><i class="fa fa-mail-reply"></i> {{L('导入')}}</button>
-    {{# } }}
-    {{# if(d.upload_status == 2 || d.upload_status == 4){ }}
-    <button class="laytp-btn laytp-btn-xs" lay-event="upload" id="uploadBtn_{{d.id}}"><i class="layui-icon layui-icon-upload"></i> {{L('开始上传')}}</button>
+    <button class="laytp-btn laytp-btn-danger laytp-btn-xs" lay-event="cancel"><i class="layui-icon layui-icon-close-fill"></i> {{L('删除')}}</button>
+    {{# if(d.import_status == 2 || d.import_status == 4){ }}
+    <button class="laytp-btn laytp-btn-normal laytp-btn-xs" lay-event="import" id="uploadBtn_{{d.id}}"><i class="layui-icon layui-icon-upload"></i> {{L('开始导入')}}</button>
     {{# } }}
 </script>
 
@@ -79,11 +89,12 @@
             layui.laytpForm.render();
             facade.batchGenerateLang();
 
+            const route = facade.getUrlParam('route');
+
             var tableData = [];
             let fileIdSeed = 1; // 全局自增id
 
             const filesBucket = new Map();              // id => File
-            const uploadApi = facade.compatibleApiRoute('/admin.common/upload');   // TODO: 换成你的上传接口
 
             function handleFiles(files){
                 Array.from(files).forEach(function(f){
@@ -93,7 +104,7 @@
                         id: id,   // 唯一id
                         file_name: f.name,
                         size: f.size,
-                        upload_status: 2
+                        import_status: 2
                     });
                     filesBucket.set(id, f);
                 });
@@ -104,7 +115,6 @@
             function bindSelectButtonUpload(){
                 layui.upload.render({
                     elem: '#selectFile',
-                    url: '',                     // 仅做选择，不自动上传
                     accept: 'file',
                     exts: 'csv|xlsx|ods',
                     multiple: true,
@@ -157,69 +167,14 @@
                 });
             }
 
-            function uploadOneRow(rowData){
-                const id = rowData.id;
-                const f = filesBucket.get(id);
-                if (!f) {
-                    layer.msg(L('未找到待上传的文件'), {icon: 2});
-                    return;
-                }
-
-                // 先把状态改为“上传中”
-                tableData = tableData.map(it => it.id === id ? {...it, upload_status: 3} : it);
-                layui.table.reload('laytp-table', { data: tableData });
-
-                // 用 XMLHttpRequest 支持进度（如不需要可用 fetch）
-                const fd = new FormData();
-                fd.append('file', f, f.name);
-
-                const xhr = new XMLHttpRequest();
-                xhr.open('POST', uploadApi, true);
-                // 如果需要携带认证头，在这里设置：
-                // xhr.setRequestHeader('Authorization', 'Bearer ' + token);
-
-                // 进度（可选）：你也可以把百分比写进表格的某一列
-                xhr.upload.onprogress = function(ev){
-                    if (ev.lengthComputable) {
-                        // const percent = Math.round(ev.loaded / ev.total * 100);
-                        // console.log('progress', percent + '%');
-                    }
-                };
-
-                xhr.onload = function(){
-                    // 2xx 认为成功，可按你后端标准调整
-                    const ok = (xhr.status >= 200 && xhr.status < 300);
-                    tableData = tableData.map(it => {
-                        if (it.id !== id) return it;
-                        return {...it, upload_status: ok ? 1 : 4};  // 1=已上传, 4=失败
-                    });
-                    if (ok) {
-                        // 成功后可选择：从 filesBucket 删除，避免重复上传
-                        // filesBucket.delete(id);
-                        layer.msg(L('上传成功'), {icon: 1});
-                    } else {
-                        layer.msg(L('上传失败') + ' (' + xhr.status + ')', {icon: 2});
-                    }
-                    layui.table.reload('laytp-table', { data: tableData });
-                };
-
-                xhr.onerror = function(){
-                    tableData = tableData.map(it => it.id === id ? {...it, upload_status: 4} : it);
-                    layui.table.reload('laytp-table', { data: tableData });
-                    layer.msg(L('网络错误，上传失败'), {icon: 2});
-                };
-
-                xhr.send(fd);
-            }
-
             function renderUploadStatusHTML(val){
-                return laytp.tableFormatter.status('upload_status', val, {
+                return laytp.tableFormatter.status('import_status', val, {
                     "value":["1","2","3","4"],
-                    "text":[L("已上传"), L("等待上传"), L("上传中"), L("上传失败")]
+                    "text":[L("已导入"), L("等待导入"), L("导入中"), L("导入失败")]
                 }, true);
             }
 
-            // 渲染表格并在 done 后绑定上传/拖拽
+            // 渲染表格并在 done 后绑定导入/拖拽
             layui.table.render({
                 elem: "#laytp-table",
                 id: "laytp-table",
@@ -236,7 +191,7 @@
                 cols: [[
                     {field:'file_name', title:L('文件名'), align:'left'},
                     {field:'size', title:L('文件大小'), align:'center'},
-                    {field:'upload_status', title:L('上传状态'), align:'center', templet:function(d){ return renderUploadStatusHTML(d.upload_status); }},
+                    {field:'import_status', title:L('导入状态'), align:'center', templet:function(d){ return renderUploadStatusHTML(d.import_status); }},
                     {field:'operation', title:L('操作'), align:'center', toolbar:'#default-bar', width:180, fixed:'right'}
                 ]],
                 done: function(res, curr, count, origin){
@@ -267,34 +222,35 @@
                         // 重新渲染表格
                         layui.table.reload('laytp-table', { data: tableData });
                         break;
-                    case "upload":
+                    case "import":
                         const f = filesBucket.get(obj.data.id);
                         if (!f) {
-                            facade.error(L('未找到待上传的文件'));
+                            facade.error(L('未找到待导入的文件'));
                             return false;
                         }
-                        tableData = tableData.map(it => it.id === obj.data.id ? {...it, upload_status: 3} : it);
+                        tableData = tableData.map(it => it.id === obj.data.id ? {...it, import_status: 3} : it);
                         laytp.tableFormatter.setStatus({
-                            tableId: 'laytp-table',
+                            tableId: obj.config.id,
                             id: obj.data.id,
-                            field: 'upload_status',
+                            field: 'import_status',
                             htmlContent: renderUploadStatusHTML(3)
                         });
                         const fd = new FormData();
                         fd.append('laytpUploadFile', f, f.name);
                         facade.ajax({
-                            route: facade.compatibleApiRoute('/admin.common/upload'),
+                            route: facade.compatibleApiRoute(route),
                             type: 'POST',
                             data: fd,
                             successAlert: false,
                             btnAnim: layui.button.load('#uploadBtn_' + obj.data.id),
                         }).done(function(res){
                             if(res.code === 0){
-                                tableData = tableData.map(it => it.id === obj.data.id ? {...it, upload_status: 1} : it);
+                                tableData = tableData.map(it => it.id === obj.data.id ? {...it, import_status: 1} : it);
                                 layui.table.reloadData('laytp-table', {data: tableData});
+                                parent.layui.table.reloadData('laytp-table', {data: tableData});
                             }
                         }).fail(function(res){
-                            tableData = tableData.map(it => it.id === obj.data.id ? {...it, upload_status: 4} : it);
+                            tableData = tableData.map(it => it.id === obj.data.id ? {...it, import_status: 4} : it);
                             layui.table.reloadData('laytp-table', {data: tableData});
                         });
                         break;

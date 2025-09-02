@@ -207,26 +207,26 @@ class Excel
     }
 
     /**
-     * 通用导入（CSV/XLSX/ODS 自动识别）
+     * 通用导入（首行表头=数据库字段名）
      *
      * @param string|\SplFileInfo     $filePathOrFile  本地路径或上传文件对象
-     * @param string|Model|array|null $target          表名/模型 | headerMap | null
+     * @param string|Model|null       $target          表名/模型；为 null 则仅返回数据不入库
      * @param callable|null           $rowHandler      fn(array $row, int $index, array $raw): bool|array|null
      * @param array                   $options         ['start_row'=>2,'max_rows'=>0,'batch'=>0,'batchHandler'=>callable,'skip_empty'=>true]
      * @return array{count:int, collected:array}
      */
     public static function import(
         string|\SplFileInfo $filePathOrFile,
-        string|Model|array|null $target = null,
+        string|Model|null $target = null,
         ?callable $rowHandler = null,
         array $options = []
     ): array {
         $opt = array_merge([
-            'start_row'   => 2,
-            'max_rows'    => 0,
-            'batch'       => 0,
-            'batchHandler'=> null,
-            'skip_empty'  => true,
+            'start_row'    => 2,
+            'max_rows'     => 0,
+            'batch'        => 0,
+            'batchHandler' => null,
+            'skip_empty'   => true,
         ], $options);
 
         [$filePath, $ext] = self::resolveFileAndType($filePathOrFile);
@@ -237,26 +237,85 @@ class Excel
         $collected = [];
         $batchBuffer = [];
         $batchIndex = 0;
+        $insertedTotal = 0;           // ★ 新增：累计插入条数
+        $debugMatched = [];           // ★ 调试：本次匹配到的字段
+        $debugUnmatched = [];         // ★ 调试：首行未匹配的表头
 
+        // 目标表元数据
         $targetTable = null;
+        $dbMeta = null;
         if (is_string($target) || $target instanceof Model) {
             $targetTable = self::resolveTableName($target);
+            $meta = Db::query('SHOW FULL COLUMNS FROM `' . str_replace('`','', $targetTable) . '`');
+            $dbMeta = [];
+            foreach ($meta as $col) {
+                $field   = (string)($col['Field'] ?? '');
+                if ($field === '') continue;
+                $typeRaw = strtolower((string)($col['Type'] ?? ''));
+                $comment = (string)($col['Comment'] ?? '');
+                $dbMeta[$field] = [
+                    'type'        => $typeRaw,
+                    'comment'     => $comment,
+                    'is_time_int' => self::isTimeIntField($field, $comment, $typeRaw),
+                ];
+            }
         }
-        $headerMap = is_array($target) ? $target : null;
 
         foreach ($reader->getSheetIterator() as $sheet) {
-            $rowIndex = 0;
-            $fileHeaders = [];
+            $rowIndex  = 0;
+            $headers   = [];
+            $idx2field = [];
+
+            // 小工具：清除 BOM/零宽字符
+            $stripInvisibles = static function (string $s): string {
+                return preg_replace('/[\x{FEFF}\x{200B}-\x{200D}\x{2060}]/u', '', $s) ?? $s;
+            };
+
+            // 大小写映射（不区分大小写）
+            $dbLowerMap = [];
+            if ($dbMeta) {
+                foreach ($dbMeta as $f => $_) $dbLowerMap[strtolower($f)] = $f;
+            }
 
             foreach ($sheet->getRowIterator() as $row) {
                 $rowIndex++;
-                /** @var Row $row */
+                /** @var \OpenSpout\Common\Entity\Row $row */
                 $cells = $row->toArray();
 
+                // 第一行：字段名
                 if ($rowIndex === 1) {
-                    $fileHeaders = array_map(fn($x) => self::normalizeHeader((string)$x), $cells);
-                    if ($targetTable && $headerMap === null) {
-                        $headerMap = self::buildHeaderMapFromTable($targetTable, $fileHeaders);
+                    $headers = array_map(fn($x) => trim((string)$x), $cells);
+
+                    if ($targetTable) {
+                        foreach ($headers as $i => $fieldRaw) {
+                            if ($fieldRaw === '') continue;
+                            $field = $stripInvisibles($fieldRaw);
+
+                            // 1) 精确匹配
+                            if (isset($dbMeta[$field])) {
+                                $idx2field[$i] = $field;
+                                $debugMatched[] = $field;
+                                continue;
+                            }
+                            // 2) 不区分大小写
+                            $fl = strtolower($field);
+                            if (isset($dbLowerMap[$fl])) {
+                                $idx2field[$i] = $dbLowerMap[$fl];
+                                $debugMatched[] = $dbLowerMap[$fl];
+                                continue;
+                            }
+                            // 3) 清理不可见字符后再试一次（避免 BOM 或零宽字符影响）
+                            $field2 = $stripInvisibles($field);
+                            $fl2 = strtolower($field2);
+                            if ($field2 !== $field && isset($dbLowerMap[$fl2])) {
+                                $idx2field[$i] = $dbLowerMap[$fl2];
+                                $debugMatched[] = $dbLowerMap[$fl2];
+                                continue;
+                            }
+
+                            // 未匹配
+                            $debugUnmatched[] = $fieldRaw;
+                        }
                     }
                     continue;
                 }
@@ -264,18 +323,25 @@ class Excel
                 if ($rowIndex < max(2, (int)$opt['start_row'])) continue;
                 if ($opt['skip_empty'] && self::isRowEmpty($cells)) continue;
 
-                // 组装为关联数组
-                if ($headerMap === null) {
+                // 组装行为关联数组 + 整型时间字段转换
+                if ($targetTable) {
                     $assoc = [];
-                    foreach ($fileHeaders as $i => $key) {
-                        $assoc[$key] = $cells[$i] ?? null;
+                    foreach ($idx2field as $i => $field) {
+                        $val = $cells[$i] ?? null;
+                        if ($dbMeta[$field]['is_time_int']) {
+                            $val = self::toUnixTimestamp($val);
+                        }
+                        $assoc[$field] = $val;
                     }
                 } else {
-                    $assoc = []; $i = 0;
-                    foreach ($headerMap as $src => $dbField) {
-                        $assoc[$dbField] = $cells[$i] ?? null; $i++;
+                    $assoc = [];
+                    foreach ($headers as $i => $field) {
+                        if ($field === '') continue;
+                        $assoc[$field] = $cells[$i] ?? null;
                     }
                 }
+
+                if (empty($assoc)) continue;
 
                 if ($rowHandler) {
                     $res = $rowHandler($assoc, $count + 1, $cells);
@@ -287,7 +353,8 @@ class Excel
                 } elseif ($targetTable) {
                     $batchBuffer[] = $assoc;
                     if ($opt['batch'] > 0 && count($batchBuffer) >= $opt['batch']) {
-                        Db::table($targetTable)->insertAll($batchBuffer);
+                        $ret = Db::table($targetTable)->insertAll($batchBuffer);
+                        $insertedTotal += (int)$ret;     // ★ 统计插入数量
                         $batchBuffer = []; $batchIndex++;
                     }
                 } else {
@@ -300,16 +367,136 @@ class Excel
         }
 
         if ($targetTable && $batchBuffer) {
-            Db::table($targetTable)->insertAll($batchBuffer);
+            $ret = Db::table($targetTable)->insertAll($batchBuffer);
+            $insertedTotal += (int)$ret;              // ★ 统计插入数量
         } elseif ($opt['batch'] > 0 && $batchBuffer && is_callable($opt['batchHandler'])) {
             ($opt['batchHandler'])($batchBuffer, $batchIndex);
         }
 
         $reader->close();
-        return ['count' => $count, 'collected' => $collected];
+        return [
+            'count'             => $count,
+            'inserted'          => $insertedTotal,    // ★ 实际入库条数
+            'matched_fields'    => array_values(array_unique($debugMatched)),  // ★ 匹配到的字段
+            'unmatched_headers' => array_values(array_unique($debugUnmatched)),// ★ 未匹配到的表头
+            'collected'         => $collected,
+            'table'             => $targetTable,      // ★ 目标表名（便于检查是否传错模型）
+        ];
     }
 
+
+
     /* ==================== 内部工具 ==================== */
+    // 把单元格值转换为 Unix 时间戳（秒）。
+    // 规则：优先识别 10/13 位时间戳 -> 其次识别秒/毫秒数值区间 -> 再识别 Excel OADate -> 最后尝试 strtotime。
+    // 失败返回 null。
+    protected static function toUnixTimestamp(mixed $v): ?int
+    {
+        if ($v === null) return null;
+
+        // 合理的秒级时间戳区间（可按需调整）：1990-01-01 ~ 2100-01-01
+        $SEC_MIN = 631152000;    // 1990-01-01
+        $SEC_MAX = 4102444800;   // 2100-01-01
+
+        // 1) 纯数字字符串：优先按长度判断 10/13 位时间戳
+        if (is_string($v)) {
+            $s = trim($v);
+            if ($s === '') return null;
+
+            if (ctype_digit($s)) {
+                $len = strlen($s);
+
+                // 13~16 位：毫秒/微秒/纳秒风格 -> 归一到秒（保留四舍五入）
+                if ($len >= 13 && $len <= 16) {
+                    // 除以 10^(len-10)，例如 13 位除以 1000
+                    $pow = $len - 10;
+                    $sec = (int)round(((float)$s) / pow(10, $pow));
+                    return ($sec >= $SEC_MIN && $sec <= $SEC_MAX) ? $sec : $sec;
+                }
+
+                // 10 位：秒级时间戳
+                if ($len === 10) {
+                    $sec = (int)$s;
+                    return ($sec >= $SEC_MIN && $sec <= $SEC_MAX) ? $sec : $sec;
+                }
+
+                // 其它位数的纯数字，后面再按数值区间判断
+            } else {
+                // 非纯数字字符串：尝试 strtotime
+                $ts = strtotime($s);
+                return $ts === false ? null : $ts;
+            }
+        }
+
+        // 2) 数值：优先判断是否像秒/毫秒的时间戳
+        if (is_int($v)) {
+            // 已经是整数：当作秒（不转换），除非明显超界再处理
+            if ($v > $SEC_MAX) {
+                // 极大值按毫秒矫正
+                return (int)round($v / 1000);
+            }
+            return $v;
+        }
+
+        if (is_numeric($v)) {
+            $num = (float)$v;
+
+            // 2.1 看起来像“毫秒级时间戳”
+            if ($num >= 1e12) {
+                return (int)round($num / 1000);
+            }
+
+            // 2.2 看起来像“秒级时间戳”
+            if ($num >= $SEC_MIN && $num <= $SEC_MAX) {
+                return (int)round($num);
+            }
+
+            // 3) Excel OADate（日期序列号），常见范围 20000~100000（大约 1920~2245）
+            if ($num > 20000 && $num < 100000) {
+                // OADate -> Unix： (serial - 25569) * 86400
+                // 25569 = days between 1899-12-30 and 1970-01-01
+                $ts = (int)round(($num - 25569) * 86400);
+                return $ts >= 0 ? $ts : null;
+            }
+        }
+
+        // 4) 兜底：其它字符串尝试 strtotime
+        if (is_string($v)) {
+            $ts = strtotime($v);
+            return $ts === false ? null : $ts;
+        }
+
+        return null;
+    }
+
+
+    // 判断是否整型类型
+    protected static function isIntType(string $type): bool
+    {
+        // 常见整型：int/bigint/smallint/mediumint/tinyint
+        return (bool)preg_match('/\b(int|bigint|smallint|mediumint|tinyint)\b/i', $type);
+    }
+
+    // 判断是否“整型时间字段”：类型是 int 且 字段名/注释命中时间关键词
+    protected static function isTimeIntField(string $field, string $comment, string $dbType): bool
+    {
+        if (!self::isIntType($dbType)) return false;
+
+        // 关键词沿用你类里的 TIME_HEADER_KEYWORDS，并额外包含 *_at
+        $needles = self::TIME_HEADER_KEYWORDS;
+        $fieldL  = strtolower($field);
+        $commentL= strtolower($comment);
+
+        if (preg_match('/_at$/i', $field)) return true; // created_at/updated_at 等
+        foreach ($needles as $kw) {
+            if ($kw === '') continue;
+            if (str_contains($fieldL, strtolower($kw)) || str_contains($commentL, strtolower($kw))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
 
     /** 模型/实例/表名 -> [表名, Query] */
     protected static function makeBaseQuery(string|Model $modelOrTable): array
@@ -449,16 +636,81 @@ class Excel
     /** 解析文件路径与类型 */
     protected static function resolveFileAndType(string|\SplFileInfo $filePathOrFile): array
     {
-        $path = $filePathOrFile instanceof \SplFileInfo
-            ? ($filePathOrFile->getRealPath() ?: $filePathOrFile->getPathname())
-            : $filePathOrFile;
+        // 取真实路径
+        if ($filePathOrFile instanceof \SplFileInfo) {
+            $path = $filePathOrFile->getRealPath() ?: $filePathOrFile->getPathname();
+            $origExt = null;
 
-        if (!is_file($path)) throw new \InvalidArgumentException("文件不存在：{$path}");
+            // 优先尝试常见“原始扩展名”的方法
+            foreach (['getOriginalExtension','getClientOriginalExtension','extension','getExtension'] as $m) {
+                if (method_exists($filePathOrFile, $m)) {
+                    try { $origExt = strtolower((string)$filePathOrFile->$m()); } catch (\Throwable $e) {}
+                    if ($origExt) break;
+                }
+            }
+            // 再尝试从原始文件名中解析
+            if (!$origExt && method_exists($filePathOrFile, 'getOriginalName')) {
+                $name = (string)$filePathOrFile->getOriginalName();
+                $ext  = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+                if ($ext) $origExt = $ext;
+            }
+        } else {
+            $path = $filePathOrFile;
+            $origExt = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+        }
 
-        $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
-        if (!in_array($ext, ['csv','xlsx','ods'], true)) $ext = 'csv';
+        if (!is_file($path)) {
+            throw new \InvalidArgumentException("文件不存在：{$path}");
+        }
+
+        // 允许的扩展
+        $ext = in_array($origExt, ['csv','xlsx','ods'], true) ? $origExt : null;
+
+        // 无扩展名时按文件内容嗅探
+        if (!$ext) {
+            $ext = self::sniffSpreadsheetType($path) ?: 'csv';
+        }
+
         return [$path, $ext];
     }
+
+    protected static function sniffSpreadsheetType(string $path): ?string
+    {
+        // 读前 4 字节
+        $fp = @fopen($path, 'rb');
+        if ($fp) {
+            $head = fread($fp, 4);
+            fclose($fp);
+            // ZIP 容器（xlsx/ods）
+            if (is_string($head) && strlen($head) >= 2 && substr($head, 0, 2) === "PK") {
+                if (class_exists(\ZipArchive::class)) {
+                    $zip = new \ZipArchive();
+                    if ($zip->open($path) === true) {
+                        $isOds = false; $isXlsx = false;
+                        // ODS：mimetype 文件里就是 MIME 字符串
+                        if (($i = $zip->locateName('mimetype', \ZipArchive::FL_NOCASE)) !== false) {
+                            $data = $zip->getFromIndex($i);
+                            if (is_string($data) && str_contains($data, 'application/vnd.oasis.opendocument.spreadsheet')) {
+                                $isOds = true;
+                            }
+                        }
+                        // XLSX：通常包含 xl/ 目录或 workbook.xml
+                        if ($zip->locateName('xl/workbook.xml') !== false || $zip->locateName('xl/', \ZipArchive::FL_NOCASE) !== false) {
+                            $isXlsx = true;
+                        }
+                        $zip->close();
+                        if ($isOds)  return 'ods';
+                        if ($isXlsx) return 'xlsx';
+                        return 'xlsx'; // 不确定，默认按 xlsx
+                    }
+                }
+                return 'xlsx'; // 没有 ZipArchive 扩展，也按 xlsx 处理
+            }
+        }
+        // 非 ZIP：按文本处理为 csv
+        return 'csv';
+    }
+
 
     /** 行是否全空 */
     protected static function isRowEmpty(array $cells): bool
@@ -467,12 +719,30 @@ class Excel
         return true;
     }
 
-    /** 规范化表头 */
+    // 1) 更安全的表头规范化
     protected static function normalizeHeader(string $s): string
     {
+        // 编码兜底：尽量转成 UTF-8，防止 /u 报错
+        if (!mb_check_encoding($s, 'UTF-8')) {
+            // 先试 GBK→UTF-8（Excel 国区常见）
+            $try = @iconv('GBK', 'UTF-8//IGNORE', $s);
+            if ($try !== false) {
+                $s = $try;
+            } else {
+                // 退而求其次自动探测
+                $s = @mb_convert_encoding($s, 'UTF-8', 'auto') ?: $s;
+            }
+        }
+
         $s = trim($s);
-        $s = preg_replace('/\s+/u', '_', $s);
-        return $s;
+
+        // 用 /u（Unicode）替换空白；若失败，再用非 /u 回退，最后保证返回字符串
+        $r = @preg_replace('/\s+/u', '_', $s);
+        if ($r === null) {
+            $r = preg_replace('/\s+/', '_', $s);
+        }
+
+        return $r ?? $s;
     }
 
     /** Sheet 名称清洗（<=31 且去非法字符） */

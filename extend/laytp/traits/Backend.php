@@ -149,4 +149,11 @@ trait Backend
     {
         Excel::export($this->model::class);
     }
+
+    public function import()
+    {
+        $file = $this->request->file('laytpUploadFile');
+        $res = Excel::import($file, $this->model::class);
+        return $this->success('导入成功', $res);
+    }
 }

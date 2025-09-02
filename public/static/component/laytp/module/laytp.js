@@ -183,7 +183,7 @@ layui.define([
         } else if (obj.event === "import") {
             facade.popupDiv({
                 title: L("导入"),
-                path: facade.compatibleHtmlPath('/admin/import.html'),
+                path: facade.compatibleHtmlPath('/admin/import.html?route=' + layui.laytpTable.getToolbarBtn(obj).data('route')),
                 width: '60%',
                 height: '70%',
             });

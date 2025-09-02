@@ -32,7 +32,9 @@
         "topthink/think-filesystem": "^2.0",
         "volcengine/volc-sdk-php": "^1.0",
         "ext-json": "*",
-        "openspout/openspout": "^4.0"
+        "openspout/openspout": "^4.0",
+        "ext-iconv": "*",
+        "ext-zip": "*"
     },
     "require-dev": {
         "symfony/var-dumper": "^4.2",
