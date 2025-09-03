@@ -39,7 +39,6 @@ layui.define([
          *  options.htmlContent  要改成的html内容
          */
         setStatus:function(options){
-            console.log(options);
             const tableId = options.tableId ? options.tableId : 'laytp-table';
             const cache   = layui.table.cache[tableId] || [];
             const idx     = cache.findIndex(r => r.id === options.id);
@@ -183,7 +182,7 @@ layui.define([
         } else if (obj.event === "import") {
             facade.popupDiv({
                 title: L("导入"),
-                path: facade.compatibleHtmlPath('/admin/import.html?route=' + layui.laytpTable.getToolbarBtn(obj).data('route')),
+                path: facade.compatibleHtmlPath('/admin/import.html?route=' + layui.laytpTable.getToolbarBtn({'tableId':obj.config.id, 'event':obj.event}).data('route')),
                 width: '60%',
                 height: '70%',
             });

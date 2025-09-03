@@ -151,14 +151,18 @@
         {{L('新增')}}
     </button>
     {{# } }}
+    {{# if(facade.hasAuth("/admin.member/export")){ }}
     <button class="laytp-btn laytp-btn-normal laytp-btn-md" id="exportBtn" lay-event="export">
         <i class="layui-icon layui-icon-export"></i>
         {{L('导出')}}
     </button>
+    {{# } }}
+    {{# if(facade.hasAuth("/admin.member/import")){ }}
     <button class="laytp-btn laytp-btn-warming laytp-btn-md" id="importBtn" data-route="/admin.member/import" lay-event="import">
         <i class="fa fa-mail-reply"></i>
         {{L('导入')}}
     </button>
+    {{# } }}
     {{# if(facade.hasAuth("/admin.member/recycle")){ }}
     <button class="laytp-btn laytp-btn-success laytp-btn-md" lay-event="recycle">
         <i class="layui-icon layui-icon-delete"></i>

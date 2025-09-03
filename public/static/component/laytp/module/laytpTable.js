@@ -228,21 +228,38 @@ layui.define([
             }
         },
 
-        //顶部 toolbar 根据点击的对象，获取到点击的按钮
-        getToolbarBtn: function(obj) {
-            const tableId = obj.config.id;                   // 如 'laytp-table'
+        /**
+         * 顶部 toolbar 根据点击的对象，获取到点击的按钮
+         * @param options object
+         *  options.tableId string layui.table表格ID，默认laytp-table
+         *  options.event string 点击的按钮的lay-event
+         * @returns {*}
+         */
+        getToolbarBtn: function(options) {
+            const tableId = options.tableId ? options.tableId : 'laytp-table';
             const $root   = $('div[lay-table-id="'+ tableId +'"]');
             // 工具区或下拉面板里，和 obj.event 同名的按钮
             return $root.find(
-                '.layui-table-tool [lay-event="'+ obj.event +'"],' +
-                '.layui-table-tool-panel [lay-event="'+ obj.event +'"]'
+                '.layui-table-tool [lay-event="'+ options.event +'"],' +
+                '.layui-table-tool-panel [lay-event="'+ options.event +'"]'
             ).last();                                        // 取可见的那一个
         },
 
-        //操作列，获取点击的按钮
-        getRowToolBtn: function(obj, field = 'operation') {
-            const tableId  = obj.config.id;
-            const rowIndex = $(obj.tr).data('index');
+        /**
+         * 获取右侧工具列按钮
+         * @param options object
+         *  options.tableId string layui.table表格ID，默认laytp-table
+         *  options.id int 数据行ID id和rowIndex二选一即可
+         *  options.rowIndex int 数据行index id和rowIndex二选一即可
+         *  options.event string 点击的按钮的lay-event
+         *  options.field string 字段名，默认operation
+         * @returns {*}
+         */
+        getRowToolBtn: function(options) {
+            const tableId  = options.tableId ? options.tableId : 'laytp-table';
+            const field  = options.field ? options.field : 'operation';
+            const rowIndex = options.rowIndex ? options.rowIndex : layui.laytpTable.getRowIndex({tableId: tableId, id: options.id});
+            console.log(rowIndex);
             const $root    = $('div[lay-table-id="'+ tableId +'"]');
             const scopes   = [
                 '.layui-table-body',                           // 主体
@@ -250,10 +267,32 @@ layui.define([
                 '.layui-table-fixed-r .layui-table-body'       // 右固定
             ];
             const sel = scopes.map(s =>
-                `${s} table tbody tr[data-index="${rowIndex}"] td[data-field="${field}"] [lay-event="${obj.event}"]`
+                `${s} table tbody tr[data-index="${rowIndex}"] td[data-field="${field}"] [lay-event="${options.event}"]`
             ).join(',');
             return $root.find(sel).last();
         },
+
+        /**
+         * 通过数据行ID获取到表格的index
+         * @param options
+         *  options.tableId string layui.table表格ID，默认laytp-table
+         *  options.id int 数据行ID
+         * @returns {number}
+         */
+        getRowIndex: function(options) {
+            const tableId = options.tableId ? options.tableId : 'laytp-table';
+            const rowId = options.id;
+            var data = layui.table.cache[tableId];
+            var rowIndex = -1;
+
+            for (var i = 0; i < data.length; i++) {
+                if (data[i].id.toString() === rowId.toString()) {
+                    rowIndex = i;
+                    break;
+                }
+            }
+            return rowIndex;
+        }
     };
 
     //输出模块
