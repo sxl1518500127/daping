@@ -71,7 +71,7 @@ trait JsonReturn
     {
         $result = [
             'code' => $code,
-            'msg'  => L($msg),
+            'msg'  => $translate ? L($msg) : $msg,
             'time' => time(),
             'data' => $data ?? new \stdClass(),
         ];
@@ -146,6 +146,6 @@ trait JsonReturn
             ]);
         }
 
-        return $this->error($e->getMessage(), 1, $data);
+        return $this->error($e->getMessage(), 1, $data, false);
     }
 }
