@@ -7,6 +7,8 @@ use think\Facade;
 /**
  * Api用户服务门面
  * @package plugin\core\service
+ * @mixin CheckSign
+ *
  * @method static mixed init($token) 初始化
  * @method static mixed getError() 获取错误信息
  * @method static mixed emailRegLogin($param) 邮箱密码注册登录
