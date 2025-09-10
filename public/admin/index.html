@@ -179,6 +179,7 @@
 					context.put("pluginConf", res.data.pluginConf);
 					context.put("langVersion", res.data.langConf.version);
 					context.put("langCode", res.data.langConf.code);
+					context.put("autoCreateApiLanguagePack", res.data.langConf.autoCreateApiLanguagePack);
 
 					layui.laytpl($("#layoutTemplate").html()).render({},function(string){
 						$("#layout").html(string);

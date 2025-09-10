@@ -8,6 +8,7 @@ use app\model\admin\role\AdminRoleUser;
 use app\model\lang\LangType;
 use app\service\admin\AuthServiceFacade;
 use app\service\admin\UserServiceFacade;
+use app\service\ConfServiceFacade;
 use app\service\LangServiceFacade;
 use app\validate\admin\user\Add;
 use app\validate\admin\user\Edit;
@@ -106,7 +107,8 @@ class User extends Backend
             'langConf'  => [
                 'langTypeList' => $langList,
                 'version' => LangServiceFacade::getVersion(),
-                'code' => LangServiceFacade::getAppTagCache(1)
+                'code' => LangServiceFacade::getAppTagCache(1),
+                'autoCreateApiLanguagePack' => ConfServiceFacade::get('lang.ability.autoCreateApiLanguagePack'),
             ]
         ]);
     }
