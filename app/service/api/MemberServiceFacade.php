@@ -6,7 +6,7 @@ use think\Facade;
 
 /**
  * Api用户服务门面
- * @package plugin\core\service
+ * @package app\service\api
  * @mixin Member
  */
 class MemberServiceFacade extends Facade
