@@ -72,7 +72,7 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
                                     }
                                 }
                                 if(ltVersionBoolean){
-                                    funController.installPlugin(option.data, $(this));
+                                    funController.installPlugin(option.data);
                                 }else{
                                     facade.error(L('插件此版本依赖laytp版本为：') + option.data.lt_version + L('。 当前laytp版本为') + parent.window.ltVersion);
                                 }
@@ -196,7 +196,10 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
                 });
                 return false;
             }
-            var btnAnim = layui.button.load({elem:btnObj});
+            var btnAnim;
+            if(btnObj){
+                btnAnim = layui.button.load({elem:btnObj});
+            }
             facade.success(data.alias + L('插件正在安装中...'));
             layui.facade.ajax({
                 route:"/admin.plugins/install",
@@ -224,9 +227,9 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
                 }else if(res.code === 3){
                     facade.error(res["msg"]);
                 }
-                btnAnim.stop();
+                btnAnim && btnAnim.stop();
             }).fail(function(){
-                btnAnim.stop();
+                btnAnim && btnAnim.stop();
             });
         }
 

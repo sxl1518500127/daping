@@ -15,14 +15,15 @@ layui.define(['jquery'], function(exports) {
 	 * Button start loading
 	 * */
 	button.prototype.load = function(opt) {
+		var option = {};
 		if(facade.isString(opt)){
-			var option = {
+			option = {
 				elem: opt,
 				time: false,
 				done: function(){}
 			}
 		}else{
-			var option = {
+			option = {
 				elem: opt.elem,
 				time: opt.time ? opt.time : false,
 				done: opt.done ? opt.done : function(){}
