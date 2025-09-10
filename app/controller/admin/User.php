@@ -8,6 +8,7 @@ use app\model\admin\role\AdminRoleUser;
 use app\model\lang\LangType;
 use app\service\admin\AuthServiceFacade;
 use app\service\admin\UserServiceFacade;
+use app\service\LangServiceFacade;
 use app\validate\admin\user\Add;
 use app\validate\admin\user\Edit;
 use app\validate\admin\user\Login;
@@ -86,9 +87,7 @@ class User extends Backend
 
         $authList = AuthServiceFacade::getAuthList($userId);
         return $this->success('登录成功', [
-            'user'       => $loginUserInfo,
-            'authList'   => $authList,
-            'pluginConf' => Config::get('plugin'),
+            'user'       => $loginUserInfo
         ]);
     }
 
@@ -104,8 +103,10 @@ class User extends Backend
             'authList'   => $authList,
             'pluginConf' => Config::get('plugin'),
             'ltVersion'  => LT_VERSION,
-            'lang'   => [
-                'langTypeList' => $langList, // 可用语言包列表
+            'langConf'  => [
+                'langTypeList' => $langList,
+                'version' => LangServiceFacade::getVersion(),
+                'code' => LangServiceFacade::getAppTagCache(1)
             ]
         ]);
     }

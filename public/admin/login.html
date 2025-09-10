@@ -145,9 +145,6 @@
                             if (data.field.remember === 'on') {
                                 days = 365;
                             }
-                            context.put("user", res.data.user);
-                            context.put("authList", res.data.authList);
-                            context.put("pluginConf", res.data.pluginConf);
                             facade.setCookie(tokenCookieKey, res['data']['user']['token'], days);
                             context.put("tokenCookieKey",tokenCookieKey);
                             context.put("tokenKey",tokenKey);
