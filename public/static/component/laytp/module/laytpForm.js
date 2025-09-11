@@ -1983,8 +1983,7 @@ layui.define([
             }
             if (facade.hasAuth(url)) {
                 return '' +
-                    '<div class="layui-input-inline">' +
-                    '   <div class="layui-input-inline layui-table-input-inline">' +
+                    '   <div class="layui-table-input-inline">' +
                     '       <input type="text" class="layui-input layui-table-input" autocomplete="off" ' +
                     'style="height:28px;" id="layui-table-input_' + d.id + '" value="' + d[field] + '" ' +
                     'data-id="' + d.id + '" ' +
@@ -1992,8 +1991,7 @@ layui.define([
                     'data-field="' + field + '" ' +
                     'data-callback="' + callback + '" ' +
                     'data-url="' + url + '" />' +
-                    '   </div>' +
-                    '</div>';
+                    '   </div>';
             } else {
                 return d[field];
             }
