@@ -171,7 +171,7 @@ layui.define([
             if(!url.startsWith('http://') && !url.startsWith('https://')){
                 url = 'http://' + url;
             }
-            return '<a href="'+url+'" target="_blank" title="'+url+'">' + value + '</a>';
+            return '<a href="'+url+'" target="_blank" title="'+url+'" class="layui-table-link">' + value + '</a>';
         },
     };
 
