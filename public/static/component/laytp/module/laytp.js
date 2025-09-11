@@ -161,6 +161,18 @@ layui.define([
             }
             return html;
         },
+        link: function(value, schema = ''){
+            var url = '';
+            if(schema){
+                url = schema + '://' + value;
+            }else{
+                url = value;
+            }
+            if(!url.startsWith('http://') && !url.startsWith('https://')){
+                url = 'http://' + url;
+            }
+            return '<a href="'+url+'" target="_blank" title="'+url+'">' + value + '</a>';
+        },
     };
 
     /**
