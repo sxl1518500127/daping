@@ -14,7 +14,7 @@
 		"async": true
 	},
 	"tab": {
-		"enable": true,
+		"enable": false,
 		"keepState": true,
 		"session": true,
 		"preload": false,
