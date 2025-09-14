@@ -27,10 +27,10 @@
 	},
 	"theme": {
 		"defaultColor": "2",
-		"defaultMenu": "light-theme",
+		"defaultMenu": "dark-theme",
 		"defaultHeader": "light-theme",
 		"allowCustom": true,
-		"banner": true
+		"banner": false
 	},
 	"colors": [
 		{
