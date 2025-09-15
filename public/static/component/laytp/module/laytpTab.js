@@ -126,16 +126,27 @@ layui.define(['jquery', 'element'], function(exports) {
 		});
 	};
 
-	laytpTab.prototype.positionTab = function(item= null) {
+	laytpTab.prototype.setIframeSrc = function(id) {
+		var authList = localStorage.getItem('authList');
+		if(authList){
+			var authListArr = JSON.parse(authList);
+			authListArr.forEach(function(item){
+				if(item.id == id){
+					var src = $("#" + id).attr("src");
+					if(!src){
+						$("#" + id).attr("src", item.href);
+					}
+
+				}
+			});
+		}
+	};
+
+	laytpTab.prototype.positionTab = function(id) {
+		// 这个位置设置iframe的src属性，点击菜单就设置iframe的src属性
+		layui.laytpTab.setIframeSrc(id);
 		var $tabTitle = $('.layui-tab[lay-filter=' + this.option.elem + ']  .layui-tab-title');
 		var autoLeft = 0;
-		// 这个位置设置iframe的src属性，点击菜单就设置iframe的src属性
-		if(item){
-			var src = $('#'+item.id).attr('src');
-			if(!src){
-				$('#'+item.id).attr('src', item.href);
-			}
-		}
 		$tabTitle.children("li").each(function() {
 			if ($(this).hasClass('layui-this')) {
 				return false;
@@ -444,7 +455,6 @@ layui.define(['jquery', 'element'], function(exports) {
 
 
 	function tabDelete(elem, id, callback, option) {
-
 		//根据 elem id 来删除指定的 layui title li
 		var tabTitle = $(".layui-tab[lay-filter='" + elem + "']").find(".layui-tab-title");
 
@@ -476,6 +486,7 @@ layui.define(['jquery', 'element'], function(exports) {
 			currId = prevNode.attr("lay-id");
 			$("#" + elem + " [id='" + currId + "']").parent().addClass("layui-show");
 		}
+		layui.laytpTab.setIframeSrc(currId);
 		callback(currId);
 		tabData = JSON.parse(sessionStorage.getItem(elem + "-laytp-tab-data"));
 		tabDataCurrent = sessionStorage.getItem(elem + "-laytp-tab-data-current");

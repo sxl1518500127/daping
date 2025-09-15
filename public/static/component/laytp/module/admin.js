@@ -202,17 +202,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 								bodyTab.refresh(false);
 							}
 						}
-						var authList = localStorage.getItem('authList');
-						if(authList){
-							var authListArr = JSON.parse(authList);
-							authListArr.forEach(function(item){
-								if(item.id == id){
-									bodyTab.positionTab(item);
-								}
-							});
-						}else{
-							bodyTab.positionTab();
-						}
+						bodyTab.positionTab(id);
 						sideMenu.selectItem(id);
 					})
 
