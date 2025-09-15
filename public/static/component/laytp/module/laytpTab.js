@@ -130,7 +130,12 @@ layui.define(['jquery', 'element'], function(exports) {
 		var $tabTitle = $('.layui-tab[lay-filter=' + this.option.elem + ']  .layui-tab-title');
 		var autoLeft = 0;
 		// 这个位置设置iframe的src属性，点击菜单就设置iframe的src属性
-		$('#'+item.id).attr('src', item.href);
+		if(item){
+			var src = $('#'+item.id).attr('src');
+			if(!src){
+				$('#'+item.id).attr('src', item.href);
+			}
+		}
 		$tabTitle.children("li").each(function() {
 			if ($(this).hasClass('layui-this')) {
 				return false;
