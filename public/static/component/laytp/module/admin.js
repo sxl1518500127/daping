@@ -134,7 +134,12 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 					},
 					done: function () {
 						sideMenu.isCollapse = param.menu.collapse;
-						sideMenu.selectItem(param.menu.select);
+						var currentItem = sessionStorage.getItem("content-laytp-tab-data-current");
+						if(currentItem){
+							sideMenu.selectItem(currentItem);
+						}else{
+							sideMenu.selectItem(param.menu.select);
+						}
 						laytpAdmin.collapse(param);
 						facade.batchGenerateLang();
 					}
