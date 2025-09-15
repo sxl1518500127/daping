@@ -57,7 +57,7 @@ class Lang extends Api
      */
     /*@formatter:on*/
     public function getLangCode(){
-        return $this->success('数据获取成功', LangServiceFacade::getAppTagCache(1));
+        return $this->success('数据获取成功', LangServiceFacade::getAppTagCache(3));
     }
 
     /*@formatter:off*/
