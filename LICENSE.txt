@@ -1,1 +1,5 @@
-Laytp遵循Apache2开源协议发布，并提供免费使用。
+LayTp Framework - Non-Commercial Use License (Apache 2.0)
+
+For commercial use, you must purchase a commercial license.
+Contact: 523723269@qq.com
+Website: https://www.laytp.com
