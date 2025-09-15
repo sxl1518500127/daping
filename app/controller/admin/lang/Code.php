@@ -213,7 +213,7 @@ class Code extends Backend
 
     //批量生成语言包接口
     public function batchGenerateLang(){
-        $langAbility = ConfServiceFacade::get('lang.ability.autoCreateApiLanguagePack');
+        $langAbility = ConfServiceFacade::get('lang.ability.autoCreateLanguagePack');
         if($langAbility == 1){
             $params = $this->request->param();
             if(!isset($params['langKeyCodeArr'])){

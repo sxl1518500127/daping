@@ -75,7 +75,7 @@ class Lang extends Api
      */
     /*@formatter:on*/
     public function batchGenerateLang(){
-        $langAbility = ConfServiceFacade::get('lang.ability.autoCreateApiLanguagePack');
+        $langAbility = ConfServiceFacade::get('lang.ability.autoCreateLanguagePack');
         if($langAbility == 1){
             $params = $this->request->param();
             if(!isset($params['langKeyCodeArr'])){

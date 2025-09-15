@@ -121,7 +121,7 @@ class User extends Backend
                 'langTypeList' => $langList,
                 'version' => LangServiceFacade::getVersion(),
                 'code' => LangServiceFacade::getAppTagCache(1),
-                'autoCreateApiLanguagePack' => ConfServiceFacade::get('lang.ability.autoCreateApiLanguagePack'),
+                'autoCreateLanguagePack' => ConfServiceFacade::get('lang.ability.autoCreateLanguagePack'),
             ]
         ]);
     }

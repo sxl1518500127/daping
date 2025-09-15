@@ -175,7 +175,7 @@ class Lang
      */
     public function batchGenerate($params, $appTag = 1): bool
     {
-        $langAbility = ConfServiceFacade::get('lang.ability.autoCreateApiLanguagePack');
+        $langAbility = ConfServiceFacade::get('lang.ability.autoCreateLanguagePack');
         if($langAbility != 1){
             return $this->setError('自动生成语言包已关闭');
         }

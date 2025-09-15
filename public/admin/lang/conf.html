@@ -34,23 +34,23 @@
             <tbody>
             <tr>
                 <td style="text-align:right;margin-top: 0px;vertical-align: top;">
-                    <div style="margin-top: 10px;">{{L('自动生成接口语言包')}}</div>
+                    <div style="margin-top: 10px;">{{L('自动生成语言包')}}</div>
                 </td>
                 <td>
                     <div style="width: 100%">
                         <!-- 隐藏域设置开关未选中时需要传递的参数值 -->
-                        <input type="hidden" name="autoCreateApiLanguagePack" value="2"/>
-                        <input type="checkbox" name="autoCreateApiLanguagePack" lay-skin="switch"
+                        <input type="hidden" name="autoCreateLanguagePack" value="2"/>
+                        <input type="checkbox" name="autoCreateLanguagePack" lay-skin="switch"
                                lay-text="{{L('打开')}}|{{L('关闭')}}"
-                               value="1" {{# if(d.autoCreateApiLanguagePack == 1){ }}checked="checked"{{# } }}
+                               value="1" {{# if(d.autoCreateLanguagePack == 1){ }}checked="checked"{{# } }}
                         />
-                        <input type="hidden" name="form_type[autoCreateApiLanguagePack]" value="switch" />
+                        <input type="hidden" name="form_type[autoCreateLanguagePack]" value="switch" />
                     </div>
-                    <div class="layui-form-mid layui-text-em">{{L('自动生成接口语言包，默认关闭，打开开关前，请先进行翻译配置')}}</div>
+                    <div class="layui-form-mid layui-text-em">{{L('自动生成语言包，默认关闭，打开开关前，请先进行翻译配置')}}</div>
                 </td>
                 <td style="text-align:left;margin-top: 0px;vertical-align: top;">
                     <div class="conf-des layui-word-aux">
-                        <code title="{{=d.group}}.autoCreateApiLanguagePack">{{=d.group}}.autoCreateApiLanguagePack</code>
+                        <code title="{{=d.group}}.autoCreateLanguagePack">{{=d.group}}.autoCreateLanguagePack</code>
                     </div>
                 </td>
             </tr>

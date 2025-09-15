@@ -131,8 +131,8 @@ layui.define([
         },
         // 批量生成语言包
         batchGenerateLang: function (keys) {
-            const autoCreateApiLanguagePack = layui.context.get('autoCreateApiLanguagePack');
-            if(autoCreateApiLanguagePack === 1){
+            const autoCreateLanguagePack = layui.context.get('autoCreateLanguagePack');
+            if(autoCreateLanguagePack === 1){
                 if(langKeyCodeArr.length > 0){
                     layui.facade.ajax({
                         route: "lang.code/batchGenerateLang",
@@ -179,20 +179,20 @@ layui.define([
 
     // 扩充语言包函数，提供给模板和JS调用语言包
     window.L = function(langKeyCode){
-        const autoCreateApiLanguagePack = layui.context.get('autoCreateApiLanguagePack');
+        const autoCreateLanguagePack = layui.context.get('autoCreateLanguagePack');
         const langCodeObj = layui.laytpLang.getLangCode();
         const langType = layui.laytpLang.getLangType();
         if(langCodeObj.hasOwnProperty(langType)){
             if(langCodeObj[langType].hasOwnProperty(langKeyCode)){
                 return langCodeObj[langType][langKeyCode];
             }else{
-                if(langKeyCodeArr.indexOf(langKeyCode) === -1 && autoCreateApiLanguagePack === 1){
+                if(langKeyCodeArr.indexOf(langKeyCode) === -1 && autoCreateLanguagePack === 1){
                     langKeyCodeArr.push(langKeyCode);
                 }
                 return langKeyCode;
             }
         }else{
-            if(langKeyCodeArr.indexOf(langKeyCode) === -1 && autoCreateApiLanguagePack === 1){
+            if(langKeyCodeArr.indexOf(langKeyCode) === -1 && autoCreateLanguagePack === 1){
                 langKeyCodeArr.push(langKeyCode);
             }
             return langKeyCode;
