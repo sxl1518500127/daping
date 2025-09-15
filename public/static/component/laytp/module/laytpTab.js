@@ -126,9 +126,11 @@ layui.define(['jquery', 'element'], function(exports) {
 		});
 	};
 
-	laytpTab.prototype.positionTab = function() {
+	laytpTab.prototype.positionTab = function(item= null) {
 		var $tabTitle = $('.layui-tab[lay-filter=' + this.option.elem + ']  .layui-tab-title');
 		var autoLeft = 0;
+		// 这个位置设置iframe的src属性，点击菜单就设置iframe的src属性
+		$('#'+item.id).attr('src', item.href);
 		$tabTitle.children("li").each(function() {
 			if ($(this).hasClass('layui-this')) {
 				return false;
@@ -531,9 +533,10 @@ layui.define(['jquery', 'element'], function(exports) {
 					'" frameborder="no" border="0" marginwidth="0" marginheight="0" style="width: 100%;height: 100%;"></iframe></div>'
 			} else {
 				// 处 理 显 示 内 容 优化，这里不要处理了，白白的加载很多看不到的页面
-				// content += '<div class="layui-tab-item"><iframe id="' + item.id + '" data-frameid="' + item.id + '"  src="' +
-				// 	item.url +
-				// 	'" frameborder="no" border="0" marginwidth="0" marginheight="0" style="width: 100%;height: 100%;"></iframe></div>'
+				content += '<div class="layui-tab-item"><iframe id="' + item.id + '" data-frameid="' + item.id + '"  src="' +
+					// 这个位置不要给iframe设置src的值，否则刷新页面就会加载没有打开的tab
+					// item.url +
+					'" frameborder="no" border="0" marginwidth="0" marginheight="0" style="width: 100%;height: 100%;"></iframe></div>'
 			}
 			index++;
 		});
