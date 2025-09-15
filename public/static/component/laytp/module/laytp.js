@@ -478,7 +478,7 @@ layui.define([
          */
         openTabMenu: function () {
             $(document).off("click", ".openTabMenu").on("click", ".openTabMenu", function () {
-                if (parent.config.tab.muiltTab) {
+                if (parent.config.tab.multiTab) {
                     parent.bodyTab.addTabOnly({
                         id: $(this).data("id"),
                         title: $(this).data("title"),

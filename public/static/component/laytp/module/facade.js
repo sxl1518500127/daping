@@ -777,7 +777,7 @@ layui.define([
          * }
          */
         openTabMenu: function (options) {
-            if (parent.config.tab.muiltTab) {
+            if (parent.config.tab.multiTab) {
                 parent.bodyTab.addTabOnly({
                     id: options.id,
                     title: options.title,

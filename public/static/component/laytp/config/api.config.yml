@@ -24,7 +24,7 @@ menu:
 ## 视图内容配置
 tab:
   ## 是否开启多选项卡
-  muiltTab: true
+  multiTab: true
   ## 保持视图状态
   keepState: false
   ## 开启选项卡记忆

@@ -165,7 +165,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 					refresh();
 				})
 
-				if (isMuiltTab(param) === "true" || isMuiltTab(param) === true) {
+				if (isMultiTab(param) === "true" || isMultiTab(param) === true) {
 					bodyTab = laytpTab.render({
 						elem: 'content',
 						roll: true,
@@ -187,10 +187,10 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 						}],
 						success: function (id) {
 							if (param.tab.session) {
-								setTimeout(function () {
-									sideMenu.selectItem(id);
-									bodyTab.positionTab();
-								}, 500)
+								// setTimeout(function () {
+								// 	sideMenu.selectItem(id);
+								// 	bodyTab.positionTab();
+								// }, 500)
 							}
 						}
 					});
@@ -289,12 +289,12 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 					}
 				}
 
-				let muiltTab = localStorage.getItem("muilt-tab");
-				if (muiltTab === null || muiltTab === "null") {
-					muiltTab = option.tab.enable;
+				let multiTab = localStorage.getItem("multi-tab");
+				if (multiTab === null || multiTab === "null") {
+					multiTab = option.tab.multiTab;
 				} else {
 					if (option.theme.allowCustom === false) {
-						muiltTab = option.tab.enable;
+						multiTab = option.tab.multiTab;
 					}
 				}
 
@@ -316,7 +316,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 					}
 				}
 
-				localStorage.setItem("muilt-tab", muiltTab);
+				localStorage.setItem("multi-tab", multiTab);
 				localStorage.setItem("theme-banner", banner);
 				localStorage.setItem("theme-menu", menu);
 				localStorage.setItem("theme-header", header);
@@ -395,7 +395,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 			}
 
 			this.addTab = function (id, title, url) {
-				if (isMuiltTab(config) === "true" || isMuiltTab(config) === true) {
+				if (isMultiTab(config) === "true" || isMultiTab(config) === true) {
 					bodyTab.addTabOnly({
 						id: id,
 						title: title,
@@ -407,7 +407,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 			}
 
 			this.closeTab = function (id) {
-				if (isMuiltTab(config) === "true" || isMuiltTab(config) === true) {
+				if (isMultiTab(config) === "true" || isMultiTab(config) === true) {
 					laytpTab.delTabByElem('content', id, function (currentId) {
 						sideMenu.selectItem(currentId);
 					});
@@ -415,7 +415,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 			}
 
 			this.closeCurrentTab = function () {
-				if (isMuiltTab(config) === "true" || isMuiltTab(config) === true) {
+				if (isMultiTab(config) === "true" || isMultiTab(config) === true) {
 					laytpTab.delCurrentTabByElem('content', function (id) {
 						sideMenu.selectItem(id);
 					});
@@ -423,7 +423,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 			}
 
 			this.closeOtherTab = function () {
-				if (isMuiltTab(config) === "true" || isMuiltTab(config) === true) {
+				if (isMultiTab(config) === "true" || isMultiTab(config) === true) {
 					laytpTab.delOtherTabByElem('content', function (id) {
 						sideMenu.selectItem(id);
 					});
@@ -431,7 +431,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 			}
 
 			this.closeAllTab = function () {
-				if (isMuiltTab(config) === "true" || isMuiltTab(config) === true) {
+				if (isMultiTab(config) === "true" || isMultiTab(config) === true) {
 					laytpTab.delAllTabByElem('content', function (id) {
 						sideMenu.selectItem(id);
 					});
@@ -443,14 +443,14 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 			}
 
 			this.changeIframe = function (id, title, url) {
-				if (isMuiltTab(config) !== "true" && isMuiltTab(config) !== true) {
+				if (isMultiTab(config) !== "true" && isMultiTab(config) !== true) {
 					sideMenu.selectItem(id);
 					bodyFrame.changePage(url, true);
 				}
 			}
 
 			this.jump = function (id, title, url) {
-				if (isMuiltTab(config) === "true" || isMuiltTab(config) === true) {
+				if (isMultiTab(config) === "true" || isMultiTab(config) === true) {
 					laytpAdmin.addTab(id, title, url)
 				} else {
 					laytpAdmin.changeIframe(id, title, url)
@@ -477,7 +477,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 			refreshA.addClass("layui-anim-rotate");
 			refreshA.addClass("layui-anim-loop");
 			refreshA.addClass("layui-icon-loading");
-			if (isMuiltTab(config) === "true" || isMuiltTab(config) === true) bodyTab.refresh(true);
+			if (isMultiTab(config) === "true" || isMultiTab(config) === true) bodyTab.refresh(true);
 			else bodyFrame.refresh(true);
 			setTimeout(function() {
 				refreshA.addClass("layui-icon-refresh-1");
@@ -728,7 +728,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 		});
 
 		body.on("click", '[user-menu-id]', function() {
-			if (isMuiltTab(config) === "true" || isMuiltTab(config) === true) {
+			if (isMultiTab(config) === "true" || isMultiTab(config) === true) {
 				bodyTab.addTabOnly({
 					id: $(this).attr("user-menu-id"),
 					title: $(this).attr("user-menu-title"),
@@ -795,7 +795,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 				'<div class="layui-form-item"><div class="layui-input-inline"><input type="checkbox" name="control" lay-filter="control" lay-skin="switch" lay-text="开|关"></div><span class="set-text">菜单</span></div>';
 
 			moreItem +=
-				'<div class="layui-form-item"><div class="layui-input-inline"><input type="checkbox" name="muilt-tab" lay-filter="muilt-tab" lay-skin="switch" lay-text="开|关"></div><span class="set-text">视图</span></div>';
+				'<div class="layui-form-item"><div class="layui-input-inline"><input type="checkbox" name="multi-tab" lay-filter="multi-tab" lay-skin="switch" lay-text="开|关"></div><span class="set-text">视图</span></div>';
 
 			moreItem +=
 				'<div class="layui-form-item"><div class="layui-input-inline"><input type="checkbox" name="banner" lay-filter="banner" lay-skin="switch" lay-text="开|关"></div><span class="set-text">通栏</span></div>';
@@ -862,8 +862,8 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 						window.location.reload();
 					})
 
-					form.on('switch(muilt-tab)', function(data) {
-						localStorage.setItem("muilt-tab", this.checked);
+					form.on('switch(multi-tab)', function(data) {
+						localStorage.setItem("multi-tab", this.checked);
 						window.location.reload();
 					})
 
@@ -894,10 +894,10 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 						$('input[name="control"]').removeAttr('checked')
 					}
 
-					if (localStorage.getItem('muilt-tab') === 'true') {
-						$('input[name="muilt-tab"]').attr('checked', 'checked')
+					if (localStorage.getItem('multi-tab') === 'true') {
+						$('input[name="multi-tab"]').attr('checked', 'checked')
 					} else {
-						$('input[name="muilt-tab"]').removeAttr('checked')
+						$('input[name="multi-tab"]').removeAttr('checked')
 					}
 
 					if (localStorage.getItem('auto-head') === 'true') {
@@ -1016,10 +1016,10 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 			}
 		}
 
-		function isMuiltTab(option) {
+		function isMultiTab(option) {
 			if (option.theme.allowCustom) {
-				if (localStorage.getItem("muilt-tab") != null) {
-					return localStorage.getItem("muilt-tab")
+				if (localStorage.getItem("multi-tab") != null) {
+					return localStorage.getItem("multi-tab")
 				} else {
 					return option.tab.enable
 				}
