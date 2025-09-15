@@ -18,7 +18,7 @@ namespace laytp\traits;
 use laytp\library\CommonFun;
 use laytp\library\Excel;
 use think\facade\Config;
-use think\facade\Db;
+use app\helper\Db;
 
 trait Backend
 {

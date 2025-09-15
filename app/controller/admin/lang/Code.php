@@ -22,7 +22,7 @@ use app\service\LangServiceFacade;
 use app\service\TranslateServiceFacade;
 use laytp\controller\Backend;
 use think\facade\Config;
-use think\facade\Db;
+use app\helper\Db;
 
 /**
  * 语言详情

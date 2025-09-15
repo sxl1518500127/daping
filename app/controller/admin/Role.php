@@ -21,7 +21,7 @@ use app\model\admin\role\AdminRoleUser;
 use laytp\controller\Backend;
 use laytp\library\CommonFun;
 use think\facade\Config;
-use think\facade\Db;
+use app\helper\Db;
 use think\facade\Request;
 use think\response\Json;
 

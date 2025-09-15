@@ -16,7 +16,7 @@
 namespace laytp\library\token\driver;
 
 use laytp\library\token\Driver;
-use think\facade\Db;
+use app\helper\Db;
 
 /**
  * Token操作类

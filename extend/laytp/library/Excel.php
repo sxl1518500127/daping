@@ -19,7 +19,7 @@ declare(strict_types=1);
 namespace laytp\library;
 
 use think\Model;
-use think\facade\Db;
+use app\helper\Db;
 use think\db\Query;
 
 // ===== OpenSpout v4.31.0 =====
