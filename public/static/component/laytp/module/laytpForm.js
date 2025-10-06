@@ -1360,6 +1360,7 @@ layui.define([
                 $('#' + obj.attr('id')).css('width','292px');
             }
             $('#' + obj.attr('id')).attr('autocomplete','off');
+            $('#' + obj.attr('id')).attr('readonly','readonly');
             layui.laydate.render({
                 elem: '#' + obj.attr('id') //指定元素
                 , type: type
