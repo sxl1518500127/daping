@@ -31,6 +31,29 @@ class Common extends Backend
     protected $noNeedLogin = ['getLoginNeedCaptchaConf'];
 
     /**
+     * 获取静态资源版本号
+     *  静态资源版本号三个地方需要一致，这个前提条件很重要
+     *      /public/admin/index.html localStorage.setItem("version","4.0.0.Release");//静态资源版本号
+     *      /public/admin/login.html localStorage.setItem("version","4.0.0.Release");//静态资源版本号
+     *      /app/controller/admin/Common.php getStaticVersion方法返回的version值
+     *  本接口的作用：
+     *      程序员修改了js文件，css文件时，需要修改静态资源版本号，否则浏览器会缓存旧文件
+     *      哪怕三处地方都修改了，前端用户生效最新的静态资源的前提是，需要刷新整个页面
+     *      对于正在使用后台的用户，在没有刷新整个页面时，不会获取最新的静态资源
+     *      为了能让正在使用后台的用户能及时刷新页面运行最新的静态资源代码，这里提供获取静态资源版本号的接口
+     *      前端代码什么时机会请求此接口：
+     *          - 一开始想的是，前端循环请求此接口，发现与本地版本号不一致就弹窗刷新，但是循环请求此接口会影响开发体验，因为循环请求接口在F12的调试工具里面会不断展示AJAX请求
+     *          - 优化解决方案：
+     *              - facade.ajax函数执行完成会请求此接口，实际请求方法，facade.getStaticVersion()
+     *              - 数据表格渲染完成，会请求此接口
+     * @return bool|string|\think\response\Json
+     */
+    public function getStaticVersion()
+    {
+        return $this->success('获取成功', ['version' => '4.0.0.Release']);
+    }
+
+    /**
      * 获取登录后台是否需要验证码的配置
      * 这个接口是后台登录界面使用的，给这个接口独立的访问权限，无需登录，无需鉴权
      */

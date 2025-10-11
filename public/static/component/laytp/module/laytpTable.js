@@ -30,6 +30,7 @@ layui.define([
                 $('.layui-table-fixed-r').css('right', '-1px');
             }, 100);
             facade.batchGenerateLang();
+            facade.getStaticVersion();
         },
 
         /**

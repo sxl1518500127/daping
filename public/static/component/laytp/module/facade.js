@@ -359,6 +359,31 @@ layui.define([
             layui.context.put("ajaxHeaders", ajaxHeaders);
         },
 
+        getStaticVersion: function () {
+            $.ajax({
+                timeout: 30000,
+                headers: layui.context.get("ajaxHeaders"),
+                xhrFields: { withCredentials: false },
+                url: facade.url("/admin.common/getStaticVersion"),
+                async: true,
+                type: "GET",
+                contentType: "application/json",
+                dataType: "json"
+            }).done(function(ajaxReturn){
+                if(ajaxReturn.code === 0) {
+                    //async: true是冗余设置的，定义ajax使用异步请求
+                    //单个ajax的同步请求也会造成页面卡顿
+                    //循环请求更加需要设置成异步请求
+                    let localVersion = localStorage.getItem("version");
+                    if (localVersion !== ajaxReturn.data.version) {
+                        top.facade.alert(L('系统更新，请点击确定，刷新页面进行更新'), L('系统更新'), function () {
+                            top.location.reload();
+                        });
+                    }
+                }
+            });
+        },
+
         /**
          * ajax封装
          * @param options
@@ -456,6 +481,7 @@ layui.define([
                     if(options.btnAnim){
                         options.btnAnim.stop();
                     }
+                    facade.getStaticVersion();
                 },
                 error: function (xhr) {
                     if (options.exceptionAlert) {
@@ -472,6 +498,7 @@ layui.define([
                     if(options.btnAnim){
                         options.btnAnim.stop();
                     }
+                    facade.getStaticVersion();
                 },
                 xhr: function () {
                     const xhr = $.ajaxSettings.xhr();
