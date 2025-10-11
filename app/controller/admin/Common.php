@@ -50,7 +50,7 @@ class Common extends Backend
      */
     public function getStaticVersion()
     {
-        return $this->success('获取成功', ['version' => '4.0.0.Release']);
+        return $this->success('获取成功', ['version' => ConfServiceFacade::get('system.basic.adminStaticVersion', '4.0.0.Release')]);
     }
 
     /**
