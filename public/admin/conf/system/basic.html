@@ -101,7 +101,7 @@
             </td>
             <td>
                 <input autocomplete="off" type="text" name="adminStaticVersion" id="adminStaticVersion" value="{{# if(d.adminStaticVersion == '' || typeof d.adminStaticVersion == 'undefined'){ }}4.0.0.Release{{# }else{ }}{{=d.adminStaticVersion}}{{# } }}" placeholder="{{L('请输入后台静态资源版本号')}}" class="layui-input" >
-                <input type="hidden" name="form_type[signKey]" value="input" />
+                <input type="hidden" name="form_type[adminStaticVersion]" value="input" />
             </td>
             <td>
                 <div class="conf-des layui-form-mid layui-word-aux">
