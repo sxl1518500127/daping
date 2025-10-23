@@ -19,15 +19,21 @@
             localStorage.setItem("staticDomain","");// 请求静态资源的域名
             if(localStorage.getItem("staticDomain")){
                 document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/laytp/css/laytp.css?v="+localStorage.getItem("version")+"'>");
+                document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/admin/css/load.css?v="+localStorage.getItem("version")+"'>");
                 document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/admin/css/other/login.css?v="+localStorage.getItem("version")+"'>");
            }else{
                 document.write("<link rel='stylesheet' href='/static/component/laytp/css/laytp.css?v="+localStorage.getItem("version")+"'>");
+                document.write("<link rel='stylesheet' href='/static/admin/css/load.css?v="+localStorage.getItem("version")+"'>");
                 document.write("<link rel='stylesheet' href='/static/admin/css/other/login.css?v="+localStorage.getItem("version")+"'>");
            }
 		</script>
 	</head>
     <!-- 代 码 结 构 -->
-	<body style="background-size: cover;display:none;">
+	<body style="background-size: cover;">
+		<!-- 加 载 动 画-->
+		<div class="loader-main">
+			<div class="loader"></div>
+		</div>
 		<form class="layui-form" lay-filter="layui-form" action="javascript:void(0);">
 			<div class="layui-form-item">
 				<img class="logo" />
@@ -120,7 +126,10 @@
                     }
                 }
                 // 背景图，验证码都是使用js动态加载的，因此需要先隐藏整个body层，然后执行加载背景图和验证码，然后显示body层，如果不这么做，页面加载时会闪烁
-                $('body').show();
+                // $('body').show();
+				setTimeout(function () {
+					$(".loader-main").fadeOut(200);
+				}, 500);
             });
 
             //点击验证码图片，获取新的验证码图片地址
