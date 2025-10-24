@@ -14,6 +14,7 @@ if(localStorage.getItem("staticDomain")){
 }
 
 layui.config({
+    timeout: 10000, // 超时设置，如果网速很慢，会加载不完整所有的js模块而超时，这里设置一个比较长的时间让浏览器等待加载完成
     dir: dir, // 此值影响layui.addcss方法
     base: base, //设定扩展的Layui模块的所在目录，一般用于外部模块扩展
     version: localStorage.getItem("version") //js和css文件统一版本号
