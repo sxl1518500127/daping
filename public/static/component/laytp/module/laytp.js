@@ -365,13 +365,31 @@ layui.define([
                 data: { ids: ids }
             });
         } else if (obj.event === "refresh") {
-            if (typeof funController !== "undefined") {
-                funController.tableRender(layui.form.val("layui-form"), $(".layui-laypage-em").next().html());
+            if(isTreeTable){
+                layui.table.reloadData(obj.config.id);
+            }else{
+                layui.table.reloadData(obj.config.id, {
+                    page: {
+                        curr: $(".layui-laypage-em").next().html() || 1 // ✅ 保留当前页
+                    }
+                });
             }
+            // if (typeof funController !== "undefined") {
+            //     funController.tableRender(layui.form.val("layui-form"), $(".layui-laypage-em").next().html());
+            // }
         } else if (obj.event === "recycle-refresh") {
-            if (typeof funRecycleController !== "undefined") {
-                funRecycleController.tableRender(layui.form.val("layui-form"), $(".layui-laypage-em").next().html());
+            if(isTreeTable){
+                layui.table.reloadData(obj.config.id);
+            }else{
+                layui.table.reloadData(obj.config.id, {
+                    page: {
+                        curr: $(".layui-laypage-em").next().html() || 1 // ✅ 保留当前页
+                    }
+                });
             }
+            // if (typeof funRecycleController !== "undefined") {
+            //     funRecycleController.tableRender(layui.form.val("layui-form"), $(".layui-laypage-em").next().html());
+            // }
         }
 
         // 返回窗口句柄

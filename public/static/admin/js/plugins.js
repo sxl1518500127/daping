@@ -28,7 +28,7 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
                 , method: "GET"
                 , cellMinWidth: 80
                 , skin: 'line'
-                , loading: false
+                , loading: true
                 , page: layui.laytpTable.pageFormatShow(page)
                 , parseData: function (res) { //res 即为原始返回的数据
                     layui.laytpTable.setLimit('/admin/plugins/', res.data.per_page);
