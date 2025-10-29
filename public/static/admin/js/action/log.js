@@ -39,6 +39,7 @@ layui.use(["laytp"], function () {
                 , cols: [[
                     {type:'checkbox',fixed:'left'}
                     ,{field:'id',title:'ID',align:'center',width:80,fixed:'left'}
+                    ,{field:'request_id',title:'唯一请求ID',align:'center'}
                     ,{field:'admin_id',title:L('操作者'),align:'center',templet:'<div>{{# if(d.adminUser){ }}{{d.adminUser.nickname}}{{# }else{ }}-{{# } }}</div>'}
                     ,{field:'rule',title:L('路由规则'),align:'center',templet:function(d){
                             return layui.laytpl('{{=d.rule}}').render({rule:d.rule});

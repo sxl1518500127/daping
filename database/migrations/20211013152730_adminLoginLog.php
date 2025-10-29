@@ -31,6 +31,7 @@ class AdminLoginLog extends Migrator
         }
 
         $table
+            ->addColumn('request_id', 'string', ['limit' => 255, 'default' => '', 'comment' => '唯一请求ID'])
             ->addColumn('login_status', 'boolean', ['limit' => 4, 'default' => '0', 'comment' => '登录状态.1=成功,2=失败'])
             ->addColumn('admin_id', 'integer', ['limit' => 11, 'default' => '0', 'comment' => '登录者'])
             ->addColumn('request_body', 'text', ['comment' => 'body参数'])

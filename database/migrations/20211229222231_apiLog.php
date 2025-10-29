@@ -31,6 +31,7 @@ class ApiLog extends Migrator
         }
 
         $table
+            ->addColumn('request_id', 'string', ['limit' => 255, 'default' => '', 'comment' => '唯一请求ID'])
             ->addColumn('rule', 'string', ['limit' => 255, 'default' => '', 'comment' => '路由规则'])
             ->addColumn('request_body', 'text', ['limit' => '4294967295','comment' => 'body参数'])
             ->addColumn('request_header', 'text', ['limit' => '4294967295','comment' => 'header参数'])

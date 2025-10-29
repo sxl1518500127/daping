@@ -20,6 +20,7 @@ namespace laytp\traits;
 
 use app\model\admin\action\AdminActionLog;
 use app\model\api\ApiLog;
+use laytp\library\Random;
 
 /**
  * 所有接口success和error返回数据格式定义
@@ -54,6 +55,7 @@ trait JsonReturn
         //记录Api请求日志
         if (str_starts_with(request()->pathinfo(), 'api.')) {
             ApiLog::create([
+                'request_id'     => Random::uuid(),
                 'rule'           => request()->url(),
                 'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
                 'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
@@ -96,6 +98,7 @@ trait JsonReturn
             //记录Api请求日志
             if (str_starts_with(request()->pathinfo(), 'api.')) {
                 ApiLog::create([
+                    'request_id'     => Random::uuid(),
                     'rule'           => request()->url(),
                     'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
                     'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
@@ -109,6 +112,7 @@ trait JsonReturn
             //记录adminapi请求日志
             if (str_starts_with(request()->pathinfo(), 'admin.')) {
                 AdminActionLog::create([
+                    'request_id'     => Random::uuid(),
                     'rule'           => request()->url(),
                     'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
                     'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
@@ -159,6 +163,7 @@ trait JsonReturn
             //记录Api请求日志
             if (str_starts_with(request()->pathinfo(), 'api.')) {
                 ApiLog::create([
+                    'request_id'     => Random::uuid(),
                     'rule'           => request()->url(),
                     'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
                     'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
@@ -172,6 +177,7 @@ trait JsonReturn
             //记录adminapi请求日志
             if (str_starts_with(request()->pathinfo(), 'admin.')) {
                 AdminActionLog::create([
+                    'request_id'     => Random::uuid(),
                     'rule'           => request()->url(),
                     'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
                     'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),

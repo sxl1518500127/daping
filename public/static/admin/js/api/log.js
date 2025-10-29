@@ -39,6 +39,7 @@ layui.use(["laytp"], function () {
                 , cols: [[
                     {type:'checkbox',fixed:'left'}
                     ,{field:'id',title:'ID',align:'center',width:80,fixed:'left'}
+                    ,{field:'request_id',title:'唯一请求ID',align:'center'}
                     ,{field:'rule',title:L('请求路由'),align:'center',templet:function(d){
                         return layui.laytpl('{{=d.rule}}').render({rule:d.rule});
                     }}

@@ -19,6 +19,14 @@
             </div>
 
             <div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="{{L('唯一请求ID')}}">{{L('唯一请求ID')}}</label>
+                <div class="layui-input-inline">
+                    <input autocomplete="off" type="text" id="request_id" name="search_param[request_id][value]" placeholder="{{L('唯一请求ID')}}" class="layui-input">
+                    <input type="hidden" name="search_param[request_id][condition]" value="=">
+                </div>
+            </div>
+
+            <div class="layui-form-item layui-inline">
                 <label class="layui-form-label" title="{{L('请求路由')}}">{{L('请求路由')}}</label>
                 <div class="layui-input-inline">
                     <input autocomplete="off" type="text" id="rule" name="search_param[rule][value]" placeholder="{{L('请输入请求路由')}}" class="layui-input">
