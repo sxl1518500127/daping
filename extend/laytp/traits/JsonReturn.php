@@ -81,8 +81,8 @@ trait JsonReturn
      *   比如：[':a 请输入用户名', ['a' => '测试']] 翻译结果为：测试请输入用户名
      * @param int $code 错误码，为0表示没有错误，为1表示常规错误，前端仅需提示msg，其他值有具体含义，比如10401为未登录，前端需要跳转至登录界面
      * @param array $data
-     * @param boolean $translate
-     * @param boolean $addApiLog
+     * @param boolean $translate 是否翻译，异常错误时，不进行翻译
+     * @param boolean $addApiLog 是否记录Api请求日志，异常错误时，在异常统一捕获方法里面记录日志，这里就不记录Api请求日志
      * @return false|string|\think\response\Json
      */
     public function error($msg = '', $code = 1, $data = null, $translate = true, $addApiLog = true): bool|\think\response\Json|string
