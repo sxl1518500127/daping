@@ -49,28 +49,6 @@ class Http extends Handle
      */
     public function report(Throwable $exception): void
     {
-        // 非命令行下，记录错误日志
-        if(PHP_SAPI !== 'cli') {
-            $request = request();
-            // 记录数据库日志
-            // 这里必须要try，不然，如果报数据库错误，系统会循环调用异常接管程序，导致500
-            try{
-                if(substr($request->url(),0,7) != '/admin.'){
-                    ApiLog::create([
-                        'rule' => $request->url(),
-                        'request_body' => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
-                        'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
-                        'ip' => $request->ip(),
-                        'status_code' => 500,
-                        'response_body' => json_encode($this->convertExceptionToArray($exception), JSON_UNESCAPED_UNICODE),
-                        'create_time' => date('Y-m-d H:i:s'),
-                    ]);
-                }
-            }catch (\Throwable $e){
-
-            }
-        }
-
         // 使用内置的方式记录异常日志
         parent::report($exception);
     }
