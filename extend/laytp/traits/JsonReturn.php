@@ -37,7 +37,9 @@ trait JsonReturn
      */
     public function success($msg = '', $data = null): bool|\think\response\Json|string
     {
+        $requestId = Random::uuid();
         $result = [
+            'request_id' => $requestId,
             'code' => 0,
             'msg'  => L($msg),
             'time' => time(),
@@ -55,7 +57,7 @@ trait JsonReturn
         //记录Api请求日志
         if (str_starts_with(request()->pathinfo(), 'api.')) {
             ApiLog::create([
-                'request_id'     => Random::uuid(),
+                'request_id'     => $requestId,
                 'rule'           => request()->url(),
                 'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
                 'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
@@ -85,9 +87,11 @@ trait JsonReturn
      * @param boolean $addApiLog 是否记录Api请求日志，异常错误时，在异常统一捕获方法里面记录日志，这里就不记录Api请求日志
      * @return false|string|\think\response\Json
      */
-    public function error($msg = '', $code = 1, $data = null, $translate = true, $addApiLog = true): bool|\think\response\Json|string
+    public function error($msg = '', $code = 1, $data = null, $translate = true, $addApiLog = true, $requestId = ''): bool|\think\response\Json|string
     {
+        $requestId = $requestId ?: Random::uuid();
         $result = [
+            'request_id' => $requestId,
             'code' => $code,
             'msg'  => $translate ? L($msg) : $msg,
             'time' => time(),
@@ -98,7 +102,7 @@ trait JsonReturn
             //记录Api请求日志
             if (str_starts_with(request()->pathinfo(), 'api.')) {
                 ApiLog::create([
-                    'request_id'     => Random::uuid(),
+                    'request_id'     => $requestId,
                     'rule'           => request()->url(),
                     'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
                     'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
@@ -112,7 +116,7 @@ trait JsonReturn
             //记录adminapi请求日志
             if (str_starts_with(request()->pathinfo(), 'admin.')) {
                 AdminActionLog::create([
-                    'request_id'     => Random::uuid(),
+                    'request_id'     => $requestId,
                     'rule'           => request()->url(),
                     'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
                     'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
@@ -139,6 +143,7 @@ trait JsonReturn
     public function exceptionError($e): \think\response\Json
     {
         $data = [];
+        $requestId = Random::uuid();
 
         if(env('APP_DEBUG')){
             // 测试环境到error方法里面统一记录日志，并且接口返回全部的错误信息
@@ -163,7 +168,7 @@ trait JsonReturn
             //记录Api请求日志
             if (str_starts_with(request()->pathinfo(), 'api.')) {
                 ApiLog::create([
-                    'request_id'     => Random::uuid(),
+                    'request_id'     => $requestId,
                     'rule'           => request()->url(),
                     'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
                     'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
@@ -177,7 +182,7 @@ trait JsonReturn
             //记录adminapi请求日志
             if (str_starts_with(request()->pathinfo(), 'admin.')) {
                 AdminActionLog::create([
-                    'request_id'     => Random::uuid(),
+                    'request_id'     => $requestId,
                     'rule'           => request()->url(),
                     'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
                     'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
@@ -189,6 +194,6 @@ trait JsonReturn
             }
         }
 
-        return $this->error($e->getMessage(), 1, $data, false, $addApiLog);
+        return $this->error($e->getMessage(), 1, $data, false, $addApiLog, $requestId);
     }
 }
