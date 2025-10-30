@@ -390,6 +390,27 @@ layui.define([
             // if (typeof funRecycleController !== "undefined") {
             //     funRecycleController.tableRender(layui.form.val("layui-form"), $(".layui-laypage-em").next().html());
             // }
+        } else if(obj.event === "showHiddenSearchForm"){
+            let buttonElem = $('div[lay-table-id="'+ obj.config.id +'"]').find('.layui-table-tool-self [lay-event="'+ obj.event +'"]');
+            let searchFormId = 'search-form';
+            // 如果页面是自定义的，有很多数据表格，每个数据表格有自定义的搜索表单，搜索表单的ID设置成 [数据表格ID-search-form] 隐藏/显示搜索 按钮就可以控制隐藏不同的搜索表单
+            if ($('#' + obj.config.id + '-search-form').length > 0) {
+                searchFormId = obj.config.id + '-search-form';
+            }
+
+            let searchFormDom = $('#'+searchFormId);
+            // 获取元素的 display 属性
+            let display = searchFormDom.css('display');
+
+            if (display === 'none') {
+                buttonElem.html('<i class="layui-icon layui-icon-eye-invisible"></i>');
+                searchFormDom.show();
+            } else {
+                buttonElem.html('<i class="layui-icon layui-icon-eye"></i>');
+                searchFormDom.hide();
+            }
+            // 重新渲染一次数据表格，让他重新计算一下数据表格的高度
+            layui.table.reloadData(obj.config.id);
         }
 
         // 返回窗口句柄

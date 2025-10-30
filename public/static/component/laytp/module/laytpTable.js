@@ -46,7 +46,17 @@ layui.define([
             // 获取屏幕可见高度
             var windowHeight = $(window).height();
             // 获取搜索表单的高度
-            var searchFormHeight = $("#search-form").height() ?? 0;
+            let searchFormId = 'search-form';
+            // 如果页面是自定义的，有很多数据表格，每个数据表格有自定义的搜索表单，搜索表单的ID设置成 [数据表格ID-search-form] 隐藏/显示搜索 按钮就可以控制隐藏不同的搜索表单
+            if ($('#' + tableId + '-search-form').length > 0) {
+                searchFormId = tableId + '-search-form';
+            }
+            let searchFormDom = $('#'+searchFormId);
+            let display = searchFormDom.css('display');
+            let searchFormHeight = searchFormDom.height() ?? 0;
+            if (display === 'none') {
+                searchFormHeight = 0;
+            }
             var maxHeight = 0;
             // 138和182是因为使用了padding，计算不到高度，反正也是写死的，这里就集中计算出来直接减掉就行
             if(isTreeTable){
@@ -144,6 +154,12 @@ layui.define([
                     title: L('刷新'),
                     layEvent: 'refresh',
                     icon: 'layui-icon-refresh',
+                },
+                {
+                    name: 'search-form-123',
+                    title: L('隐藏/显示搜索'),
+                    layEvent: 'showHiddenSearchForm',
+                    icon: 'layui-icon-eye-invisible',
                 },
                 {
                     name: 'filter',
