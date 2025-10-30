@@ -106,6 +106,7 @@ layui.define(["jquery","layer"], function (exports) {
 		style += 'body .xm-tips{width:90%;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;}';
 		style += 'body .layui-form-item .layui-input-inline{margin-right:1px;}';
 		style += 'body .layui-table-body .layui-none{display: flex;align-items: center;justify-content: center;height: 100%;font-size: 14px;color: #666;text-align: center;}';
+		style += 'body .layui-laydate-footer span:hover{color: '+ color +'}';
 		if(this.autoHead === true || this.autoHead === "true"){
 			style += '.laytp-admin.banner-layout .layui-header .layui-logo,.laytp-admin .layui-header{border:none;background-color:' + color + '!important;}.laytp-admin.banner-layout .layui-header .layui-logo .title,.laytp-admin .layui-header .layui-nav .layui-nav-item>a{color:whitesmoke!important;}';
 			style += '.laytp-admin.banner-layout .layui-header{ box-shadow: 2px 0 6px rgb(0 21 41 / 35%) }'
