@@ -267,13 +267,19 @@ layui.define([
         },
 
         //layer提示框
-        alert: function (text, title, callback) {
-            if (title === undefined) {
-                title = L("提示信息")
-            }
-            layui.layer.alert(text, {
+        /**
+         * layer提示框
+         * @param options 提示框参数
+         *  - text  提示内容
+         *  - title 弹窗标题
+         *  - btnTitle 按钮标题
+         * @param callback 匿名回调函数
+         */
+        alert: function (options, callback) {
+            layui.layer.alert(options.text ? options.text : "", {
                 closeBtn: 0
-                , title: title
+                , title: options.title ? options.title : L("提示信息")
+                , btn: options.btnTitle ? [options.btnTitle] : [L("确定")]
             }, callback);
         },
 
@@ -376,7 +382,11 @@ layui.define([
                     //循环请求更加需要设置成异步请求
                     let localVersion = localStorage.getItem("adminStaticVersion");
                     if (localVersion !== ajaxReturn.data.version) {
-                        top.facade.alert(L('系统更新，请点击确定，刷新页面进行更新'), L('系统更新'), function () {
+                        top.facade.alert({
+                            text : L('系统更新，请点击确定，刷新页面进行更新'),
+                            title : L('系统更新'),
+                            btnTitle : L('确定'),
+                        }, function () {
                             top.location.reload();
                         });
                     }

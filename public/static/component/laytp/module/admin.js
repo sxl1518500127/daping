@@ -476,21 +476,23 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 		};
 
 		function refresh() {
-			const refreshA = $(".refresh a");
-			refreshA.removeClass("layui-icon-refresh-1");
-			refreshA.addClass("layui-anim");
-			refreshA.addClass("layui-anim-rotate");
-			refreshA.addClass("layui-anim-loop");
-			refreshA.addClass("layui-icon-loading");
-			if (isMultiTab(config) === "true" || isMultiTab(config) === true) bodyTab.refresh(true);
-			else bodyFrame.refresh(true);
-			setTimeout(function() {
-				refreshA.addClass("layui-icon-refresh-1");
-				refreshA.removeClass("layui-anim");
-				refreshA.removeClass("layui-anim-rotate");
-				refreshA.removeClass("layui-anim-loop");
-				refreshA.removeClass("layui-icon-loading");
-			}, 600)
+			facade.getStaticVersion().then(function(){
+				const refreshA = $(".refresh a");
+				refreshA.removeClass("layui-icon-refresh-1");
+				refreshA.addClass("layui-anim");
+				refreshA.addClass("layui-anim-rotate");
+				refreshA.addClass("layui-anim-loop");
+				refreshA.addClass("layui-icon-loading");
+				if (isMultiTab(config) === "true" || isMultiTab(config) === true) bodyTab.refresh(true);
+				else bodyFrame.refresh(true);
+				setTimeout(function() {
+					refreshA.addClass("layui-icon-refresh-1");
+					refreshA.removeClass("layui-anim");
+					refreshA.removeClass("layui-anim-rotate");
+					refreshA.removeClass("layui-anim-loop");
+					refreshA.removeClass("layui-icon-loading");
+				}, 600)
+			});
 		}
 
 		function collapse() {
