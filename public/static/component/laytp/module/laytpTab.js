@@ -127,19 +127,21 @@ layui.define(['jquery', 'element'], function(exports) {
 	};
 
 	laytpTab.prototype.setIframeSrc = function(id) {
-		var authList = localStorage.getItem('authList');
-		if(authList){
-			var authListArr = JSON.parse(authList);
-			authListArr.forEach(function(item){
-				if(item.id == id){
-					var src = $("#" + id).attr("src");
-					if(!src){
-						$("#" + id).attr("src", item.href);
-					}
+		facade.getStaticVersion().then(function(){
+			let authList = localStorage.getItem('authList');
+			if(authList){
+				let authListArr = JSON.parse(authList);
+				authListArr.forEach(function(item){
+					if(item.id == id){
+						let src = $("#" + id).attr("src");
+						if(!src){
+							$("#" + id).attr("src", item.href);
+						}
 
-				}
-			});
-		}
+					}
+				});
+			}
+		});
 	};
 
 	laytpTab.prototype.positionTab = function(id) {

@@ -123,6 +123,7 @@ class User extends Backend
                 'code' => LangServiceFacade::getAppTagCache(1),
                 'autoCreateLanguagePack' => ConfServiceFacade::get('lang.ability.autoCreateLanguagePack'),
             ],
+            'adminStaticVersion' => ConfServiceFacade::get('system.basic.adminStaticVersion', '4.0.0.Release'),
             'adminSiteName' => ConfServiceFacade::get('system.basic.adminSiteName', 'Laytp Admin'),
         ]);
     }
