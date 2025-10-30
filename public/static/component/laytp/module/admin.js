@@ -367,6 +367,11 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 				laytpAdmin.removeClass("light-theme");
 				laytpAdmin.removeClass("dark-theme");
 				laytpAdmin.addClass(theme);
+
+				const laytpAdminSiteScroll = $(".laytp-admin .layui-side .layui-side-scroll");
+				laytpAdminSiteScroll.removeClass("light-theme");
+				laytpAdminSiteScroll.removeClass("dark-theme");
+				laytpAdminSiteScroll.addClass(theme);
 			}
 
 			this.headerSkin = function (theme) {
