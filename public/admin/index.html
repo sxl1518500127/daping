@@ -183,6 +183,7 @@
 					context.put("langVersion", res.data.langConf.version);
 					context.put("langCode", res.data.langConf.code);
 					context.put("autoCreateLanguagePack", res.data.langConf.autoCreateLanguagePack);
+					context.put("adminSiteName", res.data.adminSiteName);
 
 					layui.laytpl($("#layoutTemplate").html()).render({},function(string){
 						$("#layout").html(string);

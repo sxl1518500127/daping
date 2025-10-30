@@ -111,6 +111,22 @@
                 </div>
             </td>
         </tr>
+        <tr>
+            <td style="text-align:right;">
+                {{L('后台站点名称')}}
+            </td>
+            <td>
+                <input autocomplete="off" type="text" name="adminSiteName" id="adminSiteName" value="{{# if(d.adminSiteName == '' || typeof d.adminSiteName == 'undefined'){ }}Laytp Admin{{# }else{ }}{{=d.adminSiteName}}{{# } }}" placeholder="{{L('后台站点名称')}}" class="layui-input" >
+                <input type="hidden" name="form_type[adminSiteName]" value="input" />
+            </td>
+            <td>
+                <div class="conf-des layui-form-mid layui-word-aux">
+                    <label title="{{L('后台站点名称')}}">{{L('后台站点名称')}}</label>
+                    <br/>
+                    <code title="{{=d.group}}.adminSiteName">{{=d.group}}.adminSiteName</code>
+                </div>
+            </td>
+        </tr>
         </tbody>
     </table>
 </script>

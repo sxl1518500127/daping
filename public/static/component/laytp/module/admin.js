@@ -951,6 +951,10 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 		});
 
 		function applyConfig(param) {
+			let adminSiteName = layui.context.get('adminSiteName');
+			if(adminSiteName){
+				param.logo.title = adminSiteName;
+			}
 			config = param;
 			laytpAdmin.logoRender(param);
 			laytpAdmin.menuRender(param);
