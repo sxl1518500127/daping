@@ -402,12 +402,18 @@ layui.define([
             // 获取元素的 display 属性
             let display = searchFormDom.css('display');
 
+            //隐藏的搜索表单增加一层缓存，如果用户手动隐藏了搜索表单，不自己点显示的话，默认都隐藏掉搜索表单
+            //设置隐藏表单元素的缓存key
+            let cacheKey = 'laytp-search-form-hide-cache';
+
             if (display === 'none') {
                 buttonElem.html('<i class="layui-icon layui-icon-eye-invisible"></i>');
                 searchFormDom.show();
+                layui.context.delArrItem(cacheKey, searchFormId);
             } else {
                 buttonElem.html('<i class="layui-icon layui-icon-eye"></i>');
                 searchFormDom.hide();
+                layui.context.addArrItem(cacheKey, searchFormId);
             }
             // 重新渲染一次数据表格，让他重新计算一下数据表格的高度
             layui.table.reloadData(obj.config.id);

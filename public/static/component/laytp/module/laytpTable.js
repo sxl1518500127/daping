@@ -24,12 +24,32 @@ layui.define([
          * @param isTreeTable
          */
         done : function(res, curr, count, origin, tableId, reduceHeight, isTreeTable){
+            layui.laytpTable.hideSearchForm(tableId);
             layui.laytpTable.setLineHeight(res, curr, count, origin, tableId);
             layui.laytpTable.calcHeight(reduceHeight, tableId, isTreeTable);
             setTimeout(function(){
                 $('.layui-table-fixed-r').css('right', '-1px');
             }, 100);
             facade.batchGenerateLang();
+        },
+
+        /**
+         * 隐藏搜索表单缓存生效
+         */
+        hideSearchForm: function(tableId){
+            let cacheKey = 'laytp-search-form-hide-cache';
+            let cacheData = layui.context.get(cacheKey);
+            if(Array.isArray(cacheData)){
+                cacheData.forEach(function(item){
+                    console.log(item);
+                    let searchFormDom = $('#'+item);
+                    if(searchFormDom.length > 0){
+                        searchFormDom.hide();
+                        let buttonElem = $('div[lay-table-id="'+ tableId +'"]').find('.layui-table-tool-self [lay-event="showHiddenSearchForm"]');
+                        buttonElem.html('<i class="layui-icon layui-icon-eye"></i>');
+                    }
+                });
+            }
         },
 
         /**
