@@ -17,7 +17,7 @@
                         <label class="layui-form-label" title="{{L('角色名')}}">{{L('角色名')}} <text style="color:red;">*</text></label>
                         <div class="layui-input-block">
                             <input type="text" name="name" id="name" value="{{d.name}}" placeholder="{{L('请输入角色名')}}" class="layui-input"
-                                   lay-verify="required" autocomplete="off" autocomplete="new-password"/>
+                                   lay-verify="required" autocomplete="new-password"/>
                         </div>
                     </div>
 
@@ -138,7 +138,7 @@
             }).done(function(res){
                 if(res.code === 0){
                     parent.layer.close(parent.layer.getFrameIndex(window.name));//关闭当前页
-                    parent.layui.table.reloadData("laytp-table");
+                    parent.layui.table.reloadData(parent.laytpTableId);
                 }
                 btnAnim.stop();
             }).fail(function(){

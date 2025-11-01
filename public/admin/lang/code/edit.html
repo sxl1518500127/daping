@@ -23,7 +23,7 @@
 					<label class="layui-form-label" title="{{L('语言标识（需要翻译的语句）')}}">{{L('语言标识（需要翻译的语句）')}}</label>
 					<div class="layui-input-block">
 						<div class="layui-input-inline" style="width: 70%">
-							<input autocomplete="off" autocomplete="new-password" type="text" name="key_code" id="key_code" placeholder="{{L('请输入语言标识（需要翻译的语句）')}}" value="{{d.key_code}}" class="layui-input" lay-verify="">
+							<input autocomplete="new-password" type="text" name="key_code" id="key_code" placeholder="{{L('请输入语言标识（需要翻译的语句）')}}" value="{{d.key_code}}" class="layui-input" lay-verify="">
 						</div>
 						<div class="layui-form-mid">
 							<button type="button" class="laytp-btn laytp-btn-normal laytp-btn-md" id="translateBtn">{{L('翻 译')}}</button>
@@ -54,10 +54,10 @@
 						<tr>
 							<td>{{item.type.name}}({{item.type.file_name}})<input type="hidden" name="type_id[]" value="{{item.type.id}}" /></td>
 							<td>
-								<input autocomplete="off" autocomplete="new-password" type="text" name="explain[{{item.type.id}}]" id="explain_{{item.type.id}}" placeholder="{{L('请输入对应语言的翻译结果')}}" value="{{item.explain}}" class="layui-input" />
+								<input autocomplete="new-password" type="text" name="explain[{{item.type.id}}]" id="explain_{{item.type.id}}" placeholder="{{L('请输入对应语言的翻译结果')}}" value="{{item.explain}}" class="layui-input" />
 							</td>
 							<td>
-								<input autocomplete="off" autocomplete="new-password" type="text" name="remarks[{{item.type.id}}]" id="remarks_{{item.type.id}}" placeholder="{{L('请输入备注')}}" value="{{item.remarks}}" class="layui-input" />
+								<input autocomplete="new-password" type="text" name="remarks[{{item.type.id}}]" id="remarks_{{item.type.id}}" placeholder="{{L('请输入备注')}}" value="{{item.remarks}}" class="layui-input" />
 							</td>
 						</tr>
 						{{# }); }}

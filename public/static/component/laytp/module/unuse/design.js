@@ -80,7 +80,7 @@ layui.define(['layer', 'form'], function(exports) {
 			'    <label class="layui-form-label">' + name + '</label>\n' +
 			'    <div class="layui-input-' + size + '">\n' +
 			'      <input type="' + type + '" name="' + key + '" required  lay-verify="required" placeholder="请输入' + name +
-			'内容" autocomplete="off" autocomplete="new-password" class="layui-input">\n' +
+			'内容" autocomplete="new-password" class="layui-input">\n' +
 			'    </div>\n' +
 			'  </div>\n';
 		return html;

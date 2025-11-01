@@ -30,21 +30,21 @@
 				<div class="layui-form-item">
 					<label class="layui-form-label" title="{{L('简称')}}">{{L('简称')}}</label>
 					<div class="layui-input-block">
-						<input autocomplete="off" autocomplete="new-password" type="text" name="short_name" id="short_name" placeholder="{{L('请输入简称')}}" class="layui-input" lay-verify="">
+						<input autocomplete="new-password" type="text" name="short_name" id="short_name" placeholder="{{L('请输入简称')}}" class="layui-input" lay-verify="">
 					</div>
 				</div>
 
 				<div class="layui-form-item">
 					<label class="layui-form-label" title="{{L('名称')}}">{{L('名称')}}</label>
 					<div class="layui-input-block">
-						<input autocomplete="off" autocomplete="new-password" type="text" name="name" id="name" placeholder="{{L('请输入名称')}}" class="layui-input" lay-verify="">
+						<input autocomplete="new-password" type="text" name="name" id="name" placeholder="{{L('请输入名称')}}" class="layui-input" lay-verify="">
 					</div>
 				</div>
 
 				<div class="layui-form-item">
 					<label class="layui-form-label" title="{{L('全称')}}">{{L('全称')}}</label>
 					<div class="layui-input-block">
-						<input autocomplete="off" autocomplete="new-password" type="text" name="merge_name" id="merge_name" placeholder="{{L('请输入全称')}}" class="layui-input" lay-verify="">
+						<input autocomplete="new-password" type="text" name="merge_name" id="merge_name" placeholder="{{L('请输入全称')}}" class="layui-input" lay-verify="">
 					</div>
 				</div>
 
@@ -60,49 +60,49 @@
 				<div class="layui-form-item">
 					<label class="layui-form-label" title="{{L('拼音')}}">{{L('拼音')}}</label>
 					<div class="layui-input-block">
-						<input autocomplete="off" autocomplete="new-password" type="text" name="pinyin" id="pinyin" placeholder="{{L('请输入拼音')}}" class="layui-input" lay-verify="">
+						<input autocomplete="new-password" type="text" name="pinyin" id="pinyin" placeholder="{{L('请输入拼音')}}" class="layui-input" lay-verify="">
 					</div>
 				</div>
 
 				<div class="layui-form-item">
 					<label class="layui-form-label" title="{{L('长途区号')}}">{{L('长途区号')}}</label>
 					<div class="layui-input-block">
-						<input autocomplete="off" autocomplete="new-password" type="text" name="code" id="code" placeholder="{{L('请输入长途区号')}}" class="layui-input" lay-verify="">
+						<input autocomplete="new-password" type="text" name="code" id="code" placeholder="{{L('请输入长途区号')}}" class="layui-input" lay-verify="">
 					</div>
 				</div>
 
 				<div class="layui-form-item">
 					<label class="layui-form-label" title="{{L('邮编')}}">{{L('邮编')}}</label>
 					<div class="layui-input-block">
-						<input autocomplete="off" autocomplete="new-password" type="text" name="zip" id="zip" placeholder="{{L('请输入邮编')}}" class="layui-input" lay-verify="">
+						<input autocomplete="new-password" type="text" name="zip" id="zip" placeholder="{{L('请输入邮编')}}" class="layui-input" lay-verify="">
 					</div>
 				</div>
 
 				<div class="layui-form-item">
 					<label class="layui-form-label" title="{{L('首字母')}}">{{L('首字母')}}</label>
 					<div class="layui-input-block">
-						<input autocomplete="off" autocomplete="new-password" type="text" name="first" id="first" placeholder="{{L('请输入首字母')}}" class="layui-input" lay-verify="">
+						<input autocomplete="new-password" type="text" name="first" id="first" placeholder="{{L('请输入首字母')}}" class="layui-input" lay-verify="">
 					</div>
 				</div>
 
 				<div class="layui-form-item">
 					<label class="layui-form-label" title="{{L('经度')}}">{{L('经度')}}</label>
 					<div class="layui-input-block">
-						<input autocomplete="off" autocomplete="new-password" type="text" name="lng" id="lng" placeholder="{{L('请输入经度')}}" class="layui-input" lay-verify="">
+						<input autocomplete="new-password" type="text" name="lng" id="lng" placeholder="{{L('请输入经度')}}" class="layui-input" lay-verify="">
 					</div>
 				</div>
 
 				<div class="layui-form-item">
 					<label class="layui-form-label" title="{{L('纬度')}}">{{L('纬度')}}</label>
 					<div class="layui-input-block">
-						<input autocomplete="off" autocomplete="new-password" type="text" name="lat" id="lat" placeholder="{{L('请输入纬度')}}" class="layui-input" lay-verify="">
+						<input autocomplete="new-password" type="text" name="lat" id="lat" placeholder="{{L('请输入纬度')}}" class="layui-input" lay-verify="">
 					</div>
 				</div>
 
 				<div class="layui-form-item">
 					<label class="layui-form-label" title="{{L('排序')}}">{{L('排序')}}</label>
 					<div class="layui-input-block">
-						<input autocomplete="off" autocomplete="new-password" type="text" name="sort" id="sort" placeholder="{{L('请输入排序')}}" value="0" class="layui-input" lay-verify="">
+						<input autocomplete="new-password" type="text" name="sort" id="sort" placeholder="{{L('请输入排序')}}" value="0" class="layui-input" lay-verify="">
 					</div>
 				</div>
 			</div>
@@ -155,7 +155,7 @@
 				}).done(function(res){
 					if(res.code === 0){
 						parent.layui.layer.close(parent.layui.layer.getFrameIndex(window.name));//关闭当前页
-						parent.layui.treeTable.reloadData("laytp-tree-table");
+						parent.layui.treeTable.reloadData(parent.laytpTableId);
 					}
 					btnAnim.stop();
 				}).fail(function(){

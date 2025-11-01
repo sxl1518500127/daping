@@ -42,7 +42,7 @@
                 <div style="margin-top: 10px;">{{L('单行文本输入框')}}</div>
             </td>
             <td>
-                <input autocomplete="off" autocomplete="new-password" type="text" name="input" id="input" value="{{=d.input}}" placeholder="{{L('请输入单行文本输入框')}}" class="layui-input" lay-verify="required">
+                <input autocomplete="new-password" type="text" name="input" id="input" value="{{=d.input}}" placeholder="{{L('请输入单行文本输入框')}}" class="layui-input" lay-verify="required">
                 <input type="hidden" name="form_type[input]" value="input" />
                 <div class="layui-form-mid layui-text-em">{{L('请输入单行文本输入框')}}</div>
             </td>
@@ -149,8 +149,8 @@
                     {{# if(d.array){ }}
                     {{# var key; for(key in d.array){ }}
                     <tr>
-                        <td style="padding: 4px 15px;"><input autocomplete="off" autocomplete="new-password" class="layui-input" type="text" name="array[key][]" value="{{=key}}" /></td>
-                        <td style="padding: 4px 15px;"><input autocomplete="off" autocomplete="new-password" class="layui-input" type="text" name="array[value][]" value="{{=d.array[key]}}" /></td>
+                        <td style="padding: 4px 15px;"><input autocomplete="new-password" class="layui-input" type="text" name="array[key][]" value="{{=key}}" /></td>
+                        <td style="padding: 4px 15px;"><input autocomplete="new-password" class="layui-input" type="text" name="array[value][]" value="{{=d.array[key]}}" /></td>
                         <td style="padding: 4px 15px;">
                             <a href="javascript:void(0);" class="layui-btn layui-btn-primary layui-btn-sm layui-icon layui-icon-delete delArrayItem" layer-tips="{{L('删除')}}" title="{{L('删除')}}"></a>
                         </td>
@@ -158,8 +158,8 @@
                     {{# } }}
                     {{# }else{ }}
                     <tr>
-                        <td style="padding: 4px 15px;"><input autocomplete="off" autocomplete="new-password" class="layui-input" type="text" name="array[key][]" value="" /></td>
-                        <td style="padding: 4px 15px;"><input autocomplete="off" autocomplete="new-password" class="layui-input" type="text" name="array[value][]" value="" /></td>
+                        <td style="padding: 4px 15px;"><input autocomplete="new-password" class="layui-input" type="text" name="array[key][]" value="" /></td>
+                        <td style="padding: 4px 15px;"><input autocomplete="new-password" class="layui-input" type="text" name="array[value][]" value="" /></td>
                         <td style="padding: 4px 15px;">
                             <a href="javascript:void(0);" class="layui-btn layui-btn-primary layui-btn-sm layui-icon layui-icon-delete delArrayItem" layer-tips="{{L('删除')}}" title="{{L('删除')}}"></a>
                         </td>

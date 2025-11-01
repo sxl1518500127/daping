@@ -98,7 +98,7 @@ layui.define([
                     }).done(function(resLangCode){
                         layui.context.put("langCode", resLangCode.data);
                         parent.layui.layer.close(parent.layui.layer.getFrameIndex(window.name));//关闭当前页
-                        parent.layui.table.reloadData("laytp-table");
+                        parent.layui.table.reloadData(parent.laytpTableId);
                     });
                 }
             });
