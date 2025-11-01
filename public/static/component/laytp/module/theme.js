@@ -104,7 +104,7 @@ layui.define(["jquery","layer"], function (exports) {
 		style += 'body .layui-table-header{border-top-width: 1px;border-right-width:0px;}';
 		style += 'body .layui-table-view:after{width: 0}';
 		style += 'body .xm-tips{width:90%;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;}';
-		style += 'body .layui-form-item .layui-input-inline{margin-right:1px;}';
+		style += 'body .layui-form-item .layui-input-inline{margin-right:2px;}';
 		style += 'body .layui-table-body .layui-none{display: flex;align-items: center;justify-content: center;height: 100%;font-size: 14px;color: #666;text-align: center;}';
 		style += 'body .layui-laydate-footer span:hover{color: '+ color +'}';
 		if(this.autoHead === true || this.autoHead === "true"){
