@@ -192,7 +192,6 @@ layui.define(['jquery', 'element'], function(exports) {
 
 	// 根据过滤 filter 标识, 删除执行选项卡
 	laytpTab.prototype.delTabByElem = function(elem, id, callback) {
-		console.log('删除指定选项卡');
 		var currentTab = $(".layui-tab[lay-filter='" + elem + "'] .layui-tab-title [lay-id='" + id + "']");
 		if (currentTab.find("span").is(".able-close")) {
 			tabDelete(elem, id, callback);
@@ -213,7 +212,6 @@ layui.define(['jquery', 'element'], function(exports) {
 
 	// 根据过滤 filter 标识, 删除当前选项卡
 	laytpTab.prototype.delCurrentTabByElem = function(elem, callback) {
-		console.log('删除当前选项卡');
 		var currentTab = $(".layui-tab[lay-filter='" + elem + "'] .layui-tab-title .layui-this");
 		if (currentTab.find("span").is(".able-close")) {
 			var currentId = currentTab.attr("lay-id");
@@ -223,7 +221,6 @@ layui.define(['jquery', 'element'], function(exports) {
 
 	// 关闭其他选项卡
 	laytpTab.prototype.delOtherTabByElem = function(elem, callback) {
-		console.log('关闭其他选项卡');
 		var currentId = $(".layui-tab[lay-filter='" + elem + "'] .layui-tab-title .layui-this").attr(
 			"lay-id");
 		var tabtitle = $(".layui-tab[lay-filter='" + elem + "'] .layui-tab-title li");
