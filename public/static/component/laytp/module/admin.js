@@ -804,10 +804,10 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 				'</div>';
 
 			let moreItem =
-				'<div class="layui-form-item"><div class="layui-input-inline"><input type="checkbox" name="control" lay-filter="control" lay-skin="switch" lay-text="开|关"></div><span class="set-text">菜单</span></div>';
+				'<div class="layui-form-item"><div class="layui-input-inline"><input type="checkbox" name="control" lay-filter="control" lay-skin="switch" lay-text="开|关"></div><span class="set-text">多菜单模式</span></div>';
 
 			moreItem +=
-				'<div class="layui-form-item"><div class="layui-input-inline"><input type="checkbox" name="multi-tab" lay-filter="multi-tab" lay-skin="switch" lay-text="开|关"></div><span class="set-text">视图</span></div>';
+				'<div class="layui-form-item"><div class="layui-input-inline"><input type="checkbox" name="multi-tab" lay-filter="multi-tab" lay-skin="switch" lay-text="开|关"></div><span class="set-text">快捷菜单</span></div>';
 
 			moreItem +=
 				'<div class="layui-form-item"><div class="layui-input-inline"><input type="checkbox" name="banner" lay-filter="banner" lay-skin="switch" lay-text="开|关"></div><span class="set-text">通栏</span></div>';
