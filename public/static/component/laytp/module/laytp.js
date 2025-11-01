@@ -282,7 +282,7 @@ layui.define([
         } else if (obj.event === "search") {
             layui.drawer.open({
                 direction: "right",
-                dom: "#search-form",
+                dom: "#search-form-" + obj.config.id,
                 distance: "70%",
                 success: function (d) {
                     var windowHeight = d.height;
@@ -295,7 +295,7 @@ layui.define([
         } else if (obj.event === "recycle-search") {
             layui.drawer.open({
                 direction: "right",
-                dom: "#recycle-search-form",
+                dom: "#search-form-" + obj.config.id,
                 distance: "70%",
                 success: function (d) {
                     var windowHeight = d.height;

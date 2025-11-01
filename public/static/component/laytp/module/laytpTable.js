@@ -65,6 +65,8 @@ layui.define([
          * @param isTreeTable 是否使用的树形表格，不是树形表格的，有分页要展示，但是又没计算到页面上，所以设置的高度不一样
          */
         calcHeight: function(reduceHeight, tableId, isTreeTable){
+            console.log(reduceHeight);
+            console.log(tableId);
             if(!reduceHeight){
                 reduceHeight = 0;
             }
