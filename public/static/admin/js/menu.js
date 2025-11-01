@@ -91,7 +91,7 @@ layui.use(["laytp"], function () {
                         ids.push(checkData[key].id);
                     }
                     facade.popupConfirm({text: L("确定删除么?"), route: window.apiPrefix + "del", data: {ids: ids}}, function(){
-                        layui.treeTable.reloadData(tableId);
+                        layui.treeTable.reloadData(laytpTableId);
                         parent.parent.renderMenu();//重新渲染菜单
                     });
                 }else{
@@ -136,7 +136,7 @@ layui.use(["laytp"], function () {
             layui.treeTable.on("tool("+laytpTableId+")", function (obj) {
                 if (obj.event === "del") {
                     facade.popupConfirm({text: L("真的删除么?"), route: window.apiPrefix + "del", data: {ids: [obj.data.id]}},function(){
-                        layui.treeTable.reloadData(tableId);
+                        layui.treeTable.reloadData(laytpTableId);
                         parent.parent.renderMenu();//重新渲染菜单
                     });
                 }else{

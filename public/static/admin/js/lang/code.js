@@ -75,7 +75,7 @@ layui.use(["laytp"], function () {
                     }, function (res) {
                         if (res.code === 0) {
                             layui.laytpLang.editLang();
-                            layui.table.reloadData(tableId);
+                            layui.table.reloadData(laytpTableId);
                         }
                     });
                 }else{

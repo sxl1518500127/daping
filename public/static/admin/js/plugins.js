@@ -155,7 +155,7 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
                                 data: {plugin: obj.data.alias}
                             }, function(res){
                                 layui.context.put("pluginConf", res.data.pluginConf);//修改插件配置信息
-                                layui.table.reloadData(tableId);
+                                layui.table.reloadData(laytpTableId);
                                 parent.parent.renderMenu();//重新渲染菜单
                             });
                             break;
@@ -214,7 +214,7 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
             }).done(function(res){
                 if(res.code === 0){
                     layui.context.put("pluginConf", res.data.pluginConf);//修改插件配置信息
-                    layui.table.reloadData(tableId);
+                    layui.table.reloadData(laytpTableId);
                     parent.parent.renderMenu();//重新渲染菜单
                 }else if(res.code === 1){
                     facade.popupDiv({
@@ -249,7 +249,7 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
                 if(res.code === 0){
                     facade.success(res.msg);
                     layui.context.put("pluginConf", res.data.pluginConf);//修改插件配置信息
-                    layui.table.reloadData(tableId);
+                    layui.table.reloadData(laytpTableId);
                     parent.parent.renderMenu();//重新渲染菜单
                 }else{
                     facade.error(res.msg);
