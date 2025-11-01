@@ -107,8 +107,9 @@ layui.define(["jquery","layer"], function (exports) {
 		style += 'body .layui-form-item .layui-input-inline{margin-right:2px;}';
 		style += 'body .layui-table-body .layui-none{display: flex;align-items: center;justify-content: center;height: 100%;font-size: 14px;color: #666;text-align: center;}';
 		style += 'body .layui-laydate-footer span:hover{color: '+ color +'}';
-		style += 'body .layui-form-checked:hover>div, body .layui-form-checked>div{background-color: '+ color +'}';
+		style += 'body .layui-form-checked>div{background-color: '+ color +'}';
 		style += 'body .layui-form-checked:hover>i, body .layui-form-checked>i{color: '+ color +'}';
+		style += 'body .layui-input:hover, body .layui-textarea:hover{border-color: '+ color +'!important}';
 		if(this.autoHead === true || this.autoHead === "true"){
 			style += '.laytp-admin.banner-layout .layui-header .layui-logo,.laytp-admin .layui-header{border:none;background-color:' + color + '!important;}.laytp-admin.banner-layout .layui-header .layui-logo .title,.laytp-admin .layui-header .layui-nav .layui-nav-item>a{color:whitesmoke!important;}';
 			style += '.laytp-admin.banner-layout .layui-header{ box-shadow: 2px 0 6px rgb(0 21 41 / 35%) }'
