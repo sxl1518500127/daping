@@ -117,6 +117,7 @@ layui.use(["laytp","card"], function () {
                     return facade.parseTableData(res, true);
                 },
                 parseItem: function(row){ //row 为每条数据
+                    layui.facade.removeAllIframeLoading();
                     return {
                         "title": row.name,
                         "file_type": row.file_type,
@@ -137,6 +138,8 @@ layui.use(["laytp","card"], function () {
             layui.card.on('toolbar(laytp-card)', function(obj){
                 var defaultTableToolbar = layui.context.get("defaultTableToolbar");
                 if (defaultTableToolbar.indexOf(obj.event) !== -1) {
+                    obj.config = {};
+                    obj.config.id = 'laytp-table-files';
                     layui.laytp.tableToolbar(obj);
                 } else {
                     // //自定义按钮点击事件
