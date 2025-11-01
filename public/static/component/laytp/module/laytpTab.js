@@ -55,6 +55,7 @@ layui.define(['jquery', 'element'], function(exports) {
 		$(".layui-tab[lay-filter='" + option.elem + "'] .layui-tab-next").click(function() {
 			rollPage("right", option);
 		})
+		addLoading('content',index);
 		element.init();
 		toolEvent(option);
 		$("#" + option.elem).width(opt.width);
@@ -133,11 +134,8 @@ layui.define(['jquery', 'element'], function(exports) {
 				let authListArr = JSON.parse(authList);
 				authListArr.forEach(function(item){
 					if(item.id == id){
-						let src = $("#" + id).attr("src");
-						if(!src){
-							$("#" + id).attr("src", item.href);
-						}
-
+						addLoading('content',index);
+						$("#" + id).attr("src", item.href);
 					}
 				});
 			}
@@ -194,6 +192,7 @@ layui.define(['jquery', 'element'], function(exports) {
 
 	// 根据过滤 filter 标识, 删除执行选项卡
 	laytpTab.prototype.delTabByElem = function(elem, id, callback) {
+		console.log('删除指定选项卡');
 		var currentTab = $(".layui-tab[lay-filter='" + elem + "'] .layui-tab-title [lay-id='" + id + "']");
 		if (currentTab.find("span").is(".able-close")) {
 			tabDelete(elem, id, callback);
@@ -214,6 +213,7 @@ layui.define(['jquery', 'element'], function(exports) {
 
 	// 根据过滤 filter 标识, 删除当前选项卡
 	laytpTab.prototype.delCurrentTabByElem = function(elem, callback) {
+		console.log('删除当前选项卡');
 		var currentTab = $(".layui-tab[lay-filter='" + elem + "'] .layui-tab-title .layui-this");
 		if (currentTab.find("span").is(".able-close")) {
 			var currentId = currentTab.attr("lay-id");
@@ -223,6 +223,7 @@ layui.define(['jquery', 'element'], function(exports) {
 
 	// 关闭其他选项卡
 	laytpTab.prototype.delOtherTabByElem = function(elem, callback) {
+		console.log('关闭其他选项卡');
 		var currentId = $(".layui-tab[lay-filter='" + elem + "'] .layui-tab-title .layui-this").attr(
 			"lay-id");
 		var tabtitle = $(".layui-tab[lay-filter='" + elem + "'] .layui-tab-title li");
@@ -429,18 +430,19 @@ layui.define(['jquery', 'element'], function(exports) {
 		// time = 200;
 		// 刷 新 指 定 的 选 项 卡
 		// if (time != false && time != 0) {
-			var load = '<div id="laytp-tab-loading' + index + '" class="laytp-tab-loading">' +
-				'<div class="ball-loader">' +
-				'<span></span><span></span><span></span><span></span>' +
-				'</div>' +
-				'</div>';
-
+		addLoading(this.option.elem,index);
+			// var load = '<div id="laytp-tab-loading' + index + '" class="laytp-tab-loading">' +
+			// 	'<div class="ball-loader">' +
+			// 	'<span></span><span></span><span></span><span></span>' +
+			// 	'</div>' +
+			// 	'</div>';
+			//
 			var elem = this.option.elem;
-			$("#" + this.option.elem).find(".laytp-tab").append(load);
-			var laytpLoad = $("#" + this.option.elem).find("#laytp-tab-loading" + index);
-			laytpLoad.css({
-				display: "block"
-			});
+			// $("#" + this.option.elem).find(".laytp-tab").append(load);
+			// var laytpLoad = $("#" + this.option.elem).find("#laytp-tab-loading" + index);
+			// laytpLoad.css({
+			// 	display: "block"
+			// });
 			index++;
 			// 这里不要执行淡出效果，放到数据表格渲染结束的回调方法里面去执行
 			// setTimeout(function() {
@@ -462,6 +464,19 @@ layui.define(['jquery', 'element'], function(exports) {
 		// }
 	};
 
+	function addLoading(elem, index) {
+		var load = '<div id="laytp-tab-loading' + index + '" class="laytp-tab-loading">' +
+			'<div class="ball-loader">' +
+			'<span></span><span></span><span></span><span></span>' +
+			'</div>' +
+			'</div>';
+
+		$("#" + elem).find(".laytp-tab").append(load);
+		var laytpLoad = $("#" + elem).find("#laytp-tab-loading" + index);
+		laytpLoad.css({
+			display: "block"
+		});
+	}
 
 	function tabDelete(elem, id, callback, option) {
 		//根据 elem id 来删除指定的 layui title li
