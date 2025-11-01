@@ -53,7 +53,7 @@ layui.use(["laytp"], function () {
             });
 
             //监听数据表格顶部左侧按钮点击事件
-            layui.treeTable.on("toolbar("+tableId+")", function (obj) {
+            layui.treeTable.on("toolbar("+laytpTableId+")", function (obj) {
                 //默认按钮点击事件，包括添加按钮和回收站按钮
                 var defaultTableToolbar = layui.context.get("defaultTableToolbar");
                 if (defaultTableToolbar.indexOf(obj.event) !== -1) {
@@ -71,7 +71,7 @@ layui.use(["laytp"], function () {
             });
 
             //监听数据表格[操作列]按钮点击事件
-            layui.treeTable.on("tool("+tableId+")", function (obj) {
+            layui.treeTable.on("tool("+laytpTableId+")", function (obj) {
                 var defaultTableTool = layui.context.get("defaultTableTool");
                 if (defaultTableTool.indexOf(obj.event) !== -1) {
                     laytp.tableTool(obj);

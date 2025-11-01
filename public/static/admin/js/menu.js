@@ -78,7 +78,7 @@ layui.use(["laytp"], function () {
             });
 
             //监听数据表格顶部左侧按钮点击事件
-            layui.treeTable.on("toolbar("+tableId+")", function (obj) {
+            layui.treeTable.on("toolbar("+laytpTableId+")", function (obj) {
                 if (obj.event === "del") {
                     let checkData = layui.treeTable.checkStatus(obj.config.id).data;
                     if (checkData.length === 0) {
@@ -133,7 +133,7 @@ layui.use(["laytp"], function () {
             });
 
             //监听数据表格[操作列]按钮点击事件
-            layui.treeTable.on("tool("+tableId+")", function (obj) {
+            layui.treeTable.on("tool("+laytpTableId+")", function (obj) {
                 if (obj.event === "del") {
                     facade.popupConfirm({text: L("真的删除么?"), route: window.apiPrefix + "del", data: {ids: [obj.data.id]}},function(){
                         layui.treeTable.reloadData(tableId);
