@@ -104,6 +104,10 @@
 	background: #f6f6f6;
 }
 
+.search-form-body{
+	padding: 10px;
+}
+
 /* 美化搜索表单右侧滚动条 */
 .search-form-body::-webkit-scrollbar {
 	width: 6px;

@@ -8,7 +8,7 @@
 <div id="app"></div>
 <script type="text/html" id="appTemplate">
     <div class="layui-card">
-        <div class="layui-card-body">
+        <div class="search-form-body">
             <form class="layui-form" lay-filter="layui-form">
                 <div class="table-container">
                 </div>
@@ -138,6 +138,7 @@
                         layui.laytpForm.render();
                         layui.form.render();
                         facade.batchGenerateLang();
+                        facade.removeAllIframeLoading();
                         var windowHeight = $(window).height();
                         var maxHeight = parseInt(windowHeight) - 86;
                         var minHeight = parseInt(windowHeight) - 86;

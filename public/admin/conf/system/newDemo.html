@@ -261,6 +261,7 @@
                     layui.laytpForm.render();
                     layui.tabs.render();
                     facade.batchGenerateLang();
+                    facade.removeAllIframeLoading();
                     var height = $(window).height() - 150;
                     $('.layui-tabs-item').css('height', height);
                     $('.layui-tabs-item').css('overflow-y', 'auto');
