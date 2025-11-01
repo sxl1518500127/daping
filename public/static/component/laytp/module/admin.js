@@ -597,7 +597,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 				'      <div class="layui-input-prefix">',
 				'        <i class="layui-icon layui-icon-search"></i>',
 				'      </div>',
-				'      <input type="text" name="menuSearch" value="" placeholder="搜索菜单" autocomplete="off" class="layui-input" lay-affix="clear">',
+				'      <input type="text" name="menuSearch" value="" placeholder="搜索菜单" autocomplete="off" autocomplete="new-password" class="layui-input" lay-affix="clear">',
 				'    </div>',
 				'  </div>',
 				'  <div class="menu-search-no-data">请输入关键字进行搜索</div>',

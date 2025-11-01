@@ -84,7 +84,7 @@
                 {{L('Api签名的Key')}}
             </td>
             <td>
-                <input autocomplete="off" type="text" name="signKey" id="signKey" value="{{=d.signKey}}" placeholder="{{L('请输入Api签名的Key')}}" class="layui-input" >
+                <input autocomplete="off" autocomplete="new-password" type="text" name="signKey" id="signKey" value="{{=d.signKey}}" placeholder="{{L('请输入Api签名的Key')}}" class="layui-input" >
                 <input type="hidden" name="form_type[signKey]" value="input" />
             </td>
             <td>
@@ -100,7 +100,7 @@
                 {{L('后台静态资源版本号')}}
             </td>
             <td>
-                <input autocomplete="off" type="text" name="adminStaticVersion" id="adminStaticVersion" value="{{# if(d.adminStaticVersion == '' || typeof d.adminStaticVersion == 'undefined'){ }}4.0.0.Release{{# }else{ }}{{=d.adminStaticVersion}}{{# } }}" placeholder="{{L('请输入后台静态资源版本号')}}" class="layui-input" >
+                <input autocomplete="off" autocomplete="new-password" type="text" name="adminStaticVersion" id="adminStaticVersion" value="{{# if(d.adminStaticVersion == '' || typeof d.adminStaticVersion == 'undefined'){ }}4.0.0.Release{{# }else{ }}{{=d.adminStaticVersion}}{{# } }}" placeholder="{{L('请输入后台静态资源版本号')}}" class="layui-input" >
                 <input type="hidden" name="form_type[adminStaticVersion]" value="input" />
             </td>
             <td>
@@ -116,7 +116,7 @@
                 {{L('后台站点名称')}}
             </td>
             <td>
-                <input autocomplete="off" type="text" name="adminSiteName" id="adminSiteName" value="{{# if(d.adminSiteName == '' || typeof d.adminSiteName == 'undefined'){ }}Laytp Admin{{# }else{ }}{{=d.adminSiteName}}{{# } }}" placeholder="{{L('后台站点名称')}}" class="layui-input" >
+                <input autocomplete="off" autocomplete="new-password" type="text" name="adminSiteName" id="adminSiteName" value="{{# if(d.adminSiteName == '' || typeof d.adminSiteName == 'undefined'){ }}Laytp Admin{{# }else{ }}{{=d.adminSiteName}}{{# } }}" placeholder="{{L('后台站点名称')}}" class="layui-input" >
                 <input type="hidden" name="form_type[adminSiteName]" value="input" />
             </td>
             <td>

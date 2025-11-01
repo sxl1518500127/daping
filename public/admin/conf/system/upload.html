@@ -67,7 +67,7 @@
                 {{L('最大上传文件大小')}} <span style="color: red;" title="{{L('必填项')}}">*</span>
             </td>
             <td>
-                <input autocomplete="off" type="text" name="size" id="size" value="{{=d.size}}" placeholder="{{L('请输入最大上传文件大小')}}" class="layui-input" lay-verify="required">
+                <input autocomplete="off" autocomplete="new-password" type="text" name="size" id="size" value="{{=d.size}}" placeholder="{{L('请输入最大上传文件大小')}}" class="layui-input" lay-verify="required">
                 <!-- 这个隐藏的input用来标记当前表单元素 -->
                 <input type="hidden" name="form_type[size]" value="input" />
                 <div class="layui-form-mid layui-text-em">{{L('最大上传文件大小，单位自行输入KB,MB,GB')}}</div>
@@ -85,7 +85,7 @@
                 {{L('允许上传的文件后缀')}} <span style="color: red;" title="{{L('必填项')}}">*</span>
             </td>
             <td>
-                <input autocomplete="off" type="text" name="mime" id="mime" value="{{=d.mime}}" placeholder="{{L('请输入文件后缀，多个以英文逗号隔开')}}" class="layui-input" lay-verify="required">
+                <input autocomplete="off" autocomplete="new-password" type="text" name="mime" id="mime" value="{{=d.mime}}" placeholder="{{L('请输入文件后缀，多个以英文逗号隔开')}}" class="layui-input" lay-verify="required">
                 <!-- 这个隐藏的input用来标记当前表单元素 -->
                 <input type="hidden" name="form_type[mime]" value="input" />
                 <div class="layui-form-mid layui-text-em">{{L('允许上传的文件后缀，多个以英文逗号隔开')}}</div>

@@ -14,7 +14,7 @@
                 <label class="layui-form-label" title="ID">ID</label>
                 <div class="layui-input-inline">
                     <input type="text" name="search_param[id][value]" id="id" placeholder="{{L('请输入ID')}}"
-                           class="layui-input" autocomplete="off">
+                           class="layui-input" autocomplete="off" autocomplete="new-password">
                     <input type="hidden" name="search_param[id][condition]" value="=">
                 </div>
             </div>
@@ -39,7 +39,7 @@
             <div class="layui-form-item layui-inline">
                 <label class="layui-form-label" title="{{L('文件名称')}}">{{L('文件名称')}}</label>
                 <div class="layui-input-inline">
-                    <input autocomplete="off" type="text" id="name" name="search_param[name][value]" placeholder="{{L('请输入文件名称')}}" class="layui-input">
+                    <input autocomplete="off" autocomplete="new-password" type="text" id="name" name="search_param[name][value]" placeholder="{{L('请输入文件名称')}}" class="layui-input">
                     <input type="hidden" name="search_param[name][condition]" value="LIKE">
                 </div>
             </div>

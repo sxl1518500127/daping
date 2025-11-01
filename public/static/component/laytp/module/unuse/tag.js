@@ -82,7 +82,7 @@ layui.define('jquery', function(exports){
       ,filter = parents.attr('lay-filter')
       var options = tag.configs[filter] = $.extend({}, tag.config, tag.configs[filter] || {}, options);
       //标签输入框
-      var inpatNewTag = $('<div class="' + INPUT_NEW_TAG + '"><input type="text" autocomplete="off" class="layui-input"></div>');
+      var inpatNewTag = $('<div class="' + INPUT_NEW_TAG + '"><input type="text" autocomplete="off" autocomplete="new-password" class="layui-input"></div>');
       inpatNewTag.addClass(options.skin);
       buttonNewTag.after(inpatNewTag).remove();
       inpatNewTag.children('.layui-input').on('blur', function () {
