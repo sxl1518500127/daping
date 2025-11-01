@@ -224,7 +224,7 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 				} else {
 					bodyFrame = laytpFrame.render({
 						elem: 'content',
-						title: '首页',
+						title: L('首页'),
 						url: param.tab.index.href,
 						width: '100%',
 						height: '100%'

@@ -951,6 +951,13 @@ layui.define([
         },
 
         /**
+         * 删掉所有iframe区域的加载层
+         */
+        removeAllIframeLoading: function () {
+            top.$("#content").find("[id^='laytp-tab-loading']").remove();
+        },
+
+        /**
          * 删除数组指定元素
          * @param arr
          * @param delVal

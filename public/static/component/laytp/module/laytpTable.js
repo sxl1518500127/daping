@@ -27,10 +27,16 @@ layui.define([
             layui.laytpTable.hideSearchForm(tableId);
             layui.laytpTable.setLineHeight(res, curr, count, origin, tableId);
             layui.laytpTable.calcHeight(reduceHeight, tableId, isTreeTable);
+            layui.laytpTable.laytpFrameLoadHide();
             setTimeout(function(){
                 $('.layui-table-fixed-r').css('right', '-1px');
             }, 100);
             facade.batchGenerateLang();
+        },
+
+        laytpFrameLoadHide: function(){
+            facade.removeAllIframeLoading();
+            // top.$("#content").find("[id^='laytp-tab-loading']").remove();
         },
 
         /**

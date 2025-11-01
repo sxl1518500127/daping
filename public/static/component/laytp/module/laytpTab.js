@@ -442,11 +442,18 @@ layui.define(['jquery', 'element'], function(exports) {
 				display: "block"
 			});
 			index++;
-			setTimeout(function() {
-				laytpLoad.fadeOut(500, function() {
-					laytpLoad.remove();
-				});
-			}, time);
+			// 这里不要执行淡出效果，放到数据表格渲染结束的回调方法里面去执行
+			// setTimeout(function() {
+			// 	// 判断是否有数据表格
+			// 	// 检查是否存在id以laytp-table开头的table元素
+			// 	// 在iframe中检查是否存在id以laytp-table开头的table元素
+			// 	let hasLaytpTable = $(".layui-tab[lay-filter='" + elem + "'] .layui-tab-content .layui-show").find("iframe").contents().find('table[id^="laytp-table"]').length > 0;
+			// 	if(!hasLaytpTable){
+			// 		laytpLoad.fadeOut(500, function() {
+			// 			laytpLoad.remove();
+			// 		});
+			// 	}
+			// }, time);
 			$(".layui-tab[lay-filter='" + elem + "'] .layui-tab-content .layui-show").find("iframe")[0].contentWindow
 				.location.reload(true);
 		// } else {
