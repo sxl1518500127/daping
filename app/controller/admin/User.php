@@ -63,8 +63,6 @@ class User extends Backend
         //验证表单提交
         $validate = new Login();
         if (!$validate->check($param)) {
-            $param['password'] = '******';
-            //登录失败也不记录用户密码
             AdminLoginLog::create([
                 'login_status'   => 2,
                 'admin_id'       => 0,
@@ -87,9 +85,6 @@ class User extends Backend
         $token                  = Random::uuid();
         $loginUserInfo['token'] = $token;
         Token::set($token, $userId, 24 * 60 * 60 * 3);
-
-        $param['password'] = '******';
-        //登录成功不记录用户密码
         AdminLoginLog::create([
             'login_status'   => 1,
             'admin_id'       => $userId,

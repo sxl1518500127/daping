@@ -39,7 +39,7 @@ layui.use(['laytp'], function () {
                 }
                 , cols: [[ //表头
                     {type:'checkbox',fixed:'left'}
-                    ,{field:'id',title:L('ID'),align:'center',width:80,fixed:'left'}
+                    ,{field:'id',title:'ID',align:'center',width:80,fixed:'left'}
                     ,{field:'name',title:L('分类名称')}
                     ,{field:'pid',title:L('父级'),align:'center',templet:'<div>{{# if(d.parent){ }}{{d.parent.name}}{{# }else{ }}-{{# } }}</div>'}
                     ,{field:'create_time',title:L('创建时间'),align:'center'}
@@ -51,7 +51,7 @@ layui.use(['laytp'], function () {
             });
 
             //监听数据表格顶部左侧按钮点击事件
-            layui.table.on("toolbar(laytp-recycle-table)", function (obj) {
+            layui.table.on("toolbar("+laytpTableId+")", function (obj) {
                 var defaultTableToolbar = layui.context.get("defaultTableToolbar");
                 if (defaultTableToolbar.indexOf(obj.event) !== -1) {
                     //默认按钮点击事件
@@ -68,7 +68,7 @@ layui.use(['laytp'], function () {
             });
 
             //监听数据表格[操作列]按钮点击事件
-            layui.table.on('tool(laytp-recycle-table)', function (obj) {
+            layui.table.on("tool("+laytpTableId+")", function (obj) {
                 var defaultTableTool = layui.context.get("defaultTableTool");
                 if (defaultTableTool.indexOf(obj.event) !== -1) {
                     laytp.tableTool(obj);

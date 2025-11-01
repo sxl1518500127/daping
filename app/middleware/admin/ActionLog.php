@@ -22,6 +22,7 @@ use app\model\admin\action\AdminActionLog;
 use laytp\BaseMiddleware;
 use app\model\admin\AdminMenu;
 use app\service\admin\UserServiceFacade;
+use laytp\library\Random;
 use think\Request;
 
 class ActionLog extends BaseMiddleware
@@ -41,10 +42,6 @@ class ActionLog extends BaseMiddleware
         if (!$initUser || $request->isGet()) return $next($request);
 
         $requestBody = $request->post();
-        //日志不记录密码
-        if (isset($requestBody['password'])) {
-            $requestBody['password'] = '******';
-        }
 
         $rule  = $request->url();
         $menu  = '';
@@ -69,6 +66,7 @@ class ActionLog extends BaseMiddleware
         }
 
         AdminActionLog::create([
+            'request_id'     => Random::uuid(),
             'admin_id'       => UserServiceFacade::getUser()->id,
             'rule'           => $request->url(),
             'menu'           => $menu,

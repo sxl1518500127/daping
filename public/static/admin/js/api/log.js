@@ -12,14 +12,14 @@ layui.use(["laytp"], function () {
         //后端接口地址前缀
         window.apiPrefix  = facade.compatibleApiRoute("/admin.api.log/");
         //定义tableId
-        window.laytpTableId = "laytp-table-admin-api-log";
+        window.laytpTableId = "laytp-table-api-log";
 
         //表格渲染
         funController.tableRender = function (where, page) {
             layui.table.render({
                 elem: "#" + laytpTableId
                 , text: {none:L('无数据')}
-                , limit: facade.getLimit('admin-api-log')
+                , limit: facade.getLimit('api-log')
                 , headers: layui.context.get('ajaxHeaders')
                 , id: laytpTableId
                 , url: facade.url("/admin.api.log/index",{paging:1})
@@ -32,7 +32,7 @@ layui.use(["laytp"], function () {
                 , loading: true
                 , page: layui.laytpTable.pageFormatShow(page)
                 , parseData: function (res) { //res 即为原始返回的数据
-                    layui.laytpTable.setLimit('admin-api-log', res.data.per_page);
+                    layui.laytpTable.setLimit('api-log', res.data.per_page);
                     return facade.parseTableData(res, true);
                 }
                 , done: function(res, curr, count, origin){
