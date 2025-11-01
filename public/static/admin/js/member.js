@@ -41,7 +41,7 @@ layui.use(["laytp"], function () {
                 , cols: [[
                     {type:'checkbox',fixed:'left'}
                     ,{field:'id',title:'ID',align:'center',width:80,fixed:'left'}
-                    ,{field:'email_addr',title:L('邮箱地址'),align:'center'}
+                    ,{field:'email',title:L('邮箱'),align:'center'}
                     ,{field:'nickname',title:L('昵称'),align:'center'}
                     ,{field:'sex',title:L('性别'),align:'center',templet:function(d){
                         return laytp.tableFormatter.status('sex',d.sex,{"value":["1","2"],"text":[L("男"),L("女")]});

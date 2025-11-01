@@ -23,15 +23,15 @@ class EmailReg extends Validate
 {
     //数组顺序就是检测的顺序，比如这里，会先检测code验证码的正确性
     protected $rule = [
-        'email_addr'      => 'require|email|checkEmail:',
+        'email'      => 'require|email|checkEmail:',
         'password'   => 'require|length:6,26|confirm:repassword',
         'repassword' => 'require|length:6,26',
     ];
 
     //定义内置方法检验失败后返回的字符
     protected $message = [
-        'email_addr.require'      => '邮箱不能为空',
-        'email_addr.email'        => '邮箱格式不正确',
+        'email.require'      => '邮箱不能为空',
+        'email.email'        => '邮箱格式不正确',
         'password.require'   => '密码不能为空',
         'password.length'    => '密码长度需要6到26个字符',
         'password.confirm'   => '两次密码输入不相同',
