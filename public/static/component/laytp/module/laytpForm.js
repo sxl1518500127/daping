@@ -1333,7 +1333,7 @@ layui.define([
                }
          *  name="date" //提交表单时的name
          *  id="date" //元素的id值
-         *  autocomplete="new-password" //不要浏览器记住已经输入过的值进行输入提示
+         *  autocomplete="off" //不要浏览器记住已经输入过的值进行输入提示
          *  placeholder="请选择时间" //输入框为空时的提示文字
          *  />
          */
@@ -1985,7 +1985,7 @@ layui.define([
             if (facade.hasAuth(url)) {
                 return '' +
                     '   <div class="layui-table-input-inline">' +
-                    '       <input type="text" class="layui-input layui-table-input" autocomplete="new-password" ' +
+                    '       <input type="text" class="layui-input layui-table-input" autocomplete="off" ' +
                     'style="height:28px;" id="layui-table-input_' + d.id + '" value="' + d[field] + '" ' +
                     'data-id="' + d.id + '" ' +
                     'data-value="' + d[field] + '" ' +
@@ -2013,7 +2013,7 @@ layui.define([
                 return '' +
                     '<div class="layui-input-inline">' +
                     '   <div class="layui-input-inline layui-table-input-inline">' +
-                    '       <input type="text" class="layui-input layui-recycle-table-input" autocomplete="new-password" style="height:28px;" id="layui-recycle-table-input_' + d.id + '" value="' + d[field] + '" data-id="' + d.id + '" data-value="' + d[field] + '" data-field="' + field + '" data-url="' + url + '" />' +
+                    '       <input type="text" class="layui-input layui-recycle-table-input" autocomplete="off" style="height:28px;" id="layui-recycle-table-input_' + d.id + '" value="' + d[field] + '" data-id="' + d.id + '" data-value="' + d[field] + '" data-field="' + field + '" data-url="' + url + '" />' +
                     '   </div>' +
                     '</div>';
             } else {

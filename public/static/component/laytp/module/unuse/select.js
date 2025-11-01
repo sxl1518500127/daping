@@ -254,7 +254,7 @@
 			let heightStyle = !fs.config.height || fs.config.height == 'auto' ? '' : `xm-hg style="height: 34px;"`;
 			let inputHtml = [
 				`<div class="${LABEL}">`,
-					`<input type="text" fsw class="${FORM_INPUT} ${INPUT}" ${fs.config.isSearch ? '' : 'style="display: none;"'} autocomplete="new-password" debounce="0" />`,
+					`<input type="text" fsw class="${FORM_INPUT} ${INPUT}" ${fs.config.isSearch ? '' : 'style="display: none;"'} autocomplete="off" debounce="0" />`,
 				`</div>`
 			];
 			let reElem =
@@ -266,7 +266,7 @@
 							<i class="${SANJIAO}"></i>
 						</div>
 						<div class="${TDIV}">
-							<input type="text" autocomplete="new-password" placeholder="${fs.config.placeholder}" readonly="readonly" unselectable="on" class="${FORM_INPUT}">
+							<input type="text" autocomplete="off" placeholder="${fs.config.placeholder}" readonly="readonly" unselectable="on" class="${FORM_INPUT}">
 						</div>
 						<div></div>
 					</div>

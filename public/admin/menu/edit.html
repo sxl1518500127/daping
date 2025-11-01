@@ -16,7 +16,7 @@
                     <label class="layui-form-label" title="{{L('名称')}}">{{L('名称')}} <text style="color:red;">*</text></label>
                     <div class="layui-input-block">
                         <input type="text" id="name" name="name" value="{{d.name}}" placeholder="{{L('请输入标题')}}" class="layui-input"
-                               lay-verify="required" autocomplete="new-password">
+                               lay-verify="required" autocomplete="off">
                     </div>
                 </div>
 
@@ -63,7 +63,7 @@
                 <div class="layui-form-item">
                     <label class="layui-form-label">{{L('菜单链接')}}</label>
                     <div class="layui-input-block">
-                        <input type="text" name="href" value="{{d.href}}" placeholder="{{L('请输静态Html地址')}}" class="layui-input" autocomplete="new-password">
+                        <input type="text" name="href" value="{{d.href}}" placeholder="{{L('请输静态Html地址')}}" class="layui-input" autocomplete="off">
                     </div>
                 </div>
 
@@ -71,7 +71,7 @@
                     <label class="layui-form-label">{{L('路由规则')}}</label>
                     <div class="layui-input-block">
                         <input type="text" id="rule" name="rule" value="{{d.rule}}" placeholder="{{L('请输入规则')}}" class="layui-input"
-                               autocomplete="new-password">
+                               autocomplete="off">
                     </div>
                 </div>
 
@@ -90,7 +90,7 @@
                     <label class="layui-form-label">{{L('排序')}}</label>
                     <div class="layui-input-block">
                         <input type="text" id="sort" name="sort" value="{{d.sort}}" placeholder="{{L('请输入排序，从大到小，倒序排列')}}"
-                               class="layui-input" autocomplete="new-password">
+                               class="layui-input" autocomplete="off">
                     </div>
                 </div>
             </div>
