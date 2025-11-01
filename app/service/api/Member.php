@@ -85,10 +85,10 @@ class Member
     public function emailRegLogin($params)
     {
         try {
-            $user = \app\model\Member::where('email', '=', $params['email'])->find();
+            $user = \app\model\Member::where('email_addr', '=', $params['email_addr'])->find();
             if (!$user) {
                 $data = [
-                    'email'      => $params['email'],
+                    'email_addr'      => $params['email_addr'],
                     'password'   => Str::createPassword($params['password']),
                     'status' => 1,
                     'login_time' => date('Y-m-d H:i:s'),

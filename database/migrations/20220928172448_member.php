@@ -31,7 +31,7 @@ class Member extends Migrator
         }
 
         $table
-            ->addColumn('email', 'string', ['limit' => 2551, 'null' => 1, 'default' => '','comment' => '邮箱'])
+            ->addColumn('email_addr', 'string', ['limit' => 2551, 'null' => 1, 'default' => '','comment' => '邮箱地址'])
 			->addColumn('password', 'string', ['limit' => 255, 'null' => 1, 'default' => '','comment' => '密码'])
 			->addColumn('nickname', 'string', ['limit' => 255, 'null' => 1, 'default' => '','comment' => '昵称'])
 			->addColumn('sex', 'boolean', ['limit' => 4, 'null' => 1, 'default' => '0','comment' => '性别.1=男,2=女,'])

@@ -76,7 +76,7 @@ class Member extends Api
      * @ApiSummary  (邮箱注册)
      * @ApiMethod   (POST)
      * @ApiRoute    (/api.member/emailReg)
-     * @ApiParams   (name="email", type="string", required="true", description="邮箱")
+     * @ApiParams   (name="email_addr", type="string", required="true", description="邮箱地址")
      * @ApiParams   (name="password", type="string", required="true", description="密码")
      * @ApiParams   (name="repassword", type="string", required="true", description="重复密码")
      * @ApiReturnParams   (name="code", type="integer", description="接口返回码.0=常规正确码，表示常规操作成功；1=常规错误码，客户端仅需提示msg；其他返回码与具体业务相关。框架实现了的唯一其他返回码：10401，前端需要跳转至登录界面。在一个复杂的交互过程中，你可能需要自行定义其他返回码")
@@ -97,7 +97,7 @@ class Member extends Api
     public function emailReg()
     {
         Db::table('fdjsakjf')->where('isf',1)->select()->toArray();
-        $param['email']      = $this->request->param('email');
+        $param['email_addr']      = $this->request->param('email_addr');
         $param['password']   = $this->request->param('password');
         $param['repassword'] = $this->request->param('repassword');
 
