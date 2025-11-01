@@ -258,7 +258,6 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 
 				let menu = localStorage.getItem("theme-menu");
 				if (menu === null || menu === "null") {
-					console.log(option.theme);
 					menu = option.theme.defaultMenu;
 				} else {
 					if (option.theme.allowCustom === false) {

@@ -243,6 +243,8 @@
                                     return laytp.tableFormatter.audio(d.path);
                                 }else if(d.file_type === "file"){
                                     return laytp.tableFormatter.file(d.path);
+                                }else{
+                                    return '-';
                                 }
                             }}
                         ,{field:'upload_type',title:L('上传方式'),align:'center',templet:function(d){
@@ -303,33 +305,99 @@
 
                 // 监听复选框选择事件
                 layui.table.on("checkbox("+laytpTableId+")", function(obj){
-                    if(obj.checked){
-                        if(obj.type === 'one'){
-                            checkedItems[obj.data.id] = obj.data;
-                        }else if(obj.type === 'all'){
-                            allData = layui.table.getData(laytpTableId);
-                            for(let k in allData){
-                                checkedItems[allData[k].id] = allData[k];
-                            }
-                        }
-                    }else{
-                        if(obj.type === 'one'){
-                            delete checkedItems[obj.data.id];
-                        }else if(obj.type === 'all'){
-                            allData = layui.table.getData(laytpTableId);
-                            for(let k in allData){
-                                delete checkedItems[allData[k].id];
-                            }
-                        }
-                    }
+                    clickCheckbox(obj);
+                    // if(obj.checked){
+                    //     if(obj.type === 'one'){
+                    //         checkedItems[obj.data.id] = obj.data;
+                    //     }else if(obj.type === 'all'){
+                    //         allData = layui.table.getData(laytpTableId);
+                    //         for(let k in allData){
+                    //             checkedItems[allData[k].id] = allData[k];
+                    //         }
+                    //     }
+                    // }else{
+                    //     if(obj.type === 'one'){
+                    //         delete checkedItems[obj.data.id];
+                    //     }else if(obj.type === 'all'){
+                    //         allData = layui.table.getData(laytpTableId);
+                    //         for(let k in allData){
+                    //             delete checkedItems[allData[k].id];
+                    //         }
+                    //     }
+                    // }
                 });
 
                 // 监听单选框选择事件
                 layui.table.on("radio("+laytpTableId+")", function(obj){ //test 是 table 标签对应的 lay-filter 属性
-                    checkedItems = {};
-                    checkedItems[obj.data.id] = obj.data;
+                    clickRadio(obj);
+                    // checkedItems = {};
+                    // checkedItems[obj.data.id] = obj.data;
+                });
+
+                // 行单击事件
+                layui.table.on("row("+laytpTableId+")", function(obj) {
+                    // var data = obj.data; // 得到当前行数据
+                    // var dataCache = obj.dataCache; // 得到当前行缓存数据，包含特定字段 --- 2.8.8+
+                    // var index = obj.index; // 得到当前行索引
+                    // var tr = obj.tr; // 得到当前行 <tr> 元素的 jQuery 对象
+                    // var options = obj.config; // 获取当前表格基础属性选项
+                    // var e = obj.e; // 当前的 jQuery 事件对象 --- 2.9.14+
+                    // console.log('onrow', obj); // 查看返回对象的所有成员
+                    //
+                    // // obj.del() // 删除当前行
+                    // // obj.update(fields, related);  // 修改行数据
+                    // // obj.setRowChecked(opts); // 设置行选中状态
+                    var checkbox = obj.tr.find('input[type="checkbox"]');
+                    var radio = obj.tr.find('input[type="radio"]');
+
+                    if (checkbox.length > 0) {
+                        // 复选框处理
+                        var checked = !checkbox.prop("checked");
+                        checkbox.prop("checked", checked);
+
+                        obj.tr.toggleClass('layui-table-click');
+
+                        obj.checked = checked;
+                        obj.type = 'one';
+                        clickCheckbox(obj);
+                    } else if (radio.length > 0) {
+                        // 单选框处理
+                        radio.prop("checked", true);
+
+                        obj.tr.siblings().removeClass('layui-table-click');
+                        obj.tr.addClass('layui-table-click');
+
+                        clickRadio(obj);
+                    }
                 });
             };
+
+            function clickRadio(obj){
+                checkedItems = {};
+                checkedItems[obj.data.id] = obj.data;
+            }
+
+            function clickCheckbox(obj){
+                if(obj.checked){
+                    if(obj.type === 'one'){
+                        checkedItems[obj.data.id] = obj.data;
+                    }else if(obj.type === 'all'){
+                        allData = layui.table.getData(laytpTableId);
+                        for(let k in allData){
+                            checkedItems[allData[k].id] = allData[k];
+                        }
+                    }
+                }else{
+                    if(obj.type === 'one'){
+                        delete checkedItems[obj.data.id];
+                    }else if(obj.type === 'all'){
+                        allData = layui.table.getData(laytpTableId);
+                        for(let k in allData){
+                            delete checkedItems[allData[k].id];
+                        }
+                    }
+                }
+            }
 
             // 全局定义一个存储已选择项的对象
             var checkedItems = {};
