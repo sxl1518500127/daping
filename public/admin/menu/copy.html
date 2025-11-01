@@ -66,7 +66,7 @@
 
             layui.form.on('submit(copy)', function(data){
                 var btnAnim = layui.button.load({elem: '.copyBtn'});
-                let checkData = parent.layui.treeTable.checkStatus('laytp-tree-table').data;
+                let checkData = parent.layui.treeTable.checkStatus(parent.laytpTableId).data;
                 if (checkData.length === 0) {
                     facade.error("请选择数据");
                     return false;
