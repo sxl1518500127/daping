@@ -7,7 +7,7 @@
 <body class="laytp-container">
 <div id="app"></div>
 <script type="text/html" id="appTemplate">
-<div id="search-form" style="display:none;">
+<div id="search-form-laytp-table-files-choice" style="display:none;">
     <div class="layui-layer-title">{{L('搜索')}}</div>
     <form class="layui-form search-form-body" lay-filter="layui-form" style="margin-top:20px;">
         <div class="layui-form-item layui-inline">
@@ -133,7 +133,7 @@
 </div>
 <div class="layui-card">
     <div class="layui-card-body">
-        <table id="laytp-table" lay-filter="laytp-table"></table>
+        <table id="laytp-table-files-choice" lay-filter="laytp-table-files-choice"></table>
     </div>
 </div>
 </script>
@@ -179,18 +179,20 @@
             window.htmlPrefix = facade.compatibleHtmlPath("/admin/files/");
             //后端接口地址前缀
             window.apiPrefix  = facade.compatibleApiRoute("/admin.files/");
+            //定义tableId
+            window.laytpTableId = "laytp-table-files-choice";
 
             //表格渲染
             funController.tableRender = function (where, page) {
                 layui.table.render({
-                    elem: "#laytp-table"
+                    elem: "#" + laytpTableId
                     , text: {none:L('无数据')}
                     , headers: layui.context.get('ajaxHeaders')
-                    , limit: facade.getLimit('/admin.files/index/')
-                    , id: "laytp-table"
+                    , limit: facade.getLimit('files-choice')
+                    , id: laytpTableId
                     , url: facade.url("/admin.files/index",{paging:1})
                     , toolbar: "#default-toolbar"
-                    , defaultToolbar: layui.laytpTable.defaultToolbar()
+                    , defaultToolbar: layui.laytpTable.defaultRecycleToolbar()
                     , where: where
                     , method: "GET"
                     , cellMinWidth: 120
@@ -198,11 +200,11 @@
                     , loading: true
                     , page: layui.laytpTable.pageFormatShow(page)
                     , parseData: function (res) { //res 即为原始返回的数据
-                        layui.laytpTable.setLimit('/admin.files/index/', res.data.per_page);
+                        layui.laytpTable.setLimit('files-choice', res.data.per_page);
                         return facade.parseTableData(res, true);
                     }
                     , done: function(res, curr, count, origin){
-                        layui.laytpTable.done(res, curr, count, origin, 'laytp-tree-table', 0, true);
+                        layui.laytpTable.done(res, curr, count, origin, laytpTableId, 34, true);
                         var checkedIdsArr = checkedIds.split(", ");
                         // 已经选中的数据，设置选中复选框或者单选框
                         for(let k in res.data){
@@ -217,7 +219,7 @@
                                     $('tr[data-index=' + index + '] input[type="checkbox"]').next().addClass('layui-form-checked');
 
                                     //单选框选中
-                                    $(".layui-table-view[lay-id='laytp-table'] .layui-table-body tr[data-index="+index+"] .layui-form-radio").click();
+                                    $(".layui-table-view[lay-id='"+laytpTableId+"'] .layui-table-body tr[data-index="+index+"] .layui-form-radio").click();
                                 }
                             }
                         }
@@ -252,7 +254,7 @@
                 });
 
                 //监听数据表格顶部左侧按钮点击事件
-                layui.table.on("toolbar(laytp-table)", function (obj) {
+                layui.table.on("toolbar("+laytpTableId+")", function (obj) {
                     //默认按钮点击事件，包括添加按钮和回收站按钮
                     var defaultTableToolbar = layui.context.get("defaultTableToolbar");
                     if (defaultTableToolbar.indexOf(obj.event) !== -1) {
@@ -271,7 +273,7 @@
                 });
 
                 //监听数据表格[操作列]按钮点击事件
-                layui.table.on("tool(laytp-table)", function (obj) {
+                layui.table.on("tool("+laytpTableId+")", function (obj) {
                     var defaultTableTool = layui.context.get("defaultTableTool");
                     if (defaultTableTool.indexOf(obj.event) !== -1) {
                         laytp.tableTool(obj);
@@ -287,7 +289,7 @@
                 });
 
                 //监听表头排序事件
-                layui.table.on('sort(laytp-table)', function(obj){
+                layui.table.on("sort("+laytpTableId+")", function(obj){
                     layui.table.reloadData('laytp-table', {
                         initSort: obj //记录初始排序，如果不设的话，将无法标记表头的排序状态。
                         , where: {
@@ -300,12 +302,12 @@
                 });
 
                 // 监听复选框选择事件
-                layui.table.on('checkbox(laytp-table)', function(obj){
+                layui.table.on("checkbox("+laytpTableId+")", function(obj){
                     if(obj.checked){
                         if(obj.type === 'one'){
                             checkedItems[obj.data.id] = obj.data;
                         }else if(obj.type === 'all'){
-                            allData = layui.table.getData("laytp-table");
+                            allData = layui.table.getData(laytpTableId);
                             for(let k in allData){
                                 checkedItems[allData[k].id] = allData[k];
                             }
@@ -314,7 +316,7 @@
                         if(obj.type === 'one'){
                             delete checkedItems[obj.data.id];
                         }else if(obj.type === 'all'){
-                            allData = layui.table.getData("laytp-table");
+                            allData = layui.table.getData(laytpTableId);
                             for(let k in allData){
                                 delete checkedItems[allData[k].id];
                             }
@@ -323,7 +325,7 @@
                 });
 
                 // 监听单选框选择事件
-                layui.table.on('radio(laytp-table)', function(obj){ //test 是 table 标签对应的 lay-filter 属性
+                layui.table.on("radio("+laytpTableId+")", function(obj){ //test 是 table 标签对应的 lay-filter 属性
                     checkedItems = {};
                     checkedItems[obj.data.id] = obj.data;
                 });

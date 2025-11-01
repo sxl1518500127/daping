@@ -826,7 +826,9 @@ layui.define(["jquery", "element", "laytpLang"], function (exports) {
                     title : L('选择附件'),
                     path : facade.compatibleHtmlPath("/admin/files/choice.html?checked_ids="+checkedIds+"&name=" + options.name + "&multi=" + options.multi + "&file_type=" + options.accept + "&category_id=" + options.fileCategoryId),
                     width : '95%',
-                    height : '100%'
+                    height : '100%',
+                    offset : 'r',
+                    anim : 'slideLeft'
                 });
             });
         },

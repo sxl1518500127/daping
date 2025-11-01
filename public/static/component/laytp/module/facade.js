@@ -715,8 +715,8 @@ layui.define([
          *  path   当type=2时有效，url和path二选一，优先使用path，请求的静态文件path，例:plugin/core/auth.menu/add.html，函数内部会自动兼容单域名和多域名部署模式
          *  url    当type=2时有效，url和path二选一，优先使用path，弹窗内容的完整url，例:http://www.baidu.com/index.html
          *  content 当type=1时有效，传弹窗中需要展示的html文本内容
-         *  anim 动画效果，默认slideLeft
-         *  offset 弹窗位置，默认r
+         *  anim 动画效果，默认空，slideLeft
+         *  offset 弹窗位置，默认auto，上下左右居中
          *  shade  非必设，阴影，默认0.0001
          *  width  非必设，宽度，单位支持px和%，默认，手机模式下100%，PC模式下90%
          *  height 高度，单位支持px和%，默认，手机模式下100%，PC模式下90%

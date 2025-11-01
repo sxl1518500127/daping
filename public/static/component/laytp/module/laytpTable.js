@@ -207,7 +207,7 @@ layui.define([
             ];
         },
 
-        // 回收站表格，右上角工具
+        // 回收站表格，右上角工具，选择附件弹窗表格也是用的这个函数，这个函数应该是搜索表单使用右侧弹出形式的数据表格专用
         defaultRecycleToolbar: function(){
             return [
                 {
