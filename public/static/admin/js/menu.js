@@ -28,7 +28,7 @@ layui.use(["laytp"], function () {
                 , skin: 'line'
                 , tree: {
                     customName:{
-                        icon: "show_icon"
+                        icon: "icon"
                     }
                 }
                 , parseData: function (res) {
