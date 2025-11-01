@@ -41,7 +41,6 @@ layui.define([
             let cacheData = layui.context.get(cacheKey);
             if(Array.isArray(cacheData)){
                 cacheData.forEach(function(item){
-                    console.log(item);
                     let searchFormDom = $('#'+item);
                     if(searchFormDom.length > 0){
                         searchFormDom.hide();

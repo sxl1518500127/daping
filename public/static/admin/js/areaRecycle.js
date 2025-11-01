@@ -11,14 +11,16 @@ layui.use(['laytp'], function () {
         window.htmlPrefix = facade.compatibleHtmlPath("/admin/area/");
         //后端接口地址前缀
         window.apiPrefix  = facade.compatibleApiRoute("/admin.area/");
+        //数据表格ID
+        window.laytpTableId = "laytp-recycle-table-area";
 
         //表格渲染
         funRecycleController.tableRender = function (where, page) {
             layui.table.render({
-                elem: "#laytp-recycle-table"
+                elem: "#" + laytpTableId
                 , text: {none:L('无数据')}
-                , limit: facade.getLimit('/admin/area/recycle')
-                , id: "laytp-recycle-table"
+                , limit: facade.getLimit('admin-area-recycle')
+                , id: laytpTableId
                 , url: facade.url("/admin.area/recycle",{paging:1})
                 , toolbar: "#recycle-default-toolbar"
                 , defaultToolbar: layui.laytpTable.defaultRecycleToolbar()
@@ -29,7 +31,7 @@ layui.use(['laytp'], function () {
                 , loading: true
                 , page: layui.laytpTable.pageFormatShow(page)
                 , parseData: function (res) { //res 即为原始返回的数据
-                    layui.laytpTable.setLimit('/admin/area/recycle', res.data.per_page);
+                    layui.laytpTable.setLimit('admin-area-recycle', res.data.per_page);
                     return facade.parseTableData(res, true);
                 }
                 , done: function(res, curr, count, origin){
@@ -51,7 +53,7 @@ layui.use(['laytp'], function () {
             });
 
             //监听数据表格顶部左侧按钮点击事件
-            layui.table.on("toolbar(laytp-recycle-table)", function (obj) {
+            layui.table.on("toolbar("+laytpTableId+")", function (obj) {
                 var defaultTableToolbar = layui.context.get("defaultTableToolbar");
                 if (defaultTableToolbar.indexOf(obj.event) !== -1) {
                     //默认按钮点击事件
@@ -68,7 +70,7 @@ layui.use(['laytp'], function () {
             });
 
             //监听数据表格[操作列]按钮点击事件
-            layui.table.on('tool(laytp-recycle-table)', function (obj) {
+            layui.table.on("tool("+laytpTableId+")", function (obj) {
                 var defaultTableTool = layui.context.get("defaultTableTool");
                 if (defaultTableTool.indexOf(obj.event) !== -1) {
                     laytp.tableTool(obj);

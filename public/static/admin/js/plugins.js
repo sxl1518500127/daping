@@ -11,15 +11,17 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
         window.htmlPrefix = facade.compatibleHtmlPath("/admin/plugins/");
         //后端接口地址前缀
         window.apiPrefix  = facade.compatibleApiRoute("/admin.plugins/");
+        //定义tableId
+        window.laytpTableId = "laytp-table-plugins";
 
         //表格渲染
         funController.tableRender = function (where, page) {
             layui.table.render({
-                elem: "#laytp-table"
+                elem: "#" + laytpTableId
                 , text: {none:L('无数据')}
-                , limit: facade.getLimit('/admin/plugins/')
+                , limit: facade.getLimit('plugins')
                 , headers: layui.context.get('ajaxHeaders')
-                , id: "laytp-table"
+                , id: laytpTableId
                 , url: facade.url('/plugins/index',{paging:1})
                 , toolbar: "#default-toolbar"
                 , defaultToolbar: layui.laytpTable.defaultToolbar()
@@ -31,11 +33,11 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
                 , loading: true
                 , page: layui.laytpTable.pageFormatShow(page)
                 , parseData: function (res) { //res 即为原始返回的数据
-                    layui.laytpTable.setLimit('/admin/plugins/', res.data.per_page);
+                    layui.laytpTable.setLimit('plugins', res.data.per_page);
                     return facade.parseTableData(res, true);
                 }
                 , done: function(res, curr, count, origin){
-                    layui.laytpTable.done(res, curr, count, origin, 'laytp-table');
+                    layui.laytpTable.done(res, curr, count, origin, laytpTableId);
 
                     var data = res.data;
                     var dropdownList = [];
@@ -118,7 +120,7 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
             });
 
             //监听数据表格顶部左侧按钮点击事件
-            layui.table.on("toolbar(laytp-table)", function (obj) {
+            layui.table.on("toolbar("+laytpTableId+")", function (obj) {
                 //默认按钮点击事件，包括添加按钮和回收站按钮
                 var defaultTableToolbar = layui.context.get("defaultTableToolbar");
                 if (defaultTableToolbar.indexOf(obj.event) !== -1) {
@@ -138,7 +140,7 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
             });
 
             //监听数据表格[操作列]按钮点击事件
-            layui.table.on("tool(laytp-table)", function (obj) {
+            layui.table.on("tool("+laytpTableId+")", function (obj) {
                 var defaultTableTool = layui.context.get("defaultTableTool");
                 if (defaultTableTool.indexOf(obj.event) !== -1) {
                     laytp.tableTool(obj);
@@ -153,7 +155,7 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
                                 data: {plugin: obj.data.alias}
                             }, function(res){
                                 layui.context.put("pluginConf", res.data.pluginConf);//修改插件配置信息
-                                layui.table.reloadData("laytp-table");
+                                layui.table.reloadData(tableId);
                                 parent.parent.renderMenu();//重新渲染菜单
                             });
                             break;
@@ -171,8 +173,8 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
             });
 
             //监听表头排序事件
-            layui.table.on('sort(laytp-table)', function(obj){
-                layui.table.reloadData('laytp-table', {
+            layui.table.on("sort("+laytpTableId+")", function(obj){
+                layui.table.reloadData(laytpTableId, {
                     initSort: obj //记录初始排序，如果不设的话，将无法标记表头的排序状态。
                     , where: {
                         "order_param" : {
@@ -212,7 +214,7 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
             }).done(function(res){
                 if(res.code === 0){
                     layui.context.put("pluginConf", res.data.pluginConf);//修改插件配置信息
-                    layui.table.reloadData("laytp-table");
+                    layui.table.reloadData(tableId);
                     parent.parent.renderMenu();//重新渲染菜单
                 }else if(res.code === 1){
                     facade.popupDiv({
@@ -247,7 +249,7 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
                 if(res.code === 0){
                     facade.success(res.msg);
                     layui.context.put("pluginConf", res.data.pluginConf);//修改插件配置信息
-                    layui.table.reloadData("laytp-table");
+                    layui.table.reloadData(tableId);
                     parent.parent.renderMenu();//重新渲染菜单
                 }else{
                     facade.error(res.msg);

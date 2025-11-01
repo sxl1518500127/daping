@@ -11,14 +11,16 @@ layui.use(['laytp'], function () {
         window.htmlPrefix = facade.compatibleHtmlPath("/admin/lang/code/");
         //后端接口地址前缀
         window.apiPrefix  = facade.compatibleApiRoute("/admin.lang.code/");
+        //定义tableId
+        window.laytpTableId = "laytp-table-lang-code-recycle";
 
         //表格渲染
         funRecycleController.tableRender = function (where, page) {
             layui.table.render({
-                elem: "#laytp-recycle-table"
+                elem: "#" + laytpTableId
                 , text: {none:L('无数据')}
-                , limit: facade.getLimit('/admin/lang/code/recycle')
-                , id: "laytp-recycle-table"
+                , limit: facade.getLimit('lang-code-recycle')
+                , id: laytpTableId
                 , url: facade.url("/admin.lang.code/recycle",{paging:1})
                 , toolbar: "#recycle-default-toolbar"
                 , defaultToolbar: layui.laytpTable.defaultRecycleToolbar()
@@ -29,11 +31,11 @@ layui.use(['laytp'], function () {
                 , loading: true
                 , page: layui.laytpTable.pageFormatShow(page)
                 , parseData: function (res) { //res 即为原始返回的数据
-                    layui.laytpTable.setLimit('/admin/lang/code/recycle', res.data.per_page);
+                    layui.laytpTable.setLimit('lang-code-recycle', res.data.per_page);
                     return facade.parseTableData(res, true);
                 }
                 , done: function(res, curr, count, origin){
-                    layui.laytpTable.done(res, curr, count, origin, 'laytp-recycle-table', 10, true);
+                    layui.laytpTable.done(res, curr, count, origin, tableId, 10, true);
                 }
                 , cols: [[ //表头
                     {type:'checkbox',fixed:'left'}
@@ -53,7 +55,7 @@ layui.use(['laytp'], function () {
             });
 
             //监听数据表格顶部左侧按钮点击事件
-            layui.table.on("toolbar(laytp-recycle-table)", function (obj) {
+            layui.table.on("toolbar("+laytpTableId+")", function (obj) {
                 if (obj.event === "restore") {
                     let checkData, checkStatus;
                     checkStatus = layui.table.checkStatus(obj.config.id);
@@ -96,7 +98,7 @@ layui.use(['laytp'], function () {
             });
 
             //监听数据表格[操作列]按钮点击事件
-            layui.table.on('tool(laytp-recycle-table)', function (obj) {
+            layui.table.on("tool("+laytpTableId+")", function (obj) {
                 var defaultTableTool = layui.context.get("defaultTableTool");
                 if (defaultTableTool.indexOf(obj.event) !== -1) {
                     laytp.tableTool(obj);

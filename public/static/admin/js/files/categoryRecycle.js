@@ -11,14 +11,16 @@ layui.use(['laytp'], function () {
         window.htmlPrefix = facade.compatibleHtmlPath("/admin/files/category/");
         //后端接口地址前缀
         window.apiPrefix  = facade.compatibleApiRoute("/admin.files.category/");
+        //定义tableId
+        window.laytpTableId = "laytp-table-files-category-recycle";
 
         //表格渲染
         funRecycleController.tableRender = function (where, page) {
             layui.table.render({
-                elem: "#laytp-recycle-table"
+                elem: "#" + laytpTableId
                 , text: {none:L('无数据')}
-                , limit: facade.getLimit('/admin/files/category/recycle')
-                , id: "laytp-recycle-table"
+                , limit: facade.getLimit('admin-files-category-recycle')
+                , id: laytpTableId
                 , url: facade.url("/admin.files.category/recycle",{paging:1})
                 , toolbar: "#recycle-default-toolbar"
                 , defaultToolbar: layui.laytpTable.defaultRecycleToolbar()
@@ -29,7 +31,7 @@ layui.use(['laytp'], function () {
                 , loading: true
                 , page: layui.laytpTable.pageFormatShow(page)
                 , parseData: function (res) { //res 即为原始返回的数据
-                    layui.laytpTable.setLimit('/admin/files/category/recycle', res.data.per_page);
+                    layui.laytpTable.setLimit('admin-files-category-recycle', res.data.per_page);
                     return facade.parseTableData(res, true);
                 }
                 , done: function(res, curr, count, origin){
@@ -42,8 +44,8 @@ layui.use(['laytp'], function () {
                     ,{field:'pid',title:L('父级'),align:'center',templet:'<div>{{# if(d.parent){ }}{{d.parent.name}}{{# }else{ }}-{{# } }}</div>'}
                     ,{field:'create_time',title:L('创建时间'),align:'center'}
                     ,{field:'sort',title:L('排序'),align:'center',templet:function(d){
-                            return laytpForm.tableForm.recycleEditInput('sort',d,'/admin.files.category/setSort');
-                        }}
+                        return laytpForm.tableForm.recycleEditInput('sort',d,'/admin.files.category/setSort');
+                    }}
                     ,{field:'operation',title:L('操作'),align:'center',toolbar:'#recycle-default-bar',width:180,fixed:'right'}
                 ]]
             });

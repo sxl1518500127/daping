@@ -11,13 +11,15 @@ layui.use(["laytp"], function () {
         window.htmlPrefix = facade.compatibleHtmlPath("/admin/area/");
         //后端接口地址前缀
         window.apiPrefix  = facade.compatibleApiRoute("/admin.area/");
+        //数据表格ID
+        window.laytpTableId = "laytp-tree-table-area";
 
         //表格渲染
         funController.tableRender = function (where) {
             //treeTable必须赋值，批量操作需要使用这个值获取复选框选中的数据
             laytpTreeTable = layui.treeTable.render({
-                id: "laytp-tree-table"
-                , elem: "#laytp-tree-table"
+                id: laytpTableId
+                , elem: "#" + laytpTableId
                 , headers: layui.context.get('ajaxHeaders')
                 , url: facade.url("/admin.area/index", {is_tree:1})
                 , where: where
@@ -30,12 +32,12 @@ layui.use(["laytp"], function () {
                 }
                 , done: function(res, curr, count, origin){
                     // 树形表格渲染完成后，展开第一行
-                    layui.treeTable.expandNode('laytp-tree-table', {
+                    layui.treeTable.expandNode(laytpTableId, {
                         index: 0, // 第一行
                         expandFlag: true // 展开
                     });
 
-                    layui.laytpTable.done(res, curr, count, origin, 'laytp-tree-table', 0, true);
+                    layui.laytpTable.done(res, curr, count, origin, laytpTableId, 0, true);
                 }
                 , cols: [[
                     {type:'checkbox',fixed:'left'}
@@ -53,7 +55,7 @@ layui.use(["laytp"], function () {
             });
 
             //监听数据表格顶部左侧按钮点击事件
-            layui.treeTable.on("toolbar(laytp-tree-table)", function (obj) {
+            layui.treeTable.on("toolbar("+tableId+")", function (obj) {
                 //默认按钮点击事件，包括添加按钮和回收站按钮
                 var defaultTableToolbar = layui.context.get("defaultTableToolbar");
                 if (defaultTableToolbar.indexOf(obj.event) !== -1) {
@@ -71,7 +73,7 @@ layui.use(["laytp"], function () {
             });
 
             //监听数据表格[操作列]按钮点击事件
-            layui.treeTable.on("tool(laytp-tree-table)", function (obj) {
+            layui.treeTable.on("tool("+tableId+")", function (obj) {
                 var defaultTableTool = layui.context.get("defaultTableTool");
                 if (defaultTableTool.indexOf(obj.event) !== -1) {
                     laytp.tableTool(obj, true);

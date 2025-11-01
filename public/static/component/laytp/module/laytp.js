@@ -394,8 +394,8 @@ layui.define([
             let buttonElem = $('div[lay-table-id="'+ obj.config.id +'"]').find('.layui-table-tool-self [lay-event="'+ obj.event +'"]');
             let searchFormId = 'search-form';
             // 如果页面是自定义的，有很多数据表格，每个数据表格有自定义的搜索表单，搜索表单的ID设置成 [数据表格ID-search-form] 隐藏/显示搜索 按钮就可以控制隐藏不同的搜索表单
-            if ($('#' + obj.config.id + '-search-form').length > 0) {
-                searchFormId = obj.config.id + '-search-form';
+            if ($('#search-form-' + obj.config.id).length > 0) {
+                searchFormId = 'search-form-' + obj.config.id;
             }
 
             let searchFormDom = $('#'+searchFormId);

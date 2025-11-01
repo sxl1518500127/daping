@@ -11,15 +11,17 @@ layui.use(["laytp"], function () {
         window.htmlPrefix = facade.compatibleHtmlPath("/admin/member/");
         //后端接口地址前缀
         window.apiPrefix  = facade.compatibleApiRoute("/admin.member/");
+        //定义tableId
+        window.laytpTableId = "laytp-table-member";
 
         //表格渲染
         funController.tableRender = function (where, page) {
             layui.table.render({
-                elem: "#laytp-table"
+                elem: "#" + laytpTableId
                 , text: {none:L('无数据')}
                 , headers: layui.context.get('ajaxHeaders')
-                , limit: facade.getLimit('/admin/member/')
-                , id: "laytp-table"
+                , limit: facade.getLimit('member')
+                , id: laytpTableId
                 , url: facade.url("/admin.member/index",{paging:1})
                 , toolbar: "#default-toolbar"
                 , defaultToolbar: layui.laytpTable.defaultToolbar()
@@ -30,11 +32,11 @@ layui.use(["laytp"], function () {
                 , loading: true
                 , page: layui.laytpTable.pageFormatShow(page)
                 , parseData: function (res) { //res 即为原始返回的数据
-                    layui.laytpTable.setLimit('/admin/member/', res.data.per_page);
+                    layui.laytpTable.setLimit('member', res.data.per_page);
                     return facade.parseTableData(res, true);
                 }
                 , done: function(res, curr, count, origin){
-                    layui.laytpTable.done(res, curr, count, origin, 'laytp-table');
+                    layui.laytpTable.done(res, curr, count, origin, laytpTableId);
                 }
                 , cols: [[
                     {type:'checkbox',fixed:'left'}
@@ -62,7 +64,7 @@ layui.use(["laytp"], function () {
             });
 
             //监听数据表格顶部左侧按钮点击事件
-            layui.table.on("toolbar(laytp-table)", function (obj) {
+            layui.table.on("toolbar("+laytpTableId+")", function (obj) {
                 //默认按钮点击事件，包括添加按钮和回收站按钮
                 var defaultTableToolbar = layui.context.get("defaultTableToolbar");
                 if (defaultTableToolbar.indexOf(obj.event) !== -1) {
@@ -79,7 +81,7 @@ layui.use(["laytp"], function () {
             });
 
             //监听数据表格[操作列]按钮点击事件
-            layui.table.on("tool(laytp-table)", function (obj) {
+            layui.table.on("tool("+laytpTableId+")", function (obj) {
                 var defaultTableTool = layui.context.get("defaultTableTool");
                 if (defaultTableTool.indexOf(obj.event) !== -1) {
                     laytp.tableTool(obj);
@@ -95,8 +97,8 @@ layui.use(["laytp"], function () {
             });
 
             //监听表头排序事件
-            layui.table.on('sort(laytp-table)', function(obj){
-                layui.table.reloadData('laytp-table', {
+            layui.table.on("sort("+laytpTableId+")", function(obj){
+                layui.table.reloadData(laytpTableId, {
                     initSort: obj //记录初始排序，如果不设的话，将无法标记表头的排序状态。
                     , where: {
                         "order_param" : {
