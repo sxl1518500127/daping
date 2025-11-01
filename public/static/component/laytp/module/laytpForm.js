@@ -1409,7 +1409,7 @@ layui.define([
                 '   <input type="text" class="layui-input" id="' + id + '" name="' + name + '" readonly="readonly" />' +
                 '</div>' +
                 '<div class="layui-input-inline">' +
-                '   <div id="color_picker_' + id + '"></div>' +
+                '   <div id="color_picker_' + id + '" style="margin-left: 1px;"></div>' +
                 '</div>'
             ;
             obj.html(colorPickerTemplate);
