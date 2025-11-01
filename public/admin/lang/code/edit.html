@@ -25,10 +25,10 @@
 						<div class="layui-input-inline" style="width: 70%">
 							<input autocomplete="off" type="text" name="key_code" id="key_code" placeholder="{{L('请输入语言标识（需要翻译的语句）')}}" value="{{d.key_code}}" class="layui-input" lay-verify="">
 						</div>
-						<div class="layui-form-mid">
-							<button type="button" class="laytp-btn laytp-btn-normal laytp-btn-md" id="translateBtn">{{L('翻 译')}}</button>
+						<div class="layui-inline">
+							<button type="button" class="laytp-btn laytp-btn-normal laytp-btn-input-inline" id="translateBtn">{{L('翻 译')}}</button>
 						</div>
-						<div class="layui-form-mid" style="padding: 0;">
+						<div class="layui-inline" style="padding: 0;">
 							<input type="checkbox" id="force_translate" value="1" title="{{L('强制翻译')}}" />
 							<i class="layui-icon layui-icon-help layerTips" data-text="{{L('打上 √ 表示不使用数据库已经存在的翻译，强制请求翻译接口')}}"></i>
 						</div>
