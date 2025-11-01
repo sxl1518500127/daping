@@ -82,7 +82,7 @@ layui.define([
             if (display === 'none') {
                 searchFormHeight = 0;
             }
-            console.log(searchFormHeight);
+
             var maxHeight = 0;
             // 138和182是因为使用了padding，计算不到高度，反正也是写死的，这里就集中计算出来直接减掉就行
             if(isTreeTable){
