@@ -48,7 +48,7 @@
 
 
 .laytp-nav-tree .layui-nav-item a i {
-	margin-right: 12px;
+	margin-right: 6px;
 }
 
 .laytp-nav-tree .layui-nav-item a span {
@@ -158,31 +158,31 @@
 	padding: 0 10px;
 }
 /** 二级菜单 缩进 */
-.laytp-nav-tree .layui-nav-child dd a span {
+.laytp-nav-tree .layui-nav-child dd a i {
 	margin-left: 20px;
 }
 /** 三级菜单 缩进 */
-.laytp-nav-tree .layui-nav-child .layui-nav-child dd a span {
+.laytp-nav-tree .layui-nav-child .layui-nav-child dd a i {
 	margin-left: 30px;
 }
 /** 四级菜单 缩进 */
-.laytp-nav-tree .layui-nav-child .layui-nav-child .layui-nav-child dd a span {
+.laytp-nav-tree .layui-nav-child .layui-nav-child .layui-nav-child dd a i {
 	margin-left: 40px;
 }
 /** 五级菜单 缩进 */
-.laytp-nav-tree .layui-nav-child .layui-nav-child .layui-nav-child .layui-nav-child dd a span {
+.laytp-nav-tree .layui-nav-child .layui-nav-child .layui-nav-child .layui-nav-child dd a i {
 	margin-left: 50px;
 }
 /** 六级菜单 缩进 */
-.laytp-nav-tree .layui-nav-child .layui-nav-child .layui-nav-child .layui-nav-child .layui-nav-child dd a span {
+.laytp-nav-tree .layui-nav-child .layui-nav-child .layui-nav-child .layui-nav-child .layui-nav-child dd a i {
 	margin-left: 60px;
 }
 /** 七级菜单 缩进 */
-.laytp-nav-tree .layui-nav-child .layui-nav-child .layui-nav-child .layui-nav-child .layui-nav-child .layui-nav-child dd a span {
+.laytp-nav-tree .layui-nav-child .layui-nav-child .layui-nav-child .layui-nav-child .layui-nav-child .layui-nav-child dd a i {
 	margin-left: 70px;
 }
 .laytp-nav-tree .layui-nav-child dd a i {
-	display: none;
+	/*display: none;*/
 }
 .laytp-nav-tree .layui-nav-hover dd a span {
 	margin-left: 0px !important;
