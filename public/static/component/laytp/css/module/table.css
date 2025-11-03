@@ -131,3 +131,8 @@
 .search-form-body::-webkit-scrollbar-corner {
 	background: #f6f6f6;
 }
+
+/* 数据表格头部边框设置，方便拖动*/
+.layui-table-header .layui-table[lay-skin=line] td, .layui-table[lay-skin=line] th{
+	border-width : 1px;
+}
