@@ -39,17 +39,40 @@ layui.use(["laytp"], function () {
 
                     layui.laytpTable.done(res, curr, count, origin, laytpTableId, 0, true);
                 }
-                , cols: [[
-                    {type:'checkbox',fixed:'left'}
-                    ,{field:'id',title:L('ID'),align:'center',width:80,fixed:'left'}
-                    ,{field:'name',title:L('分类名称')}
-                    ,{field:'pid',title:L('父级'),align:'center',templet:'<div>{{# if(d.parent){ }}{{d.parent.name}}{{# }else{ }}-{{# } }}</div>'}
-                    ,{field:'create_time',title:L('创建时间'),align:'center'}
-                    ,{field:'sort',title:L('排序'),align:'center',templet:function(d){
-                        return laytpForm.tableForm.editInput('sort',d,'/admin.files.category/setSort');
-                    }}
-                    ,{field:'operation',title:L('操作'),align:'center',toolbar:'#default-bar',width:180,fixed:'right'}
-                ]]
+                , cols: [function(){
+                    let colsArr = [
+                        {type:'checkbox',fixed:'left'}
+                        ,{field:'id',title:L('ID'),align:'center',width:80,fixed:'left'}
+                        ,{field:'name',title:L('分类名称')}
+                        ,{field:'pid',title:L('父级'),align:'center',templet:'<div>{{# if(d.parent){ }}{{d.parent.name}}{{# }else{ }}-{{# } }}</div>'}
+                        ,{field:'create_time',title:L('创建时间'),align:'center'}
+                        ,{field:'sort',title:L('排序'),align:'center',templet:function(d){
+                                return laytpForm.tableForm.editInput('sort',d,'/admin.files.category/setSort');
+                            }}
+                        ,{field:'operation',title:L('操作'),align:'center',toolbar:'#default-bar',width:180,fixed:'right'}
+                    ];
+
+                    colsArr = layui.laytpTable.filterColsGet(colsArr, laytpTableId);
+                    colsArr = layui.laytpTable.changeWidthColsGet(colsArr, laytpTableId);
+
+                    return colsArr;
+                }()]
+            });
+
+            //监听数据表格列宽改变事件
+            layui.table.on("colResized("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-changeWidth-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.width
+                })
+            });
+
+            //监听字段筛选显示隐藏事件
+            layui.table.on("colToggled("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-filter-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.hide
+                })
             });
 
             //监听数据表格顶部左侧按钮点击事件

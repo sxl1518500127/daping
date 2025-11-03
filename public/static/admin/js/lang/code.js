@@ -38,19 +38,42 @@ layui.use(["laytp"], function () {
                 , done: function(res, curr, count, origin){
                     layui.laytpTable.done(res, curr, count, origin, laytpTableId);
                 }
-                , cols: [[
-                    {type:'checkbox',fixed:'left'}
-                    ,{field:'id',title:L('ID'),align:'center',width:80,fixed:'left'}
-                    ,{field:'type_id',title:L('所属语言'),align:'center',templet:'<div>{{# if(d.type){ }}{{d.type.name}}{{# }else{ }}-{{# } }}</div>'}
-                    ,{field:'key_code',title:L('语言标识'),align:'center'}
-                    ,{field:'explain',title:L('翻译结果'),align:'center'}
-                    ,{field:'remarks',title:L('备注说明'),align:'center'}
-                    ,{field:'app_tag',title:L('应用端'),align:'center',templet:function(d){
-                        return laytp.tableFormatter.status('app_tag',d.app_tag,{"value":["1","2","3"],"text":[L("后台界面"),L("接口（包括前台接口和后台接口）"),L("前台界面")]});
-                    }}
-                    ,{field:'create_time',title:L('创建时间'),width:160,align:'center'}
-                    ,{field:'operation',title:L('操作'),align:'center',toolbar:'#default-bar',width:160,fixed: 'right'}
-                ]]
+                , cols: [function(){
+                    let colsArr = [
+                        {type:'checkbox',fixed:'left'}
+                        ,{field:'id',title:L('ID'),align:'center',width:80,fixed:'left'}
+                        ,{field:'type_id',title:L('所属语言'),align:'center',templet:'<div>{{# if(d.type){ }}{{d.type.name}}{{# }else{ }}-{{# } }}</div>'}
+                        ,{field:'key_code',title:L('语言标识'),align:'center'}
+                        ,{field:'explain',title:L('翻译结果'),align:'center'}
+                        ,{field:'remarks',title:L('备注说明'),align:'center'}
+                        ,{field:'app_tag',title:L('应用端'),align:'center',templet:function(d){
+                            return laytp.tableFormatter.status('app_tag',d.app_tag,{"value":["1","2","3"],"text":[L("后台界面"),L("接口（包括前台接口和后台接口）"),L("前台界面")]});
+                        }}
+                        ,{field:'create_time',title:L('创建时间'),width:160,align:'center'}
+                        ,{field:'operation',title:L('操作'),align:'center',toolbar:'#default-bar',width:160,fixed: 'right'}
+                    ];
+
+                    colsArr = layui.laytpTable.filterColsGet(colsArr, laytpTableId);
+                    colsArr = layui.laytpTable.changeWidthColsGet(colsArr, laytpTableId);
+
+                    return colsArr;
+                }()]
+            });
+
+            //监听数据表格列宽改变事件
+            layui.table.on("colResized("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-changeWidth-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.width
+                })
+            });
+
+            //监听字段筛选显示隐藏事件
+            layui.table.on("colToggled("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-filter-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.hide
+                })
             });
 
             //监听数据表格顶部左侧按钮点击事件

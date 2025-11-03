@@ -39,14 +39,37 @@ layui.use(["laytp"], function () {
                 , done: function(res, curr, count, origin){
                     layui.laytpTable.done(res, curr, count, origin, laytpTableId);
                 }
-                , cols: [[
-                    {type:'checkbox',fixed:'left'}
-                    ,{field:'id',title:L('ID'),align:'center',width:80,fixed:'left'}
-                    ,{field:'type_id',title:L('对应语言'),align:'center',templet:'<div>{{# if(d.type){ }}{{d.type.name}}{{# }else{ }}-{{# } }}</div>'}
-                    ,{field:'code',title:L('国家标识'),align:'center'}
-                    ,{field:'name',title:L('国家名称'),align:'center'}
-                    ,{field:'operation',title:L('操作'),align:'center',toolbar:'#default-bar',fixed:'right'}
-                ]]
+                , cols: [function(){
+                    let colsArr = [
+                        {type:'checkbox',fixed:'left'}
+                        ,{field:'id',title:L('ID'),align:'center',width:80,fixed:'left'}
+                        ,{field:'type_id',title:L('对应语言'),align:'center',templet:'<div>{{# if(d.type){ }}{{d.type.name}}{{# }else{ }}-{{# } }}</div>'}
+                        ,{field:'code',title:L('国家标识'),align:'center'}
+                        ,{field:'name',title:L('国家名称'),align:'center'}
+                        ,{field:'operation',title:L('操作'),align:'center',toolbar:'#default-bar',fixed:'right'}
+                    ];
+
+                    colsArr = layui.laytpTable.filterColsGet(colsArr, laytpTableId);
+                    colsArr = layui.laytpTable.changeWidthColsGet(colsArr, laytpTableId);
+
+                    return colsArr;
+                }()]
+            });
+
+            //监听数据表格列宽改变事件
+            layui.table.on("colResized("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-changeWidth-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.width
+                })
+            });
+
+            //监听字段筛选显示隐藏事件
+            layui.table.on("colToggled("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-filter-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.hide
+                })
             });
 
             //监听数据表格顶部左侧按钮点击事件

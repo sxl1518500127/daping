@@ -37,28 +37,51 @@ layui.use(['laytp'], function () {
                 , done: function(res, curr, count, origin){
                     layui.laytpTable.done(res, curr, count, origin, laytpTableId, 26, true);
                 }
-                , cols: [[ //表头
-                    {type:'checkbox',fixed:'left'}
-                    ,{field:'id',title:L('ID'),align:'center',width:80,fixed:'left'}
-                    ,{field:'name',title:L('语言名'),align:'center'}
-                    ,{field:'file_name',title:L('语言标识'),align:'center'}
-                    ,{field:'status',title:L('启用状态'),align:'center',templet:function(d){
-                        return laytpForm.tableForm.recycleSwitch("status", d, {
-                            "open": {"value": 1, "text": L("启用")},
-                            "close": {"value": 2, "text": L("禁用")}
-                        });
-                    }}
-                    ,{field:'is_default',title:L('是否默认'),align:'center',templet:function(d){
-                        return laytpForm.tableForm.recycleSwitch("is_default", d, {
-                            "open": {"value": 1, "text": L("默认")},
-                            "close": {"value": 2, "text": L("非默认")}
-                        });
-                    }}
-                    ,{field:'create_time',title:L('创建时间'),align:'center'}
-                    ,{field:'update_time',title:L('更新时间'),align:'center'}
-                    ,{field:'delete_time',title:L('删除时间'),align:'center'}
-                    ,{field:'operation',title:L('操作'),align:'center',toolbar:'#recycle-default-bar',width:160,fixed:'right'}
-                ]]
+                , cols: [function(){
+                    let colsArr = [ //表头
+                        {type:'checkbox',fixed:'left'}
+                        ,{field:'id',title:L('ID'),align:'center',width:80,fixed:'left'}
+                        ,{field:'name',title:L('语言名'),align:'center'}
+                        ,{field:'file_name',title:L('语言标识'),align:'center'}
+                        ,{field:'status',title:L('启用状态'),align:'center',templet:function(d){
+                            return laytpForm.tableForm.recycleSwitch("status", d, {
+                                "open": {"value": 1, "text": L("启用")},
+                                "close": {"value": 2, "text": L("禁用")}
+                            });
+                        }}
+                        ,{field:'is_default',title:L('是否默认'),align:'center',templet:function(d){
+                            return laytpForm.tableForm.recycleSwitch("is_default", d, {
+                                "open": {"value": 1, "text": L("默认")},
+                                "close": {"value": 2, "text": L("非默认")}
+                            });
+                        }}
+                        ,{field:'create_time',title:L('创建时间'),align:'center'}
+                        ,{field:'update_time',title:L('更新时间'),align:'center'}
+                        ,{field:'delete_time',title:L('删除时间'),align:'center'}
+                        ,{field:'operation',title:L('操作'),align:'center',toolbar:'#recycle-default-bar',width:160,fixed:'right'}
+                    ];
+
+                    colsArr = layui.laytpTable.filterColsGet(colsArr, laytpTableId);
+                    colsArr = layui.laytpTable.changeWidthColsGet(colsArr, laytpTableId);
+
+                    return colsArr;
+                }()]
+            });
+
+            //监听数据表格列宽改变事件
+            layui.table.on("colResized("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-changeWidth-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.width
+                })
+            });
+
+            //监听字段筛选显示隐藏事件
+            layui.table.on("colToggled("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-filter-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.hide
+                })
             });
 
             //监听数据表格顶部左侧按钮点击事件

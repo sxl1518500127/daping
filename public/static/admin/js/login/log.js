@@ -38,25 +38,48 @@ layui.use(["laytp"], function () {
                 , done: function(res, curr, count, origin){
                     layui.laytpTable.done(res, curr, count, origin, laytpTableId);
                 }
-                , cols: [[
-                    {type:'checkbox',fixed:'left'}
-                    ,{field:'id',title:'ID',align:'center',width:80,fixed:'left'}
-                    ,{field:'login_status',title:L('登录状态'),align:'center',templet:function(d){
-                        return laytp.tableFormatter.status('login_status',d.login_status,{"value":["1","2"],"text":["成功","失败"],"default":0});
-                    }}
-                    ,{field:'admin_id',title:L('登录者'),align:'center',templet:'<div>{{# if(d.adminUser){ }}{{d.adminUser.nickname}}{{# }else{ }}-{{# } }}</div>'}
-                    ,{field:'request_body',title:L('请求体'),align:'center',templet:function(d){
-                        return layui.laytpl('{{=d.request_body}}').render({request_body:d.request_body});
-                    }}
-                    ,{field:'request_header',title:L('请求头'),align:'center',templet:function(d){
-                        return layui.laytpl('{{=d.request_header}}').render({request_header:d.request_header});
-                    }}
-                    ,{field:'ip',title:'IP',align:'center',templet:function(d){
-                        return layui.laytpl('{{=d.ip}}').render({ip:d.ip});
-                    }}
-                    ,{field:'create_time',title:L('创建时间'),align:'center'}
-                    ,{field:'operation',title:L('操作'),align:'center',toolbar:'#default-bar',width:180,fixed:'right'}
-                ]]
+                , cols: [function(){
+                    let colsArr = [
+                        {type:'checkbox',fixed:'left'}
+                        ,{field:'id',title:'ID',align:'center',width:80,fixed:'left'}
+                        ,{field:'login_status',title:L('登录状态'),align:'center',templet:function(d){
+                            return laytp.tableFormatter.status('login_status',d.login_status,{"value":["1","2"],"text":["成功","失败"],"default":0});
+                        }}
+                        ,{field:'admin_id',title:L('登录者'),align:'center',templet:'<div>{{# if(d.adminUser){ }}{{d.adminUser.nickname}}{{# }else{ }}-{{# } }}</div>'}
+                        ,{field:'request_body',title:L('请求体'),align:'center',templet:function(d){
+                            return layui.laytpl('{{=d.request_body}}').render({request_body:d.request_body});
+                        }}
+                        ,{field:'request_header',title:L('请求头'),align:'center',templet:function(d){
+                            return layui.laytpl('{{=d.request_header}}').render({request_header:d.request_header});
+                        }}
+                        ,{field:'ip',title:'IP',align:'center',templet:function(d){
+                            return layui.laytpl('{{=d.ip}}').render({ip:d.ip});
+                        }}
+                        ,{field:'create_time',title:L('创建时间'),align:'center'}
+                        ,{field:'operation',title:L('操作'),align:'center',toolbar:'#default-bar',width:180,fixed:'right'}
+                    ];
+
+                    colsArr = layui.laytpTable.filterColsGet(colsArr, laytpTableId);
+                    colsArr = layui.laytpTable.changeWidthColsGet(colsArr, laytpTableId);
+
+                    return colsArr;
+                }()]
+            });
+
+            //监听数据表格列宽改变事件
+            layui.table.on("colResized("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-changeWidth-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.width
+                })
+            });
+
+            //监听字段筛选显示隐藏事件
+            layui.table.on("colToggled("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-filter-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.hide
+                })
             });
 
             //监听数据表格顶部左侧按钮点击事件

@@ -82,41 +82,64 @@ layui.use(["laytp", "operationDropdown", "context"], function () {
                         });
                     }
                 }
-                , cols: [[
-                    {field: "name", title: L("插件名称"), align: "center", width: 140}
-                    , {field: "category", title: L("所属分类"), align: "center", width: 100, templet:function(d){
-                            return d.category ? d.category.name : '-';
-                        }}
-                    , {field: "desc", title: L("简介"), align: "center", width: 400}
-                    , {field: "alias", title: L("别名"), align: "center"}
-                    , {field: "img", title: L("插件图片"), align: "center", templet:function(d){
-                            return d.imgFile ? laytp.tableFormatter.images(d.imgFile.path) : '-';
-                        }}
-                    , {field: "author", title: L("作者"), align: "center"}
-                    , {field: "price", title: L("价格"), align: "center", templet:function(d){
-                            return d.price > 0 ? "￥" + d.price/100 : L("免费");
-                        }}
-                    , {field: "download_num", title: L("下载次数"), align: "center"}
-                    , {field: "version", title: L("当前版本"), align: "center", templet:function(d){
-                            return d.version ? d.version : "-";
-                        }}
-                    , {field: "newest_version", title: L("最新版本"), align: "center", templet:function(d){
-                            if(d.lastVersion){
-                                if(d.version){
-                                    if(d.lastVersion.version_num > d.version){
-                                        return "<span class=\"layui-badge-dot\"></span> " + d.lastVersion.version_num;
+                , cols: [function(){
+                    let colsArr = [
+                        {field: "name", title: L("插件名称"), align: "center", width: 140}
+                        , {field: "category", title: L("所属分类"), align: "center", width: 100, templet:function(d){
+                                return d.category ? d.category.name : '-';
+                            }}
+                        , {field: "desc", title: L("简介"), align: "center", width: 400}
+                        , {field: "alias", title: L("别名"), align: "center"}
+                        , {field: "img", title: L("插件图片"), align: "center", templet:function(d){
+                                return d.imgFile ? laytp.tableFormatter.images(d.imgFile.path) : '-';
+                            }}
+                        , {field: "author", title: L("作者"), align: "center"}
+                        , {field: "price", title: L("价格"), align: "center", templet:function(d){
+                                return d.price > 0 ? "￥" + d.price/100 : L("免费");
+                            }}
+                        , {field: "download_num", title: L("下载次数"), align: "center"}
+                        , {field: "version", title: L("当前版本"), align: "center", templet:function(d){
+                                return d.version ? d.version : "-";
+                            }}
+                        , {field: "newest_version", title: L("最新版本"), align: "center", templet:function(d){
+                                if(d.lastVersion){
+                                    if(d.version){
+                                        if(d.lastVersion.version_num > d.version){
+                                            return "<span class=\"layui-badge-dot\"></span> " + d.lastVersion.version_num;
+                                        }else{
+                                            return d.lastVersion.version_num;
+                                        }
                                     }else{
                                         return d.lastVersion.version_num;
                                     }
                                 }else{
-                                    return d.lastVersion.version_num;
+                                    return "-";
                                 }
-                            }else{
-                                return "-";
-                            }
-                        }}
-                    , {field: "operation", title: L("操作"), align: "center", fixed: 'right', toolbar: "#default-bar", width: 240}
-                ]]
+                            }}
+                        , {field: "operation", title: L("操作"), align: "center", fixed: 'right', toolbar: "#default-bar", width: 240}
+                    ];
+
+                    colsArr = layui.laytpTable.filterColsGet(colsArr, laytpTableId);
+                    colsArr = layui.laytpTable.changeWidthColsGet(colsArr, laytpTableId);
+
+                    return colsArr;
+                }()]
+            });
+
+            //监听数据表格列宽改变事件
+            layui.table.on("colResized("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-changeWidth-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.width
+                })
+            });
+
+            //监听字段筛选显示隐藏事件
+            layui.table.on("colToggled("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-filter-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.hide
+                })
             });
 
             //监听数据表格顶部左侧按钮点击事件

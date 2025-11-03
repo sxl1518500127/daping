@@ -37,31 +37,54 @@ layui.use(['laytp'], function () {
                 , done: function(res, curr, count, origin){
                     layui.laytpTable.done(res, curr, count, origin, laytpTableId, 26, true);
                 }
-                , cols: [[ //表头
-                    {type:'checkbox',fixed:'left'}
-                    ,{field:'id',title:'ID',align:'center',width:80,fixed:'left'}
-                    ,{field:'email',title:L('邮箱'),align:'center'}
-                    ,{field:'nickname',title:L('昵称'),align:'center'}
-                    ,{field:'sex',title:L('性别'),align:'center',templet:function(d){
-                        return laytp.tableFormatter.status('sex',d.sex,{"value":["1","2"],"text":["男","女"]});
-                    }}
-                    ,{field:'vip_time',title:L('vip到期时间'),width:160,align:'center'}
-                    ,{field:'avatar_pic',title:L('头像'),align:'center',templet:function(d){
-                        return d.avatar_pic_file ? laytp.tableFormatter.images(d.avatar_pic_file.path) : "";
-                    }}
-                    ,{field:'login_time',title:L('注册时间'),width:160,align:'center'}
-                    ,{field:'login_ip',title:L('登录IP'),align:'center'}
-                    ,{field:'status',title:L('账号状态'),align:'center',templet:function(d){
-                        return laytpForm.tableForm.recycleSwitch("status", d, {
-                            "open": {"value": 1, "text": L("正常")},
-                            "close": {"value": 2, "text": L("锁定")}
-                        });
-                    }}
-                    ,{field:'create_time',title:L('创建时间'),width:160,align:'center'}
-                    ,{field:'update_time',title:L('更新时间'),width:160,align:'center'}
-                    ,{field:'delete_time',title:L('删除时间'),width:160,align:'center'}
-                    ,{field:'operation',title:L('操作'),align:'center',toolbar:'#recycle-default-bar',width:160,fixed:'right'}
-                ]]
+                , cols: [function(){
+                    let colsArr = [ //表头
+                        {type:'checkbox',fixed:'left'}
+                        ,{field:'id',title:'ID',align:'center',width:80,fixed:'left'}
+                        ,{field:'email',title:L('邮箱'),align:'center'}
+                        ,{field:'nickname',title:L('昵称'),align:'center'}
+                        ,{field:'sex',title:L('性别'),align:'center',templet:function(d){
+                            return laytp.tableFormatter.status('sex',d.sex,{"value":["1","2"],"text":["男","女"]});
+                        }}
+                        ,{field:'vip_time',title:L('vip到期时间'),width:160,align:'center'}
+                        ,{field:'avatar_pic',title:L('头像'),align:'center',templet:function(d){
+                            return d.avatar_pic_file ? laytp.tableFormatter.images(d.avatar_pic_file.path) : "";
+                        }}
+                        ,{field:'login_time',title:L('注册时间'),width:160,align:'center'}
+                        ,{field:'login_ip',title:L('登录IP'),align:'center'}
+                        ,{field:'status',title:L('账号状态'),align:'center',templet:function(d){
+                            return laytpForm.tableForm.recycleSwitch("status", d, {
+                                "open": {"value": 1, "text": L("正常")},
+                                "close": {"value": 2, "text": L("锁定")}
+                            });
+                        }}
+                        ,{field:'create_time',title:L('创建时间'),width:160,align:'center'}
+                        ,{field:'update_time',title:L('更新时间'),width:160,align:'center'}
+                        ,{field:'delete_time',title:L('删除时间'),width:160,align:'center'}
+                        ,{field:'operation',title:L('操作'),align:'center',toolbar:'#recycle-default-bar',width:160,fixed:'right'}
+                    ];
+
+                    colsArr = layui.laytpTable.filterColsGet(colsArr, laytpTableId);
+                    colsArr = layui.laytpTable.changeWidthColsGet(colsArr, laytpTableId);
+
+                    return colsArr;
+                }()]
+            });
+
+            //监听数据表格列宽改变事件
+            layui.table.on("colResized("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-changeWidth-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.width
+                })
+            });
+
+            //监听字段筛选显示隐藏事件
+            layui.table.on("colToggled("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-filter-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.hide
+                })
             });
 
             //监听数据表格顶部左侧按钮点击事件

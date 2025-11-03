@@ -39,37 +39,60 @@ layui.use(["laytp"], function () {
                 , done: function(res, curr, count, origin){
                     layui.laytpTable.done(res, curr, count, origin, laytpTableId);
                 }
-                , cols: [[
-                    {type: "checkbox"}
-                    , {field: "id", title: "ID", align: "center", width: 80}
-                    , {field: "username", title: L("用户名"), align: "center"}
-                    , {field: "nickname", title: L("昵称"), align: "center"}
-                    , {field: "avatar", title: L("头像"), align: "center", templet: function (d) {
-                        return d.avatar_file ? laytp.tableFormatter.images(d.avatar_file.path) : laytp.tableFormatter.images("/static/admin/images/avatar.jpg");
-                    }}
-                    , {field: "is_super_manager", title: L("是否超管"), align: "center", templet: function (d) {
-                        if (d.id === 1) {
-                            return (d.is_super_manager === 1) ? L("是") : L("否");
-                        } else {
-                            return laytpForm.tableForm.switch("is_super_manager", d, {
-                                "open": {"value": 1, "text": L("是")},
-                                "close": {"value": 2, "text": L("否")}
-                            });
-                        }
-                    }}
-                    , {field: "status", title: L("账号状态"), align: "center", templet: function (d) {
-                        if (d.id === 1) {
-                            return (d.status === 1) ? L("正常") : L("禁用");
-                        } else {
-                            return laytpForm.tableForm.switch("status", d, {
-                                "open": {"value": 1, "text": L("正常")},
-                                "close": {"value": 2, "text": L("禁用")}
-                            });
-                        }
-                    }}
-                    , {field: "create_time", title: L("创建时间"), align: "center", width: 160}
-                    , {field: "operation", title: L("操作"), align: "center", fixed: 'right', toolbar: "#default-bar", width: 180}
-                ]]
+                , cols: [function(){
+                    let colsArr = [
+                        {type: "checkbox"}
+                        , {field: "id", title: "ID", align: "center", width: 80}
+                        , {field: "username", title: L("用户名"), align: "center"}
+                        , {field: "nickname", title: L("昵称"), align: "center"}
+                        , {field: "avatar", title: L("头像"), align: "center", templet: function (d) {
+                            return d.avatar_file ? laytp.tableFormatter.images(d.avatar_file.path) : laytp.tableFormatter.images("/static/admin/images/avatar.jpg");
+                        }}
+                        , {field: "is_super_manager", title: L("是否超管"), align: "center", templet: function (d) {
+                            if (d.id === 1) {
+                                return (d.is_super_manager === 1) ? L("是") : L("否");
+                            } else {
+                                return laytpForm.tableForm.switch("is_super_manager", d, {
+                                    "open": {"value": 1, "text": L("是")},
+                                    "close": {"value": 2, "text": L("否")}
+                                });
+                            }
+                        }}
+                        , {field: "status", title: L("账号状态"), align: "center", templet: function (d) {
+                            if (d.id === 1) {
+                                return (d.status === 1) ? L("正常") : L("禁用");
+                            } else {
+                                return laytpForm.tableForm.switch("status", d, {
+                                    "open": {"value": 1, "text": L("正常")},
+                                    "close": {"value": 2, "text": L("禁用")}
+                                });
+                            }
+                        }}
+                        , {field: "create_time", title: L("创建时间"), align: "center", width: 160}
+                        , {field: "operation", title: L("操作"), align: "center", fixed: 'right', toolbar: "#default-bar", width: 180}
+                    ];
+
+                    colsArr = layui.laytpTable.filterColsGet(colsArr, laytpTableId);
+                    colsArr = layui.laytpTable.changeWidthColsGet(colsArr, laytpTableId);
+
+                    return colsArr;
+                }()]
+            });
+
+            //监听数据表格列宽改变事件
+            layui.table.on("colResized("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-changeWidth-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.width
+                })
+            });
+
+            //监听字段筛选显示隐藏事件
+            layui.table.on("colToggled("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-filter-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.hide
+                })
             });
 
             //监听数据表格顶部左侧按钮点击事件

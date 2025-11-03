@@ -43,38 +43,61 @@ layui.use(["laytp"], function () {
 
                     layui.laytpTable.done(res, curr, count, origin, laytpTableId, 0, true);
                 }
-                , cols: [[ //表头
-                    {type: "checkbox"}
-                    , {field: "id", title: L("ID"), align: "center", width: 80}
-                    , {field: "name", title: L("名称")}
-                    , {field: "rule", title: L("路由规则"), width: 200}
-                    , {field: "icon", title: L("图标"), align: "center", width: 80, templet: function (d) {
-                        return "<i class=\"" + d.icon + "\"></i>";
-                    }}
-                    , {field: "sort", title: L("排序"), width: 80, align: "center", templet:function(d){
-                        return laytpForm.tableForm.editInput('sort',d,'/admin.menu/setSort');
-                    }}
-                    , {field: "is_menu", title: L("菜单"), align: "center", width: 90, templet: function (d) {
-                        return laytpForm.tableForm.switch("is_menu", d, {
-                            "open": {"value": 1, "text": L("是")},
-                            "close": {"value": 2, "text": L("否")}
-                        }, 'laytp-table-switch',true);
-                    }}
-                    , {field: "is_show", title: L("显示"), align: "center", width: 90, templet: function (d) {
-                        return laytpForm.tableForm.switch("is_show", d, {
-                            "open": {"value": 1, "text": L("是")},
-                            "close": {"value": 2, "text": L("否")}
-                        }, 'laytp-table-switch',true);
-                    }}
-                    , {
-                        field: "operation",
-                        title: L("操作"),
-                        toolbar: "#default-bar",
-                        fixed: "right",
-                        align: "center",
-                        width: 180
-                    }
-                ]]
+                , cols: [function(){
+                    let colsArr = [ //表头
+                        {type: "checkbox"}
+                        , {field: "id", title: L("ID"), align: "center", width: 80}
+                        , {field: "name", title: L("名称")}
+                        , {field: "rule", title: L("路由规则"), width: 200}
+                        , {field: "icon", title: L("图标"), align: "center", width: 80, templet: function (d) {
+                            return "<i class=\"" + d.icon + "\"></i>";
+                        }}
+                        , {field: "sort", title: L("排序"), width: 80, align: "center", templet:function(d){
+                            return laytpForm.tableForm.editInput('sort',d,'/admin.menu/setSort');
+                        }}
+                        , {field: "is_menu", title: L("菜单"), align: "center", width: 90, templet: function (d) {
+                            return laytpForm.tableForm.switch("is_menu", d, {
+                                "open": {"value": 1, "text": L("是")},
+                                "close": {"value": 2, "text": L("否")}
+                            }, 'laytp-table-switch',true);
+                        }}
+                        , {field: "is_show", title: L("显示"), align: "center", width: 90, templet: function (d) {
+                            return laytpForm.tableForm.switch("is_show", d, {
+                                "open": {"value": 1, "text": L("是")},
+                                "close": {"value": 2, "text": L("否")}
+                            }, 'laytp-table-switch',true);
+                        }}
+                        , {
+                            field: "operation",
+                            title: L("操作"),
+                            toolbar: "#default-bar",
+                            fixed: "right",
+                            align: "center",
+                            width: 180
+                        }
+                    ];
+
+                    colsArr = layui.laytpTable.filterColsGet(colsArr, laytpTableId);
+                    colsArr = layui.laytpTable.changeWidthColsGet(colsArr, laytpTableId);
+
+                    return colsArr;
+                }()]
+            });
+
+            //监听数据表格列宽改变事件
+            layui.table.on("colResized("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-changeWidth-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.width
+                })
+            });
+
+            //监听字段筛选显示隐藏事件
+            layui.table.on("colToggled("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-filter-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.hide
+                })
             });
 
             //监听数据表格顶部左侧按钮点击事件

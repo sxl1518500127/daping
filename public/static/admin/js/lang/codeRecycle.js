@@ -37,7 +37,8 @@ layui.use(['laytp'], function () {
                 , done: function(res, curr, count, origin){
                     layui.laytpTable.done(res, curr, count, origin, laytpTableId, 26, true);
                 }
-                , cols: [[ //表头
+                , cols: [function(){
+                    let colsArr = [ //表头
                     {type:'checkbox',fixed:'left'}
                     ,{field:'id',title:L('ID'),align:'center',width:80,fixed:'left'}
                     ,{field:'type_id',title:L('所属语言'),align:'center',templet:'<div>{{# if(d.type){ }}{{d.type.name}}{{# }else{ }}-{{# } }}</div>'}
@@ -50,8 +51,29 @@ layui.use(['laytp'], function () {
                     ,{field:'create_time',title:L('创建时间'),align:'center'}
                     ,{field:'update_time',title:L('更新时间'),align:'center'}
                     ,{field:'delete_time',title:L('删除时间'),align:'center'}
-                    ,{field:'operation',title:L('操作'),align:'center',toolbar:'#recycle-default-bar',width:160,fixed:'right'}
-                ]]
+                    ,{field:'operation',title:L('操作'),align:'center',toolbar:'#recycle-default-bar',width:160,fixed:'right'}];
+
+                    colsArr = layui.laytpTable.filterColsGet(colsArr, laytpTableId);
+                    colsArr = layui.laytpTable.changeWidthColsGet(colsArr, laytpTableId);
+
+                    return colsArr;
+                }()]
+            });
+
+            //监听数据表格列宽改变事件
+            layui.table.on("colResized("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-changeWidth-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.width
+                })
+            });
+
+            //监听字段筛选显示隐藏事件
+            layui.table.on("colToggled("+laytpTableId+")", function (obj) {
+                layui.data(laytpTableId+'-filter-cols', {
+                    key: obj.col.field
+                    ,value: obj.col.hide
+                })
             });
 
             //监听数据表格顶部左侧按钮点击事件
