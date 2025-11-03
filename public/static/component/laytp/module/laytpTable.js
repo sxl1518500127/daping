@@ -27,7 +27,6 @@ layui.define([
             layui.laytpTable.hideSearchForm(tableId);
             layui.laytpTable.setLineHeight(res, curr, count, origin, tableId);
             layui.laytpTable.calcHeight(reduceHeight, tableId, isTreeTable);
-            layui.laytpTable.filterColsSave(tableId, isTreeTable);
             layui.laytpTable.laytpFrameLoadHide();
             setTimeout(function(){
                 $('.layui-table-fixed-r').css('right', '-1px');
@@ -35,28 +34,26 @@ layui.define([
             facade.batchGenerateLang();
         },
 
+        // 获取字段拖拽列宽缓存
+        changeWidthColsGet: function(colsArr, tableId){
+            var local = layui.data(tableId+'-changeWidth-cols');
+            layui.each(colsArr, function(index, item){
+                if(item.field in local){
+                    item.width = local[item.field];
+                }
+            });
+            return colsArr;
+        },
+
         // 获取筛选列缓存
         filterColsGet: function(colsArr, tableId){
-            var local = layui.data(tableId+'-filter-cols'); // 获取对应的本地记录
+            var local = layui.data(tableId+'-filter-cols');
             layui.each(colsArr, function(index, item){
                 if(item.field in local){
                     item.hide = local[item.field];
                 }
             });
             return colsArr;
-        },
-
-        // 存储筛选列缓存
-        filterColsSave:function(tableId, isTreeTable){
-            let elemStr = 'div[lay-table-id="'+tableId+'"] input[lay-filter="LAY_TABLE_TOOL_COLS"]+';
-            $(document).off('mousedown', elemStr).on('mousedown', elemStr, function(){
-                var input = $(this).prev()[0];
-                // 此处表名可任意定义
-                layui.data(tableId+'-filter-cols', {
-                    key: input.name
-                    ,value: input.checked
-                })
-            });
         },
 
         laytpFrameLoadHide: function(){
