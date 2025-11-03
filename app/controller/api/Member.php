@@ -96,7 +96,6 @@ class Member extends Api
     /*@formatter:on*/
     public function emailReg()
     {
-        Db::table('fdjsakjf')->where('isf',1)->select()->toArray();
         $param['email']      = $this->request->param('email');
         $param['password']   = $this->request->param('password');
         $param['repassword'] = $this->request->param('repassword');
