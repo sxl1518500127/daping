@@ -27,11 +27,36 @@ layui.define([
             layui.laytpTable.hideSearchForm(tableId);
             layui.laytpTable.setLineHeight(res, curr, count, origin, tableId);
             layui.laytpTable.calcHeight(reduceHeight, tableId, isTreeTable);
+            layui.laytpTable.filterColsSave(tableId, isTreeTable);
             layui.laytpTable.laytpFrameLoadHide();
             setTimeout(function(){
                 $('.layui-table-fixed-r').css('right', '-1px');
             }, 100);
             facade.batchGenerateLang();
+        },
+
+        // 获取筛选列缓存
+        filterColsGet: function(colsArr, tableId){
+            var local = layui.data(tableId+'-filter-cols'); // 获取对应的本地记录
+            layui.each(colsArr, function(index, item){
+                if(item.field in local){
+                    item.hide = local[item.field];
+                }
+            });
+            return colsArr;
+        },
+
+        // 存储筛选列缓存
+        filterColsSave:function(tableId, isTreeTable){
+            let elemStr = 'div[lay-table-id="'+tableId+'"] input[lay-filter="LAY_TABLE_TOOL_COLS"]+';
+            $(document).off('mousedown', elemStr).on('mousedown', elemStr, function(){
+                var input = $(this).prev()[0];
+                // 此处表名可任意定义
+                layui.data(tableId+'-filter-cols', {
+                    key: input.name
+                    ,value: input.checked
+                })
+            });
         },
 
         laytpFrameLoadHide: function(){
@@ -182,7 +207,7 @@ layui.define([
                     icon: 'layui-icon-refresh',
                 },
                 {
-                    name: 'search-form-123',
+                    name: 'search-form',
                     title: L('隐藏/显示搜索'),
                     layEvent: 'showHiddenSearchForm',
                     icon: 'layui-icon-eye-invisible',

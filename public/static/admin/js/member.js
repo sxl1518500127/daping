@@ -38,29 +38,33 @@ layui.use(["laytp"], function () {
                 , done: function(res, curr, count, origin){
                     layui.laytpTable.done(res, curr, count, origin, laytpTableId);
                 }
-                , cols: [[
-                    {type:'checkbox',fixed:'left'}
-                    ,{field:'id',title:'ID',align:'center',width:80,fixed:'left'}
-                    ,{field:'email',title:L('邮箱'),align:'center'}
-                    ,{field:'nickname',title:L('昵称'),align:'center'}
-                    ,{field:'sex',title:L('性别'),align:'center',templet:function(d){
-                        return laytp.tableFormatter.status('sex',d.sex,{"value":["1","2"],"text":[L("男"),L("女")]});
-                    }}
-                    ,{field:'vip_time',title:L('vip到期时间'),width:160,align:'center'}
-                    ,{field:'avatar_pic',title:L('头像'),align:'center',templet:function(d){
-                        return d.avatar_pic_file ? laytp.tableFormatter.images(d.avatar_pic_file.path) : "";
-                    }}
-                    ,{field:'login_time',title:L('注册时间'),width:160,align:'center'}
-                    ,{field:'login_ip',title:L('登录IP'),align:'center'}
-                    ,{field:'status',title:L('账号状态'),align:'center',templet:function(d){
-                        return laytpForm.tableForm.switch("status", d, {
-                            "open": {"value": 1, "text": L("正常")},
-                            "close": {"value": 2, "text": L("锁定")}
-                        });
-                    }}
-                    ,{field:'create_time',title:L('创建时间'),width:160,align:'center'}
-                    ,{field:'operation',title:L('操作'),align:'center',toolbar:'#default-bar',width:180,fixed:'right'}
-                ]]
+                , cols: [function(){
+                    let colsArr = [
+                        {type:'checkbox',fixed:'left'}
+                        ,{field:'id',title:'ID',align:'center',width:80,fixed:'left'}
+                        ,{field:'email',title:L('邮箱'),align:'center'}
+                        ,{field:'nickname',title:L('昵称'),align:'center'}
+                        ,{field:'sex',title:L('性别'),align:'center',templet:function(d){
+                                return laytp.tableFormatter.status('sex',d.sex,{"value":["1","2"],"text":[L("男"),L("女")]});
+                            }}
+                        ,{field:'vip_time',title:L('vip到期时间'),width:160,align:'center'}
+                        ,{field:'avatar_pic',title:L('头像'),align:'center',templet:function(d){
+                                return d.avatar_pic_file ? laytp.tableFormatter.images(d.avatar_pic_file.path) : "";
+                            }}
+                        ,{field:'login_time',title:L('注册时间'),width:160,align:'center'}
+                        ,{field:'login_ip',title:L('登录IP'),align:'center'}
+                        ,{field:'status',title:L('账号状态'),align:'center',templet:function(d){
+                                return laytpForm.tableForm.switch("status", d, {
+                                    "open": {"value": 1, "text": L("正常")},
+                                    "close": {"value": 2, "text": L("锁定")}
+                                });
+                            }}
+                        ,{field:'create_time',title:L('创建时间'),width:160,align:'center'}
+                        ,{field:'operation',title:L('操作'),align:'center',toolbar:'#default-bar',width:180,fixed:'right'}
+                    ];
+
+                    return layui.laytpTable.filterColsGet(colsArr, laytpTableId);
+                }()]
             });
 
             //监听数据表格顶部左侧按钮点击事件
