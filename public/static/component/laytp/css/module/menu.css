@@ -157,29 +157,33 @@
 .laytp-nav-tree .layui-nav-item a{
 	padding: 0 10px;
 }
+/* 菜单隐藏状态下 padding恢复 */
+.laytp-nav-mini .laytp-nav-tree .layui-nav-item a{
+	padding: 0 20px;
+}
 /** 二级菜单 缩进 */
 .laytp-nav-tree .layui-nav-child dd a i {
-	margin-left: 20px;
+	margin-left: 10px;
 }
 /** 三级菜单 缩进 */
 .laytp-nav-tree .layui-nav-child .layui-nav-child dd a i {
-	margin-left: 30px;
+	margin-left: 20px;
 }
 /** 四级菜单 缩进 */
 .laytp-nav-tree .layui-nav-child .layui-nav-child .layui-nav-child dd a i {
-	margin-left: 40px;
+	margin-left: 30px;
 }
 /** 五级菜单 缩进 */
 .laytp-nav-tree .layui-nav-child .layui-nav-child .layui-nav-child .layui-nav-child dd a i {
-	margin-left: 50px;
+	margin-left: 40px;
 }
 /** 六级菜单 缩进 */
 .laytp-nav-tree .layui-nav-child .layui-nav-child .layui-nav-child .layui-nav-child .layui-nav-child dd a i {
-	margin-left: 60px;
+	margin-left: 50px;
 }
 /** 七级菜单 缩进 */
 .laytp-nav-tree .layui-nav-child .layui-nav-child .layui-nav-child .layui-nav-child .layui-nav-child .layui-nav-child dd a i {
-	margin-left: 70px;
+	margin-left: 60px;
 }
 .laytp-nav-tree .layui-nav-child dd a i {
 	/*display: none;*/
