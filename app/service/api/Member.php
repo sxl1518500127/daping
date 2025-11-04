@@ -13,6 +13,7 @@
  * 未经商业授权，禁止将本框架用于盈利性项目、SaaS 平台或商业产品分发。
  * ============================================================================
  */
+
 namespace app\service\api;
 
 use laytp\library\Str;
@@ -27,10 +28,11 @@ use laytp\library\Random;
 class Member
 {
     use Error;
-    protected $_user = null;//实例化的用户对象
+
+    protected $_member = null;//实例化的用户对象
     protected $_token = null;//用户登录凭证,token
     protected $_isLogin = null;//当前用户是否登录
-    protected $userModel = null;//用户数据模型
+    protected $memberModel = null;//用户数据模型
     protected $allowFields = ['id', 'email', 'nickname', 'avatar'];
     protected $tokenKeepTime = 10 * 365 * 24 * 60 * 60;//Token默认有效时长,单位秒,365天
 
@@ -55,19 +57,19 @@ class Member
             return false;
         }
 
-        $userId = intval($data['user_id']);
-        if ($userId > 0) {
-            $user = \app\model\Member::find($userId);
-            if (!$user) {
+        $memberId = intval($data['member_id']);
+        if ($memberId > 0) {
+            $member = \app\model\Member::find($memberId);
+            if (!$member) {
                 $this->setError('账号不存在，请重新登录');
                 return false;
             }
             //用户状态 1正常 2锁定
-            if ($user['status'] != 1) {
+            if ($member['status'] != 1) {
                 $this->setError('账号被锁定，请联系管理员');
                 return false;
             }
-            $this->_user    = $user;
+            $this->_member  = $member;
             $this->_isLogin = true;
             $this->_token   = $token;
             return true;
@@ -85,25 +87,25 @@ class Member
     public function emailRegLogin($params)
     {
         try {
-            $user = \app\model\Member::where('email', '=', $params['email'])->find();
-            if (!$user) {
+            $member = \app\model\Member::where('email', '=', $params['email'])->find();
+            if (!$member) {
                 $data = [
                     'email'      => $params['email'],
                     'password'   => Str::createPassword($params['password']),
-                    'status' => 1,
+                    'status'     => 1,
                     'login_time' => date('Y-m-d H:i:s'),
                     'login_ip'   => request()->ip(),
                 ];
 
-                $user        = \app\model\Member::create($data);
-                $this->_user = \app\model\Member::find($user->id);
+                $member        = \app\model\Member::create($data);
+                $this->_member = \app\model\Member::find($member->id);
             } else {
-                $this->_user = $user;
+                $this->_member = $member;
             }
 
             //设置Token
             $this->_token = Random::uuid();
-            Token::set($this->_token, $user->id, $this->tokenKeepTime);
+            Token::set($this->_token, $member->id, $this->tokenKeepTime);
             return true;
         } catch (\Exception $e) {
             $this->setError('操作异常');
@@ -128,26 +130,26 @@ class Member
     }
 
     /**
-     * 兼容调用user模型的属性
+     * 兼容调用member模型的属性
      *
      * @param string $name
      * @return mixed
      */
     public function __get($name)
     {
-        return $this->_user ? $this->_user->$name : null;
+        return $this->_member ? $this->_member->$name : null;
     }
 
     /**
      * 获取登录用户信息
      */
-    public function getUserInfo()
+    public function getMemberInfo()
     {
-        $data        = $this->_user->toArray();
+        $data        = $this->_member->toArray();
         $allowFields = $this->getAllowFields();
-        $userInfo    = array_intersect_key($data, array_flip($allowFields));
-        $userInfo    = array_merge($userInfo, ['token' => $this->_token]);
-        return $userInfo;
+        $memberInfo  = array_intersect_key($data, array_flip($allowFields));
+        $memberInfo  = array_merge($memberInfo, ['token' => $this->_token]);
+        return $memberInfo;
     }
 
     /**
@@ -159,13 +161,22 @@ class Member
         return $this->allowFields;
     }
 
+    public function getMemberId()
+    {
+        if ($this->_isLogin) {
+            return $this->_member->id;
+        } else {
+            return 0;
+        }
+    }
+
     /**
-     * 获取User模型
+     * 获取Member模型
      * @return Member
      */
-    public function getUser()
+    public function getMember()
     {
-        return $this->_user;
+        return $this->_member;
     }
 
     /**

@@ -13,6 +13,7 @@
  * 未经商业授权，禁止将本框架用于盈利性项目、SaaS 平台或商业产品分发。
  * ============================================================================
  */
+
 namespace app\service\admin;
 
 use app\model\admin\AdminUser;
@@ -26,6 +27,7 @@ use laytp\traits\Error;
 class User
 {
     use Error;
+
     protected $_user = null;//实例化的用户对象
     protected $_token = null;//用户登录凭证,token
     protected $_isLogin = null;//当前用户是否登录
@@ -90,16 +92,25 @@ class User
         return true;
     }
 
+    public function getUserId()
+    {
+        if ($this->_isLogin) {
+            return $this->_user->id;
+        } else {
+            return 0;
+        }
+    }
+
     /**
      * 获取登录用户信息
      */
     public function getUserInfo()
     {
-        $data        = $this->_user->toArray();
-        $allowFields = $this->getAllowFields();
-        $userInfo    = array_intersect_key($data, array_flip($allowFields));
+        $data                    = $this->_user->toArray();
+        $allowFields             = $this->getAllowFields();
+        $userInfo                = array_intersect_key($data, array_flip($allowFields));
         $userInfo['avatar_file'] = $data['avatar_file'];
-        $userInfo    = array_merge($userInfo, ['token' => $this->_token]);
+        $userInfo                = array_merge($userInfo, ['token' => $this->_token]);
         return $userInfo;
     }
 

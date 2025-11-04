@@ -90,7 +90,7 @@ class Token extends Api
         \laytp\library\Token::delete($token);
         //创建新Token
         $token = Random::uuid();
-        \laytp\library\Token::set($token, MemberServiceFacade::getUser()->id, MemberServiceFacade::getTokenKeepTime());
+        \laytp\library\Token::set($token, MemberServiceFacade::getMember()->id, MemberServiceFacade::getTokenKeepTime());
         $this->success('成功刷新Token', ['token' => $token, 'expires_in' => MemberServiceFacade::getTokenKeepTime()]);
     }
 }

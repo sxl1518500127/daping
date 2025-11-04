@@ -67,7 +67,7 @@ class Member extends Api
     /*@formatter:on*/
     public function info()
     {
-        return $this->success('获取成功', MemberServiceFacade::getUserInfo());
+        return $this->success('获取成功', MemberServiceFacade::getMemberInfo());
     }
 
     /*@formatter:off*/
