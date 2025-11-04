@@ -200,6 +200,31 @@ class Menu extends Backend
         }
     }
 
+    //设置是否记录日志
+    public function setIsAddActionLog()
+    {
+        $id             = $this->request->post('id');
+        $fieldVal       = $this->request->post('field_val');
+        $isRecycle      = $this->request->post('is_recycle');
+        $update['is_add_action_log'] = $fieldVal;
+        try {
+            if ($isRecycle) {
+                $updateRes = $this->model->onlyTrashed()->where('id', '=', $id)->update($update);
+            } else {
+                $updateRes = $this->model->where('id', '=', $id)->update($update);
+            }
+            if ($updateRes) {
+                return $this->success('操作成功');
+            } else if ($updateRes === 0) {
+                return $this->success('未作修改');
+            } else {
+                return $this->error('操作失败');
+            }
+        } catch (\Exception $e) {
+            return $this->exceptionError($e);
+        }
+    }
+
     //设置是否为菜单
     public function setIsMenu()
     {

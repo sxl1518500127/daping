@@ -1,0 +1,14 @@
+<?php
+declare (strict_types = 1);
+
+namespace app\event;
+
+class RecordLog
+{
+    public array $data;
+
+    public function __construct($data)
+    {
+        $this->data = $data;
+    }
+}

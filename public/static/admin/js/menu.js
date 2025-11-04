@@ -67,6 +67,12 @@ layui.use(["laytp"], function () {
                                 "close": {"value": 2, "text": L("否")}
                             }, 'laytp-table-switch',true);
                         }}
+                        , {field: "is_add_action_log", title: L("记录日志"), align: "center", width: 90, templet: function (d) {
+                                return laytpForm.tableForm.switch("is_add_action_log", d, {
+                                    "open": {"value": 1, "text": L("是")},
+                                    "close": {"value": 2, "text": L("否")}
+                                }, 'laytp-table-switch',true);
+                            }}
                         , {
                             field: "operation",
                             title: L("操作"),
