@@ -55,19 +55,7 @@ trait JsonReturn
         // 2.APP_DEBUG = true，客户端得到的也仅仅是json部分数据，不会夹杂trace等debug代码
         //        return json($result);
 
-        //记录Api请求日志
-        if (str_starts_with(request()->pathinfo(), 'api.')) {
-            ApiLog::create([
-                'request_id'     => $requestId,
-                'rule'           => request()->url(),
-                'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
-                'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
-                'ip'             => request()->ip(),
-                'status_code'    => 200,
-                'response_body'  => json_encode($result, JSON_UNESCAPED_UNICODE),
-                'create_time'    => date('Y-m-d H:i:s'),
-            ]);
-        }
+        event('RecordLog', $result);
 
         //最终做如下处理：在测试环境且传入的debug=1的参数，就返回html，否则返回json数据
         //在测试环境可以单独用浏览器打开接口地址，传入debug=1的参数对接口进行调试
@@ -101,33 +89,6 @@ trait JsonReturn
 
         if($addApiLog){
             event('RecordLog', $result);
-            //记录Api请求日志
-//            if (str_starts_with(request()->pathinfo(), 'api.')) {
-//                ApiLog::create([
-//                    'request_id'     => $requestId,
-//                    'rule'           => request()->url(),
-//                    'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
-//                    'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
-//                    'ip'             => request()->ip(),
-//                    'status_code'    => 200,
-//                    'response_body'  => json_encode($result, JSON_UNESCAPED_UNICODE),
-//                    'create_time'    => date('Y-m-d H:i:s'),
-//                ]);
-//            }
-//
-//            //记录adminapi请求日志
-//            if (str_starts_with(request()->pathinfo(), 'admin.')) {
-//                AdminActionLog::create([
-//                    'request_id'     => $requestId,
-//                    'rule'           => request()->url(),
-//                    'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
-//                    'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
-//                    'ip'             => request()->ip(),
-//                    'status_code'    => 200,
-//                    'response_body'  => json_encode($result, JSON_UNESCAPED_UNICODE),
-//                    'create_time'    => date('Y-m-d H:i:s'),
-//                ]);
-//            }
         }
 
         if (env('APP_DEBUG') && request()->param('debug')) {
@@ -144,59 +105,22 @@ trait JsonReturn
      */
     public function exceptionError($e): \think\response\Json
     {
-        $data = [];
         $requestId = Random::uuid();
+        $data = [
+            'request_id' => $requestId,
+            'message' => $e->getMessage(),
+            'file' => $e->getFile(),
+            'line' => $e->getLine(),
+            'trace' => $e->getTrace()
+        ];
 
         if(env('APP_DEBUG')){
             // 测试环境到error方法里面统一记录日志，并且接口返回全部的错误信息
             $addApiLog = true;
-            $data = [
-                'request_id' => $requestId,
-                'message' => $e->getMessage(),
-                'file' => $e->getFile(),
-                'line' => $e->getLine(),
-                'trace' => $e->getTrace()
-            ];
         }else{
             // 正式环境在这里记录日志，接口返回为空
-            $apiData = [
-                'request_id' => $requestId,
-                'message' => $e->getMessage(),
-                'file' => $e->getFile(),
-                'line' => $e->getLine(),
-                'trace' => $e->getTrace()
-            ];
-
             $addApiLog = false;
-
-            event('RecordLog', $apiData);
-//            //记录Api请求日志
-//            if (str_starts_with(request()->pathinfo(), 'api.')) {
-//                ApiLog::create([
-//                    'request_id'     => $requestId,
-//                    'rule'           => request()->url(),
-//                    'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
-//                    'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
-//                    'ip'             => request()->ip(),
-//                    'status_code'    => 500,
-//                    'response_body'  => json_encode($apiData, JSON_UNESCAPED_UNICODE),
-//                    'create_time'    => date('Y-m-d H:i:s'),
-//                ]);
-//            }
-//
-//            //记录adminapi请求日志
-//            if (str_starts_with(request()->pathinfo(), 'admin.')) {
-//                AdminActionLog::create([
-//                    'request_id'     => $requestId,
-//                    'rule'           => request()->url(),
-//                    'request_body'   => json_encode(request()->post(), JSON_UNESCAPED_UNICODE),
-//                    'request_header' => json_encode(request()->header(), JSON_UNESCAPED_UNICODE),
-//                    'ip'             => request()->ip(),
-//                    'status_code'    => 500,
-//                    'response_body'  => json_encode($apiData, JSON_UNESCAPED_UNICODE),
-//                    'create_time'    => date('Y-m-d H:i:s'),
-//                ]);
-//            }
+            event('RecordLog', $data);
         }
 
         return $this->error($e->getMessage(), 1, $data, false, $addApiLog, $requestId);

@@ -39,7 +39,6 @@ class Backend extends BaseController
      */
     protected $middleware = [
         Auth::class,
-        ActionLog::class,
     ];
 
     /**
