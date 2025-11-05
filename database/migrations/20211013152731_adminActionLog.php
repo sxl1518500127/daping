@@ -31,6 +31,7 @@ class AdminActionLog extends Migrator
         }
 
         $table
+            ->addColumn('request_id', 'string', ['limit' => 255, 'default' => '', 'comment' => '唯一请求ID'])
             ->addColumn('admin_id', 'integer', ['limit' => 11, 'default' => '0', 'comment' => '登录者'])
             ->addColumn('rule', 'string', ['limit' => 255, 'default' => '', 'comment' => '路由规则'])
             ->addColumn('menu', 'string', ['limit' => 255, 'default' => '', 'comment' => '操作菜单'])
