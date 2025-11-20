@@ -202,9 +202,15 @@ layui.define(['message', 'table', 'jquery', 'element', 'yaml', 'form', 'laytpTab
 
 					bodyTab.click(function (id) {
 						// [优化]当新增Tab的id含有字符串时，点击Tab不进行页面刷新
-						if(!isNaN(id)) {
+						if(isNaN(id)) {
 							if (!param.tab.keepState) {
 								bodyTab.refresh(false);
+							}
+						}else{
+							if (param.tab.keepState) {
+								bodyTab.refresh(false);
+							}else{
+								bodyTab.refresh(true);
 							}
 						}
 						bodyTab.positionTab(id);

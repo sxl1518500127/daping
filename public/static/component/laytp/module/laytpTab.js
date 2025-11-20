@@ -134,8 +134,10 @@ layui.define(['jquery', 'element'], function(exports) {
 				let authListArr = JSON.parse(authList);
 				authListArr.forEach(function(item){
 					if(item.id == id){
-						addLoading('content',index);
-						$("#" + id).attr("src", item.href);
+						if(!$("#" + id).attr("src")){
+							addLoading('content',index);
+							$("#" + id).attr("src", item.href);
+						}
 					}
 				});
 			}
@@ -426,8 +428,8 @@ layui.define(['jquery', 'element'], function(exports) {
 		// 	而tab页面的css样式使用的是js统一加载的，所以需要延迟200毫秒，让js把样式都加载完毕之后再渲染展示document元素
 		// time = 200;
 		// 刷 新 指 定 的 选 项 卡
-		// if (time != false && time != 0) {
-		addLoading(this.option.elem,index);
+		if (time !== false && time !== 0) {
+			addLoading(this.option.elem,index);
 			// var load = '<div id="laytp-tab-loading' + index + '" class="laytp-tab-loading">' +
 			// 	'<div class="ball-loader">' +
 			// 	'<span></span><span></span><span></span><span></span>' +
@@ -455,7 +457,8 @@ layui.define(['jquery', 'element'], function(exports) {
 			// }, time);
 			$(".layui-tab[lay-filter='" + elem + "'] .layui-tab-content .layui-show").find("iframe")[0].contentWindow
 				.location.reload(true);
-		// } else {
+		}
+		// else {
 		// 	$(".layui-tab[lay-filter='" + this.option.elem + "'] .layui-tab-content .layui-show").find("iframe")[0].contentWindow
 		// 		.location.reload(true);
 		// }
