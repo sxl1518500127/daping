@@ -30,7 +30,7 @@ if(!function_exists('L')){
         }else{
             $tempLangCode = $langCode;
         }
-        $langType = \think\facade\Request::header('accept-language'); // zh-CN,zh;q=0.9
+        $langType = \think\facade\Request::header('accept-language', 'zh-CN'); // zh-CN,zh;q=0.9
         $langTypeArr = explode(';', $langType);
         $langTypeArrTemp = explode(',', $langTypeArr[0]);
         $langType = $langTypeArrTemp[0];
